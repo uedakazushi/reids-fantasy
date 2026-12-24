@@ -1,6 +1,7 @@
-"""Verify the three equivariant 26-curve configurations on Schoen's resolution."""
-from itertools import product
-from sympy import Matrix, zeros
+"""Verify the three 26-curve configurations and the 27-curve test on Schoen's resolution."""
+from itertools import combinations, product
+from math import gcd
+from sympy import Matrix, eye, zeros
 
 def parity(v):
     if len(set(v)) < 5:
@@ -54,3 +55,48 @@ for w,I,c in cases:
     assert Q.extract(range(125),J)*Matrix(c+[-x for x in c])==D
     assert 2+2*sum(x*x for x in c)==w
     print('Schoen width, det U, det Q:',w,detU,detQ)
+
+# The 27-curve test in research/NOTES.md, section 6.
+# Work in the integral basis (L1, E_i for i in A), with signed E_i as above.
+sets = [set(I + list(map(invol, I))) for _, I, _ in cases]
+assert [len(a | b) for a,b in combinations(sets, 2)] == [40,48,40]
+assert len(set.union(*sets)) == 56
+width, I, c = cases[2]
+A = I + list(map(invol, I))
+extra = 118
+assert extra not in A
+coeff = Matrix(c + [-x for x in c])
+u = Q.extract(B,A).inv() * Q.extract(B,[extra])
+assert all(x.is_Integer for x in u)
+assert Q.extract(range(125),A)*u == Q[:,extra]
+# The first and last relation rows fix the two independent integer parameters.
+classes = Matrix.hstack(Matrix([1,*coeff]), Matrix([1,*([0]*24)]),
+                        Matrix.vstack(zeros(1,24),eye(24)), Matrix([0,*u]))
+relations = Matrix.vstack(Matrix([[1,0],[-1,0]]),
+                         -Matrix.hstack(coeff,u),Matrix([[0,1]]))
+assert classes*relations == zeros(25,2)
+labels = ["L0","L1",*A,extra]
+groups = {}
+for j,(x,y) in enumerate(relations.tolist()):
+    d = gcd(x,y) * (1 if x>0 or (x==0 and y>0) else -1)
+    assert d
+    groups.setdefault((x//d,y//d),[]).append(j)
+assert sorted(map(len,groups.values())) == [1]*11+[2,2,12]
+widths = {}
+for (x,y), omit in groups.items():
+    r = relations * Matrix([y,-x])
+    assert [i for i,v in enumerate(r) if not v] == omit
+    assert gcd(*r) == 1
+    if len(omit) == 1:
+        j = omit[0]
+        keep = [i for i in range(27) if i!=j]
+        # Independent check by all maximal minors of the remaining classes.
+        sub = classes[:, keep]
+        determinants = [sub[:, [k for k in range(26) if k!=i]].det(method='domain-ge')
+                        for i in range(26)]
+        assert gcd(*determinants) == 1
+        assert [abs(x) for x in determinants] == [abs(r[k]) for k in keep]
+        widths[labels[j]] = int(r.dot(r))
+assert widths == {15:4063,19:6637,22:7143,24:2818,41:7573,44:1746,74:1383,
+                  81:2006,102:1618,116:1583,118:2198}
+print("27 curves, 14 distinct kernels, 11 primitive deletions:", sorted(widths.items()))
