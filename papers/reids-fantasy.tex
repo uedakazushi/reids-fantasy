@@ -31,31 +31,29 @@
 \DeclareMathOperator{\Pic}{Pic}
 \DeclareMathOperator{\rk}{rank}
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
-\large 五次超曲面上の有理曲線対，階数四の周期，剛な平滑化の障害}
+\large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月25日\quad v0.7\quad 研究草稿}
+\date{2026年12月25日\quad v0.8\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
-$M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を調べる．
-滑らかな五次三次元超曲面上の交わらない二本の $(-1,-1)$ 曲線を収縮して
-平滑化する．五次式の対への制限が全射なら，得られる多様体の滑らかな変形型が
-二曲線の次数の最大公約数で決まることを示す．偏極と $\partial\bar\partial$
-補題を保つ経路を構成し，鎖の存在を有限体での計算から導く．
-最大公約数を固定すると，該当するすべての収縮先を各点で半普遍な
-一つの既約解析族に載せられる．低次数の $57$ 組では制限の全射性を仮定する必要がない．
-$M_2$ では一関係の退化の周期を調べ，Schoen の五次超曲面の同一の小解消から
-幅が $26,32,2198$ の三例を作る．これらの境界の近くで，無標識の偏極付き
-整 Hodge 構造が双正則同型類を決定する．さらに消滅サイクルの交点数と
-双曲面積を比較し，指定した局所型の四つの境界をもつ有理曲線上では
-幅 $2198$ の例が現れないことを示す．五つの境界で三例を同時に含む場合，
-モノドロミー表現は忠実でなく，一方，周期写像は像の正規化を与える．
-この場合，周期の芽の一つから五点上の変動が同型を除いて決まる．$M_1$ では
-局所交叉形式と剛性から平滑化を制約し，特異曲線の横断周期によって
-非孤立特異点を調べる．例えば中心に $xy=z^2(z-w^k)^s$，$s=1,2$，$k\ge2$ の点があれば，
-滑らかなファイバーの第三 Betti 数は四以上となる．$xy=g^n$ で
-被約な $g=0$ が特異であり，根が各段階で一様に等分されるときには，
-判別式の初項から局所の種数を計算し，通常二重点も含めて同じ結論を得る．
+Reid の既約性問題のうち，有界族についての構想を具体的な射影族で検証する．
+$M_N=\#_N(S^3\times S^3)$ とおく．滑らかな五次，行列式五次の小解消，
+複数の平面を含む五次の小解消の計十八変形型に対し，各方程式空間の稠密開集合の
+全入力を，小収縮を介して同一の既約解析族に置く．底は滑らかな $102$ 次元で，
+族は各点で半普遍である．滑らかなファイバーは $M_{103}$ と微分同相で，
+標準束が自明であり，$\partial\bar\partial$ 補題と三次の偏極を満たす．
+鍵は，消滅周期で記述した部分空間上の同時小解消が，
+部分収縮の半普遍変形を尽くすことである．滑らかな五次上で交わらない
+二本の $(-1,-1)$ 曲線に五次式が全射に制限される場合には，
+その収縮の小平滑化を二次数の最大公約数で分類する．
+
+同じ方法を Schoen の剛な小解消に用いると，$M_3$ の二次元変形の判別式に
+$M_2$ の十一の異なる退化が，それぞれ一曲線の収縮を介して現れる．
+追加の二例を含め，十三の穿孔円板の十分小さい範囲で，無標識の偏極付き
+三次整 Hodge 構造が双正則同型類を決定する．さらに $M_1$ の存在問題について，
+剛性から生じる水平持ち上げの極を調べ，特異曲線上の誘導作用と
+横断周期の初項を制約する．
 \end{abstract}
 \tableofcontents
 \section{Introduction}\label{sec:introduction}
@@ -127,7 +125,36 @@ $\partial\bar\partial$ 補題と第三コホモロジーの偏極を証明した
 およびこの構成の範囲を越えた平滑化への制約である．
 定理~\ref{thm:period} は幾何的な退化の存在を仮定しており，
 定理~\ref{thm:rigid} と定理~\ref{thm:rigid-class-c} は退化を経ない構成を妨げない．
-\subsection{主結果とその範囲}
+
+\subsection{共通の既約族}
+本稿の中心的な結論は定理~\ref{thm:nodal-quintics} である．滑らかな五次に加え，
+Picard 数二の行列式による十四型，二枚から四枚の平面を含む五次から得る
+Picard 数三から五の三型を扱う．各型の方程式のある Zariski 開稠密集合に属する
+すべての入力は，\emph{一つの} $102$ 次元の滑らかな既約複素多様体上の
+固有平坦族のファイバーと双有理型同値になる．滑らかなファイバーは
+$M_{103}$ と微分同相で，$\partial\bar\partial$ 補題と三次の偏極を満たす．
+入力は十二通りの Betti 数をもち，十八型は三重交点形式も使えば区別できる．
+この結論は第\ref{sec:degrees}節の最後の四小節と
+定理~\ref{thm:common-family} の貼り合わせだけで読める．
+
+Wang \cite[Theorems~5.2, 5.6]{rf-Wang} は射影空間の積の完全交叉の
+パラメータ空間を conifold 転移の有限列で結ぶ．分解束の行列式による小解消と
+その交点数は Lai--Wang \cite[Theorem~3.8, Propositions~3.9, 3.10]{rf-LaiWang}
+で扱われる．ここではさらに，節点を避ける二本の剛な直線を同時にとり，
+この二曲線を収縮して得られる変形を比較する．元からあった節点だけを
+平滑化すれば，滑らかな五次上の二直線の収縮に戻ることが重要である．
+
+Friedman \cite[\S2.2, Remark~2.3]{Friedman} は曲線の関係空間と
+一関係ずつの平滑化を論じ，Lee--Lin--Wang
+\cite[(3.6), Lemma~3.13, Proposition~3.16, Corollary~3.19]{LLW} は
+射影的な転移で超平面配置と消滅周期を扱う．
+定理~\ref{thm:arrange} では K\"ahler 多様体からの固有改変を許す小解消から出発し，
+任意の部分集合で同時小解消の Kodaira--Spencer 写像を正則部分への制限で比較する．
+さらに命題~\ref{prop:uniform} は Li の偏極の結論について，
+対数項の行列 \eqref{eq:many-log} から判別式の交点の近くで一様な評価を与える．
+これにより局所族を貼り合わせるときにも滑らかな全域で偏極が保たれる．
+
+\subsection{次数対，階数四の周期と剛な平滑化}
 定理~\ref{thm:polar} は，三節点の合流で生じる対数周期の留数を
 印付き判別式の解消上で計算し，経路に沿った偏極を保証する．
 定理~\ref{thm:degree-pairs} はこの比較を次数の互除法として反復する．
@@ -150,7 +177,14 @@ $(8,9)$ ではこの写像を両方向に使い，欠損の大小によって
 底は $102$ 次元の Hausdorff な複素多様体で，族は全点で半普遍である．
 これにより，入力をこの範囲に限った予想~\ref{conj:bounded} を得る．
 
-一方，$M_2$ の問題では，定理~\ref{thm:schoen-widths} で
+定理~\ref{thm:eleven-lines}，\ref{thm:schoen-nested} は部分小解消の別の応用である．
+Schoen の小解消上の $27$ 本から，判別式が $14$ 直線となる二次元の変形を得る．
+一節点だけを残す $11$ 直線で小解消すると，相異なる幅の $M_2$ の退化を得る．
+二例を加えた十三の芽は，$35\le N\le103$ の各 $N$ で，それぞれ $N-2$ 本を
+収縮して共通の族に入る．$N=103$ では上の十八型とも同時に扱える．
+この比較は $M_2$ 自身の滑らかな変形同値を与えない．
+
+$M_2$ の周期については，定理~\ref{thm:schoen-widths} で
 Schoen の剛な例 \cite{rf-Schoen} に対して整数格子を決定し，
 同じ楕円曲線と零の Abel--Jacobi 像をもつ異なる退化を得る．
 定理~\ref{thm:rank-four-separation} で，双対 Hodge ノルムの最短ベクトルから
@@ -216,6 +250,12 @@ $t$ に関する判別式の初項の係数が別の変数 $w$ についても�
 命題~\ref{prop:residual-disc} は等分されない場合に使える十分条件を与える．
 さらに定理~\ref{thm:triple-contact} は，二方向の微分を含む行列式を使い，
 $xy=z^3(z-w^k)$ で $k=2$ の場合を排除し，$k=3$ で残る分裂指数の比を三つに絞る．
+最後に定理~\ref{thm:horizontal-pole} は，剛な近傍ファイバーの体積形式から作る
+絶対三形式の局所二乗可積分性と，族の自明性が同値であることを示す．
+補題~\ref{lem:ade-meromorphic} では横断周期の初項を特異曲線の有限被覆上で
+有理型に延長する．第三 Betti 数が二なら各成分は有理型関数の完全微分になる．
+定理~\ref{thm:horizontal-ade} はこの結果と水平持ち上げの極を組み合わせ，
+単純極のとき全特異曲線の正規化が有理であることを導く．
 本稿は研究草稿であり，各結果の新規性は未確定である．
 
 \subsection{全複素構造の問題との区別}
@@ -289,12 +329,17 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/polar}
 \input{sections/degrees}
 \input{sections/eleven}
+\input{sections/arrangement}
+\input{sections/determinants}
+\input{sections/planes}
+\input{sections/nodal-quintics}
 \input{sections/period}
 \input{sections/examples}
 \input{sections/rankglobal}
 \input{sections/fourpoints}
 \input{sections/five}
 \input{sections/normalization}
+\input{sections/nested}
 \input{sections/rigid}
 \input{sections/obstruction}
 \input{sections/rigidmore}
@@ -303,6 +348,7 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/genuszero}
 \input{sections/powers}
 \input{sections/triple}
+\input{sections/horizontal}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

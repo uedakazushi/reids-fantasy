@@ -56,7 +56,7 @@ for w,I,c in cases:
     assert 2+2*sum(x*x for x in c)==w
     print('Schoen width, det U, det Q:',w,detU,detQ)
 
-# The 27-curve test in research/NOTES.md, section 6.
+# Nested configurations and the 27-curve calculation in papers/sections/nested.tex.
 # Work in the integral basis (L1, E_i for i in A), with signed E_i as above.
 sets = [set(I + list(map(invol, I))) for _, I, _ in cases]
 assert [len(a | b) for a,b in combinations(sets, 2)] == [40,48,40]
@@ -64,7 +64,7 @@ assert len(set.union(*sets)) == 56
 width, I, c = cases[2]
 A = I + list(map(invol, I))
 extra = 118
-assert extra not in A
+assert extra not in set.union(*sets)
 coeff = Matrix(c + [-x for x in c])
 u = Q.extract(B,A).inv() * Q.extract(B,[extra])
 assert all(x.is_Integer for x in u)
@@ -100,3 +100,17 @@ for (x,y), omit in groups.items():
 assert widths == {15:4063,19:6637,22:7143,24:2818,41:7573,44:1746,74:1383,
                   81:2006,102:1618,116:1583,118:2198}
 print("27 curves, 14 distinct kernels, 11 primitive deletions:", sorted(widths.items()))
+
+# A lift of E_118 - sum u_i E_i to a cycle on the Dwork smoothing.
+d = zeros(1, 125)
+d[0, extra] = 1
+for i, value in zip(A, u):
+    d[0, i] = -value
+complement = [i for i in range(125) if i not in A]
+h = d[:, complement] * U.extract(rows, complement).inv()
+assert h * U.extract(rows, range(125)) == d
+sums = [0] * 5
+for j, value in zip(rows, h):
+    sums[sum(j//(5**i)%5 for i in range(4)) % 5] += value
+assert sums == [2, 0, -3, -5, -2]
+print("Dwork cycle coefficients by residue class:", sums)

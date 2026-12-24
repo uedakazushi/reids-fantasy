@@ -92,6 +92,14 @@ def run():
     u, v = ratio([b-2*a for a,b in zip(reversed(im0),im3)], den)
     assert F('0.49') < x < y < F('0.51')
     assert F('0.95') < u < v < F('0.97')
+    # Abel--Jacobi image of the second relation in papers/sections/nested.tex.
+    assert F('-41.109') < im0[0] < im0[1] < F('-40.876')
+    assert F('-383.815') < im3[0] < im3[1] < F('-383.553')
+    ends = [(5*a-3*b)/(5*(b-2*a)) for a in im0 for b in im3]
+    left, right = F('-0.6273'), F('-0.6270')
+    assert left < min(ends) <= max(ends) < right
+    assert all((2*k*left)//1 == (2*k*right)//1 for k in [2,3,5,10,12,23])
+    print('Abel--Jacobi image OK: -0.6273 < Im xi / Im tau < -0.6270')
     print('Schoen periods OK: intersection 1, 0.49 < Re tau < 0.51, 0.95 < Im tau < 0.97')
 
 
