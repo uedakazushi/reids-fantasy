@@ -1,0 +1,148 @@
+% !TeX root = ../reids-fantasy.tex
+\subsection{任意の被約平面曲線の冪と判別式}\label{sec:powers}
+
+二つの二重の枝で用いた等指数の場合の評価を，一つのモニック多項式を
+介して一般化する．枝が特異でもよい．重複度が三以上のときは
+同じ群の二根の差がすべて同じ次数で現れるという条件を課す．
+これは各群の最小指数の一致よりも強い．
+
+\begin{theorem}\label{thm:powers}
+定理~\ref{thm:rigid} の設定で，中心がある点 $P$ で
+\[
+                 xy=g(z,w)^n,\qquad n\ge2
+\]
+と書けるとする．$g$ は被約で，一般の射影 $w$ について
+$z$ の次数 $h$ の Weierstrass 多項式とする．平面曲線 $g=0$ の枝数を $b$，
+$\nu=\operatorname{ord}_{w=0}\operatorname{disc}_z g$ とおく．
+局所族を $xy=P_t(z,w)$ と書き，単元を除いて $P_t$ をモニックとする．
+一般の固定した $w$ で，$g$ の同じ根に収束する $P_t$ の二根の差が，
+どの群のどの対でも共通の $t$ 次数 $m$ をもつと仮定する．
+このとき $P_t=0$ の総分岐次数 $R$ と，その連結成分数 $l_t$，
+種数の和 $G_{P,t}$ について
+\begin{equation}\label{eq:powers}
+              R\ge n\nu,\qquad
+              G_{P,t}\ge l_t+\frac n2(\nu-h-b)
+\end{equation}
+が成り立つ．従って $g=0$ が滑らかでも通常二重点でもなければ，
+この一点だけで $b_3(X_t)\ge4$ である．
+
+各群で差の最小次数が共通で，その既約分母が $n$ ならば，
+二根の差に関する仮定は自動的に満たされる．
+\end{theorem}
+\begin{proof}
+\textbf{モニックな近似根．}
+$z^h$ の係数が一である次数 $h$ の多項式 $A_t$ を
+\[
+                     \deg_z(P_t-A_t^n)<nh-h
+\]
+で一意に定める．上から $h$ 個の係数を順に比較すれば，各段階で
+未知係数の $n$ 倍が求まる．従って $A_t$ は $(w,t)$ に正則で $A_0=g$ である．
+穿孔円板で $g$ の根を $a_i$，対応する群の根を $z_{ij}$，
+群の平均を $c_i$ とし，有限被覆上で
+\[
+            z_{ij}=c_i+t^m(\lambda_{ij}+o(1)),
+              \qquad 1\le i\le h,\quad 1\le j\le n
+\]
+と書く．各群で $\sum_j\lambda_{ij}=0$，また $j\ne k$ なら
+$\lambda_{ij}-\lambda_{ik}$ は恒等的には零でない．
+平均からの差の和が厳密に零なので，固定した一般の $w$ で係数ごとに
+\[
+ P_t=\left(\prod_i(z-c_i)\right)^n+O(t^{2m}),\qquad
+ A_t=\prod_i(z-c_i)+O(t^{2m}).
+\]
+二つ目は同じ三角的な係数比較による．従って
+\[
+                t^{-m}A_t(z_{ij})\longrightarrow
+                          g_z(a_i,w)\lambda_{ij}.
+\]
+
+\medskip
+\noindent\textbf{対称式の正則性．}
+全 $nh$ 個の $A_t(z_{ij})$ の第 $s$ 基本対称式は原点でも正則である．
+$m$ の分母を払った後，これは一般の $w$ で $t^{ms}$ により割り切れ，
+恒等定理から原点でも同様である．従って極限の全
+$g_z(a_i,w)\lambda_{ij}$ は正則係数のモニック多項式の根となり，
+$w=0$ の近くで有界である．個々の平均 $c_i$ の低次係数が
+$w=0$ で正則であるとは仮定していない．
+
+判別式 $\operatorname{disc}_z P_t$ の $t$ 展開の初項の係数を $D_0$ とすれば，
+\[
+ D_0=(\operatorname{disc}_z g)^{n^2}
+            \prod_i\prod_{j<k}(\lambda_{ij}-\lambda_{ik})^2.
+\]
+ここで各群内の差の初項が非零であることが必要である．
+$\prod_i g_z(a_i,w)=\pm\operatorname{disc}_z g$ なので
+\[
+ \frac{D_0}{(\operatorname{disc}_z g)^n}
+      =\pm\prod_i\prod_{j<k}
+              \bigl(g_z(a_i,w)(\lambda_{ij}-\lambda_{ik})\bigr)^2
+\]
+は有界である．これで $R=\operatorname{ord}_0 D_0\ge n\nu$ を得る．
+境界成分は各枝の境界円上で高々 $n$ 個だから，
+次数 $nh$ の射影に Riemann--Hurwitz の公式を使えば
+\eqref{eq:powers} が従う．定理~\ref{thm:plane} の証明の記号で
+$g=\prod_i f_i$ とすると
+\[
+ \nu=\sum_i\biggl((f_i,\partial_z f_i)_0+\sum_{j\ne i} I_{ij}\biggr).
+\]
+これは $g$ と $g_z$ の交点数である．滑らかでも通常二重点でもないとき，
+同じ証明の各枝に対する評価より $\nu\ge h+b$ となる．
+よって $G_{P,t}\ge l_t\ge1$ であり，\eqref{eq:plane-genus} が適用できる．
+
+最後に指数の分母が $n$ の場合，群の平均からの差の初項の係数のうち
+非零なものを一つとる．$t$ の周回で原始 $n$ 乗根の倍数が順に現れ，
+平均は一価なので，この軌道だけで $n$ 個の相異なる係数を得る．
+\end{proof}
+
+例えば $g=z(z-w^k)$ なら $\nu=2k$ なので，仮定の下で
+$G_{P,t}\ge l_t+n(k-2)$ となる．一方，$P_t=g^n-t^a$（$a\ge1$）では
+各群の初項は相異なる $n$ 乗根を $g_z(a_i,w)$ で割ったもので，
+上の判別式の下界は等号である．
+
+\begin{proposition}\label{prop:powers-tree}
+定理~\ref{thm:powers} の二根の差の仮定を次のように緩めても
+\eqref{eq:powers} とその帰結が成り立つ．
+$g$ の各根の上の $n$ 根が，正の有理数
+$m_1<\cdots<m_L$ に対応して，同じ仕方で段階的に分かれるとする．
+正確には $n=n_0>n_1>\cdots>n_L=1$ とし，第 $j$ 段階で
+大きさ $n_{j-1}$ の各群が $s_j=n_{j-1}/n_j$ 個の等しい大きさの群に分かれ，
+この段階で初めて分かれる二根の差の $t$ 次数が $m_j$ とする．
+さらに
+\[
+        m_j\ \ge\ \beta_j:=
+        \sum_{k<j}\frac{n_{k-1}-n_k}{n_{j-1}}m_k
+                       \qquad(1\le j\le L)
+\]
+と仮定する．特に二段階で最初に二群に分かれるとき，
+この不等式は自動的である．
+\end{proposition}
+\begin{proof}
+第 $j$ 段階の直前に，すべての群 $P$ の平均 $c_P$ をとる．
+異なる中心根に属する群も含め，
+\[
+        \prod_{Q\ne P}(c_P-c_Q)=t^{\beta_j}(T_P+o(1))
+\]
+と書ける．実際，第 $k<j$ 段階で $P$ と分かれた群の数は
+$(n_{k-1}-n_k)/n_{j-1}$ である．
+$P$ から生じる各部分群 $B$ について
+$c_B-c_P=t^{m_j}(\lambda_B+o(1))$ と書く．
+前定理と同じく $P_t$ の $n_{j-1}$ 乗の近似根 $A$ は
+$\prod_P(z-c_P)+O(t^{2m_j})$ となる．
+$B$ 内の任意の根 $z_i$ に対し，$t^{-m_j-\beta_j}A(z_i)$ は極限をもち，
+極限は $T_P\lambda_B$ に $P$ だけに依存する項を加えたものである．
+実際，$m_j>\beta_j$ なら誤差項は消え，等号なら誤差項の
+$t^{2m_j}$ 係数を中心根で評価した項だけが残る．
+各展開は固定した一般の $w$ における収束分数冪展開である．
+全根の対称式を使う前定理の有界性により，同じ $P$ から来る二群について
+$T_P(\lambda_B-\lambda_{B'})$ は有界となる．
+
+次に $T_B$ を分裂後の群の平均の差の積の初項の係数とすると，
+\[
+ \frac{T_B}{T_P}=
+    \prod_{\substack{B'\subset P\\ B'\ne B}} T_P(\lambda_B-\lambda_{B'})
+\]
+である．実際，$P$ 以外の各群も $s_j$ 群に分かれるので，
+その寄与の積は $T_P^{s_j}$ になる．従って各末端の一根の $T$ を
+最初の群の $T$ で割ったものは有界である．全根について掛け合わせると，
+符号を除き $D_0/(\operatorname{disc}_z g)^n$ の有界性が得られる．
+\end{proof}

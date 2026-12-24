@@ -98,3 +98,33 @@ for a,b in product(range(4), repeat=2):
     if a%2 or b%2:
         assert chi[((1-a*b)%4, a*a%4, -b*b%4, (1+a*b)%4)] == 1
 print("SL(2,Z/4) character and all primitive directions OK")
+
+# Local discriminants in §7. The identities do not test the analytic limits.
+X, S, r, h, delta, U, B, C, t, w = s.symbols("X S r h delta U B C t w")
+def invariants(poly):
+    poly = s.Poly(poly, X)
+    a,b,c = (poly.nth(i) for i in (2,1,0))
+    return s.expand(a**2+12*c), s.expand(72*a*c-27*b**2-2*a**3)
+P4 = (X**2-U)**2 + t*(B*X+C)
+I,J = invariants(P4)
+disc = s.discriminant(P4, X)
+assert s.expand(27*disc-4*I**3+J**2) == 0
+assert s.expand(disc.coeff(t,2)-256*U**2*(C**2-U*B**2)) == 0
+I,J = invariants((X+S)**2*((X-S)**2-r))
+assert s.expand(I-(4*S**2-r)**2) == s.expand(J+2*(4*S**2-r)**3) == 0
+Y = X+S
+P4 = (Y**2-2*(S+delta)*Y-h)**2 + 4*delta*Y**3
+assert s.expand(P4).coeff(X) == 16*delta*S**2+8*delta**2*S+4*delta*h
+for g in (X*(X-w**2), X**2-w**3, X*(X-w)*(X+w)):
+    for n in (2,3,4):
+        D = s.Poly(s.discriminant(g**n-t,X), t)
+        lc = D.nth(min(i for i, in D.monoms()))
+        ratio = s.cancel(lc/s.discriminant(g,X)**n)
+        assert ratio.is_Rational and ratio != 0
+# A two-stage splitting with n0=4, n1=2, m1=1, m2=2.
+g = X*(X-w**2)
+D = s.Poly(s.discriminant(((g-t)**2-t**4)*((g+t)**2-t**4),X), t)
+lc = D.nth(min(i for i, in D.monoms()))
+ratio = s.cancel(lc/s.discriminant(g,X)**4)
+assert ratio.is_Rational and ratio != 0
+print("Local quartic identities and ten discriminant examples OK")

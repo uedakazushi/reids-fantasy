@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 五次超曲面上の有理曲線対，階数四の周期，剛な平滑化の障害}
 \author{}
-\date{2026年12月25日\quad v0.5\quad 研究草稿}
+\date{2026年12月25日\quad v0.6\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -49,9 +49,10 @@ $M_2$ では一関係の退化の周期を調べ，Schoen の五次超曲面の�
 整 Hodge 構造が双正則同型類を決定する．さらに消滅サイクルの交点数と
 双曲面積を比較し，指定した局所型の四つの境界をもつ有理曲線上では
 幅 $2198$ の例が現れないことを示す．五つの境界で三例を同時に含む場合，
-モノドロミー表現は忠実でない．$M_1$ では
+モノドロミー表現は忠実でなく，一方，周期写像は像の正規化を与える．
+この場合，周期の芽の一つから五点上の変動が同型を除いて決まる．$M_1$ では
 局所交叉形式と剛性から平滑化を制約し，特異曲線の横断周期によって
-非孤立特異点を調べる．例えば中心に $xy=z^2(z-w^k)$，$k\ge2$ の点があれば，
+非孤立特異点を調べる．例えば中心に $xy=z^2(z-w^k)^s$，$s=1,2$，$k\ge2$ の点があれば，
 滑らかなファイバーの第三 Betti 数は四以上となる．
 \end{abstract}
 \tableofcontents
@@ -138,7 +139,8 @@ Johnsen--Kleiman \cite{JK}，Cotterill \cite{Cot10,Cot11} の結果は
 他方の制限の余核に作用させた写像 \eqref{eq:eight-defect} が鍵になる．
 $(8,9)$ ではこの写像を両方向に使い，欠損の大小によって
 二つの評価を組み合わせる．$(7,11)$ では
-命題~\ref{prop:eleven} で欠損三以下を扱う．一般の次数対では，制限が全射となり得る全範囲で
+命題~\ref{prop:eleven} で欠損四以下を扱う．その際，直線の一次近傍への制限を使って
+階数二の座標行列における接錐を評価する．一般の次数対では，制限が全射となり得る全範囲で
 そのような対の存在を証明する．
 制限の階数が落ちる他の成分を一般に排除したわけではない．
 定理~\ref{thm:common-family} では，滑らかなファイバーでの局所変形の完全性を
@@ -164,7 +166,14 @@ Pham の交叉形式 \cite{rf-Pham,rf-PhamLoo} と留数周期を使って小解
 上記の降下を幅 $2198$ の一例だけから排除する（系~\ref{cor:no-four}）．
 五点を除いた有理曲線上に三例を同時に置くときには，カスプを頂点とする
 分割で隣接する二周回の積を評価し，モノドロミー表現が忠実になり得ない
-ことを示す（定理~\ref{thm:five}）．
+ことを示す（定理~\ref{thm:five}）．さらに系~\ref{cor:five-simple} では
+幅 $2198$ の端を両端とする単純測地弧で消滅方向の直交を検出する．
+周期像の代数性とその準射影性は Bakker--Brunebarbe--Tsimerman
+\cite[Theorem~1.1]{rf-BBT} による．ここでは境界での最短長と正規化周期を使い，
+正規化への写像の次数と分岐を決定する．五点での実現があれば，
+一つの周期の芽を共有する他の曲線上の変動は所定の境界条件の下で，
+この変動の引き戻しと符号指標による捻りに限られる
+（定理~\ref{thm:normalized-period}，\ref{thm:global-extension}）．
 
 $M_1$ の問題では，定理~\ref{thm:exact-center} が
 Kebekus--Schnell \cite{rigid-ks} の反射的微分形式の引き戻しを用いて
@@ -188,6 +197,14 @@ $xy=z^r(z-w)^s$ の点も許す．ここでは異なる枝の根の間を結ぶ
 二乗積分を境界で評価することにより，横断周期の最小指数が一以下なら
 任意の $xy=f(z,w)$ 型の悪化を扱う．定理~\ref{thm:cubic-contact} は
 $xy=z^2(z-w^k)$，$k\ge2$ の一点だけで第三 Betti 数二を排除する．
+定理~\ref{thm:quartic-all} では $xy=z^2(z-w^k)^2$ に対して
+二枝の横断指数の一致を仮定せず同じ結論を得る．
+定理~\ref{thm:powers} と命題~\ref{prop:powers-tree} は
+任意の被約平面曲線 $g=0$ の冪 $xy=g^n$ に対し，根の分裂に条件を課す．
+近似根の存在と一意性は古典的である
+（Popescu-Pampu \cite[Proposition~3.1, Definition~3.2]{rf-PP}）．
+ここでは近似根を動く各根で評価し，判別式の初項の位数を
+中心の被約曲線から下に評価する．
 本稿は研究草稿であり，各結果の新規性は未確定である．
 
 \subsection{全複素構造の問題との区別}
@@ -266,12 +283,14 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/rankglobal}
 \input{sections/fourpoints}
 \input{sections/five}
+\input{sections/normalization}
 \input{sections/rigid}
 \input{sections/obstruction}
 \input{sections/rigidmore}
 \input{sections/badpoints}
 \input{sections/plane}
 \input{sections/genuszero}
+\input{sections/powers}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
