@@ -196,6 +196,65 @@ $H_{z\bar z}=2\operatorname{Im}\beta+
 二次以上の項との和であり，対数項を引いた極限は変わらない．
 \end{remark}
 
+\subsection{例外曲線の Abel--Jacobi 像}
+\begin{proposition}\label{prop:aj}
+$Y$ の正則体積形式 $\eta$ を $\int_{a_0}\eta=1$ に正規化する．
+$\partial\Gamma=\sum_i m_i C_i$ となる整数三鎖を取ると，
+\[
+ \{\pm[\alpha]\}=\left\{\pm\left[\int_\Gamma\eta\right]\right\}
+      \quad\text{in } E_\tau .
+\]
+従ってこの境界不変量は関係サイクルの Abel--Jacobi 像である．
+\end{proposition}
+\begin{proof}
+$h^{2,1}(Y)=0$ なので $F^2H^3(Y)=\mathbb C\eta$ であり，
+三鎖の選択が与える差は $\mathbb Z+\tau\mathbb Z$ に入る．
+命題~\ref{prop:width} の $W$ の境界の各成分で，
+小解消の $C_i$ に対応する $H_2$ の生成元を $\sigma_i$ とする．
+$\sum m_i\sigma_i$ は $W$ で零ホモローグなので，これを境界とする
+三鎖 $\Gamma_W$ を取る．平滑化側で各 $\sigma_i$ を相対三円板で埋めれば，
+得られる閉サイクルは命題~\ref{prop:width} の完全列で $\pm m$ に写る．
+従って $\delta$ との交叉は $\pm1$ である．
+$a_0,b_0$ の整数倍を加えてこれらと直交させれば，符号を除いて
+$b_1$ として使える．この補正は極限で周期格子にしか寄与しない．
+
+円板上の一つの動径に沿って，この積分の極限を直接求める．
+各節点で $\sum_{j=1}^4 x_j^2=s_i(t)$ とし，
+$\lambda_i^2=-s_i(t)/|s_i(t)|$ である絶対値一の複素数を
+動径に沿って連続にとる．単純零点なので $\lambda_i$ は極限をもつ．
+$\rho=|s_i(t)|$ とおいて三円板
+\[
+ (x_1,x_2,x_3,x_4)=\lambda_i
+      \bigl(y_1,y_2,y_3,i\sqrt{|y|^2+\rho}\bigr),\qquad y\in\mathbb R^3
+\]
+を固定した小球で切る．これは消滅球面
+$i\lambda_i\sqrt\rho\, S^3$ と一点で横断的に交わるから相対生成元である．
+境界を向きを合わせた $\sigma_i$ としてよい．境界球面の動きは
+外周帯の滑らかな自明化の中でイソトピーとなるので，$\Gamma_W$ はこの境界と
+一緒に運び，積分が中心の値に収束するようにできる．
+
+三円板上で相対留数の絶対値は定数倍の
+$d^3y/\sqrt{|y|^2+\rho}$ で抑えられる．従って優収束定理により
+積分は中心の実三次元錐上の積分に収束する．この錐の頂点を実動径座標で
+開くと，小解消に持ち上がる境界付き鎖になる．実際，階数一の行列の
+核直線は動径によらず角度だけで決まり，半径零まで滑らかに延びる．
+半径零の二球面は $C_i$ 上でその基本類を与える．これはリンクから
+小解消の管状近傍への $H_2$ の同型による．必要な鎖の補正は
+$C_i$ 内で行えるので，三形式の積分を変えない．よって極限は，
+向きと周期格子を除いて $\int_\Gamma\eta$ に等しい．
+\end{proof}
+
+\begin{corollary}
+$Y$ の正則自己同型 $\phi$ が関係サイクルを符号 $\epsilon=\pm1$ 倍に移し，
+$\phi^*\eta=\xi\eta$ とする．$\xi\ne\epsilon$ なら $[\alpha]$ は捩れ点で，
+その位数は $|\xi-\epsilon|^2$ の約数である．
+\end{corollary}
+\begin{proof}
+$\xi$ は周期格子を保ち，$\phi_*\Gamma-\epsilon\Gamma$ は
+三サイクルを与えるので $(\xi-\epsilon)[\alpha]=0$ である．
+この非零自己準同型の次数は格子の指数 $|\xi-\epsilon|^2$ である．
+\end{proof}
+
 \subsection{局所的な偏極条件と実現の隔たり}
 
 \begin{proposition}\label{prop:rank-four-count}
