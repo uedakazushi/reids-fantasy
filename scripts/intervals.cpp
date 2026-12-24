@@ -34,15 +34,19 @@ struct Summary {
 struct Stats {
     // Flags 1 = occurs, 2 = polynomially complete, 4 = both sides complete.
     unsigned char seen[128][128]={};
-    void record(Summary a, Summary b) {
+    void record(Summary a, Summary b, bool iso, bool dual_iso) {
         assert(0<a.h && a.h<128 && 0<b.h && b.h<128);
         int mask=1;
         if(!a.correction) mask|=2;
         if(!a.correction && !b.correction) mask|=4;
+        // Additional flags for the fixed quintic models (smooth is included).
+        if(iso) mask|=8;
+        if(iso && dual_iso) mask|=16;
+        if(!iso) mask|=32;
         seen[b.h][a.h]|=mask;
     }
     void print() const {
-        for(int k:{1,2,4}) {
+        for(int k:{1,2,4,8,16,32}) {
             int count=0;
             for(auto &row:seen) for(auto h:row) count+=bool(h&k);
             cout<<' '<<count;
@@ -53,6 +57,10 @@ struct Stats {
 struct Interval {
     Point X[n];
     Mask allowed[n]={}, level[3][n]={}, lines[n][n]={};
+    // For each pair i<j: monomials not double along the line spanned
+    // by i,j; then monomials contributing to each of the two tests
+    // on the plane x_i=x_j=0.
+    Mask hits[30]={};
     Stats stats;
     vector<Word> records;
     uint64_t count=0, limit;
@@ -79,7 +87,20 @@ struct Interval {
             if(h>=0) allowed[i]|=bit(j);
             if(h>=0 && h<3) level[h][i]|=bit(j);
         }
-        for(int i=0;i<n;i++) assert((i<6)==(allowed[i]==all));
+        for(int i=0;i<n;i++) {
+            assert((i<6)==(allowed[i]==all));
+            int m[5]={0,0,0,0,5}, t=0;
+            for(int j=0;j<4;j++) {
+                m[j]=X[order[i]][j]+1;
+                m[4]-=m[j];
+            }
+            assert(m[4]>=0);
+            for(int j=0;j<5;j++) for(int k=j+1;k<5;k++,t++) {
+                if(m[j]+m[k]>=4) hits[t]|=bit(i);
+                if(m[j]==0 && m[k]<=1) hits[t+10]|=bit(i);
+                if(m[k]==0 && m[j]<=1) hits[t+20]|=bit(i);
+            }
+        }
         for(int i=0;i<n;i++) for(int j=i+1;j<n;j++) {
             Point a=X[order[i]], b=X[order[j]];
             int t=0;
@@ -92,6 +113,11 @@ struct Interval {
                 if(good) lines[i][j]|=bit(r);
             }
         }
+    }
+
+    bool isolated(Mask P) const {
+        for(Mask test:hits) if(!(test&P)) return false;
+        return true;
     }
 
     // Q is in the same coordinates as P, since B is symmetric.
@@ -120,8 +146,9 @@ struct Interval {
         Mask P=all^left;
         Summary a=side(P,Q), b=side(Q,P);
         count++;
-        stats.record(a,b);
-        stats.record(b,a); // include mirrors also for a truncated run
+        bool iso=isolated(P), dual_iso=isolated(Q);
+        stats.record(a,b,iso,dual_iso);
+        stats.record(b,a,dual_iso,iso); // include mirrors also for a truncated run
         records.push_back(a.invariant+1000003ULL*b.invariant);
         for(Mask choices=left & ~(bit(start)-1);choices;choices&=choices-1) {
             int i=first(choices);

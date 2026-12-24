@@ -1,5 +1,5 @@
 """Verify the symmetric quintic matrices and line certificates; feed intervals.cpp."""
-from itertools import combinations, permutations
+from itertools import combinations, permutations, product
 from sympy.matrices.normalforms import hermite_normal_form
 from pathlib import Path
 import sys
@@ -47,6 +47,34 @@ def verify(row):
     return H.inv()
 
 
+def isolation_tests(support):
+    # Return (singular coordinate lines, planes with a missing normal derivative).
+    lines, planes = [], []
+    for i, j in combinations(range(5), 2):
+        if max(m[i] + m[j] for m in support) < 4:
+            lines.append((i, j))
+        for h, k in ((i, j), (j, i)):
+            if not any(m[h] == 0 and m[k] <= 1 for m in support):
+                planes.append((h, k))
+    return lines, planes
+
+
+def check_ninth(B):
+    # Pairings of exponents shifted by (1,...,1) in the first four slots.
+    forms = [m for m in product(range(6), repeat=5) if sum(m) == 5]
+    assert len(forms) == 126
+    def pairing(u, v):
+        return sum((u[i]-1)*int(B[i,j])*(v[j]-1)
+                   for i in range(4) for j in range(4))
+    ad = [u for u in forms if u[0]+u[3] >= 4]
+    ce = [v for v in forms if v[2]+v[4] >= 4]
+    a4c, a4e = (4,0,1,0,0), (4,0,0,0,1)
+    assert len(ad) == len(ce) == 21
+    assert max(pairing(u, v) for u in ad if u not in (a4c,a4e) for v in ce) == -2
+    for u, j in [(a4c,3),(a4e,4)]:
+        assert max(pairing(u,v) for v in forms if v[1] == 0 and v[j] <= 1) == -2
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Do not disable assertions.")
@@ -58,5 +86,12 @@ if __name__ == "__main__":
         assert key not in seen
         seen.add(key)
         B = verify(row)
+        support = [tuple(map(int, m)) for m in row.split()[:5]] + [(1,)*5]
+        lines, planes = isolation_tests(support)
+        assert bool(lines) == (i not in (4,24))
+        if not lines:
+            assert planes == ([(2,4)] if i == 24 else [])
+        if i == 9:
+            check_ninth(B)
         print(i, *B, flush=True)  # integer 4 by 4 inverse, row major
     print(f"{len(cases)} intervals verified", file=sys.stderr)
