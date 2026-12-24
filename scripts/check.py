@@ -127,4 +127,57 @@ D = s.Poly(s.discriminant(((g-t)**2-t**4)*((g+t)**2-t**4),X), t)
 lc = D.nth(min(i for i, in D.monoms()))
 ratio = s.cancel(lc/s.discriminant(g,X)**4)
 assert ratio.is_Rational and ratio != 0
-print("Local quartic identities and ten discriminant examples OK")
+# Three pairs above each sheet, beta_2=4 > m_2=3.
+g = X**2-w**4
+P = s.prod((g-i*t**2)**2-t**6 for i in (1,2,3))
+D = s.Poly(s.discriminant(P, X), t)
+order = min(i for i, in D.monoms())
+assert order == 2*2*(12*2+3*3)
+ratio = s.cancel(D.nth(order)/s.discriminant(g,X)**6)
+assert ratio.is_Rational and ratio != 0
+assert s.discriminant(g**2+t*(X-w**2),X) == t**3*32*w**6-27*t**4
+g = X**2-w**3
+assert s.discriminant(g**2-t*X,X) == -256*t**2*w**9-27*t**4
+P = g**3 - 3*t**2*w*g + 2*t**3*X
+assert s.expand(s.discriminant(P,X)-64*t**14*(
+    3125*t**4+33237*t**2*w**5-11664*w**10)) == 0
+# Poles in the differential determinant for the triple branch.
+m, n, p, q, k = s.symbols("m n p q k")
+assert s.expand(s.det(s.Matrix([[1,n,q],[1,m,p],[1,0,k]]))
+                - (m*(k-q)-n*(k-p))) == 0
+for k, expected in [(2, []), (3, [s.Rational(11,2),s.Rational(23,4),13])]:
+    candidates = []
+    for K in range(4, min(6,2*k)):
+        p = K-k
+        for R in range(6,K,-1):
+            q = s.Rational(R-6*k-4*p,2)
+            candidates.append((k-q)/(k-p))
+    assert candidates == expected
+print("Quartic identities, fourteen discriminant examples and triple-branch ratios OK")
+
+# Identities for an orthogonal common edge. Work in the ordered
+# frame (v,w,Y,Z) with the alternating matrix of their pairings.
+a,b,c,k,l,i,j = s.symbols("alpha beta gamma k l i j")
+Q0 = s.Matrix([[0,0,1,a],[0,0,b,1],[-1,-b,0,c],[-a,-1,-c,0]])
+v,wv,Y,Z = [s.eye(4).col(i) for i in range(4)]
+def form(f,g):
+    return (f*g.T)*Q0
+Pv = form(Y,v)-form(v,Y)
+Pw = form(Z,wv)-form(wv,Z)
+M = s.eye(4)-2*Pv-13*form(v,v)
+N = s.eye(4)-2*Pw-16*form(wv,wv)
+Mi = M+26*form(v,v)
+Ni = N+32*form(wv,wv)
+assert (N*M+Mi*Ni-(4*a*b-2)*s.eye(4)-
+        2*(13*a+16*b)*(form(wv,v)-form(v,wv))).applyfunc(s.expand).is_zero_matrix
+# Formal fifth vector x, Q(v,x)=k, Q(w,x)=l, Q(Y,x)=i, Q(Z,x)=j.
+f = s.Matrix([k,l,i,j])
+ext = Q0.row_join(f).col_join((-f.T).row_join(s.zeros(1,1)))
+e = s.Matrix([2*i+13*k,0,-2*k,0,1])
+g1 = s.Matrix([0,2*j-16*l,0,-2*l,1])
+assert s.expand((e.T*ext*g1)[0]-(13*k**2+16*l**2+4*(k*l*c+k*j*b-l*i*a)
+                -26*k*l*a-32*k*l*b)) == 0
+ratios = [(r,s0) for r in s.divisors(16) for s0 in s.divisors(13)
+          if (13*r*r+16*s0*s0) % (4*r*s0)==0]
+assert ratios == [(4,1),(4,13)]
+print("Orthogonal common edge: operator, cross-pairing and ratios OK")

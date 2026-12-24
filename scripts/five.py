@@ -1,4 +1,4 @@
-"""Exact checks for thm:five and prop:five-location. Run with Python 3."""
+"""Exact checks for thm:five, prop:five-location and cor:five-simple. Run with Python 3."""
 from fractions import Fraction
 
 def q(x):
@@ -213,3 +213,165 @@ for _,c,s,t in remaining:
                         assert mul(Z,Z)[0][1]!=2198%11
     assert tested==1320
 print("Opposite triangle: 8,4,0 -> 0,2,0 -> no compatible gluing modulo 11")
+
+# Opposite positions of the two large monogons, cor:five-simple.
+from collections import defaultdict
+from functools import lru_cache
+from itertools import product
+from math import isqrt
+
+def area_max(a,b,c,e,start,stop):
+    ends={start,stop,a-b,c-e,a+b,c+e}
+    return max(g(a,b,x)+g(c,e,x) for x in ends if start<=x<=stop)
+
+one=q(1)
+lo,hi=q(1.3),q(1.9)
+assert area_max(A,one,B,one,one,lo)<low
+assert area_max(A,one,B,one,hi,B+one)<low
+assert area_max(q(2.9),one,A,one,lo,hi)<low
+for a,b in [(A,B),(B,A)]:
+    assert area_max(a,lo,b,one,lo,hi)<low
+assert below_length(high*hi,m*7)
+assert below_length(q(2.9)*high,m*4*13)
+S=(A+1+hi)**2/A
+assert below_length(S,13**2*13)
+assert below_length(high*(lo+hi)**2/A,13*m*4**2)
+assert below_length(high*(q(2.9)+hi)**2,m*121**2)
+assert (S-2)**3-2*(S-2)<990
+assert below_length(high*hi*(S-2),m*7001)
+assert below_length(high*q(6.5),m*275)
+
+def options(p,D):
+    # A triangle with monogon half-widths (p,1), grouped by J-D tr.
+    out=defaultdict(list)
+    for c,s,t in product(range(-12,13),[0] if p==13 else range(-3,4),range(-120,121)):
+        if (1-s-c)%2 or (1-t-p*c)%2 or (D-p*s-t-p*c)%4:
+            continue
+        l=(D-p-1)*c+s*t-s-t-1
+        tr=2*l-c*c*p
+        if abs(tr)>990:
+            continue
+        n=-(D-p*s-t)*l+p*c*(D*c+(s+1)*(t+1))+p*(s*s+1)+t*t+1
+        J=n+D*tr
+        if abs(J)>7000:
+            continue
+        delta=D**2*(2*c*c*p-l*l)-n*J
+        out[n].append((c,s,t,J,delta))
+    return out
+
+@lru_cache(None)
+def side_vectors(c,s,t,p,r,D):
+    a,b=(1-s-r*c)//2,(1-t-p*c)//2
+    yz=(D-p*s-r*t-p*r*c)//4
+    mat=[[0,c,1,a,1],[-c,0,b,1,1],[-1,-b,0,yz,0],[-a,-1,-yz,0,0],[-1,-1,0,0,0]]
+    def pair(u,v):
+        return sum(u[i]*mat[i][j]*v[j] for i in range(5) for j in range(5))
+    def act(u,i,j,n):
+        w=u.copy()
+        vi,vj=sum(map(lambda x,y:x*y,mat[i],u)),sum(map(lambda x,y:x*y,mat[j],u))
+        w[j]-=2*vi
+        w[i]+=2*vj-n*vi
+        return w
+    def G(u):
+        return act(act(u,0,2,p),1,3,r)
+    x0,x2=[p,0,-2,0,1],[0,-r,0,-2,1]
+    def proj(u):
+        return [x-Fraction(y*pair(x0,u),D)+Fraction(z*pair(x2,u),D) for x,y,z in zip(u,x2,x0)]
+    v=proj(G(x2))
+    om=[[int(i==j) for i in range(5)] for j in range(5)]
+    return [(Fraction(pair(i,x2),D),Fraction(pair(x0,i),D),pair(v,i),pair(proj(G(v)),i),pair(proj(i),G(proj(i)))) for i in om]
+def is_square(k):
+    return k>=0 and isqrt(k)**2==k
+
+def cross_ok(a,b,N,M,h,dg,df,D):
+    # Recover Q(Y,u),Q(Z,u) on each side in the basis (Y,Z).
+    first=[]
+    for x,y,c,e,_ in a:
+        v=N*c-e
+        w=(M*c-(N*M-h)*v)/dg
+        first.append((x,y,v,w))
+    for x,y,c,e,_ in b:
+        v=(M*(N*c-e)-h*c)/df
+        for l,r,j,k in first:
+            if (D*(l*x+r*y)+(j*c-k*v)/M).denominator!=1:
+                return False
+    return True
+
+def check_degenerate(i,j,a,b,p,r,M,dg,df,rev):
+    # Here p,r are the large half-widths. If both sides degenerate
+    # the small-divisor argument is given in the text.
+    if not dg:
+        assert i[:3]==(-1,0,p-1)
+        assert all(not u[2] for u in a)
+    if not df:
+        assert j[:3]==(-1,0,r-1)
+        assert all(not u[2] for u in b)
+    if not dg and not df:
+        assert M==1124
+        return 0
+    # Take the nondegenerate side first, so the second side has A'=0.
+    # Its five projected vectors are all multiples of Z.
+    reverse_second=rev and bool(dg)
+    if not dg:
+        a,b=b,a
+        dg,r=df,p
+    assert M>0 and dg>0 and dg.denominator==1
+    dg=int(dg)
+    tested=0
+    for l in range(2*M//r+1):
+        k=2*M*l-r*l*l-dg
+        if not is_square(k):
+            continue
+        for u in {-M+isqrt(k),-M-isqrt(k)}:
+            C=2*l-2*u-M
+            # If both monogon orders are reversed, reverse all paths
+            # first. For a reversed second side use the reversed lifts.
+            if reverse_second:
+                coefs=(-u,-l,(C-u)//2,(C+r*l)//2,C)
+            else:
+                coefs=(l,u,(C+r*l)//2,(C-u)//2,C)
+            assert (C+r*l)%2==0 and (C-u)%2==0
+            tested+=1
+            vals=[[-x*z-y*t-coef*(e-c)/dg for (z,t,*_),coef in zip(b,coefs)]
+                  for x,y,c,e,_ in a]
+            assert abs(vals[4][4])>=275 or any(v.denominator!=1 for row in vals for v in row)
+    return tested
+
+def examine(D):
+    left,right=options(13,D),options(16,D)
+    counts=[0]*4
+    for n in left.keys() & right.keys():
+        for i,j in product(left[n],right[n]):
+            counts[0]+=1
+            M=1099*D**2+i[3]+j[3]
+            assert M!=0
+            disc=(n*n-4*D**2)*M*M-4*i[4]*j[4]
+            if not is_square(disc):
+                continue
+            counts[1]+=1
+            dg,df=Fraction(i[4],D),Fraction(j[4],D)
+            N=Fraction(-n,D)
+            a=side_vectors(*i[:3],13,1,D)
+            for rev in (False,True):
+                b=side_vectors(j[0],j[2],j[1],1,16,D) if rev else side_vectors(*j[:3],16,1,D)
+                if dg and df:
+                    for root in {isqrt(disc),-isqrt(disc)}:
+                        h=Fraction(-n*M+root,2*D)
+                        assert not cross_ok(a,b,N,M,h,dg,df,D)
+                    continue
+                assert N*N==4
+                if not dg and any(u[4]*M*M!=-df*u[2]**2 for u in a):
+                    continue
+                if not df and any(u[4]*M*M!=-dg*u[2]**2 for u in b):
+                    continue
+                assert D==-1 and N==2
+                counts[2]+=1
+                counts[3]+=check_degenerate(i,j,a,b,13,16,M,dg,df,rev)
+    return counts
+
+expected={-5:[6147,10,0,0],-3:[6661,8,0,0],-1:[6525,208,290,354],
+          1:[5280,258,0,0],3:[6227,16,0,0],5:[5843,1,0,0]}
+for D,counts in expected.items():
+    assert examine(D)==counts
+assert 13*(1124-209-275)**2>4*1124**2
+print("Separate triangles: 290 degenerate cases, 354 one-sided solutions, none compatible")
