@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 五次超曲面上の有理曲線対，階数四の周期，剛な平滑化の障害}
 \author{}
-\date{2026年12月25日\quad v0.4\quad 研究草稿}
+\date{2026年12月25日\quad v0.5\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -43,14 +43,16 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を調べる．
 二曲線の次数の最大公約数で決まることを示す．偏極と $\partial\bar\partial$
 補題を保つ経路を構成し，鎖の存在を有限体での計算から導く．
 最大公約数を固定すると，該当するすべての収縮先を各点で半普遍な
-一つの既約解析族に載せられる．
+一つの既約解析族に載せられる．低次数の $57$ 組では制限の全射性を仮定する必要がない．
 $M_2$ では一関係の退化の周期を調べ，Schoen の五次超曲面の同一の小解消から
 幅が $26,32,2198$ の三例を作る．これらの境界の近くで，無標識の偏極付き
 整 Hodge 構造が双正則同型類を決定する．さらに消滅サイクルの交点数と
 双曲面積を比較し，指定した局所型の四つの境界をもつ有理曲線上では
-幅 $2198$ の例が現れないことを示す．$M_1$ では
+幅 $2198$ の例が現れないことを示す．五つの境界で三例を同時に含む場合，
+モノドロミー表現は忠実でない．$M_1$ では
 局所交叉形式と剛性から平滑化を制約し，特異曲線の横断周期によって
-非孤立特異点を調べる．
+非孤立特異点を調べる．例えば中心に $xy=z^2(z-w^k)$，$k\ge2$ の点があれば，
+滑らかなファイバーの第三 Betti 数は四以上となる．
 \end{abstract}
 \tableofcontents
 \section{Introduction}\label{sec:introduction}
@@ -129,11 +131,14 @@ $\partial\bar\partial$ 補題と第三コホモロジーの偏極を証明した
 一曲線を指定した五次超曲面の incidence を調べた
 Johnsen--Kleiman \cite{JK}，Cotterill \cite{Cot10,Cot11} の結果は
 低次数で対に課した制限条件を外すために使う（系~\ref{cor:small-degrees}）．
-ここで $a\le b$ のとき，$a\le6,\ b\le11$，$a=7,\ b\le10$，$(a,b)=(8,8)$ のいずれか に当たる $56$ 組を扱える．一曲線の一般性だけから対の一般性を仮定できないので，
+ここで $a\le b$ のとき，$a\le6,\ b\le11$，$a=7,\ b\le10$，$a=8,\ b\le9$ のいずれかに当たる $57$ 組を扱える．一曲線の一般性だけから対の一般性を仮定できないので，
 五次式の制限の欠損を，二次式の共通零因子または三次式の間の関係が
 課す条件の数と比較する．$(7,10)$ では七次式における等式
 \eqref{eq:decic} が基点の寄与を除き，$(8,8)$ では一方の曲線の線形関係を
-他方の制限の余核に作用させた写像 \eqref{eq:eight-defect} が鍵になる．一般の次数対では，制限が全射となり得る全範囲で
+他方の制限の余核に作用させた写像 \eqref{eq:eight-defect} が鍵になる．
+$(8,9)$ ではこの写像を両方向に使い，欠損の大小によって
+二つの評価を組み合わせる．$(7,11)$ では
+命題~\ref{prop:eleven} で欠損三以下を扱う．一般の次数対では，制限が全射となり得る全範囲で
 そのような対の存在を証明する．
 制限の階数が落ちる他の成分を一般に排除したわけではない．
 定理~\ref{thm:common-family} では，滑らかなファイバーでの局所変形の完全性を
@@ -157,6 +162,9 @@ Pham の交叉形式 \cite{rf-Pham,rf-PhamLoo} と留数周期を使って小解
 平行移動のノルムを用いて各カスプに互いに交わらないホロ円板を割り当て，
 幅に依存する面積の下界を得る．これにより四点を除いた有理曲線での
 上記の降下を幅 $2198$ の一例だけから排除する（系~\ref{cor:no-four}）．
+五点を除いた有理曲線上に三例を同時に置くときには，カスプを頂点とする
+分割で隣接する二周回の積を評価し，モノドロミー表現が忠実になり得ない
+ことを示す（定理~\ref{thm:five}）．
 
 $M_1$ の問題では，定理~\ref{thm:exact-center} が
 Kebekus--Schnell \cite{rigid-ks} の反射的微分形式の引き戻しを用いて
@@ -176,6 +184,10 @@ $xy=z^r(z-w)^s$ の点も許す．ここでは異なる枝の根の間を結ぶ
 系~\ref{cor:plane-component} では両者を併せて，
 平面曲線の被約化が正規交叉でない点で全空間が滑らかなら
 接触次数によらず第三 Betti 数二を排除する．
+定理~\ref{thm:plane-energy} では全空間が特異でも，平面曲線上の完全形式の
+二乗積分を境界で評価することにより，横断周期の最小指数が一以下なら
+任意の $xy=f(z,w)$ 型の悪化を扱う．定理~\ref{thm:cubic-contact} は
+$xy=z^2(z-w^k)$，$k\ge2$ の一点だけで第三 Betti 数二を排除する．
 本稿は研究草稿であり，各結果の新規性は未確定である．
 
 \subsection{全複素構造の問題との区別}
@@ -248,15 +260,18 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/bridge}
 \input{sections/polar}
 \input{sections/degrees}
+\input{sections/eleven}
 \input{sections/period}
 \input{sections/examples}
 \input{sections/rankglobal}
 \input{sections/fourpoints}
+\input{sections/five}
 \input{sections/rigid}
 \input{sections/obstruction}
 \input{sections/rigidmore}
 \input{sections/badpoints}
 \input{sections/plane}
+\input{sections/genuszero}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

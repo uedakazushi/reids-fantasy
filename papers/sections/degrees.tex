@@ -26,7 +26,7 @@ $S_j=H^0(\mathbb P^4,\mathcal O(j))$ とおく．本節の基本条件は
 \end{theorem}
 
 \begin{corollary}\label{cor:small-degrees}
-$a\le b$ とする．$a\le6,\ b\le11$，$a=7,\ b\le10$，$(a,b)=(8,8)$ のいずれか なら，
+$a\le b$ とする．$a\le6,\ b\le11$，$a=7,\ b\le10$，$a=8,\ b\le9$ のいずれかなら，
 \eqref{eq:full} を仮定せずに同じ分類が成り立つ．
 \end{corollary}
 
@@ -208,6 +208,7 @@ $A=A_0+xA_1$ とする．七個の三次式を $A$ に制限した各列を，
 \end{proof}
 
 \input{sections/eight}
+\input{sections/nine}
 \subsection{二枝の計算}
 $V=\mathbb C^5$ の基底を $e_0,\dots,e_4$ とし，
 次数 $m,n$ の五個ずつの二元形式を非斉次化して
@@ -425,8 +426,8 @@ $g=1$ なら第\ref{sec:width}節の議論により $M_{103}$ を得る．
 \subsection{収縮先を同時に含む一つの既約解析族}
 
 \begin{theorem}\label{thm:common-family}
-$1\le g\le12$ を固定する．定理~\ref{thm:degree-pairs} または
-系~\ref{cor:small-degrees} の仮定を満たし $\gcd(a,b)=g$ である
+$1\le g\le12$ を固定する．定理~\ref{thm:degree-pairs}，系~\ref{cor:small-degrees}
+または後述の命題~\ref{prop:eleven} の後半の仮定を満たし $\gcd(a,b)=g$ である
 \emph{すべての}配置の二曲線の収縮先，および各収縮先の十分小さい平滑化を，
 一つの滑らかな既約複素多様体を底とする固有平坦族のファイバーとして実現できる．
 底は $102$ 次元で，全点で族を半普遍にとれる．各ファイバーは高々通常二重点をもち，
@@ -487,7 +488,8 @@ $H^1(\mathcal O)=0$ と $c_1(K)=0$ から標準束の自明性が保たれ，
 各入力の近くの配置の収縮先は上の $H$ で覆われる．その各点での
 半普遍性から，小平滑化も各点ごとに十分小さい範囲ですべて得られる．
 従って可算部分被覆をとればよい．これを順に並べ，各隣接二項の滑らかな
-ファイバー間を定理~\ref{thm:degree-pairs} と系~\ref{cor:small-degrees} で結ぶ．
+ファイバー間を定理~\ref{thm:degree-pairs}，系~\ref{cor:small-degrees}，
+命題~\ref{prop:eleven} で結ぶ．
 その際，族の底の道のコンパクト性と局所での分類写像を使って，
 有限個の滑らかな倉西族を間に挿入する．
 こうして球 $B_i$ 上の族の有限列または可算列 $(i=0,1,\ldots)$ ができ，
