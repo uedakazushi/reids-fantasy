@@ -1,0 +1,289 @@
+% !TeX root = ../reids-fantasy.tex
+\section{階数四の周期の芽と幾何的実現}\label{sec:period}
+
+$Y\to Z\rightsquigarrow X_t$ で $Y$ を滑らかな射影的 Calabi--Yau 三次元多様体とし，
+互いに交わらない $r$ 本の $(-1,-1)$ 曲線を収縮する．
+本節では $X_t$ が $\#_2(S^3\times S^3)$ に微分同相で，
+例外曲線の類が $H_2(Y,\mathbb Q)$ を生成し，関係は一次元で全係数が非零とする．
+このとき $b_3(X_t)=b_3(Y)+2=4$ より $h=h^{2,1}(Y)=0$ である．
+$Z$ の半普遍変形の底は滑らかな一次元の芽である
+\cite[Theorem~2.1]{Friedman}．以下，この底またはこれと同型な円板を用いる．
+
+射影的な conifold 転移における消滅周期とモノドロミーの行列については
+\cite[Proposition~3.16, Corollary~3.19]{LLW}，
+一変数の conifold 点の周期の展開については
+\cite[(4.41)--(4.43)]{BvHS} を参照されたい．
+ここでは非 K\"ahler の平滑化について，偏極定理
+\cite[Theorem~1.1]{Li} と命題~\ref{prop:width} から出発し，
+積分基底の変更で何が保存されるかを調べる．
+
+\subsection{消滅周期による座標}
+
+周期の順序を $(X^0,X^1,F_0,F_1)$ とする．
+カップ積の表示と偏極の符号を
+\[
+ Q((X,F),(U,G))=\sum_{j=0}^1(X^jG_j-F_jU^j),
+ \qquad iQ(\Omega,\overline\Omega)>0\quad (0\ne\Omega\in H^{3,0})
+\]
+と定める．サイクルは捩れを除いた整数ホモロジーで考える．
+
+\begin{theorem}\label{thm:period}
+原始消滅サイクル $\delta$ を $a_1$ とするシンプレクティック基底
+$(a_0,a_1,b_0,b_1)$ を選ぶと，$z=X^1/X^0$ は原点で単純に消える局所座標になる．
+$X^0$ で割った周期ベクトルは，$\kappa=\sum_{j=1}^r m_j^2$，
+$c=-\kappa/(2\pi i)$ とおいて
+\begin{equation}\label{eq:rank-four}
+ \begin{aligned}
+ \Pi(z)&=(1,z,f(z),u(z)),& u(z)&=g(z)+cz\log z,\\
+ f(z)&=\tau+2\int_0^z g(w)\,dw-zg(z)-\tfrac12 cz^2,
+ & \operatorname{Im}\tau&>0
+ \end{aligned}
+\end{equation}
+と書ける．$g$ は原点で正則で，$\tau$ は $Y$ の周期比である．
+正規化した湯川結合と Hodge 計量 $H=iQ(\Pi,\overline\Pi)$ は
+\begin{align}
+ Q(\Pi,\Pi''')&=\frac{\kappa}{2\pi i z}-g''(z),\label{eq:rank-four-yukawa}\\
+ -\partial_z\partial_{\bar z}\log H
+ &=\frac{\kappa}{2\pi\operatorname{Im}\tau}\log\frac1{|z|}+O(1)
+ \label{eq:rank-four-metric}
+\end{align}
+を満たす．従ってこの計量から得る底の距離では原点までの距離は有限である．
+\end{theorem}
+
+\begin{proof}
+半普遍変形の接空間から各節点の局所変形空間の直和への写像の像は，
+各成分の自明化を選べば例外曲線の関係空間になる
+\cite[\S 2.2, Theorem~2.1 直前]{Friedman}．
+従って各節点の局所方程式を $\sum_{j=1}^4 x_j^2=s(t)$ と書くと
+$s(0)=0$，$s'(0)\ne0$ である．中心ファイバーの双対化層は自明であり，
+滑らかなファイバーの標準束も自明である．Grauert の定理と底変換により，
+相対双対化層の直像は直線束で，その局所枠を引き戻すと
+相対双対化層の生成元 $\Omega_t$ が得られる．
+
+$H_3(Y,\mathbb Z)$ の自由部分のシンプレクティック基底を例外曲線と交わらない
+サイクルで表す．これは実次元が $3+2<6$ であることから可能である．
+節点の外でこの対を運ぶと $X_t$ でも交点数は $1$ のままで，
+消滅サイクルすべてと直交する．従ってこの対を $a_0,b_0$ にとり，
+その直交補格子の原始元 $\delta$ に相方 $b_1$ を補える．
+$X^0,F_0$ は一価で，$t\to0$ で $Y$ 上の正則三形式の周期に収束するので正則に延びる．
+$Y$ の偏極から $X^0(0)\ne0$，$\operatorname{Im}(F_0(0)/X^0(0))>0$ を得る．
+$a_1$ を固定した他の適合基底も，商 $\delta^\perp/\mathbb Z\delta$ 上の基底変更と
+持ち上げの変更で得られるから，同じ結論が成り立つ．
+
+節点近傍で $\Omega_t$ は
+\[
+ v(x,t)\operatorname{Res}
+ \frac{dx_1\wedge dx_2\wedge dx_3\wedge dx_4}{\sum_jx_j^2-s(t)}
+ \qquad (v(0,0)\ne0)
+\]
+と書ける．$x=\sqrt{s(t)}\,y$ とおくと留数に $s(t)$ が掛かり，
+単位実球面 $S^3$ 上で残る留数は向きを除いて体積形式の半分である．
+奇数次の項は積分で消えるので，この球面の周期は
+$\pm\pi^2v(0,0)s(t)+O(t^2)$ である．
+同じ周期が $m_j X^1$ であることから $z$ は局所座標になる．
+
+命題~\ref{prop:width} より，正に一周したときの $u=F_1/X^0$ の増分は
+$\pm\kappa z$ である．まず $c=\pm\kappa/(2\pi i)$ の符号を
+$g=u-cz\log z$ が一価になるように定める．
+$f=F_0/X^0$ とおく．Griffiths 横断性と $F^2$ の等方性から
+\[
+ 0=Q(\Pi,\Pi')=f'+zu'-u,\qquad g-zg'=f'+cz .
+\]
+右辺は原点で正則なので，$g$ の Laurent 係数は $n<0$ に対し
+$(1-n)g_n=0$ を満たす．従って $g$ も正則に延び，積分で
+\eqref{eq:rank-four} を得る．
+
+符号を確かめる．$H\to2\operatorname{Im}\tau>0$ かつ
+$iQ(\Pi',\overline\Pi)$ は有界である．
+$\Pi'$ から $H^{3,0}$ 成分を引いたベクトルは $H^{2,1}$ に属し，
+その Hermite 平方は
+\[
+ iQ(\Pi',\overline{\Pi'})-\frac{|iQ(\Pi',\overline\Pi)|^2}{H}
+ =2\operatorname{Im}u'+O(1)<0
+\]
+となる \cite[Theorem~1.1]{Li}．ここで $\Pi,\Pi'$ は一次独立である．
+$\log|z|\to-\infty$ なので $c=-\kappa/(2\pi i)$ に決まる．
+$f''=-zu''$ から $Q(\Pi,\Pi''')=-u''$ である．また
+\[
+ H=2\operatorname{Im}(f+\bar z g)+\frac{\kappa}{\pi}|z|^2\log|z|
+\]
+を微分すれば \eqref{eq:rank-four-metric} を得る．
+動径方向の長さの積分は $\int_0^\epsilon \sqrt{\log(1/r)}\,dr<\infty$ から収束する．
+\end{proof}
+
+\begin{corollary}\label{cor:rank-four-ode}
+$D=d/dz$ とおく．原点を除いた十分小さい近傍で，正規化した四つの周期は
+\[
+ D^2\circ (1/u'')\circ D^2
+\]
+の解の基底である．原点は正則特異点で，指数は $0,1,1,2$ である．
+\end{corollary}
+\begin{proof}
+四つの周期の二階微分を $u''$ で割ると順に $0,0,-z,1$ となり，
+Wronski 行列式は $(u'')^2$ である．
+$1/u''=z/c+O(z^2)$ より，最高階係数で割ったときの三階，二階の係数の極は
+高々一位である．$z^\lambda$ を代入したときの指数多項式は定数倍を除き
+$\lambda(\lambda-1)^2(\lambda-2)$ である．
+\end{proof}
+
+\subsection{積分基底に依存しない量}
+
+$\alpha=g(0)=\lim_{z\to0}u(z)$ は対数の枝を固定して極限をとった値とし，
+$\beta=g'(0)$ とする．楕円曲線
+$E_\tau=\mathbb C/(\mathbb Z+\tau\mathbb Z)$ を考える．
+
+\begin{proposition}\label{prop:rank-four-invariant}
+周期の射影化，原点を保つ底の双正則な座標変換，積分シンプレクティック基底の変更を
+許しても，点付き楕円曲線 $(E_\tau,\{\pm[\alpha]\})$ の群としての同型類と
+実数
+\[
+ I=\operatorname{Im}\beta-
+ \frac{(\operatorname{Im}\alpha)^2}{\operatorname{Im}\tau}
+ +\frac{\kappa}{4\pi}\log\operatorname{Im}\tau
+\]
+は保存される．
+\end{proposition}
+\begin{proof}
+消滅直線はモノドロミーから復元でき，適合基底を決めれば
+$z=X^1/X^0$ も決まる．対数の枝の変更は $\beta$ に $\kappa$ の整数倍を加える．
+$(a_1,b_1)$ の同時符号変更では $\alpha$ は符号を変え，
+$\beta$ は実数だけ変わる．以下 $a_1=\delta$ を固定する．
+
+まず商上の基底を固定する．持ち上げの変更は $p,q,n\in\mathbb Z$ により
+\[
+ (a_0,b_0,b_1)\longmapsto
+ (a_0+p\delta,b_0+q\delta,b_1+q a_0-p b_0+n\delta)
+\]
+と書ける．新座標は $z/(1+pz)$，新しい最後の周期は
+$(u+q-pf+nz)/(1+pz)$ である．$f'(0)=\alpha$ を用いると
+\[
+ \widetilde\tau=\tau,\qquad
+ \widetilde\alpha=\alpha+q-p\tau,\qquad
+ \widetilde\beta=\beta+n-2p\alpha-pq+p^2\tau
+\]
+を得る．従って二つの量は不変である．
+
+次に $a_1,b_1$ を固定し，
+$(a_0,b_0)$ に行列 $\left(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\right)
+\in\mathrm{SL}_2(\mathbb Z)$ を左から作用させる．
+$L=A+B\tau$ とおく．新座標 $z/(A+Bf)$ で $u/(A+Bf)$ を展開すると
+\[
+ \widetilde\tau=(C+D\tau)/L,\qquad
+ \widetilde\alpha=\alpha/L,\qquad
+ \widetilde\beta=\beta-B\alpha^2/L+c\log L
+\]
+となる．$1/L$ 倍が楕円曲線の同型を与える．
+$\operatorname{Im}\widetilde\tau=\operatorname{Im}\tau/|L|^2$ と
+\[
+ \frac{(\operatorname{Im}\widetilde\alpha)^2}{\operatorname{Im}\widetilde\tau}
+ =\frac{(\operatorname{Im}\alpha)^2}{\operatorname{Im}\tau}
+ -\operatorname{Im}(B\alpha^2/L)
+\]
+から $I$ の不変性を得る．以上で適合基底の変更を尽くす．
+\end{proof}
+
+\begin{remark}
+$I$ は計量の定数項からも読める．
+$y=\operatorname{Im}\tau$，$\zeta=z/\sqrt{y}$ とおくと
+\[
+ -\partial_\zeta\partial_{\bar\zeta}\log H
+ =\frac{\kappa}{2\pi}\log\frac1{|\zeta|}-I-\frac{\kappa}{2\pi}+o(1).
+\]
+実際に $H(0)=2y$，$H_z(0)=2\operatorname{Im}\alpha$，
+$H_{z\bar z}=2\operatorname{Im}\beta+
+(\kappa/\pi)(\log|z|+1)+o(1)$ を代入すればよい．
+基底変更後の $\widetilde\zeta$ は $\zeta$ の絶対値一の定数倍と
+二次以上の項との和であり，対数項を引いた極限は変わらない．
+\end{remark}
+
+\subsection{局所的な偏極条件と実現の隔たり}
+
+\begin{proposition}\label{prop:rank-four-count}
+任意の正整数 $\kappa$，上半平面の点 $\tau$ と正則関数の芽 $g$ に対して，
+\eqref{eq:rank-four} は穴あき円板上の Hodge 数 $(1,1,1,1)$ の
+重さ三の偏極付き整 Hodge 構造の変動を定める．
+$\kappa,\tau,\alpha,\beta$ を固定しても，原点を保つ底の双正則同型と
+偏極付き整局所系の同型の下で非可算個の異なる芽がある．
+一方，本節冒頭の射影的小解消から生じる芽は全体で高々可算個である．
+\end{proposition}
+\begin{proof}
+抽象的な構成では $u\mapsto u-\kappa z$ が整数シンプレクティック変換である．
+普遍被覆上で
+\[
+ F^3=\langle\Pi\rangle,\qquad F^2=\langle\Pi,\Pi'\rangle,\qquad
+ F^1=(F^3)^\perp
+\]
+と定めると降下する．$Q(\Pi,\Pi')=Q(\Pi,\Pi'')=0$ から
+$F^2$ の等方性と Griffiths 横断性が従う．
+定理~\ref{thm:period} の計算により $H>0$ で，
+$\Pi'$ の $F^3$ への直交射影を引いた成分の Hermite 平方は $-\infty$ に向かう．
+従って $iQ(-,\overline{-})$ は $F^2$ 上非退化で，
+$F^2\cap\overline{F^2}=0$ かつ偏極条件が成り立つ．
+
+$g=\alpha+\beta z+\lambda z^2$ とし $\lambda\in\mathbb C$ を動かす．
+適合基底と対数の枝を固定すれば，射影周期から座標 $z$ が決まり，
+最後の成分から $\lambda$ が一意に復元される．
+基底と枝の選択は高々可算個なので，一つの同型類に属する $\lambda$ も高々可算個である．
+
+幾何的な側では $H^1(Y,T_Y)\simeq H^{2,1}(Y)=0$ である．
+完備な非常に豊富な線形系で $Y\subset\mathbb P^d$ と埋め込む．
+$H^1(Y,\mathcal O_Y)=0$ と Euler 列から
+$H^0(\mathbb P^d,T_{\mathbb P^d})\to H^0(Y,T_{\mathbb P^d}|_Y)$ は全射であり，
+法束列によりさらに $H^0(Y,N_{Y/\mathbb P^d})$ に全射する．
+従って射影変換群の軌道の次元は Hilbert スキームの接空間の次元と一致する．
+この点は滑らかで，局所閉な軌道は既約成分の開集合を含む．
+$d$ と Hilbert 多項式は可算個なので，$Y$ の同型類は高々可算個である．
+各 $Y$ 上の $(-1,-1)$ 曲線は法束の大域切断が消えるため
+Hilbert スキームの孤立点であり，その有限配置も高々可算個である．
+収縮先は位相的商と $\mathcal O_Z=\pi_*\mathcal O_Y$（$\pi:Y\to Z$ は収縮写像）
+で決まる．各 $Z$ の半普遍変形の底は滑らかな一次元の芽で，
+横断的な円板はこれと同型である．これで可算性が従う．
+\end{proof}
+
+この命題は幾何的実現に関する必要条件の限界を示す．
+実際に生じる $I$ の値や $g$ の高次係数の決定，
+異なる境界の芽の間の解析接続は残る問題である．
+
+\subsection{コンパクトな底を仮定したときの制約}
+
+\begin{corollary}\label{cor:rank-four-complete}
+種数 $p$ のコンパクト Riemann 面 $C$ と空でない有限集合 $D\subset C$ をとる．
+$C\setminus D$ 上に上記の型の偏極付き整 Hodge 構造の変動があり，
+各 $x\in D$ の周りで \eqref{eq:rank-four} の形をもつと仮定する．
+正規化した $\Pi$ を局所枠として $F^3$ を延長した直線束を $\mathcal L$ とすると
+\[
+ 2\le 2\deg\mathcal L\le 6p-6+|D|.
+\]
+特に $C=\mathbb P^1$ ならば $|D|\ge8$ である．
+\end{corollary}
+\begin{proof}
+適合基底の変更による枠の比は原点で正則かつ非零なので，この延長は一意に定まる．
+Hodge 計量は正の連続な計量に延び，一階微分は有界である．
+曲率 $-i\partial\bar\partial\log H$ は横断性と偏極から非負であり，
+\eqref{eq:rank-four-metric} により各境界点の近くでは正かつ可積分である．
+滑らかな計量との比の対数に Stokes の定理を用いると，
+半径 $\epsilon$ の円周での境界積分は $O(\epsilon)$ で消える．
+曲率の積分が $2\pi\deg\mathcal L$ となり，$\deg\mathcal L\ge1$ を得る．
+局所枠 $\Omega$ に対し $Q(\Omega,\Omega^{(j)})=0$ が $0\le j\le2$ で成り立つので，
+$Q(\Omega,\Omega''')(dz)^3$ は枠の変換因子の二乗を受ける．
+従って \eqref{eq:rank-four-yukawa} により湯川結合は
+$K_C^{\otimes3}(D)\otimes\mathcal L^{-2}$ の零でない正則切断である．
+その次数の非負性が上界を与える．
+\end{proof}
+
+ここでは底のコンパクト化の存在も，すべての境界点がこの局所型をもつことも仮定に含めた．
+一般のモジュライ成分に対してこの二条件は確かめられていない．
+
+\begin{corollary}\label{cor:parity}
+系~\ref{cor:rank-four-complete} の仮定の下で，各境界点の幅の和は偶数である．
+\end{corollary}
+\begin{proof}
+格子を二を法として還元し，交代形式を極化にもつ Arf 不変量一の二次形式への
+作用の符号を取る．シンプレクティック基底 $e_1,f_1,e_2,f_2$ での値を
+$a,b,c,d$ とすれば，この六個の形式は $ab+cd=1$ に対応する．
+原始方向は還元しても零でないから，これを $e_1$ としてよい．
+その方向の transvection は $b$ を $b+a+1$ に移し他は保つ．
+動くのは $a=0,c=d=1$ の二個だけで，符号は負である．
+従って周回の符号は $(-1)^{\kappa_x}$ である．
+基本群の関係式において交換子の符号は正なので，結論を得る．
+\end{proof}

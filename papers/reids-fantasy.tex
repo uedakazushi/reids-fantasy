@@ -1,0 +1,166 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+% 標準の TeX Live / MacTeX の LuaTeX-ja と和文フォントを使う。
+% 個人のホームディレクトリやOS固有のフォントパスは指定しない。
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
+
+\newtheorem{problem}[theorem]{問題}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\rk}{rank}
+\title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
+\large 五次超曲面の二つの転移，階数四の周期，第三 Betti 数の下界}
+\author{}
+\date{2026年12月24日\quad v0.1\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+$M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を調べる．
+五次超曲面の二直線と直線・二次曲線から作る $M_{103}$ の二つの退化は
+積分モノドロミーの幅が異なる．交わる二直線を用い，二つの平滑化の比較を
+一つの判別式上の問題に帰着する．
+$N=2$ では消滅方向が一本の場合に，周期の正規形と基底に依存しない量を求める．
+$N=1$ では canonical な中心ファイバーの正則部分と局所交叉形式を併せて，
+孤立完全交叉特異点を含む平滑化を排除する．
+\end{abstract}
+\tableofcontents
+\section{Introduction}\label{sec:introduction}
+
+\subsection{既約性の二つの問い}
+Reid \cite[pp.~330--333, \S\S4,8,9]{Reid} は三次元の複素解析空間を考える．
+特異点には canonical 性を課し，$K=0$ とし，余次元二以上の部分集合を
+除いた後も単連結であることを求める．滑らかな場合には通常の Calabi--Yau 型の
+Hodge 数を念頭に置き，Moishezon 空間の変形に対象を絞っている．
+\S8 では，有理曲線の収縮によって整数二次ホモロジーを消せるかという問いに続き，
+十分大きい固定した $N$ に対する $M_N$ 上のこの種の複素構造のモジュライの
+既約性を問う．異なる $N$ をまとめる帰納極限には精密な構成が与えられていない．
+
+一方，\S9 の提案には有界族という量化がある．本稿では研究目標を明確にするため，
+次のように対象を限定し族の条件を補う．これは我々の定式化である．
+\begin{conjecture}[有界族に対する解析的な版]\label{conj:bounded}
+滑らかな単連結射影的 Calabi--Yau 三次元多様体の任意の有界族
+（有限型の底上の一つの射影族のファイバーで覆われる集合）に対し，
+ある $N$ と，被約既約複素空間 $B$ 上の固有平坦族 $\mathcal X\to B$ が存在する．
+各ファイバーは正規で高々 canonical 特異点をもち，双対化層は自明で，
+余次元二以上の解析集合の補集合は単連結である．一般ファイバーは滑らかで
+$M_N$ と微分同相であり，与えた族の各多様体はあるファイバーと双有理型同値である．
+\end{conjecture}
+$N$ は入力族に依存してよい．すべての入力を同時に含む一つの既約な底を
+求める点が，転移グラフの連結性から残る課題である．固定 $N$ の問いでも，
+各点の半普遍変形の滑らかさだけでは，大域的な既約性は従わない．
+
+\subsection{三つの問題}
+以下で滑らかな変形同値とは，連結な複素多様体を底とする固有正則沈め込みの
+同じ族に属するという関係の生成する同値関係とし，全ファイバーで
+$K\simeq\mathcal O$ を要求する．標識は付けない．
+\begin{problem}[A]\label{prob:A}
+滑らかな五次三次元超曲面上の交わらない二直線，あるいは直線と滑らかな
+二次曲線を収縮し平滑化する．各曲線の法束を $\mathcal O(-1)^{\oplus2}$ とする．
+二種類の $M_{103}$ は滑らかな変形同値か．
+\end{problem}
+\begin{problem}[B]\label{prob:B}
+$M_2$ の標準束が自明で $\partial\bar\partial$ 補題を満たす構造の
+一次元の局所モジュライは，どのような周期曲線をなし，互いにどう接続するか．
+\end{problem}
+\begin{problem}[C]\label{prob:C}
+$S^3\times S^3$ に，標準束が正則に自明で $\partial\bar\partial$ 補題を満たす
+複素構造は存在するか．
+\end{problem}
+
+\subsection{局所次元と先行研究}
+$M_N$ は $b_1=b_2=0$，$b_3=2N$ であり K\"ahler 構造をもたない．
+$K_X\simeq\mathcal O_X$ と $\partial\bar\partial$ 補題の下で Hodge 分解と
+体積形式による縮約から
+\[
+ h^{2,1}=N-1,\qquad H^1(T_X)\simeq H^1(\Omega_X^2),\qquad
+ H^0(T_X)=0,\qquad \Pic(X)=0 .
+\]
+最後の等式は指数完全列による．特に有効因子は存在しない．
+Popovici \cite{Pop} の変形理論により倉西空間は滑らかで，体積形式の
+射影周期写像は局所的に埋め込みである．その微分の像と周期直線は
+$F^2$ を張る．従って像は交代形式から入る $\mathbb P^{2N-1}$ の接触構造に
+関して Legendrian である．この議論は全複素構造のモジュライには適用しない．
+
+Clemens 型の構成とその局所変形理論については
+Friedman \cite[Theorem~2.1, Corollary~2.11]{Friedman} を用いる．
+Li \cite[Theorem~1.1]{Li} はその小平滑化での
+$\partial\bar\partial$ 補題と第三コホモロジーの偏極を証明した．
+本稿で調べるのは，異なる収縮から得る平滑化の比較，周期の芽の同値と実現，
+およびこの構成の範囲を越えた平滑化への制約である．
+定理~\ref{thm:period} は幾何的な退化の存在を仮定しており，
+定理~\ref{thm:rigid} は退化を経ない構成を妨げない．
+本稿は研究草稿であり，各結果の新規性は未確定である．
+
+\section{一つの関係と積分モノドロミー}\label{sec:width}
+射影的 Calabi--Yau 三次元多様体 $Y$ の互いに交わらない
+$(-1,-1)$ 曲線 $C_1,\ldots,C_r$ を収縮した空間を $Z$ とする．
+$h=h^{2,1}(Y)$ とし，
+\[
+ A\colon\mathbb Z^r\longrightarrow H_2(Y,\mathbb Z),\quad e_j\longmapsto[C_j]
+\]
+の核が階数一で，その生成元 $m=(m_1,\ldots,m_r)$ の成分がすべて非零とする．
+ここでの生成元は整数の核で取り，像の捩れは無視しない．
+\begin{proposition}\label{prop:width}
+各節点で一次に平滑化する円板 $Z\rightsquigarrow X_t$ を取る．
+$H_3(X_t,\mathbb Z)$ の自由部分に原始元 $\delta$ が存在し，
+各消滅球面の類は向きを選べば $m_j\delta$ である．
+従ってモノドロミー $T$ に対し
+\[
+ \kappa=[\operatorname{Sat}\operatorname{im}(T-1):\operatorname{im}(T-1)]
+        =\sum_jm_j^2,\qquad
+ b_3(X_t)=2h+4,\qquad H_2(X_t,\mathbb Z)=\operatorname{coker} A .
+\]
+ここで飽和は自由部分でとる．
+\end{proposition}
+\begin{proof}
+手術領域を除いた共通部分を $W$ とする．Thom 同型と対 $(Y,W)$ の完全列から
+$H_2(W)=H_2(Y)$ である．対 $(X_t,W)$ の完全列は
+\[
+ H_3(X_t)\longrightarrow\mathbb Z^r\xrightarrow{A}H_2(Y)
+       \longrightarrow H_2(X_t)\longrightarrow 0
+\]
+を与える．相対三次の基底は消滅球面の法円板であり，境界は手術前の
+$S^2$ に対応する．従って最初の矢印は消滅球面との交叉数を並べる．
+像は $\mathbb Z m$ なのでユニモジュラー性から原始元 $\delta$ が得られる．
+Picard--Lefschetz 公式の各項の符号は共通であり，消滅球面は互いに交わらない．
+ゆえに $T-1$ は符号を除いて $x\mapsto\sum_jm_j^2(x\cdot\delta)\delta$ となる．
+手術で Euler 数は $2r$ 減り，$b_2$ は $r-1$ 減り，基本群は変わらないから
+第三 Betti 数の式も従う．
+\end{proof}
+
+五次の場合 $H_2(Y)=\mathbb Z$ の座標は次数であり $h=101$ である．
+従って問題 A の二種類とも平滑化は二連結で $b_3=206$，
+Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
+一方，次数 $(1,1),(1,2)$ に対し $m=(1,-1),(2,-1)$ であり，
+幅はそれぞれ $2,5$ となる．この相違が検出するのは横断的な退化の
+局所系である．分岐次数 $e$ の底変換でさえ幅を $e$ 倍する．
+
+\input{sections/chain}
+\input{sections/bridge}
+\input{sections/period}
+\input{sections/rigid}
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

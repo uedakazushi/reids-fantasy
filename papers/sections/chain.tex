@@ -1,0 +1,305 @@
+% !TeX root = ../reids-fantasy.tex
+\section{五次三次元多様体上の二直線の鎖とその解析的収縮}
+\label{sec:chain}
+
+二直線と二次曲線を同時に追跡するため，二直線が交わり，その和が
+剛な二次曲線になる五次超曲面を選ぶ．収縮の存在を調べる際には
+個々の直線の法束に加えて，交点での二つの法方向の位置関係が重要になる．
+可約有理曲線の形式的収縮については Zerger
+\cite[\S 1]{chain-zerger} を参照されたい．ここでは具体例の形式関数を
+計算し，その有限次の近似から強擬凸近傍を作ることで解析的収縮を得る．
+
+\begin{theorem}\label{thm:chain}
+$\mathbb P^4$ の斉次座標を $[s:t:w:z:r]$ とし，
+$C=V(st,z,r)=L\cup M$ とおく．ただし $L=V(t,z,r)$,
+$M=V(s,z,r)$, $p=L\cap M$ とする．$C$ の $\mathbb P^4$ における
+イデアル層を $\mathcal J$ とし，一般の
+$G\in H^0(\mathbb P^4,\mathcal J^2(5))$ に対して
+\begin{equation}\label{eq:chain-family}
+ \begin{split}
+ A&=s^3+t^3+t^2w,\\
+ F&=stA+zw^4+r(s^2+t^2)w^2+G,\\
+ Y_\varepsilon&=V(F+\varepsilon s^2w^3),\qquad Y=Y_0
+ \end{split}
+\end{equation}
+とおく．次が成り立つ．
+\begin{enumerate}
+\item $Y$ は滑らかで，$L,M$ の $Y$ における法束はともに
+$\mathcal O(-1)^{\oplus 2}$ であり，$H^0(C,N_{C/Y})=H^1(C,N_{C/Y})=0$ である．
+\item $C$ を一点 $o$ に収縮し，その外で同型な固有正則写像
+$\pi\colon Y\to Z$ が正規複素空間 $Z$ に対して存在する．
+その解析的特異点とファイバーのイデアルは
+\[
+ (Z,o)\simeq \bigl(\{xy=uv(v-u)\}\subset\mathbb C^4,0\bigr),
+ \qquad \mathfrak m_o\mathcal O_Y=\mathcal I_{C/Y}
+\]
+で与えられる．さらに
+$R^1\pi_*\mathcal O_Y=0$,
+$(R^1\pi_*T_Y)_o\simeq H^1(C,T_Y|_C)\simeq\mathbb C$
+である．
+\item $L,M,C$ はそれぞれ $Y_\varepsilon$ 上の直線 $L_\varepsilon,M_\varepsilon$
+と平面二次曲線 $D_\varepsilon$ に一意に局所変形する．
+十分小さい $\varepsilon\ne0$ ではこれらは互いに交わらず，
+すべて法束 $\mathcal O(-1)^{\oplus 2}$ の滑らかな有理曲線である．
+この族の Kodaira--Spencer 類の $H^1(C,T_Y|_C)$ への像は零でない．
+\end{enumerate}
+\end{theorem}
+
+\subsection{法束と一次変形}
+$\mathcal J^2(5)$ は $C$ の外で大域切断により生成されるので，
+Bertini の定理により一般の $G$ で $Y$ は $C$ の外で滑らかである．
+$C$ に沿っては，交点で $F_z(p)\ne0$ であり，各成分の残りの部分では
+$w\ne0$ のとき $F_z\ne0$，$w=0$ のとき $F_t,F_s$ の一方が零でない．
+以下，$Y$ 内のイデアルと法束を $\mathcal I=\mathcal I_{C/Y}$,
+$N=N_{C/Y}$ と書く．交点で $w=1$ とすると $s,t,r$ が $Y$ の局所座標で
+$\mathcal I=(st,r)$ であり，$C$ は局所完全交叉である．
+
+$B=L,M$ に応じて $(a,\delta)=(s,0),(t,1)$ とおく．
+直線の法束列における
+$\mathcal O_B(1)^{\oplus 3}\to\mathcal O_B(5)$ は
+\[
+ \bigl(a^4+\delta a^3w,\ w^4,\ a^2w^2\bigr)
+\]
+で与えられる．各項に $a,w$ を掛けた六式は $a$ の次数に関して
+三角形の基底をなす．従って核の大域切断は零であり，次数が $-2$
+なので $N_{B/Y}\simeq\mathcal O_B(-1)^{\oplus 2}$ である．
+一方，二次曲線の法束列は
+\begin{equation}\label{eq:chain-normal}
+ 0\longrightarrow N\longrightarrow
+ \mathcal O_C(2)\oplus\mathcal O_C(1)^{\oplus 2}
+ \xrightarrow{\ (A,\,w^4,\,(s^2+t^2)w^2)\ }
+ \mathcal O_C(5)\longrightarrow0
+\end{equation}
+となる．各成分への制限では，左から二番目の項の第一因子に
+$a H^0(\mathcal O_B(1))$ を使うと直線の場合の同型を得るので，
+$H^0(N|_B)$ は一次元である．その生成元はそれぞれ
+\[
+ e_L=(w^2,0,-s),\qquad e_M=(w^2,0,-t-w)
+\]
+である．これらは零点をもたず，$\deg N|_B=-1$ から
+$N|_B\simeq\mathcal O_B\oplus\mathcal O_B(-1)$ を得る．
+しかも $e_L(p),e_M(p)$ は $N_p$ の基底である
+（以下，ベクトル束の点での値はファイバーを表す）．
+従って正規化の完全列から $H^0(N)=H^1(N)=0$ が従う．
+
+直線のパラメータ空間と，平面とその上の二次式を動かす空間は滑らかであり，
+包含条件の曲線側の微分はいま計算した法束列の大域切断の写像である．
+実際，二次曲線では平面の移動が $z,r$ 成分，平面上の方程式の移動が
+$st$ 成分を与える．各場合にこの写像は同型であるから，陰関数定理により
+主張した局所一意性と存在を得る．変形の一次項を，もとの定義式を
+変形先に制限した値の微分で表す．$L$ の変位は
+$(\dot t,\dot z,\dot r)=(0,0,-w)$ であり，$M$ は固定される．
+交点での変位の差は $T_{Y,p}/(T_{L,p}+T_{M,p})$ で非零なので，
+十分小さい $\varepsilon\ne0$ で両直線は交わらない．
+実際，局所座標 $s,t,r$ で両直線上の点の差をとると，その二つの点の
+パラメータと $\varepsilon$ に関する微分が原点で可逆である．
+
+$D_\varepsilon$ の変位を $(st,z,r)$ の順に書くと，各成分上で
+\[
+ (0,0,-w)+\lambda e_L,\qquad \mu e_M
+\]
+となり，$p$ での一致条件から $\lambda=\mu=1$ である．
+従って $st$ の変位は $p$ で $1$ となり，節点は一次で平滑化される．
+さらに各直線の変位との差 $e_B$ は $p$ を含めてどこでも非零である．
+実際に $D_\varepsilon$ の三つの定義式を変形した直線に制限して
+$\varepsilon$ で割ると，中心ファイバーでは符号を除き $e_B$ になる．
+コンパクト性により二次曲線は両直線から離れる．
+三曲線の法束の大域切断は半連続性で依然として零であり，随伴公式から
+それぞれの法束は $\mathcal O(-1)^{\oplus 2}$ である．
+
+$T_Y|_B$ の大域切断はすべて $T_B$ の切断であり，
+$H^1(T_Y|_B)=0$ である．従って正規化の完全列は
+\begin{equation}\label{eq:chain-tangent}
+ T_{Y,p}/(T_{L,p}+T_{M,p})\xrightarrow{\ \sim\ }H^1(C,T_Y|_C)
+\end{equation}
+を与える．全空間の接束列を $C$ に制限し，基底の接ベクトルを
+二直線の変形を用いて各成分上で持ち上げると，交点での差が
+この同型を通じて Kodaira--Spencer 類の制限を表す．
+上で求めた $-\partial/\partial r$ の像は非零である．
+
+\subsection{形式関数環の計算}
+$E=\mathcal I/\mathcal I^2=N^\vee$ とおく．
+各 $E|_B\simeq\mathcal O_B(1)\oplus\mathcal O_B$ の次数一の部分直線束を
+$U_B$ と書く．$U_B(p)$ は $e_B(p)$ の零化空間であるから，
+$E_p$ で $U_L(p),U_M(p)$ はそれぞれ $r,r+st$ の類で張られる．
+$u,v\in H^0(E)$ を，$p$ でこの順にこれらの値をとり，
+$u|_L\in H^0(U_L)$, $v|_M\in H^0(U_M)$ であるように選ぶ．
+これは各成分上で大域生成されることによる．
+さらに $x,y\in H^0(E)$ を，$x|_M=y|_L=0$ とし，
+$x|_L,y|_M$ がそれぞれ $U_L,U_M$ の $p$ で単純に消える切断となるよう選ぶ．
+ここで $u|_L,v|_M$ はそれぞれ $U_L,U_M$ を $\mathcal O_B(1)$ と
+同一視したとき $w$ の定数倍に対応するよう選んでおく．
+$x,y$ の定数倍を調整すると $w=1$ において $p$ の近くで
+\[
+ x=su,\qquad y=tv\qquad\text{in } E
+\]
+とできる．
+
+正規化の完全列と各成分の分解から，$n\ge0$ に対し
+\begin{equation}\label{eq:chain-graded}
+ H^1(C,\operatorname{Sym}^n E)=0,\qquad
+ \bigoplus_{n\ge0} H^0(C,\operatorname{Sym}^n E)
+ \simeq\mathbb C[x,y,u,v]/(xy)
+\end{equation}
+を得る．実際，$L$ 上では $x,u$ が $U_L$ の切断の基底をなし，
+$v$ は次数零の商を自明化する．従って対称冪の切断環は $x,u,v$
+の多項式環となる．$M$ 上も同様で，両者を $p$ での値
+$\mathbb C[u,v]$ の上で貼り合わせればよい．
+
+$\mathcal I^n/\mathcal I^{n+1}=\operatorname{Sym}^n E$ なので，
+\eqref{eq:chain-graded} の消滅により四つの切断は
+$R=\varprojlim_n H^0(Y,\mathcal O_Y/\mathcal I^n)$ の元に持ち上がる．
+同じ文字で持ち上げを表すと
+\[
+ R\simeq\mathbb C[[x,y,u,v]]/(P),\qquad P=xy+P_3+P_4+\cdots
+\]
+と書ける．ただし $P_j$ は次数 $j$ の斉次式である．
+実際，濾過の各次数で初項を消せば全射性を得る．同様に $xy$ の
+三次以上の誤差を逐次消して $P$ を作り，任意の関係式の初項は
+$xy$ の倍数なので $P$ の倍数を逐次引けば核も分かる．
+
+$p$ において $x-su,y-tv\in\mathcal I^2$ であるから，
+$\mathcal I^3/\mathcal I^4$ の $p$ でのファイバーにおける
+$xy$ の類は $stuv$ の類に等しい．誤差の三次項には必ず $s$ または $t$ が掛かる．
+$st$ の類が $v-u$ であることから
+\begin{equation}\label{eq:chain-cubic}
+ P_3(0,0,u,v)=-uv(v-u)
+\end{equation}
+を得る．$P_x=P_y=0$ を形式的に解くと $x,y$ は $u,v$ の二次以上の級数で，
+残る二つの偏微分の初項は上の二元三次式の偏微分である．
+これらは原点以外に共通零点をもたない．従ってある $k\ge1$ に対し
+\begin{equation}\label{eq:chain-jac}
+ (x,y,u,v)^k\subset(P_x,P_y,P_u,P_v)
+\end{equation}
+が形式冪級数環で成立する．
+
+\subsection{有限次の近似と強擬凸近傍}
+この段階では形式関数の収束は分からない．有限次の代表の微分に
+下界を与えるため，$f=(x,y,u,v)$ を各 $q\in C$ での完備局所環
+$S=\widehat{\mathcal O}_{Y,q}$ の四つの元とみなす．
+$S$ は三変数の形式冪級数環であり，$f$ の成分は
+$E$ の大域生成性により $I=\mathcal I_q S$ を生成する．
+局所座標に関する $df$ の符号付き三次小行列式を
+$J=(J_x,J_y,J_u,J_v)$ とし，$J_i$ は第 $i$ 行を除いたものとする．
+
+\begin{lemma}\label{lem:chain-minors}
+$J$ の成分が生成するイデアルは $I^k$ を含む．
+\end{lemma}
+\begin{proof}
+$L\setminus\{p\}$ の点では $U_L$ の局所枠の持ち上げを $b$ とし，
+$x=\xi b$, $u=\eta b\pmod {I^2}$ と書く．
+$\xi,\eta$ は $\mathcal O_L(1)$ の切断の基底を表すので，
+局所座標 $h$ に関して $\xi'\eta-\xi\eta'$ は零でない．
+$b,v$ は法方向の座標にとれるから
+\[
+ dx\wedge du\wedge dv\equiv
+ (\xi'\eta-\xi\eta')b\,dh\wedge db\wedge dv\pmod {I^2}.
+\]
+実際，$I^2$ から来る微分の法方向の係数は $I$ に属し，
+接方向の係数は $I^2$ に属する．従って $J_y$ は $I^2$ に入らない．
+$M\setminus\{p\}$ でも $J_x$ について同じ結論を得る．
+
+$p$ では $s,t,u$ を形式座標に使える．$I=(st,u)$ であり，
+\[
+ x=su\pmod {I^2},\qquad
+ v=st\,c(s,t)+u\,d(s,t,u),\qquad c(0)=d(0)=1 .
+\]
+従って極大イデアルを $\mathfrak n$ として
+\[
+ x_s=u\pmod {\mathfrak n^2},\quad
+ x_t=0\pmod {\mathfrak n^2},\quad
+ v_t=s+d_t(0)u\pmod {\mathfrak n^2},\quad v_s\in\mathfrak n .
+\]
+よって $J_y$ の二次項には $su$ が非零の係数で現れる．
+
+以上よりすべての点で $df$ の商体上の階数は三である．
+$d(P(f))=0$ から $J=g\,\nabla P(f)$ となる商体の元 $g$ が存在する．
+\eqref{eq:chain-jac} により $\nabla P(f)$ の成分は高さ二の
+$I$ の冪を生成イデアルに含むので，どの高さ一の素イデアルでも
+少なくとも一成分は単元となる．$S$ の正規性から $g\in S$ である．
+$L\setminus\{p\}$ では $P_y(f)\equiv x=\xi b\pmod {I^2}$
+かつ $\xi(q)\ne0$ なので，上の外積の式により $g$ は単元である．
+$M\setminus\{p\}$ でも同様である．$p$ では $P_y(f)\in\mathfrak n^2$
+かつ $J_y\notin\mathfrak n^3$ なのでやはり $g$ は単元である．
+再び \eqref{eq:chain-jac} を使えばよい．
+\end{proof}
+
+整数 $m>2k+3$ を固定する．$f\bmod\mathcal I^m$ の局所正則な代表
+$f_\alpha$ を $C$ の近傍の有限被覆でとる．
+各 $q\in C$ において $df_\alpha$ の三次小行列式のイデアルを
+$K_\alpha$ とすると，補題より
+$I^k\subset K_\alpha S+I^{m-1}$ である．
+$S/K_\alpha S$ 内で $I^k$ の像に中山の補題を用い，
+完備化の忠実平坦性により戻すと
+$\mathcal I_q^k\subset K_\alpha$ となる．
+局所的に $\rho$ を $\mathcal I$ の有限個の生成元の絶対値の最大とする．
+被覆を縮め，正の定数を $c$ と書き直しながら使うと，
+\[
+ |f_\alpha|\ge c\rho,\qquad
+ \sum_i |J_i(f_\alpha)|^2\ge c\rho^{2k},\qquad
+ \mathcal L_{|f_\alpha|^2}(\zeta)\ge c\rho^{2k}|\zeta|^2
+\]
+が成り立つ．第一式は $f_\alpha$ の成分が $\mathcal I$ を生成すること，
+第二式はイデアルの包含による．第三式は Levi 形式の行列が
+$(df_\alpha)^*df_\alpha$ で，その行列式が第二式の左辺に等しく，
+固有値が上から有界であることによる．
+
+滑らかな一の分割 $\chi_\alpha$ を使い
+$\varphi=\sum_\alpha\chi_\alpha |f_\alpha|^2$ とおく．
+重なりで $f_\alpha-f_\beta\in\mathcal I^m$ なので，その $j$ 階微分は
+$j\le2$ に対して $O(\rho^{m-j})$ である．
+この評価は各点の近くで有限個の生成元の積を用いて得られ，
+異なる生成元から作る $\rho$ は局所的に互いに定数倍で抑えられる．
+従って $\varphi$ の Levi 形式と $|f_\alpha|^2$ の Levi 形式の差は
+$O(\rho^{m-2})$ である．近傍を縮めると $\varphi$ は $C$ でちょうど
+零となり，その外では狭義多重劣調和である．
+
+十分小さい正の正則値に対する劣位集合の $C$ を含む連結成分は，
+相対コンパクトな強擬凸近傍である．実際，あらかじめ固定した
+相対コンパクトな近傍の境界での $\varphi$ の下限より小さい値をとればよい．
+最大値原理から，この中の正次元既約コンパクト解析集合は $C$ に含まれる．
+Grauert の収縮定理
+\cite[\S 2, Satz~5]{chain-grauert}
+（\cite[Theorem~6.5]{chain-ruppenthal} も参照）
+により $C$ は一点に収縮できる．この収縮を $Y\setminus C$ と貼り合わせると
+$\pi_*\mathcal O_Y=\mathcal O_Z$ を満たす正規複素空間への固有正則写像
+$\pi\colon Y\to Z$ を得る．
+
+\subsection{解析型と高次順像}
+$\mathfrak m_o\mathcal O_Y$ と $\mathcal I$ の根基は等しく，
+$C$ のコンパクト性からそれらの冪のなす濾過は共終である．
+Grauert の比較定理（形式関数定理，
+\cite[Theorem~19.59]{chain-comparison}）により
+$\widehat{\mathcal O}_{Z,o}=R$ である．
+従って $\mathfrak m_o/\mathfrak m_o^2$ は $H^0(E)$ に全射し，
+中山の補題で $\mathfrak m_o\mathcal O_Y=\mathcal I$ を得る．
+
+埋込み次元が四なので $(Z,o)$ は滑らかな四次元空間内の超曲面である．
+その収束方程式と $P$ は形式座標変換と単元倍で移り合う．
+実際，完備局所環の同型を四変数の冪級数環に持ち上げると一次部分が可逆である．
+従って二次部分の階数は二で，その根基に制限した三次部分は
+\eqref{eq:chain-cubic} と同じく相異なる三つの一次因子をもつ．
+ここで二次以上の座標変換が三次部分に加える項は二次形式の根基上で消える．
+パラメータ付き正則 Morse の補題で方程式を $xy=h(u,v)$ とすると，
+$h=0$ は通常三重点である．実際，一回のブローアップで三つの単純接線方向に
+それぞれ滑らかな枝が得られる．二枝を座標軸に直し，第三枝を
+$v=u\,a(u)$, $a(0)\ne0$ と書いて $v$ を $v/a(u)$ に置き換えれば，
+単元を $x$ に吸収して $xy=uv(v-u)$ となる．
+
+最後に，\eqref{eq:chain-graded} と形式関数定理から
+$R^1\pi_*\mathcal O_Y=0$ を得る．接束については $n\ge1$ に対し
+\[
+ H^1(C,T_Y|_C\otimes\operatorname{Sym}^n E)=0
+\]
+を示す．各成分で $T_Y|_B\simeq\mathcal O_B(2)\oplus
+\mathcal O_B(-1)^{\oplus 2}$ である．これは接束列の拡大類が消えることによる．
+従って各成分上のテンソル積の直和因子の次数は $-1$ 以上であり，
+さらに $p$ での評価像は
+$T_{Y,p}\otimes U_B(p)\operatorname{Sym}^{n-1}E_p$ を含む．
+実際，$U_B$ の因子を一つ以上もつ項はすべて次数が非負である．
+$U_L(p),U_M(p)$ が $E_p$ を張るので二つの評価像の和は全体であり，
+正規化の完全列から所望の消滅が従う．
+従って $T_Y$ の $C$ の各無限小近傍への制限の一次コホモロジーは
+$H^1(C,T_Y|_C)$ に同型に写る．$R^1\pi_*T_Y$ は一点に支えをもつので，
+形式関数定理と \eqref{eq:chain-tangent} により定理の残りの主張も従う．
+\hfill$\square$
