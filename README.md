@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-25 / v0.8　日本語研究草稿・研究ノート・計算
+2026-12-25 / v0.9　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -9,6 +9,8 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 **中心結果**　[定理 5.14](papers/sections/nodal-quintics.tex) は、滑らかな五次、[行列式五次の小解消十四型](papers/sections/determinants.tex)、[複数の平面を含む五次の小解消三型](papers/sections/planes.tex) の計十八の射影変形型から、各方程式空間の Zariski 開稠密集合の全入力を、双有理型同値を介して一つの既約解析族に入れる。底は滑らかな 102 次元で、節点のあるファイバーも含めて全点で半普遍。滑らかなファイバーは $M_{103}$ で標準束が自明であり、∂∂̄ 補題と三次の偏極を満たす。十八型で Betti 数の組は十二通り。特殊メンバー全体への適用は未解決。
 
 [定理 5.10・命題 5.11](papers/sections/arrangement.tex) で消滅周期の指定成分を零にし、対応する節点を同時小解消して部分収縮の半普遍変形を得る。任意の部分集合での比較と偏極の一様評価を証明した。この部分と各型の二直線の存在、[定理 5.8 の貼り合わせ](papers/sections/degrees.tex) で十八型の比較ができる。
+
+**五次とその鏡**　[命題 5.15](papers/sections/mirror-model.tex) は、正則部分が単連結で、一般のパラメータで交わらない二本の剛な直線をそこにもつ鏡の五次モデルを与える。[命題 5.16・定理 5.17](papers/sections/mirror-family.tex) では、二直線の収縮先の 102 次元の半普遍底に、五次に対応する 101 次元の超曲面とその中の鏡の曲線を得る。双有理型同値を介し、上の十八型に鏡の開稠密集合を加えても共通の既約族を作れる。後者は底変換を使い、鏡の境界での半普遍性や滑らかな全域での ∂∂̄ 補題・偏極までは主張しない。滑らかな五次と解消済みの鏡自身は第二 Betti 数が異なり、一つの既約な固有平坦族の滑らかなファイバーにはなれない。
 
 ## 三つの中心問題
 
@@ -32,6 +34,7 @@ python3 scripts/eight.py
 python3 scripts/nine.py
 python3 scripts/eleven.py
 python3 scripts/quintics.py
+python3 scripts/mirror.py
 python3 scripts/schoen.py
 python3 scripts/periods.py
 python3 scripts/five.py
@@ -49,6 +52,7 @@ VS Code ではリポジトリをフォルダとして開き、LaTeX Workshop で
 | [nine.py](scripts/nine.py) | (8,9) の双方向の階数評価。射影平面での全射性、階数二の点での一次変分、逆方向の核の指定 |
 | [eleven.py](scripts/eleven.py) | (7,11) の平面切片の評価と一次変分、階数二の点の接錐と法方向、直線の一次近傍、外積写像と行列束 |
 | [quintics.py](scripts/quintics.py) | 分解束の全候補と交点形式の判別式、平面を含む三型の節点数・Hodge 数を命題 5.12–5.13 の表と照合し、十八型で N=103 となることを確認 |
+| [mirror.py](scripts/mirror.py) | 命題 5.15 の指数行列式と座標境界、法 7 で二直線の非交差性・五次式の消滅・制限のヤコビ行列式。標数零への移行はエタール性による |
 | [schoen.py](scripts/schoen.py) | 主稿 §6 の三配置での整数小行列式、関係、幅。定理 6.26–6.27 の 27 本に対する直線の重複度と 11 通りの除去での全最大小行列式、第二の関係の三鎖係数、三配置の和集合 |
 | [periods.py](scripts/periods.py) | 命題 6.13 の整数基底の交叉数と留数周期比の有理区間評価。実部の等式には複素共役も用いる。定理 6.26 の第二の関係の Abel–Jacobi 像の虚部の比と二倍の非消滅 |
 | [five.py](scripts/five.py) | 定理 6.19–系 6.21 の辺長、トレースの不等式、法 11 の貼り合わせ、二つの積の直交補上の条件と交点数の整性。分割と交点数の論証は本文にある |

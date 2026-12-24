@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月25日\quad v0.8\quad 研究草稿}
+\date{2026年12月25日\quad v0.9\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -43,7 +43,11 @@ $M_N=\#_N(S^3\times S^3)$ とおく．滑らかな五次，行列式五次の小
 全入力を，小収縮を介して同一の既約解析族に置く．底は滑らかな $102$ 次元で，
 族は各点で半普遍である．滑らかなファイバーは $M_{103}$ と微分同相で，
 標準束が自明であり，$\partial\bar\partial$ 補題と三次の偏極を満たす．
-鍵は，消滅周期で記述した部分空間上の同時小解消が，
+鏡五次に対しては正則部分が単連結な五次モデルを作る．二直線の収縮先の
+$102$ 次元の半普遍底で，鏡に対応する曲線は五次に対応する超曲面に含まれる．
+また底変換を許せば，上の十八型に一般の鏡も加えて同じ $N=103$ で扱える．
+
+節点のみをもつ場合の鍵は，消滅周期で記述した部分空間上の同時小解消が，
 部分収縮の半普遍変形を尽くすことである．滑らかな五次上で交わらない
 二本の $(-1,-1)$ 曲線に五次式が全射に制限される場合には，
 その収縮の小平滑化を二次数の最大公約数で分類する．
@@ -127,15 +131,27 @@ $\partial\bar\partial$ 補題と第三コホモロジーの偏極を証明した
 定理~\ref{thm:rigid} と定理~\ref{thm:rigid-class-c} は退化を経ない構成を妨げない．
 
 \subsection{共通の既約族}
-本稿の中心的な結論は定理~\ref{thm:nodal-quintics} である．滑らかな五次に加え，
+まず定理~\ref{thm:nodal-quintics} を述べる．滑らかな五次に加え，
 Picard 数二の行列式による十四型，二枚から四枚の平面を含む五次から得る
 Picard 数三から五の三型を扱う．各型の方程式のある Zariski 開稠密集合に属する
 すべての入力は，\emph{一つの} $102$ 次元の滑らかな既約複素多様体上の
 固有平坦族のファイバーと双有理型同値になる．滑らかなファイバーは
 $M_{103}$ と微分同相で，$\partial\bar\partial$ 補題と三次の偏極を満たす．
 入力は十二通りの Betti 数をもち，十八型は三重交点形式も使えば区別できる．
-この結論は第\ref{sec:degrees}節の最後の四小節と
+この結論は第\ref{sec:arrangement}小節から定理~\ref{thm:nodal-quintics} までと
 定理~\ref{thm:common-family} の貼り合わせだけで読める．
+
+定理~\ref{thm:mirror-family} では五次の鏡も扱う．
+Meyer \cite{rf-Meyer} および Bini--van Geemen--Kelly \cite{rf-BvGK} の
+商の記述により，滑らかな五次と鏡の特異モデルは同じ五次方程式の空間に現れる．
+ただし標準の商は正則部分が単連結でなく，この空間の一般ファイバーには
+二次ホモロジーも残る．そこで命題~\ref{prop:mirror-model} ではトーラスの
+座標を替え，境界で基本群の生成元がすべて消え，さらに正則部分に
+交わらない二直線のある五次を構成する．命題~\ref{prop:singular-quintic} では
+曲線状の特異点を残したまま，二直線の収縮先の局所変形を五次の変形と比較する．
+これにより鏡の一次元の族と五次の $101$ 次元の族を収縮先の同じ半普遍底で捉え，
+一般ファイバーが $M_{103}$ となる既約族についても予想~\ref{conj:bounded} の
+結論を得る．後者には局所的な底変換を使い，その境界の半普遍性は要求しない．
 
 Wang \cite[Theorems~5.2, 5.6]{rf-Wang} は射影空間の積の完全交叉の
 パラメータ空間を conifold 転移の有限列で結ぶ．分解束の行列式による小解消と
@@ -333,6 +349,8 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/determinants}
 \input{sections/planes}
 \input{sections/nodal-quintics}
+\input{sections/mirror-model}
+\input{sections/mirror-family}
 \input{sections/period}
 \input{sections/examples}
 \input{sections/rankglobal}
