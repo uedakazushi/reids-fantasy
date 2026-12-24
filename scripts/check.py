@@ -35,3 +35,22 @@ odd = {(a,b,c,d) for a,b,c,d in product(range(2), repeat=4) if (a*b+c*d)%2}
 moved = [(a,b,c,d) for a,b,c,d in odd if (a,b^(a^1),c,d)!=(a,b,c,d)]
 assert len(odd)==6 and len(moved)==2
 print("Odd quadratic refinements OK")
+
+# Products of the half-turn monodromies, in the order 1,3,2,4.
+J = s.diag(*([s.Matrix([[0, 1], [-1, 0]])] * 2))
+def half_turn(v, d, m):
+    v, d = s.Matrix(v), s.Matrix(d)
+    assert (v.T * J * d)[0] == 1
+    projection = (d*v.T - v*d.T)*J
+    M = s.eye(4) - 2*projection + m*v*v.T*J
+    assert M.T*J*M == J
+    return M
+
+e = s.eye(4)
+cases = [(13, e[:,0], e[:,1]),
+         (1099, [1,0,0,2], [0,3,1,1]),
+         (16, e[:,2], e[:,3]),
+         (4, [1,0,0,1], [0,2,1,0])]
+mats = [half_turn(v, d, m) for m,v,d in cases]
+assert (mats[0]*mats[1]*mats[2]*mats[3]-e).applyfunc(lambda x: x % 8) == s.zeros(4)
+print("Four half-turns: local product identity modulo 8 for fourth width 8")

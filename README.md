@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-25 / v0.2　日本語研究草稿
+2026-12-25 / v0.3　日本語研究草稿
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -8,11 +8,11 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 
 ## 三つの中心問題
 
-- **A　五次超曲面から共通の既約族へ**　[§3](papers/sections/chain.tex)・[§4](papers/sections/bridge.tex)・[定理 4.8](papers/sections/polar.tex)・[§5](papers/sections/degrees.tex)。滑らかな五次三次元超曲面上の交わらない二本の $(-1,-1)$ 曲線の次数を $a\le b$ とする。五次式の対への制限が全射なら $a+b\le24$ で、可能な 144 組すべてを実現した。二曲線の収縮の小平滑化の変形型は $\gcd(a,b)$ で分類される。$b\le7$ または $a\le4,\ b\le11$ では全射を仮定しなくてよい。
-- **B　$M_2$ の一次元モジュライ**　[周期の正規形](papers/sections/period.tex)・[幾何的な三例](papers/sections/examples.tex)。一関係をもつ退化を調べ、Schoen の同一の射影的小解消から幅 26, 32, 2198 の三つの境界を得た。楕円曲線と Abel–Jacobi 像は共通。滑らかな変形成分の異同は未解決。
-- **C　$S^3\times S^3$ 上の標準束自明な ∂∂̄ 構造**　[§7](papers/sections/rigid.tex)・[解消上の障害](papers/sections/obstruction.tex)。特異な正規 canonical で双対化層自明な中心からの平滑化なら、任意の解消で非零の de Rham 完全な正則二形式が生じる。Frölicher スペクトル系列が $E_1$ 退化する解消や pluriclosed 計量をもつ解消は許されない。存在問題は残る。
+- **A　五次超曲面から共通の既約族へ**　[§3](papers/sections/chain.tex)・[§4](papers/sections/bridge.tex)・[定理 4.8](papers/sections/polar.tex)・[§5](papers/sections/degrees.tex)。滑らかな五次三次元超曲面上の交わらない二本の $(-1,-1)$ 曲線の次数を $a\le b$ とする。五次式の対への制限が全射なら $a+b\le24$ で、可能な 144 組すべてを実現した。二曲線の収縮の小平滑化の変形型は $\gcd(a,b)$ で分類される。$a\le6,\ b\le11$ または $a=7,\ b\le9$ の 54 組では、全射を仮定せず任意のこのような配置を扱える。
+- **B　$M_2$ の一次元モジュライ**　[周期の正規形](papers/sections/period.tex)・[幾何的な三例](papers/sections/examples.tex)。一関係をもつ退化を調べ、Schoen の同一の射影的小解消から幅 26, 32, 2198 の三つの境界を得た。楕円曲線と Abel–Jacobi 像は共通。[定理 6.12–6.14](papers/sections/rankglobal.tex) では三つの境界の十分近くで、双正則同型と偏極付き整 Hodge 同型は同値であり、同じ円板の $z$ と $\pm z$ に限る。円板の外を通る変形同値の可否は未解決。
+- **C　$S^3\times S^3$ 上の標準束自明な ∂∂̄ 構造**　[§7](papers/sections/rigid.tex)・[解消上の障害](papers/sections/obstruction.tex)。特異な正規 canonical で双対化層自明な中心からの平滑化なら、任意の解消で非零の de Rham 完全な正則二形式が生じる。Frölicher スペクトル系列が $E_1$ 退化する解消や pluriclosed 計量をもつ解消は許されない。[定理 7.11–7.12](papers/sections/rigidmore.tex) は特異曲線の横断 ADE 格子から第三 Betti 数を評価し、特異集合の各連結成分に全正則ベクトル場の共通零点が必要なことを示す。存在問題は残る。
 
-**既約性への帰結**　A の定理 5.8 は、最大公約数を固定して上の条件を満たす全収縮先を同時に含む固有平坦族を構成する。互いに素な 90 組には当初の二直線と直線・二次曲線が含まれ、幅は全部で 78 種類ある。滑らかなファイバーはすべて $M_{103}$ で、標準束の自明性、∂∂̄ 補題、三次の偏極を保つ。底は 102 次元の局所変形に補助変数を一つ加えた既約複素多様体で、モジュライ空間とは主張しない。
+**既約性への帰結**　A の定理 5.8 は、最大公約数を固定して上の条件を満たす全収縮先を同時に含む固有平坦族を構成する。互いに素な 90 組には当初の二直線と直線・二次曲線が含まれ、幅は全部で 78 種類ある。滑らかなファイバーはすべて $M_{103}$ で、標準束の自明性、∂∂̄ 補題、三次の偏極を保つ。底は 102 次元の Hausdorff な既約複素多様体であり、節点のあるファイバーも含め全点で半普遍である。異なる底点が同型なファイバーをもつ可能性は残る。
 
 ## 再現
 
@@ -22,15 +22,19 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/reids-fantasy.tex"
 python3 scripts/check.py
 python3 scripts/chains.py
+python3 scripts/incidence.py
 python3 scripts/schoen.py
+python3 scripts/periods.py
 ```
 
 VS Code ではリポジトリをフォルダとして開き、LaTeX Workshop で主稿を組版する。PDF と SyncTeX は `build/` に生成される。生成物は追跡しない。
 
 | コード | 検算の範囲 |
 | --- | --- |
-| [check.py](scripts/check.py) | 印付き判別式、接錐と Hessian、四次式の判別式、二例の幅、周期微分式、二を法とする二次形式の置換 |
+| [check.py](scripts/check.py) | 印付き判別式、接錐と Hessian、四次式の判別式、二例の幅、周期微分式、二を法とする二次形式の置換、四つの局所モノドロミーの法 8 での積 |
 | [chains.py](scripts/chains.py) | 96 個の鎖の有限体上の階数条件と 144 組への到達。標数零への持ち上げと滑らかさは §5 の証明による |
+| [incidence.py](scripts/incidence.py) | 系 5.2 の二次式の束、三次式による四次式の生成、次数 (7,9) の射影直線上の階数の下界 |
 | [schoen.py](scripts/schoen.py) | 三配置での整数小行列式、関係、幅。交点の幾何と周期の同定は §6 の証明による |
+| [periods.py](scripts/periods.py) | 命題 6.13 の整数基底の交叉数と留数周期比の有理区間評価。実部の等式には複素共役も用いる |
 
 解析的収縮、周期の一様評価、既約族の貼り合わせ、平滑化の障害は本文で論証した。計算の再現と論証の点検を行った研究草稿で、形式証明、第三者査読、新規性の確定は未実施である。
