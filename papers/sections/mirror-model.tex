@@ -17,6 +17,45 @@ $X_\psi$ 内で余次元二以上である．各固定群は体積形式を保�
 自由な部分は Lefschetz の定理と一般位置から単連結である．
 従って予想~\ref{conj:bounded} で課した単連結性には，モデルの選択が効く．
 
+\textbf{標準の商上の次数．}
+$Q_\psi=X_\psi/G$ を上の $y_0,\ldots,y_5$ による埋め込みで考え，商写像を
+$q:X_\psi\to Q_\psi$ とする．$y_5$ を消去し，$(y_1,\ldots,y_4,y_0)=(a,b,c,d,e)$
+と置けば，方程式は
+$e^5+(a+b+c+d-\lambda e)abcd=0$ となる．これは
+\cite[Example~3.20]{rf-DFKv1} の $n=4$ の式である．
+$Q_\psi$ 上の直線は五つの座標平面のいずれかに含まれる
+\cite[Lemma~4]{rf-KatzMorrison}．
+さらに，任意の非定数写像 $f:\mathbb P^1\to (Q_\psi)_{\mathrm{reg}}$ に対して
+\[
+  5\mid\deg f^*\mathcal O_{Q_\psi}(1).
+\]
+実際，この正則部分の上で $q$ は有限エタールなので，$f$ は $X_\psi$ に
+持ち上がり，$q^*\mathcal O_{Q_\psi}(1)=\mathcal O_{X_\psi}(5)$ である．
+従って $\lambda\ne0$ のとき，ここから出発して正則部分の有理曲線を
+滑らかな五次へ次数を保って動かしても，その類だけでは整数二次ホモロジーを
+生成できない．
+
+\textbf{節点だけをもつ五次の限界．}
+別の五次モデルに移っても，定理~\ref{thm:nodal-quintics} の仮定には入らない．
+実際，節点 $r$ 個だけを特異点にもつ五次三次元超曲面 $W$ に対し，
+Batyrev の stringy Euler 数 \cite[Definition~3.3, Theorem~3.4]{rf-stringy} は
+\[
+ e_{\mathrm{st}}(W)=-200+2r\le 70
+\]
+である．平滑化で各節点が Euler 数零の Milnor ファイバーに替わるため
+$e(W)=-200+r$ である．各節点をブローアップすると，随伴公式により
+discrepancy は一，例外二次曲面の Euler 数は四なので，stringy Euler 数では
+点の寄与一が $4/(1+1)=2$ になる．上界は Varchenko の $r\le135$
+（\cite[Theorem~3.6, Example~3.8]{rf-CDKP}）による．
+
+もし $W$ が滑らかな鏡五次と双有理なら，共通の対数解消上で双方の体積形式の
+引き戻しが非零定数倍で一致する．実際，いずれも canonical で極はなく，
+解消上の幾何種数は一である．従って二つの相対標準因子は一致し，
+discrepancy が零の成分を式に加えても各項の重みは変わらないから，
+共通解消で計算した stringy Euler 数は等しい．ところが滑らかな鏡の Euler 数は
+$200$ である \cite[\S3]{rf-Meyer}．これは射影的小解消の存在を仮定しない矛盾である．
+この計算だけから孤立した非節点特異点をもつモデルまで排除することはできない．
+
 \begin{proposition}\label{prop:mirror-model}
 次の五次超曲面 $V_\lambda\subset\mathbb P^4$ は鏡五次に双有理である．
 \begin{equation}\label{eq:mirror-model}
