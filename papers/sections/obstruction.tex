@@ -1,0 +1,114 @@
+% !TeX root = ../reids-fantasy.tex
+\subsection{非 K\"ahler な解消に対する二次の障害}\label{sec:nonkahler-center}
+
+中心が特異ならば，近傍の剛性から中心に正則ベクトル場が生じる．
+ここでは，このベクトル場を体積形式に縮約して得る二形式が，
+どの解消でも de Rham 完全になることを示す．
+そのために，まず特異な中心自体の二次コホモロジーを調べる．
+
+\begin{lemma}\label{lem:center-h2}
+定理~\ref{thm:rigid} の設定で，十分小さい $t\ne0$ に対して
+\[
+                 b_2(Y)\le b_2(X_t)
+\]
+が成り立つ．$X_t$ が単連結で $b_2(X_t)=0$ なら
+$H^2(Y,\mathbb Z)=0$ である．
+\end{lemma}
+\begin{proof}
+まず $U=Y_{\mathrm{reg}}$ として，制限
+$H^2(Y,\mathbb R)\to H^2(U,\mathbb R)$ が単射であることを示す．
+$U$ 上で同型な射影的対数解消 $f:W\to Y$ をとり，例外因子を
+$E=\bigcup_i E_i$ とする．このとき $W$ 自身の射影性は要求しない．
+有理特異点であることから，定理~\ref{thm:rigid-class-c} の証明と同じく
+$R^1f_*\mathbb Z=0$ である．よって Leray により整数係数の二次で
+$f^*$ は単射であり，実係数でも同様である．
+
+$U$ で消える類の引き戻しは，
+$H^2_E(W,\mathbb R)\simeq H_4(E,\mathbb R)$ の像に属する．
+この同型は台付きの双対性による．右辺は既約成分の基本類で生成されるので，
+引き戻しは実因子 $D=\sum_i a_i E_i$ の類である．
+従って $D$ は $f$ により収縮されるすべての曲線と交点数零をもつ．
+例外因子に対する負性補題を $D,-D$ に適用すれば $D=0$ となる
+（解析的な場合は \cite[\S11, Definition 11.2 の直前]{rigid-fujino} 参照）．
+具体的には，解消は $E$ 全体を台とする有効因子 $B=\sum b_i E_i$ で
+$-B$ が相対豊富となるものをもつようにとれる
+\cite[Lemma 3.9]{rigid-fujino}．
+$r=\max_i a_i/b_i>0$ なら，最大値を達成する成分内で，他成分に含まれない
+収縮曲線 $C$ を取る．これはその成分の一般点を通る正次元の射影的ファイバーを
+必要に応じて超平面で切れば得られる．
+$rB-D$ は有効で $C$ を含まないから
+$D\cdot C\le r B\cdot C<0$ となって矛盾する．$-D$ にも同じ議論が使える．
+
+次に $\mathcal X$ 内で $Y$ を含む開近傍から $Y$ への収縮を取り，
+$X_t$ への制限を $r_t:X_t\to Y$ とする．上の単射により，
+$H^2(Y,\mathbb R)$ の類を積分で分離する有限個の二次サイクルを
+$U$ の中でとれる．これらを $\pi$ の滑らかな部分で $X_t$ に運ぶと，
+$r_t$ による像は $Y$ の中でもとのサイクルとホモローグである．
+従って $r_t^*$ は二次で単射である．最後の主張は
+定理~\ref{thm:rigid-class-c} の証明のループの議論による $Y$ の単連結性と，
+普遍係数定理から従う．
+\end{proof}
+
+\begin{theorem}\label{thm:exact-center}
+定理~\ref{thm:rigid} の仮定の下で $b_2(X_t)=0$ とする．
+滑らかなコンパクト複素多様体からの任意の固有双有理正則写像
+$f:W\to Y$ について，$W$ 上の正則二形式はすべて de Rham 完全である．
+
+さらに $Y$ が特異で，$X_t$ が $M_1$ と微分同相で
+$\partial\bar\partial$ 補題を満たすなら，
+\[
+       H^0(W,\Omega_W^2)\ne0,\qquad E_\infty^{2,0}(W)=0
+\]
+であり，$W$ の Fr\"olicher スペクトル系列は $E_1$ で退化しない．
+また $W$ は pluriclosed 計量をもたない．
+\end{theorem}
+\begin{proof}
+まず $U$ 上で同型な対数解消を取る．$\alpha$ を $W$ の正則二形式とすると，
+$d\alpha$ は完全な正則三形式なので
+$\int_W d\alpha\wedge\overline{d\alpha}=0$ により $d\alpha=0$ である．
+$\alpha|_U$ を $Y$ 上の反射的二形式とみなす．
+有理特異点をもつ解析空間についての反射的微分形式の引き戻しの関手性
+\cite[Theorem 1.11]{rigid-ks} により，$\alpha$ の各 $E_i$ への制限は零である．
+実際，$E_i\to Y$ は一点または像曲線の正規化を経由し，
+そこでの二形式は零になる．
+従って補題~\ref{lem:rigid-core} と同様に $[\alpha]|_E=0$ である．
+
+$S=Y\setminus U$ とおくと，商空間 $W/E\to Y/S$ は同相であり，
+対の三角形分割により
+$H^2(Y,S;\mathbb C)\simeq H^2(W,E;\mathbb C)$ を得る
+（$S$ が空なら $W=Y$）．よって対の完全列の自然性から
+$[\alpha]$ は $H^2(Y,\mathbb C)$ から来る．この群は補題~\ref{lem:center-h2}
+により零である．一般の $W$ については上の対数解消との共通解消をとる．
+$W$ 上の正則二形式は $Y$ の滑らかな部分において余次元二以上を除き
+定義されるので，Hartogs 延長と \cite[Theorem 1.4]{rigid-ks} から
+対数解消上の正則二形式を与える．両者は共通解消上で一致し，
+次数一の写像によるコホモロジーの引き戻しは単射だから主張が従う．
+
+後半の仮定の下で，補題~\ref{lem:rigid-lifting} により
+$Y$ は非零の正則ベクトル場をもつ．
+これを体積形式に縮約して $W$ に延長すると非零の $\alpha$ を得る．
+$E_\infty^{2,0}$ は正則閉二形式の de Rham 類の張る空間なので零である．
+より精密には，$b_1(W)=0$ と合わせて，唯一可能な二つの流入微分から
+\[
+ h^{2,0}(W)= h^{1,0}(W)
+ +\dim\ker\left(\partial:H^1(W,\mathcal O_W)\to H^1(W,\Omega_W^1)\right)
+\]
+を得る．実際，$d_1^{1,0}$ は単射で，$d_2^{0,1}$ は
+$E_2^{0,1}$ から $E_2^{2,0}$ への同型である．
+
+最後に $\alpha=d(\beta+\gamma)$ と書く．ここで $\beta,\gamma$ はそれぞれ
+型 $(1,0),(0,1)$ の滑らかな形式である．
+$\partial\beta=\alpha$，$\bar\partial\beta=-\partial\gamma$，
+$\bar\partial\gamma=0$ から
+\[
+ \partial\bar\partial
+ (\beta\wedge\bar\beta+\gamma\wedge\bar\gamma)
+       =-\alpha\wedge\bar\alpha
+\]
+となる．もし $\partial\bar\partial\omega=0$ を満たす Hermite 計量があれば，
+部分積分により $\int_W\alpha\wedge\bar\alpha\wedge\omega=0$ となるが，
+被積分形式は半正で，$\alpha\ne0$ の点で正である．
+\end{proof}
+
+この障害は特異な中心の解消に課される．滑らかな $M_1$ 自体に
+非零の正則二形式が存在することを導くものではない．

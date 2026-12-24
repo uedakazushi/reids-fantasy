@@ -31,20 +31,20 @@
 \DeclareMathOperator{\Pic}{Pic}
 \DeclareMathOperator{\rk}{rank}
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
-\large 五次超曲面の二つの転移，階数四の周期，第三 Betti 数の下界}
+\large 五次超曲面上の有理曲線対，階数四の周期，剛な平滑化の障害}
 \author{}
-\date{2026年12月24日\quad v0.1\quad 研究草稿}
+\date{2026年12月25日\quad v0.2\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を調べる．
-五次超曲面の二直線と直線・二次曲線から作る $M_{103}$ の二つの退化は
-積分モノドロミーの幅が異なる．交わる二直線を用い，二つの平滑化の比較を
-小解消の選択を含む連結な族の上で行う．
-$N=2$ では消滅方向が一本の場合に，周期の正規形と基底に依存しない量を求める．
-$N=1$ では canonical な中心ファイバーの正則部分と局所交叉形式を併せて，
-孤立完全交叉特異点を含む平滑化を排除する．さらに近傍ファイバーで
-$\partial\bar\partial$ 補題を仮定すると，剛性により Moishezon 中心を排除できる．
+滑らかな五次三次元超曲面上の交わらない二本の $(-1,-1)$ 曲線を収縮して
+平滑化する．五次式の対への制限が全射なら，得られる多様体の滑らかな変形型が
+二曲線の次数の最大公約数で決まることを示す．偏極と $\partial\bar\partial$
+補題を保つ経路を構成し，鎖の存在を有限体での計算から導く．
+$M_2$ では一関係の退化の周期を調べ，Schoen の五次超曲面の同一の小解消から
+幅が $26,32,2198$ の三例を作る．$M_1$ では局所交叉形式と剛性を用いて
+平滑化を制約し，中心の非 K\"ahler な解消にも及ぶ障害を与える．
 \end{abstract}
 \tableofcontents
 \section{Introduction}\label{sec:introduction}
@@ -116,6 +116,22 @@ $\partial\bar\partial$ 補題と第三コホモロジーの偏極を証明した
 およびこの構成の範囲を越えた平滑化への制約である．
 定理~\ref{thm:period} は幾何的な退化の存在を仮定しており，
 定理~\ref{thm:rigid} と定理~\ref{thm:rigid-class-c} は退化を経ない構成を妨げない．
+\subsection{主結果とその範囲}
+定理~\ref{thm:polar} は，三節点の合流で生じる対数周期の留数を
+印付き判別式の解消上で計算し，経路に沿った偏極を保証する．
+定理~\ref{thm:degree-pairs} はこの比較を次数の互除法として反復する．
+一曲線を指定した五次超曲面の incidence を調べた
+Johnsen--Kleiman \cite{JK}，Cotterill \cite{Cot10,Cot11} の結果は
+低次数で対に課した制限条件を外すために使う（系~\ref{cor:small-degrees}）．
+一般の次数対では，制限が全射となり得る全範囲でそのような対の存在を証明する．
+制限の階数が落ちる他の成分を一般に排除したわけではない．
+
+一方，$M_2$ の問題では，定理~\ref{thm:schoen-widths} で
+Schoen の剛な例 \cite{rf-Schoen} に対して整数格子を決定し，
+同じ楕円曲線と零の Abel--Jacobi 像をもつ異なる退化を得る．
+$M_1$ の問題では，定理~\ref{thm:exact-center} が
+Kebekus--Schnell \cite{rigid-ks} の反射的微分形式の引き戻しを用いて
+解消上の二形式の完全性を示し，平滑化の障害を強める．
 本稿は研究草稿であり，各結果の新規性は未確定である．
 
 \subsection{全複素構造の問題との区別}
@@ -186,8 +202,12 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 
 \input{sections/chain}
 \input{sections/bridge}
+\input{sections/polar}
+\input{sections/degrees}
 \input{sections/period}
+\input{sections/examples}
 \input{sections/rigid}
+\input{sections/obstruction}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
