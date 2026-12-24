@@ -1,5 +1,6 @@
 """Exact checks for the incidence calculation, width, and rank-four formulas."""
-from itertools import product
+from fractions import Fraction as Fr
+from itertools import combinations_with_replacement, product
 import sympy as s
 
 u, v, d, p, q, a, b, c = s.symbols("u v d p q a b c")
@@ -54,3 +55,46 @@ cases = [(13, e[:,0], e[:,1]),
 mats = [half_turn(v, d, m) for m,v,d in cases]
 assert (mats[0]*mats[1]*mats[2]*mats[3]-e).applyfunc(lambda x: x % 8) == s.zeros(4)
 print("Four half-turns: local product identity modulo 8 for fourth width 8")
+
+# Cusp areas in the proof of Corollary 6.17 and Proposition 6.18.
+pi_upper = Fr(22, 7)
+r = Fr(103, 10)
+assert r**3 < 1099 and r-1/r+3*(r-1)/(r+1) > 4*pi_upper
+for areas, bounds in [
+    ([260,153,1290,135,85], [52,16,8,2]),
+    ([260,153,1290,110,110], [52,16,4,4])
+]:
+    L = [Fr(x,100) for x in areas]
+    assert sum(L) > 6*pi_upper
+    for i, a, w in [(0,Fr(296,100),13), (2,Fr(13),1099)]:
+        assert a**3 < 2*w and a-1/a > L[i]
+    for j, b in zip([0,1,3,4], bounds):
+        assert (L[2]*L[j]+2)**3 < 1099*b
+    for i,j in combinations_with_replacement([0,1,3,4], 2):
+        if (i,j) != (0,0):
+            assert L[i]*L[j] <= 4
+print("Cusp areas and all pairwise inequalities OK")
+
+# The mod-four character used after the mod-two reduction to S_3.
+def mul4(x, y):
+    a,b,c,d = x
+    e,f,g,h = y
+    return tuple(t % 4 for t in (a*e+b*g, a*f+b*h, c*e+d*g, c*f+d*h))
+
+T, U = (1,1,0,1), (1,0,3,1)
+todo = [(1,0,0,1)]
+chi = {todo[0]: 0}
+while todo:
+    x = todo.pop()
+    for y in (T, U):
+        z = mul4(x, y)
+        v = (chi[x] + 1) % 4
+        if z not in chi:
+            todo.append(z)
+            chi[z] = v
+        assert chi[z] == v
+assert len(chi) == 48 and chi[(3,0,0,3)] == 2
+for a,b in product(range(4), repeat=2):
+    if a%2 or b%2:
+        assert chi[((1-a*b)%4, a*a%4, -b*b%4, (1+a*b)%4)] == 1
+print("SL(2,Z/4) character and all primitive directions OK")
