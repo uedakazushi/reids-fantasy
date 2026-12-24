@@ -1,0 +1,267 @@
+% !TeX root = ../reids-fantasy.tex
+\subsection{無標識の周期による境界の分離}\label{subsec:separation}
+
+モノドロミーを比べるには一周する族が必要だが，ここでは滑らかな
+ファイバーごとの偏極付き整 Hodge 構造だけを比べる．
+各境界の近くで起こり得る同型を，局所系の同型をあらかじめ指定せずに決める．
+\eqref{eq:rank-four} の形の芽では，$F^2$ は $\Pi,\Pi'$ の張る空間とする．
+
+\begin{theorem}\label{thm:rank-four-separation}
+\eqref{eq:rank-four} の形の二つの芽をとる．両方の原点に収束する
+穿孔円板内の点の列 $z_j,\tilde z_j$ があり，各 $j$ で対応する
+偏極付き整 Hodge 構造が同型なら，原点を保つ底の双正則写像により
+二つの変動の芽は同型になる．さらに部分列をとれば，
+この底の写像は $z_j$ を $\tilde z_j$ に移す．
+特に幅が異なれば，両方の円板を十分縮めると，二つの無標識の周期像は交わらない．
+\end{theorem}
+
+\begin{proof}
+\textbf{消滅方向と幅の復元．}
+$h(v,w)=iQ(v,\bar w)$，$H=h(\Pi,\Pi)$ とおき，
+\[
+ \Psi=\Pi'-\frac{h(\Pi',\Pi)}{H}\Pi,\qquad G=-h(\Psi,\Psi)>0
+\]
+とする．実ホモロジーの元 $v$ に対する双対 Hodge ノルムは
+\begin{equation}\label{eq:dual-norm}
+ \|v\|^2=2\left(\frac{|v\Pi|^2}{H}+
+                    \frac{|v\Psi|^2}{G}\right)
+\end{equation}
+である．実際，$\Pi,\Psi$ は $H^{3,0},H^{2,1}$ の基底で，これらの
+共役からも同じ寄与がある．従ってこのノルムは一つの偏極付き Hodge 構造で決まる．
+$T=\log(1/|z|)$，$y=\operatorname{Im}\tau$ と書くと
+\[
+ H\to 2y,\qquad h(\Pi',\Pi)\to2\operatorname{Im}\alpha,\qquad
+ G=\frac{\kappa}{\pi}T-2\operatorname{Im}\beta-\frac{\kappa}{\pi}
+             +\frac{2(\operatorname{Im}\alpha)^2}{y}+o(1).
+\]
+最後の式は $G=-2\operatorname{Im}u'+|h(\Pi',\Pi)|^2/H$ による．
+
+各点で対数の偏角を有界に選び，適合基底を用いて
+$v=x a_0+y_0 b_0+r\delta+s b_1$ と書くと，一様に
+\begin{equation}\label{eq:rank-four-short}
+ \|v\|^2\asymp x^2+y_0^2+r^2/T+s^2 T
+\end{equation}
+である．実際，$r=\sqrt T R$，$s=S/\sqrt T$ とおき，
+$(x,y_0,R,S)$ に関する実線形写像 $(v\Pi,v\Psi/\sqrt T)$ をとる．
+この写像は
+$(x+\tau y_0,R-i\kappa S/(2\pi))$ に収束し，極限は実線形同型である．
+従って原点の十分近くでは，整数格子の非零最短ベクトルは
+$\pm\delta$ だけとなる．
+
+最短長と最短ベクトルの正規化周期を
+$\lambda=\|\delta\|$，$\rho=\sqrt{2}|\delta\Pi|/\sqrt H$ とおく．
+いずれも標識によらない．\eqref{eq:dual-norm} に
+$\delta\Pi=z$，$\delta\Psi=1+O(z)$ を代入すると
+$\lambda^{-2}=G/2+o(1)$ となり，$\rho\sim |z|/\sqrt y$ から
+\begin{equation}\label{eq:rank-four-short-width}
+ \lambda^{-2}=\frac{\kappa}{2\pi}\log\frac1{\rho}
+                   -I-\frac{\kappa}{2\pi}+o(1)
+\end{equation}
+を得る．従って同型の列があれば，まず $\kappa$ が一致し，次に $I$ も一致する．
+
+\textbf{整数基底の変更の制御．}
+二番目の芽の記号にはチルダを付け，列の添字は省く．
+同型を用いて二番目の適合基底を一番目に移す．
+必要なら同型を $-1$ 倍すれば $\tilde\delta$ は $\delta$ に移る．
+命題~\ref{prop:rank-four-invariant} と同じく，新基底は
+\[
+ \tilde a_0=a+p\delta,\qquad \tilde b_0=b+q\delta,\qquad
+ \tilde b_1=b_1+qa-pb+n\delta,\qquad
+ \binom{a}{b}=\begin{pmatrix}A&B\\ C&D\end{pmatrix}\binom{a_0}{b_0}
+\]
+と書ける．ここで行列は $\mathrm{SL}_2(\mathbb Z)$ に属し，
+$p,q,n$ は整数である．$\rho$ の一致より $\tilde T=T+O(1)$ である．
+$\|\tilde a_0\|,\|\tilde b_0\|$ は有界なので
+\eqref{eq:rank-four-short} により行列の成分は有界で，$p,q=O(\sqrt T)$
+となる．また $\|\tilde b_1\|=O(\sqrt T)$ から $n=O(T)$ である．
+部分列で行列を固定し，
+\[
+ P=A+Bf,\qquad R=C+Df,\qquad L=P+pz
+\]
+と書く．$L$ は列に沿って $A+B\tau\ne0$ に収束する．
+周期の同型は
+\begin{equation}\label{eq:rank-four-matching}
+ \tilde z=z/L,\qquad L\tilde f(\tilde z)=R+qz,\qquad
+ L\tilde u(\tilde z)=u+qP-pR+nz
+\end{equation}
+を与える．最後の式で $u,\tilde u$ は有界かつ $nz\to0$ だから
+$qP-pR$ は有界である．$P(0),R(0)$ は実数上一次独立なので，
+$p,q$ も有界となり，部分列で固定できる．
+
+そこで $L$ を原点近くの零点をもたない正則関数とみなし，
+$\log L$ の正則な枝を選ぶ．最後の式で
+$\log\tilde z=\log z-\log L$ としてよい．差の $2\pi i$ の整数倍は
+$n$ を $\kappa$ の整数倍だけ変えて吸収でき，偏角の選択からこの変更は有界である．
+幅の一致を使えば最後の式は
+\[
+ L\tilde g(z/L)-g(z)-qP+pR-cz\log L=nz
+\]
+となる．左辺は固定した正則関数であり，列に沿って零に収束する．
+従って $z$ で割っても有界で，整数 $n$ も部分列で固定できる．
+恒等定理により上式と $L\tilde f(z/L)=R+qz$ が芽の等式となる．
+$z\mapsto z/L$ は原点で双正則で，固定した基底変更はモノドロミーと可換である．
+$F^3$ の同定から微分により $F^2$ の同定も従う．
+\end{proof}
+
+\subsection{Schoen の小解消の周期格子と三つの端での同型}
+\label{subsec:schoen-lattice}
+
+三つの円板の各々でどの点が同型になるかを決めるため，
+共通の楕円曲線の自己同型を調べる．ここで使うのは小解消自身の
+整数三次ホモロジーである．有限被覆を経由して有理格子だけを調べると，
+周期格子の自己同型群は変わり得る．
+
+\begin{proposition}\label{prop:schoen-lattice}
+定理~\ref{thm:schoen-widths} の $Y$ の周期比は，適切な整数基底で
+\[
+        \operatorname{Re}\tau=\tfrac12,\qquad
+        0.95<\operatorname{Im}\tau<0.97
+\]
+を満たす．従って群としての $\operatorname{Aut}(E_\tau)$ は $\{\pm1\}$ である．
+\end{proposition}
+
+\begin{proof}
+\textbf{整数基底．}
+定理~\ref{thm:schoen-widths} の証明において $V_t$ 上の
+十六個の単体の交代和を $C_a$ とし，$a\in\mathbb F_5^4$ の番号を
+$125a_0+25a_1+5a_2+a_3$ とする．次の各行の番号をもつ $C_a$ の和を
+それぞれ $\gamma,\gamma'$ とする．
+\[
+\begin{array}{c|l}
+ \gamma  &6,37,137,157,161,163,167,187,287,318\\
+ \gamma' &6,26,30,31,126,130,131,150,151,155,187,287,307,311,312
+\end{array}
+\]
+交叉行列 $U$ で対応する行を足すと，いずれも零ベクトルとなる．
+従って，手術領域の外を $W$ として，ともに $H_3(W,\mathbb Z)$ から来る．
+実際，$H_3(V_t,W;\mathbb Z)$ の各成分への写像は消滅球面との交叉である．
+
+$\gamma,\gamma'$ の交点数は $t=0$ で計算する．
+このとき $x_4=\exp(-\pi i/5)$ としたアフィン座標で
+$\sum_{i=0}^3 x_i^5=1$ となり，$C_0$ は実の非負単体に
+$\prod_{i=0}^3(1-u_i)$ を作用させた Pham サイクルである．ここで
+$u_i$ は第 $i$ 座標を $\zeta$ 倍する作用である．
+Pham の交叉公式 \cite[pp.~338--340]{rf-Pham}，
+\cite[Proposition~2.1, Corollary~2.2]{rf-PhamLoo} により，
+$C_a\cdot C_b$ は全体の符号を除き群環の元
+\[
+ \bigl(1-(u_0u_1u_2u_3)^{-1}\bigr)\prod_{i=0}^3(1-u_i)
+\]
+での $u^{b-a}$ の係数である．生成元の定義で $1-u_i$ を
+$1-u_i^{-1}$ としても，全サイクルの一斉平行移動と共通の符号変更しか生じない．
+二行の全組について上の係数を足すと $1$ となる．
+$W$ の内部に代表をとって計算すれば交点数は $Y$ でも変わらないから，
+$b_3(Y)=2$ と合わせて，二つの持ち上げの $Y$ での像は自由部分の整数基底をなす．
+その周期は $t\to1$ の極限で得られる．これは節点の外で
+留数三形式が小解消の三形式へ収束するためである．
+
+\textbf{周期級数．}
+$k=\sum a_i\bmod 5$ とする．共通の非零定数倍を除き，
+$C_a$ の留数周期の $t\to1$ における極限は
+\begin{equation}\label{eq:schoen-series}
+ P_k=\sum_{j=1}^4 A_j e^{(2k+3)\pi i j/5},\qquad
+ A_j=\biggl(\Gamma\Bigl(\frac j5\Bigr)\sin\frac{\pi j}5\biggr)^5
+ \frac{5^{j-1}}{(j-1)!}\sum_{r=0}^\infty v_{j,r}
+\end{equation}
+となる．ここで $v_{j,0}=1$ で，$m=j+5r$ として
+\[
+ \frac{v_{j,r+1}}{v_{j,r}}=
+ \frac{m^4}{(m+1)(m+2)(m+3)(m+4)}.
+\]
+
+実際，$\sum_{i=0}^3 x_i^5=1$ の局所切片で $x_i=\zeta^{b_i}u_i$，
+$b=a+\nu$，$\ell=\sum b_i$ と書く．ここから $u_i$ は単体の実座標を表す．
+$w=x_4$ として，$t=0$ で $w_0=\exp(-\pi i/5)$ を囲む小円で留数をとる．
+射影体積形式の分子の引き戻しは
+\[
+ \zeta^\ell\sum_{i=0}^3(-1)^iu_i\,
+ du_0\wedge\cdots\wedge\widehat{du_i}\wedge\cdots\wedge du_3\wedge dw
+\]
+で，分母は $1+w^5-5t\zeta^\ell w\prod_i u_i$ である．
+十分小さい $|t|$ で一様に展開し，$m\ge1,\ h=m/5$ として
+$t^{m-1}$ の係数をとる．単体部分は $u_i^5$ を変数とする
+Dirichlet 積分で，$\prod u_i^{m-1}$ と上の三形式の積の積分は
+向きを除き $5^{-3}\Gamma(h)^4/\Gamma(4h)$ となる．
+残りの留数は $v=(w/w_0)^5$ の置換から
+\[
+ \operatorname{Res}_{w_0}\frac{w^{m-1}\,dw}{(1+w^5)^m}
+       =\frac{w_0^m}{5}(-1)^m\binom{h-1}{m-1}
+\]
+である．他の因子 $5^{m-1}\zeta^{m\ell}$ を掛け，$\nu$ の交代和をとると
+位相因子は $\zeta^{mk}(1-\zeta^m)^4$ になる．反射公式と
+$h-m+1=1-4h$ を使えば，全体は共通の非零定数倍を除き
+\[
+ \frac{5^{m-1}}{(m-1)!}\bigl(\Gamma(h)\sin\pi h\bigr)^5
+                           e^{(2k+3)\pi i h}
+\]
+となる．五の倍数の項は零であり，$m$ を五増やしたときの比が上記の漸化式を与える．
+$(m+1)\cdots(m+4)\ge m^2(m+5)^2$ なので
+$v_{j,r}\le j^2/(j+5r)^2$ である．よって級数は $|t|\le1$ で絶対一様収束する．
+実区間 $0\le t<1$ では滑らかな族に沿って同じサイクルを運んでいるから，
+解析接続と極限により \eqref{eq:schoen-series} を得る．
+
+\textbf{厳密な区間評価．}
+$\gamma$ の $k=0,2$ の項は各五個，$\gamma'$ の $k=2,3$ の項は
+それぞれ十個，五個である．$P_2=\overline{P_0}$ なので，比は
+\[
+                 \tau=\frac{2P_2+P_3}{2\operatorname{Re}P_0}
+\]
+となる．$r=500$ まで和をとると，残りは $j^2/(25\cdot500)$ 以下である．
+$\Gamma(j/5)$ の積分を $32$ で切り，$[0,32]$ で $e^{-x}$ を
+$139,140$ 次の Taylor 多項式で上下から挟む．第 $n$ 項の積分は
+$(-32)^n2^j5/((5n+j)n!)$ で，$32$ より先の積分は $2^{-32}$ 未満である．
+三角関数の値は $\cos(\pi/5)=(1+\sqrt5)/4$ と
+$\cos(2\pi/5)=(\sqrt5-1)/4$ から平方比較により小数八桁の区間で挟める．
+これで
+\[
+ 145<A_1<145.1,\quad 226<A_2<226.1,\quad
+ 85.1<A_3<85.2,\quad 4.17<A_4<4.19
+\]
+を得て，比に代入すると $0.49<\operatorname{Re}\tau<0.51$ と
+主張の虚部の区間を得る．この有理数計算と
+二つのサイクルの交叉計算は \texttt{scripts/periods.py} で再現できる．
+特に比の虚部は正で，基底の順序は偏極と整合する．
+格子 $\mathbb Z+\tau\mathbb Z$ で長さ一の元は $\pm1$ しかない．
+実際，$\tau$ の係数の絶対値が一なら長さの二乗は
+$0.49^2+0.95^2>1$ より大きく，二以上なら虚部の絶対値だけで一を超える．
+従って楕円曲線の群自己同型は $\pm1$ に限る．
+
+さらに $V$ の方程式は実係数である．実係数の留数三形式をとれば，
+$Y$ 上のその周期格子は共役で不変である．実際，三次サイクルは
+例外曲線を避けてとれ，そこで $V$ の複素共役による像をとって
+再び $Y$ のサイクルとみなせる．小解消そのものに実構造は必要ない．
+従って正規化した格子 $\mathbb Z+\tau\mathbb Z$ はある $|u|=1$ により
+$z\mapsto u\bar z$ で不変である．最短元の計算から $u=\pm1$ なので
+$\bar\tau$ もこの格子に属し，$2\operatorname{Re}\tau$ は整数である．
+先の区間から実部が決まる．
+\end{proof}
+
+\begin{theorem}\label{thm:schoen-separated}
+定理~\ref{thm:schoen-widths} の三つの半普遍変形の円板をとり，
+系~\ref{cor:schoen-odd} のように $\alpha=0$ として消滅周期座標 $z$ を選ぶ．
+各円板を十分小さくすると，穿孔円板の非交和の二点に対して，次は同値である．
+\begin{enumerate}
+\item 滑らかなファイバーが双正則同型である．
+\item 三次の偏極付き整 Hodge 構造が同型である．
+\item 二点は同じ円板に属し，座標は $z$ と $\pm z$ である．
+\end{enumerate}
+特にこの範囲では，無標識の同型類の集合は三つの穿孔円板それぞれの
+座標 $z^2$ で重複なくパラメータ付けられる．
+\end{theorem}
+\begin{proof}
+双正則同型はカップ積を保つので第一条件から第二条件が従う．
+第二条件から第三条件が縮小しても従わなければ，原点に近づく反例の列がある．
+幅の相違と定理~\ref{thm:rank-four-separation} から，
+部分列で同じ円板の二点を結ぶ周期の自己同型芽を得る．
+\eqref{eq:rank-four-matching} の原点での値より，
+$(C+D\tau)/(A+B\tau)=\tau$ である．
+従って $A+B\tau$ は周期格子の単数で，
+命題~\ref{prop:schoen-lattice} から行列は $\pm\mathrm{Id}$ である．
+さらに $\alpha=0$ より $qP(0)-pR(0)=0$，従って $p=q=0$ となる．
+ゆえに $\tilde z=\pm z$ であり矛盾する．最後に系~\ref{cor:schoen-odd}
+の証明では $z\mapsto-z$ は実際に変形族の同型で実現されているから，
+第三条件から第一条件が従う．
+\end{proof}
+
+この結果は三つの境界に十分近い滑らかなファイバーを一つずつ比較したものである．
+これらの開集合を離れて解析接続したとき，同じ変形成分に入る可能性は残る．

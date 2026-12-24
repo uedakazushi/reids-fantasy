@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 五次超曲面上の有理曲線対，階数四の周期，剛な平滑化の障害}
 \author{}
-\date{2026年12月25日\quad v0.2\quad 研究草稿}
+\date{2026年12月25日\quad v0.3\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -42,10 +42,13 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を調べる．
 平滑化する．五次式の対への制限が全射なら，得られる多様体の滑らかな変形型が
 二曲線の次数の最大公約数で決まることを示す．偏極と $\partial\bar\partial$
 補題を保つ経路を構成し，鎖の存在を有限体での計算から導く．
-最大公約数を固定すると，該当するすべての収縮先を一つの既約解析族に載せられる．
+最大公約数を固定すると，該当するすべての収縮先を各点で半普遍な
+一つの既約解析族に載せられる．
 $M_2$ では一関係の退化の周期を調べ，Schoen の五次超曲面の同一の小解消から
-幅が $26,32,2198$ の三例を作る．$M_1$ では局所交叉形式と剛性を用いて
-平滑化を制約し，中心の非 K\"ahler な解消にも及ぶ障害を与える．
+幅が $26,32,2198$ の三例を作る．これらの境界の近くで，無標識の偏極付き
+整 Hodge 構造が双正則同型類を決定することを示す．$M_1$ では
+局所交叉形式と剛性から平滑化を制約し，特異曲線の横断周期によって
+非孤立特異点を調べる．
 \end{abstract}
 \tableofcontents
 \section{Introduction}\label{sec:introduction}
@@ -124,18 +127,32 @@ $\partial\bar\partial$ 補題と第三コホモロジーの偏極を証明した
 一曲線を指定した五次超曲面の incidence を調べた
 Johnsen--Kleiman \cite{JK}，Cotterill \cite{Cot10,Cot11} の結果は
 低次数で対に課した制限条件を外すために使う（系~\ref{cor:small-degrees}）．
-一般の次数対では，制限が全射となり得る全範囲でそのような対の存在を証明する．
+ここで $a\le b$ のとき，$a\le6,\ b\le11$ または $a=7,\ b\le9$ まで
+扱える．一曲線の一般性だけから対の一般性を仮定できないので，
+五次式の制限の欠損を，二次式の共通零因子または三次式の間の関係が
+課す条件の数と比較する．一般の次数対では，制限が全射となり得る全範囲で
+そのような対の存在を証明する．
 制限の階数が落ちる他の成分を一般に排除したわけではない．
 定理~\ref{thm:common-family} では，滑らかなファイバーでの局所変形の完全性を
 使って，互いに素な $90$ 組のこれらの配置の収縮先を同時に含む既約解析族を構成する．
+底は $102$ 次元の Hausdorff な複素多様体で，族は全点で半普遍である．
 これにより，入力をこの範囲に限った予想~\ref{conj:bounded} を得る．
 
 一方，$M_2$ の問題では，定理~\ref{thm:schoen-widths} で
 Schoen の剛な例 \cite{rf-Schoen} に対して整数格子を決定し，
 同じ楕円曲線と零の Abel--Jacobi 像をもつ異なる退化を得る．
+定理~\ref{thm:rank-four-separation} で，双対 Hodge ノルムの最短ベクトルから
+消滅方向を認識し，整数基底の変更の自由度を制御する．さらに
+Pham の交叉形式 \cite{rf-Pham,rf-PhamLoo} と留数周期を使って小解消の格子を求めると，
+三つの退化の近くで同型な点はそれぞれの円板内の $z,\pm z$ に限られる
+（定理~\ref{thm:schoen-separated}）．
 $M_1$ の問題では，定理~\ref{thm:exact-center} が
 Kebekus--Schnell \cite{rigid-ks} の反射的微分形式の引き戻しを用いて
 解消上の二形式の完全性を示し，平滑化の障害を強める．
+定理~\ref{thm:ade-curve} は有理二重点の同時解消 \cite{rigid-wahl} を使い，
+特異曲線の横断周期の初項を有限被覆上の正則一形式として取り出す．
+特に定理~\ref{thm:rigid-fixed} では中心のすべての正則ベクトル場に
+共通な零点を得る．
 本稿は研究草稿であり，各結果の新規性は未確定である．
 
 \subsection{全複素構造の問題との区別}
@@ -210,8 +227,10 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/degrees}
 \input{sections/period}
 \input{sections/examples}
+\input{sections/rankglobal}
 \input{sections/rigid}
 \input{sections/obstruction}
+\input{sections/rigidmore}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
