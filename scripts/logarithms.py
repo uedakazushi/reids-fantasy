@@ -176,6 +176,8 @@ def negative_nine(K):
     groups = Counter(k*x for x, _, _ in values)
     assert groups == {117475: 106, -38350: 3}
     assert len(set(values)) == 109 and len(set((x, L) for x, L, _ in values)) == 108
+    exact = {(L[:2]+(L[2]-135*x,)+L[3:], y-1800*x) for x, L, y in values}
+    assert len(exact) == 109
     print("Negative nine, counts by scaled line coefficient:", groups)
     b = [61, 62, 92, 105, 115, -24, -32, -47, -104, -113]
     q = zeros(127, 1)
@@ -194,13 +196,36 @@ def psi_row():
     return (m[:125, :].T*(orbits[1]-orbits[2])+m[125]*(4*ell[0, :]-ell[1, :]))*R[:125, :]
 
 
+def write_short_input(path):
+    # This is a scaled version of the coefficient table used by short.cpp.
+    from firstjet import primes
+    from ajflops import keys, relation_data
+    indices, data = relation_data()
+    assert indices == J and primes[:3] == [2, 3, 5]
+    K = keys(data)[:-1]
+    F = Matrix.vstack(Matrix(K).T, *(135*x for x in logs[3:]), 135*R[125, :],
+                      135*psi_row(), *(135*x for x in logs[:3]))
+    assert F.shape == (20, 101) and all(x.is_Integer and abs(x) < 2**58 for x in F)
+    with open(path, "w", encoding="ascii") as out:
+        for i, j in enumerate(J):
+            print(j, *F[:, i], file=out)
+
+
 def binary_columns():
-    # Clear denominators, then use a basis of the column lattice.
-    F = Matrix.vstack(Matrix([[1]*125])*R[:125, :], R[125, :], psi_row(), *logs)
+    # Exact coefficients in the order s, log phi, log p. The factors 5 and
+    # the denominator clearing are invertible linear maps on the lattice.
+    w = -N.T*(N*N.T).inv()*d
+    ell0 = 4*ell[0, :]-ell[1, :]
+    delta = (ell0.dot(m[:125, :]-m[125]*w)
+             -w.dot((orbits[1]-orbits[2])*m[:125, :]+m[125]*ell0.T)-4*m[125])
+    assert delta == -1800 and m[125] == -135
+    L = list(logs)
+    L[2] = L[2]+m[125]*R[125, :]
+    F = Matrix.vstack(Matrix([[1]*125])*R[:125, :], psi_row()+delta*R[125, :], *L)
     F = Matrix((135*F).tolist())
     assert all(x.is_Integer for x in F)
     B = hermite_normal_form(F)
-    assert B.shape == (17, 17)
+    assert B.shape == (16, 16)
     H = B.inv()*F
     assert all(x.is_Integer for x in H)
     cols = [sum((int(x) % 2) << i for i, x in enumerate(H[:, j])) for j in range(101)]
@@ -208,44 +233,42 @@ def binary_columns():
     return cols
 
 
-def walsh(v):
-    for i in range(17):
-        y = v.reshape(-1, 2, 1 << i)
+def bounds():
+    size = 1 << 16
+    u = np.bincount(binary_columns(), minlength=size).astype(object)
+    for i in range(16):
+        y = u.reshape(-1, 2, 1 << i)
         a, b = y[:, 0, :].copy(), y[:, 1, :].copy()
         y[:, 0, :] = a+b
         y[:, 1, :] = a-b
-    return v
-
-
-def bounds():
-    size = 1 << 17
-    a = np.bincount(binary_columns(), minlength=size).astype(object)
-    u = walsh(a.copy())
     prev, cur = np.ones(size, dtype=object), u
-    words = [None, a]
+    words = [1, 0]
     for j in range(2, 16):
         prev, cur = cur, (u*cur-(103-j)*prev)//j
-        counts = walsh(cur.copy())//size
-        assert min(counts) >= 0 and sum(counts) == comb(101, j)
-        words.append(counts)
-    for n, g, limit in [(101, 0, 15), (99, 1, 10)]:
-        bad = np.zeros(size-1, dtype=object)
-        for j in range(1+g, limit+g+1):
-            weight = sum(comb(n+g-j, i+g-j) for i in range(j-g, limit+1))
-            bad += weight*(words[j][0]+words[j][1:])
+        number, rem = divmod(sum(cur), size)
+        assert not rem and 0 <= number <= comb(101, j)
+        words.append(number)
+    assert words[:4] == [1, 0, 0, 7]
+    for n, g, limit in [(101, 0, 15), (100, 1, 11)]:
+        bad = sum(words[j]*comb(n+g-j, i+g-j) for i in range(limit+1)
+                  for j in range(1+g, i+g+1))
         total = sum(comb(n, i) for i in range(limit+1))
-        lower = total-max(bad)
-        zero = sum(int(words[j][0])*sum(comb(n+g-j, i+g-j) for i in range(j-g, limit+1))
-                   for j in range(1+g, limit+g+1))
-        print("Total, zero loss, worst other loss, bound:", total, zero, max(bad)-zero, lower)
+        lower = total-bad
+        print("Total, loss, bound:", total, bad, lower)
         if not g:
-            assert lower == 95166386224176190
-            print("Same period, all ends:", lower//2, lower//2+5783540632-596691)
+            assert lower == 176529385131982966
+            assert lower//2+5783540632-596691 == 88264698348935424
         else:
-            assert lower == 2386034276132
+            assert lower == 59007569021011
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--short-input", help="also write the table for short.cpp")
+    args = parser.parse_args()
     polygons()
     bounds()
     short_relations()
+    if args.short_input:
+        write_short_input(args.short_input)
