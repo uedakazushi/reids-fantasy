@@ -256,10 +256,14 @@ def bounds():
         lower = total-bad
         print("Total, loss, bound:", total, bad, lower)
         if not g:
+            last = comb(101, 15)-sum(words[j]*comb(101-j, 15-j) for j in range(1, 16))
+            assert last == 131845766250883547
+            initial = lower, last
             assert lower == 176529385131982966
             assert lower+5783540632-596691 == 176529390914926907
         else:
             assert 2*lower == 118015138042022
+    return initial
 
 
 if __name__ == "__main__":
