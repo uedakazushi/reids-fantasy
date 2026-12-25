@@ -211,7 +211,7 @@ def write_short_input(path):
             print(j, *F[:, i], file=out)
 
 
-def binary_columns():
+def integral_rows():
     # Exact coefficients in the order s, log phi, log p. The factors 5 and
     # the denominator clearing are invertible linear maps on the lattice.
     w = -N.T*(N*N.T).inv()*d
@@ -228,6 +228,11 @@ def binary_columns():
     assert B.shape == (16, 16)
     H = B.inv()*F
     assert all(x.is_Integer for x in H)
+    return H
+
+
+def binary_columns():
+    H = integral_rows()
     cols = [sum((int(x) % 2) << i for i, x in enumerate(H[:, j])) for j in range(101)]
     assert 0 not in cols and len(set(cols)) == 101
     return cols

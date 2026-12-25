@@ -1,0 +1,129 @@
+% !TeX root = ../reids-fantasy.tex
+\subsubsection*{平滑化する曲線に係数が現れる最小の台}
+
+正符号の比較では，短い差に限れば，平滑化する曲線と交わらない台だけを
+調べればよい．ここでの長さは $101$ 個の選択箇所のうち異なる番号の数で測る．
+
+\begin{proposition}\label{prop:overlap-support}
+幅 $155825$ とし，$A$ を $T$ に含まれる例外曲線の番号集合とする．
+$b\in\{0,\pm1\}^{J_0}$ に対して $q=\sum b_jq_j$ とおき，
+\begin{equation}\label{eq:overlap-tests}
+ \sum b_jK_j=0,\qquad H(q)=0
+\end{equation}
+を課す．このとき
+\[
+ \min_{q|_T\ne0}\#\operatorname{supp} b=27,\qquad
+ \min_{t(q)\ne0}\#\operatorname{supp} b=31 .
+\]
+これは一周，定数項と補題~\ref{lem:log-quotient} の条件についての最小値であり，
+精密類の芽の一致を主張しない．
+\end{proposition}
+
+\begin{proof}
+$k_0,e$ を \eqref{eq:aj-label} の記号とする．第一の条件から
+$\sum b_jw_j=e\sum b_jG_j+k_0\sum b_jd_j\in5k_0\mathbb Z$ となる．
+$5k_0=\kappa$ なので，整数関係 $r_j$ から作った
+$q=\sum b_jr_j-(\sum b_jw_j/\kappa)m$ は整数関係である．
+特に $x=(q|_A,t(q))\in\mathbb Z^{25}$ となる．
+$m^{\mathsf t}q=0$ と十四個の $L'_p(q)=0$ は $x$ だけの条件で，
+その整数解格子の階数は十である．格子基底は有理核の基底を列とする
+$V$ の行が生成する格子の双対を $V$ で写して求める．実際，
+$Vz$ が整数列であることは $z$ がこの双対に属することと同値である．
+
+$P$ を例外曲線の関係を定める独立な $24$ 行，$d$ を対応する二直線の
+次数差の列とし，$\psi_0=(\psi(q_j))_{j\in J_0}$ と書く．
+関係の条件と $s(q)=\psi(q)=0$ から
+\[
+ Cb=-D x,\qquad
+ C=\begin{pmatrix}P_{J_0}\\ \mathbf 1^{\mathsf t}\\ \psi_0\end{pmatrix},\qquad
+ D=\begin{pmatrix}P_A&d\\ \mathbf 1^{\mathsf t}&0\\ 0&0\end{pmatrix}.
+\]
+$C$ は行階数 $26$ である．$w=-C^{\mathsf t}(CC^{\mathsf t})^{-1}Dx$，
+$\rho(x)=w^{\mathsf t}w$ とすると $b-w\in\ker C$ より
+\[
+ \rho(x)=w^{\mathsf t}b\le b^{\mathsf t}b=\#\operatorname{supp} b.
+\]
+$D$ は上の解格子上で単射である．実際，核に入ると $T$ 上の関係に
+なり，$m$ の倍数で $m$ に直交するから零である．
+
+この正定値形式を有理数上で平方完成し，最後の変数から順に残りの
+上限内の整数値を列挙する．$0<\rho(x)\le30$ は符号を除き $23$ 個ある．
+$t(q)=0$ なら $26$，それ以外なら $30$ を台の上限とし，
+$\#\operatorname{supp} b\equiv-\sum_{i\in A}q_i\pmod2$ に合わせて
+上限を必要なら一つ下げ，$r$ とする．$\rho(x)\le r$ で $16$ 個，
+さらに $\rho(x)$ が $|w_j|$ の大きい方から $r$ 個の和以下であることを
+課すと次の三つだけが残る．符号は $q_1<0$ にそろえた．
+\[
+\begin{array}{c|r|r|r|r|r}
+ \lfloor1000\rho(x)\rfloor &q_1&t(q)&r&
+ \text{列挙した部分和数}&\text{一致数}\\ \hline
+ 13572&-1&0&25&59\,315\,078&0\\
+ 14482&-2&0&25&22\,459\,321&0\\
+ 18671&-5&-1&29&10\,133\,303&0
+\end{array}
+\]
+
+表の後二列の検算方法を記す．$f=-Dx$ とし，整数行 $y$ と正整数 $a$ に対し
+各番号で $e\in\{0,\pm1\}$ を選ぶ費用を
+\[
+ g_j(e)=a|e|-e(yC)_j,\qquad
+ h_j(e)=\left\lfloor g_j(e)-\min_{e'}g_j(e')\right\rfloor
+\]
+とおく．$Cb=f$ と台の上限から
+\[
+ \sum_j h_j(b_j)\le
+ B:=\left\lfloor ar-yf-\sum_j\min_{e'}g_j(e')\right\rfloor .
+\]
+従って $y,a$ の選び方は計算量だけに影響する．
+\texttt{scripts/support.py} に明記した三組では $B$ は順に
+$153457544,151281849,136428655$ である．
+
+各番号の三費用を小さい順に並べた列の辞書式順に番号を並べ，
+末尾に費用も像も零の仮の番号を加え，隣り合う二つずつを $51$ 対とする．
+各対の第一項を左，第二項を右に置き，順に一対ずつ左右を交換する．
+費用の総和が $B$ 以下なら，ある交換の前後で左右の費用の大小が逆転する
+（等号を許す）．その一対を除くと，残りは左右とも費用が $B/2$ 以下になる．
+従って各対を順に除き，左右でこの範囲の部分和を列挙し，除いた対の
+全ての選択を補って目標値と照合すれば十分である．
+\texttt{scripts/support.cpp} では合同三成分はそのまま，
+$Cb=f$ は分母を払った後に一つの整数線形結合を $2^{64}$ を法として照合する．
+この緩和は一致を増やし得るが解を落とさない．いずれも一致がなく，
+二つの下界が従う．
+
+定理~\ref{thm:finite-tests} の後の $c_1,c_2$ はともに
+\eqref{eq:overlap-tests} を満たし，$(q_1,t(q))$ は順に
+$(-1,0),(-5,-1)$ となる．従って両方の最小値が達成される．
+\end{proof}
+
+\begin{theorem}\label{thm:short-full}
+幅 $155825$ で異なる選択に双正則同型があるとすれば，異なる番号は
+少なくとも十四か所であり，その各番号の曲線は相手の指定集合の外に移る．
+その像は命題~\ref{prop:other-lines} の $304$ 本にも属さない．
+\end{theorem}
+
+\begin{proof}
+負符号は定理~\ref{thm:no-negative} で除かれた．差
+$b=(\sigma-\sigma')/2$ の台が十三か所以下なら，
+命題~\ref{prop:overlap-support} により $q$ は $b$ の零延長である．
+特に係数和が零だから，正と負の添字は同数で各六個以下である．
+両方に同じ添字を補い，相異なる二つの六元集合の差と書く．
+定理~\ref{thm:rank-twenty} の $G,U$ について
+$Gb=0,\ Ub=0\bmod27$ だから，二つの集合について
+\[
+ \left(\sum_{j}P_j,\ \sum_{j}\Psi(e_j,m),\
+                         \sum_{j}U_j\bmod27\right)
+\]
+が等しい．ここで $P_j,U_j$ は対応する列，$\Psi$ は和の式を関係でない
+列にも適用したものである．
+
+この写像の単射性を整数計算で示す．前二成分の $25$ 行は
+\texttt{scripts/overlap.py} が出力する一つの整数線形結合にし，
+$2^{64}$ で還元する．後四行はそれぞれ $27$ で還元する．
+六元集合を昇順に並べて最初の三項と最後の三項に分割する．
+前半の末尾が後半の先頭より小さいものを全てつなぐと，各集合を一度ずつ得る．
+整数線形結合の和を $1024$ で割った剰余別に処理し，
+同じ剰余内で上記の五成分を照合する．
+\texttt{scripts/six.cpp} で $\binom{101}6=1\,267\,339\,920$ 個の和のうち，
+以前の和と一致するものは零個となる．これで元の写像も単射であり矛盾する．
+各曲線の像については系~\ref{cor:missing-curves} の証明を適用する．
+\end{proof}

@@ -1,0 +1,467 @@
+% !TeX root = ../reids-fantasy.tex
+\subsection{正則三次形式の全格子での決定範囲と識別力}\label{subsec:overlap}
+平滑化の台にかかる関係を考える．目標は
+定理~\ref{thm:rank-twenty} の $\mathbf L$ の有理階数を正確に決め，
+個々の選択の判別に使える形の合同式を得ることである．
+鍵は対数極の有限部分を体積形式の尺度に関して補正することにある．
+五次方向では全ての値を求め，二直線を含む方向では三での整性を示す．
+これにより，幅 $155825$ では未知の寄与は全列に共通の
+五次円分体の一元だけになる（定理~\ref{thm:finite-tests} の合同式）．
+
+\subsubsection*{台が重なる五次方向での正則三次項}
+
+二直線成分がいずれも零である三方向 $a,b,c\in R_{\mathbb C}$ をとる．
+$\langle f\rangle=125^{-1}\sum_p f_p$ とし，積は成分ごとにとる．
+補題~\ref{lem:polynomial-yukawa} と同じ添字で
+\[
+ J(a,b,c)=\sum(3-r)c_\alpha(a)c_\beta(b)c_\gamma(c),\qquad
+ (H_a)_p=\frac1{10}\sum_{\alpha\in\mathcal A}
+ \|\alpha-\mathbf1\|^2c_\alpha(a)\zeta^{\alpha\cdot p}
+\]
+とおく．従って $J(a,v,v)=J(a,v)$，$\langle H_a v^2\rangle=H(a,v)$ である．
+標準留数形式から規格化された体積形式への乗数を $\lambda$ とし，
+$\ell=(d\lambda/dt)(1)$ と書く．ここで $\lambda(1)=1$ である．
+
+\begin{proposition}\label{prop:regular-pure-cubic}
+\eqref{eq:many-log} の正則部分 $G_a$ に対して
+\begin{align*}
+ \mathcal T(a,b,c)
+ &:=\frac{D}{(2\pi i)^3}\,\partial_b\partial_cG_a(0)\\
+ &=-J(a,b,c)-\frac12\langle abc\rangle
+   +\sum_{\mathrm{cyc}}\langle H_a bc\rangle
+   +\ell\sum_{\mathrm{cyc}}\langle a\rangle\langle bc\rangle .
+\end{align*}
+特に $\langle a\rangle=\langle av\rangle=0$ なら
+\[
+ \mathcal T(a,v,v)
+ =H(a,v)-J(a,v)+2\langle av H_v\rangle-\tfrac12\langle av^2\rangle .
+\]
+この値は $a,v$ が $\mathcal O$ 係数なら $\mathcal O$ に属する．
+\end{proposition}
+
+\begin{proof}
+二直線を小解消した族への制限は補題~\ref{lem:polynomial-yukawa} と同じである．
+$y$ 座標での湯川結合 $Y=(2\pi i)^{-3}Q(\partial\Omega,\partial^2\Omega)$ は
+\eqref{eq:many-log} により
+\[
+ Y=-\frac1{125}\sum_p\frac{(dy_p)^3}{y_p}+\mathcal T_y,\qquad
+ \mathcal T_y(a,b,c)=\frac{D}{(2\pi i)^3}\partial_b\partial_cG_a(y)
+\]
+となる．$\mathcal T_y$ は正則な対称三次テンソルである．
+同じ式は全 $127$ 節点についても，極の和に二直線を含めれば成立する．
+以下 $\mathcal T$ は原点でのこの正則部分も表す．
+$k=t-1$ とし，標準留数形式に関する消滅周期を $D$ で割ったものを
+$\widetilde y_p$ と書く．まず Dwork 族上で
+\[
+             \widetilde y_p=k+s k^2+O(k^3),\qquad s=-\tfrac12
+\]
+を示す．
+
+実超平面 $E=\{u\in\mathbb R^5:\sum u_i=0\}$ で
+$W(u)=\tfrac15\sum_i e^{5u_i}$ とする．$k>0$ が小さいとき
+$W=1+k$ の実球面は消滅球面であり，留数の分子が定数係数なので，
+$E$ の体積要素を $W-1$ で押し出した密度は原点付近で
+$\widetilde y_p$ の定数倍になる．従って原点近くで一に等しく十分小さな台をもつ切り落とし関数
+$\chi$ を用いた積分 $\int_E\chi(u)e^{-T(W(u)-1)}\,du$ は，
+主要項 $C_0T^{-2}$ で割ると $1+2s/T+O(T^{-2})$ である．
+一方，$u=z/\sqrt{5T}$ とおくと
+\[
+ T(W-1)=\tfrac12|z|^2+\frac{\sqrt5}{6\sqrt T}\sum_i z_i^3
+                +\frac5{24T}\sum_i z_i^4+O(T^{-3/2}|z|^5).
+\]
+$E$ の標準正規変数 $Z$ の共分散は $K_{ij}=\delta_{ij}-1/5$ だから
+\[
+ \sum_i\mathbb E Z_i^4=\tfrac{48}5,\qquad
+ \sum_{i,j}\mathbb E Z_i^3Z_j^3
+ =\sum_{i,j}(9K_{ii}K_{jj}K_{ij}+6K_{ij}^3)=\tfrac{72}5 .
+\]
+奇数次が消えるので $2s=-\frac5{24}\cdot\frac{48}5+
+\frac5{72}\cdot\frac{72}5=-1$ を得る．この展開は
+$|z|\le T^{1/30}$ での Taylor 展開と，残部に対する
+$W-1\ge C|u|^2$ による評価で正当化できる．
+
+$F_t-\epsilon P_a$ に沿う微分を $\delta_a$ とする．
+$W-\epsilon P_a/X$ の臨界値 $t_p(\epsilon)$ は $t_p'(0)=-a_p$ を満たす．
+局所消滅周期 $\widetilde y_p$ を $t-t_p(\epsilon)$ の冪級数で表すと，
+一次係数は $\epsilon=0$ で一であり，その微分は
+補題~\ref{lem:polynomial-yukawa} の Hessian の計算により $(H_a)_p$ である．
+この計算は臨界値に沿うので $a_p=0$ を要しない．
+従って $\delta_a\widetilde y_p=a_p+k((H_a)_p+2sa_p)+O(k^2)$ である．
+外部周期の対角群不変性から $\delta_a\lambda|_{t=1}=\ell\langle a\rangle$ であり，
+\[
+ y_p=k+(s+\ell)k^2+O(k^3),\qquad
+ \delta_a y_p=a_p+k\big((H_a)_p+(2s+\ell)a_p+\ell\langle a\rangle\big)+O(k^2).
+\]
+
+$M=\langle abc\rangle$ とおく．
+補題~\ref{lem:polynomial-yukawa} の Jacobian 環での計算に
+規格化因子の二乗を掛けると
+\[
+ Y(\delta_a,\delta_b,\delta_c)
+ =\lambda^2\frac5{1-t^5}\sum t^{3-r}c_\alpha(a)c_\beta(b)c_\gamma(c)
+ =-M/k+(2-2\ell)M-J(a,b,c)+O(k).
+\]
+ここに加えるべき極の補正は
+\[
+ \frac1{125}\sum_p\frac{(\delta_a y_p)(\delta_b y_p)(\delta_c y_p)}{y_p}
+ =M/k+(5s+2\ell)M+\sum_{\mathrm{cyc}}\langle H_a bc\rangle
+      +\ell\sum_{\mathrm{cyc}}\langle a\rangle\langle bc\rangle+O(k).
+\]
+和をとると $2+5s=-1/2$ なので主張を得る．
+\end{proof}
+
+\subsubsection*{二直線を含む三次形式の整性}
+
+定理~\ref{thm:schoen-widths} の対合 $\iota$ は二直線を交換し，
+節点では ruling を保つ．外部二周期の代表は初めから対角群と
+$\iota$ の生成する有限群で平均してある．
+$\iota$ も体積形式を保ち，剛性により外部三次コホモロジーに自明に作用する．
+$w=(w_E,t(w),-t(w))\in R'_{\mathbb C}$ に対し
+$\mu(w)=125^{-1}\sum_p w_p$ と書く（和は五次の節点に限る）．
+$\mathcal T$ を $127$ 節点の族の正則三次形式とし，
+\[
+ \mathcal T^*(a,b,c)=\mathcal T(a,b,c)
+       -\frac{\ell}{125}\sum_{\mathrm{cyc}}\mu(a)b^{\mathsf t}c
+\]
+とおく．ここで内積は二直線を含む．
+
+\begin{proposition}\label{prop:integral-full-cubic}
+$\mathcal T^*$ は $R'_{\mathcal O}$ 上で $\mathcal O$ に値をとる．
+従って $\mu(q)=q^{\mathsf t}m=0$ なら
+$\mathcal T(q,m,m)=\mathcal T^*(q,m,m)$ であり，
+$m\equiv v\pmod{3^a}$ ならばこの値は $\mathcal T^*(q,v,v)$ と
+$3^a$ を法として等しい．ここで $q,m,v\in R'_{\mathcal O}$ とする．
+\end{proposition}
+
+\begin{proof}
+\textbf{体積形式の選択．}
+$\Omega^*=f\Omega$ を，$f(0)=1$，
+$df(0)=-\ell\mu$ を満たす $\iota$ 不変な形式とする．
+実際，中心の同一視を $\iota$ で変えると，第一外部周期による規格化は不変で，
+$y$ には添字の置換で作用する．これは対合が外部サイクルを固定し，
+リンクの二次生成元を符号なしで置換するためである．
+よって $f=1-\ell\mu(y)$ でよい．五次方向では標準留数と一次まで一致する．
+$y^*=fy$ を用いると湯川結合は $f^2$ 倍され，極を取り除く際には
+\[
+ \frac{(dy_i^*)^3}{y_i^*}
+ =f^2\frac{(dy_i)^3}{y_i}+3f(dy_i)^2df+O(y)
+\]
+となる．従って新しい正則部分の原点での値が $\mathcal T^*$ である．
+命題~\ref{prop:regular-pure-cubic} より $R_{\mathcal O}$ 上での整性は既知である．
+
+\textbf{体積形式を含む一次変形．}
+補題~\ref{lem:disjoint-integral} の $W,\Delta,\mathcal E$ を使う．
+次数零，一の複体
+\[
+ \mathcal F=
+ [\,\mathcal E(2\Delta)\xrightarrow{\ \mathcal D\ }K_W(\Delta)\,],
+ \qquad \mathcal D\theta=d(\iota_\theta\Omega_0)
+\]
+を考える．ここで $\iota_\theta$ は内部積であり，
+$\mathcal D$ は基礎環上線形な微分作用素である．
+局所方程式を $r=0$ とすれば $\Omega_0$ は対数枠で $r^2$ の単元倍であるから，
+一般に $\mathcal D$ は $\mathcal E(lS)$ を $K_W((l-1)S)$ に送る．
+複体は加法層として扱い，平坦底変換と複素数上での解析化比較は
+各項のコホモロジーから従う．すなわち代数的切断から解析的切断への
+写像は微分と可換であり，各項の GAGA 同型を超コホモロジーの
+スペクトル系列に適用する．底変換でも同じ議論ができる．
+$K_W(\Delta)\simeq\mathcal O_W(2\Delta)$ の零次コホモロジーは
+$\mathcal O\Omega_0$，一次コホモロジーは零である．
+実際，追加される商は各面で $\mathcal O_S(-j,-j)$，$j=1,2$ であり，
+$H^1(W,\mathcal O_W)=0$ はブローアップの高次順像の消滅と五次の完全列から従う．
+高次順像には各面の $\mathcal O_S(j,j)$，$j\ge0$ に形式関数定理を使う．
+また $H^0(\mathcal E(2\Delta))=0$ である．極部分については
+\eqref{eq:exceptional-at}，残りは $T_V$ への順像の包含と
+$x_j\partial_iF_1$ の独立性を使えばよい．従って
+\[
+ 0\longrightarrow\mathcal O\Omega_0\longrightarrow
+ \mathbb H^1(W,\mathcal F)\longrightarrow
+ H^1(W,\mathcal E(2\Delta))\longrightarrow0 .
+\]
+
+複素数上で方向 $w$ の類 $\eta_w$ を，各局所持ち上げの差と
+各持ち上げによる $\Omega^*$ の一次変分の組で表す．
+これらの適合条件は Lie 微分の公式そのものである．
+実際，$\det Z=y_i^*$ で行列成分 $Z_j$ を消去し，
+$F_j=\partial_j\det Z$ とすると，固定した他の三座標での留数の係数は
+$\pm h(Z,y^*)/F_j$ で $h$ は正則である．
+$\partial_w+(w_i/F_j)\partial_j$ による微分は，
+$\partial_j F_j=0$ により体積形式に対し高々単純極であり，
+必要な $K_W(\Delta)$ に入る．
+
+任意の $w\in R'_{\mathcal O}$ に対して $\eta_w$ は整である．
+まず体積を忘れた像については，補題~\ref{lem:disjoint-integral} の
+平滑化の局所類の議論を全節点に適用する．
+$w\in R_{\mathcal O}$ なら $F_1-\epsilon P_w$ と標準留数を使える．
+各節点の偏微分で割る持ち上げでは留数の分母の微分も含めて，
+体積形式に対する極は高々二重である．
+二直線では一意に動く直線をブローアップし，局所積表示を使う．
+したがって組も整である．解析表示との比較では持ち上げの差は
+$\mathcal E(2\Delta)$ の零次コチェインで，体積の差はその $\mathcal D$ である．
+残る方向には $w^-=(w-\iota w)/2$ をとれる．実際 $w-w^-$ は二直線で零である．
+$w^-$ の像の任意の整な持ち上げを $(1-\iota)/2$ で射影する．
+上の完全列の核は不変部分にあるので，これが唯一の反変な持ち上げであり，
+$\Omega^*$ の不変性から解析的な $\eta_{w^-}$ に一致する．
+
+\textbf{非平滑化成分での負の捻り．}
+$w_i=0$ となる添字の任意の部分集合 $C$ とその補集合 $B$ をとる．
+次の部分複体を使う．微分はいずれも $\mathcal D$ である．
+\begin{align*}
+ \mathcal F_B&=[\,\mathcal E(2\Delta_B)\to K_W(\Delta_B-\Delta_C)\,],\\
+ \mathcal F'_B&=[\,\mathcal E(2\Delta_B-\Delta_C)\to K_W(\Delta_B-2\Delta_C)\,].
+\end{align*}
+$\mathcal F/\mathcal F_B$ の両項は大域切断をもたないので，
+その一次超コホモロジーは零次項の一次コホモロジーに単射する．
+そこでの像は $C$ 上の局所平滑化類であり，零である．
+従って $\eta_w$ は $\mathbb H^1(\mathcal F_B)$ に一意に持ち上がる．
+次に $\mathcal F_B/\mathcal F'_B$ は各 $S\subset\Delta_C$ 上で
+$[\,\mathcal E|_S\to K_W(-S)|_S\,]$ となる．右辺は
+$\Omega_0$ の先頭係数で自明になり，$r\partial_r$ は $2$ に写る．
+$H^1(\mathcal E|_S)=0$ でもあるので，この商の一次超コホモロジーは零である．
+よって $\mathbb H^1(\mathcal F'_B)$ への整な持ち上げも存在する．
+
+複素数上で $C$ 近くの持ち上げには $Z$ を固定するものを使う．
+$y_i^*=0$ 上では消滅周期を $y_i^*$ で割った値が $D$ なので，
+体積形式の先頭係数は一定であり，この表示も $\mathcal F'_B$ の類を与える．
+二つの持ち上げの差は商複体の零次超コホモロジーから来る．
+これは \eqref{eq:exceptional-at} と上記の重み二の計算により，
+各面の $H^0(T_S)$ と同型である．従って補題~\ref{lem:disjoint-integral} と同じく
+左右の $\mathrm{SL}_2$ 作用をパラメータに依存させて，
+$w$ 方向の解析表示を指定した整な持ち上げに合わせられる
+（$w=0$ のときは零をとる）．
+
+\textbf{三つの台の共通部分が空の場合．}
+$a_i b_i c_i=0$ がすべての $i$ で成り立つとする．
+各節点をそこで零となる三因子の一つに割り当て，
+それぞれの割当集合を上の $C$ とする．各点で座標調整が必要なのは
+一因子だけであり，残り二因子の $\mathcal F$ での類は影響を受けない．
+体積を忘れた三つの類の捻りの和は各面で $-1+2+2=3$ となる．
+$\det\mathcal E=K_W^{-1}(-\Delta)$ なので，体積形式の二乗との縮約は正則である．
+三方向の極項は零であり，各点の近傍で一つの Kodaira--Spencer 形式が
+恒等的に零となるから，\eqref{eq:trace-U} と同じ外部での積分により
+$\mathcal T^*(a,b,c)$ はこの縮約のトレースに符号を除いて等しい．
+従って $\mathcal T^*(a,b,c)\in\mathcal O$ を得る．
+
+\textbf{任意の三方向への帰着．}
+$P$ には互いに素な三つの列集合 $I,K,K'$ で，
+対応する $24$ 次小行列の行列式がすべて一になるものがある．
+実際，各回で未使用の列を番号順に走査して $\mathbb F_3$ 上で
+階数を増すものを採用し，$24$ 列得たら走査を先頭からやり直すと，
+各回の末尾は $38,62,88$ となり，整数行列式は順に $1,1,1$ である．
+列集合 $A$ への零延長を $e_A$ と書く．
+$R_{\mathcal O}$ の基底を $f_j=e_j-e_I P_I^{-1}P_j$，$j\notin I$ とし，
+$A=K,K'$ に対して $u_A=(-e_A P_A^{-1}d,1,-1)$ とする．
+直線係数一の任意の整な元 $u_*$ をとる．
+$\mathcal T^*(f_j,f_k,u_*)$ では $j\notin A$ を満たす $A$ を選び，
+$u_*$ を $u_A$ に取り替えると $f_j$ と $u_A$ の台が交わらない．
+差は五次方向だけの三次項なので整である．
+$\mathcal T^*(f_j,u_*,u_*)$ にも同じ交換を施せば，
+差は既に扱った二種類だけになる．
+最後に $u_*=(u_K-\iota u_K)/2$ を選べば，不変性から
+$\mathcal T^*(u_*,u_*,u_*)=0$ であり，これで全格子を尽くす．
+\end{proof}
+
+\subsubsection*{有理階数と未知の一係数}
+
+$J_0$ の列 $c$ に対して $q=q(c)=\sum c_j q_j$，
+$t=t(q)$，$q^\circ=q-tu$ とする．ここで $u$ は
+定理~\ref{thm:jet-count} の直交射影で定めた直線係数一の関係である．
+以下では純五次方向とその $125$ 成分の表示を同一視する．
+$\mathcal T^*$ の純五次方向での式を $-10\cdot125^3$ 倍したものを
+$B_3$ と書く．明示的には命題~\ref{prop:regular-pure-cubic} と同じ添字で
+\[
+ B_3(a,b,c)=125^3\sum
+ \left(10(3-r)+5-\sum_{\nu=\alpha,\beta,\gamma}\|\nu-\mathbf1\|^2\right)
+ c_\alpha(a)c_\beta(b)c_\gamma(c)
+\]
+である．内側の和は重複を込めて三項とる．この式の右辺は形式的に
+任意の $125$ 成分の三つ組にも使う．
+
+\begin{theorem}\label{thm:finite-tests}
+幅 $155825$ で定理~\ref{thm:rank-twenty} の写像
+$\mathbf L=(\mathbf H,L)$ の有理階数はちょうど $20$ である．
+$c\in\mathbb Z_{(3)}^{J_0}$，$\mathbf H(c)=0$ ならば $L(c)\in\mathcal O$ で，
+全ての $c$ に共通な $\theta\in\mathcal O$ に対して
+\begin{equation}\label{eq:full-27}
+ -10\cdot125^3 L(c)\equiv B_3(q^\circ,m_E,m_E)+t\,\theta
+                      \pmod {27\mathcal O}.
+\end{equation}
+特に $t=0$ で既知の四係数の一つが $27$ を法として非零なら，
+二次係数は非零である．
+一般の $t$ でも，三を法とすれば可能な行列は $81$ 通りしかない．
+\end{theorem}
+
+\begin{proof}
+$\mu(q)=0$ なら $G_q(0)=0$ である．実際 $\mu(u)=0$ は
+$P\mathbf1=0$ から従う．$q^\circ$ については外部周期の対角群不変性，
+$u$ については $\iota u=-u$ と外部周期の $\iota$ 不変性により
+第二外部周期の微分が零となる．ここで $\iota$ は直線を交換し
+純五次方向と内積を保つので，直交性から $u$ の像が決まる．
+従って $Q(\Omega,\partial_q\Omega)=0$ の原点での極限を使えばよい．
+また $q^{\mathsf t}m=0$ なので，$\mathbf H(c)=0$ なら
+\[
+ L(c)=\mathcal T(q,m,m)=\mathcal T^*(q,m,m).
+\]
+特に $\ker\mathbf H$ 上で $L$ は $\mathbb Q(\zeta)$ に値をとる．
+この体の次数が四なので有理階数は $16+4$ 以下であり，
+定理~\ref{thm:rank-twenty} と合わせて等号を得る．
+ここでいう階数は，実部の整数条件等を含めた全不変量の階数を意味しない．
+
+各 $q_j$ は三で整である．実際，$q_{J_0}$ を指定して残りの未知数
+$(q_A,t)$ を決める行列は，$A$ を平滑化する五次の節点集合として
+\[
+ \begin{pmatrix}P_A&d\\m_A^{\mathsf t}&2h\end{pmatrix},
+ \qquad h=-135 .
+\]
+$P_A^{-1}d=-m_A/h$ より行列式の絶対値は
+$\kappa=155825$ である．また $25u_E$ は整数列であることが
+$u_E=-P^{\mathsf t}(PP^{\mathsf t})^{-1}d$ から計算できる．従って
+命題~\ref{prop:integral-full-cubic} を適用できる．
+$m^\circ=m-hu\equiv m\bmod27$ なので，
+$\theta=-10\cdot125^3\mathcal T^*(u,m^\circ,m^\circ)$ とおくと
+\eqref{eq:full-27} が従う．右辺では純五次方向 $m^\circ$ を
+合同な $m_E$ に形式的に取り替えている．
+最後に $\mathcal O/3\mathcal O$ の元は $3^4$ 個である．
+\end{proof}
+
+\textbf{重なりのある例．}
+次の二つの符号付き添字列をとる．
+\[
+\begin{aligned}
+ c_1={}&(-15,22,23,-25,28,35,-36,37,-40,49,53,54,-55,65,\\
+        &-69,-70,72,81,-82,-89,92,95,104,108,111,114,120),\\
+ c_2={}&(-4,-18,19,20,-22,-24,-32,-45,46,-50,55,56,-57,-62,-68,\\
+        &-73,81,82,-84,85,-86,88,-94,-101,104,-106,-107,111,-113,-119,-120).
+\end{aligned}
+\]
+ともに $\sum c_j K_j=0$ と $\mathbf H(c)=0$ を満たす．
+$(1,\zeta,\zeta^2,\zeta^3)$ の順の係数で直接計算すると
+\[
+ \begin{array}{c|r|r|c}
+  &\#\operatorname{supp}q_A&t&B_3(q^\circ,m_E,m_E)\bmod27\\ \hline
+ c_1&12&0&(11,15,15,23)\\
+ c_2&16&-1&(6,9,3,6)
+ \end{array}
+\]
+となる．従って $c_1$ を差とする $2^{74}$ 組は全て二次までで区別できる．
+$c_2$ で一致するには $\theta\equiv(6,9,3,6)\bmod27$ が必要である．
+二例とも一次の実部の整数条件までは仮定していない．
+
+\subsubsection*{全ての選択に対する一様な下界}
+
+\begin{theorem}\label{thm:overlap-count}
+幅 $155825$ の十分小さな穿孔円板の各点で，同じ三次の偏極付き整 Hodge
+構造の変動をもち互いに双有理型同値な族のうち，少なくとも
+\[
+                   509\,517\,984\,935\,597\,916\,094
+\]
+個は互いに双正則同型でない．さらに $2^{101}$ 通りのうち少なくとも
+$56\,440\,321\,150\,775\,036\,396$ 通りの各選択は，他のどの選択とも
+双正則同型でない．定理~\ref{thm:binary} の開埋め込みと Betti 数の
+下界には
+\[
+                   K=509\,517\,984\,941\,380\,860\,035
+\]
+をとれる．
+\end{theorem}
+
+\begin{proof}
+\textbf{三を法とする列の比較．}
+$\mathbf L$ の値の張る有理空間に基底をとり，列を $\mathbb Q^{20}$
+に書いてから実数に拡大する．この操作は列の有理従属関係を保つ．
+$\mathbb C$ 成分を初めから実部と虚部に分けると同じことはできない．
+定理~\ref{thm:binary} の列格子 $\Gamma$ の基底で $\mathbf H$ を
+表した行列を $H_{\mathbb Z}$ とする．$B_3(q^\circ,m_E,m_E)$ の四係数を
+$Uc$，$t(q)$ を $\tau c$ と書く．この $U$ は全列に対するもので，
+定理~\ref{thm:rank-twenty} の台を制限した式を置き換える．
+$\lambda\in\mathbb F_3^4$ を列として，以下は三を法として考える．
+\[
+ C=\begin{pmatrix}H_{\mathbb Z}\\ U\\ \tau\end{pmatrix},
+ \qquad C_\lambda=\begin{pmatrix}H_{\mathbb Z}\\ U+\lambda\tau\end{pmatrix}.
+\]
+$C$ は階数 $21$ で，例えば次の節点番号の列が独立である．
+\[
+ 0,2,3,4,6,7,8,9,10,11,12,13,14,15,17,18,19,25,26,28,30 .
+\]
+従って各 $C_\lambda$ は階数 $20$ である．実際の $\theta$ の四係数の
+剰余を $\lambda$ にとれば，$\mathbf L$ の任意の原始整数関係は
+\eqref{eq:full-27} により $C_\lambda$ の零でない関係に落ちる．
+従って $C_\lambda$ の独立な列集合は $\mathbf L$ でも独立である．
+また $\mathbf L$ の回路には $C_\lambda$ の回路が含まれるので，
+同じ全順序を用いれば前者の破回路にも後者の破回路が含まれる．
+
+\textbf{従属関係の数．}
+$C_\lambda$ の行空間で台の大きさが $s$ の元の個数を $A_s$ とする．
+列の間の台の大きさ $j>0$ の関係を全体の符号を除いて数えると
+\[
+ N_j=\frac{[z^j]}{2\cdot3^{20}}
+       \sum_s A_s(1+2z)^{101-s}(1-z)^s
+\]
+となる（MacWilliams の恒等式 \cite[Theorem~2.8]{rf-MacWilliams}）．
+実際，行空間にわたり加法指標を平均すると核の指示関数となり，
+一座標ごとの和は零成分で $1+2z$，非零成分で $1-z$ である．
+長さ $k$ の独立な列集合の個数 $a_k$ は
+\[
+ a_k\ \ge\ I_k=\binom{101}k-\sum_{j=1}^k N_j\binom{101-j}{k-j}
+\]
+を満たす．以下の計算では全ての $\lambda$ で $N_1=N_2=0$，
+$0\le k\le20$ で $I_k>0$ となる．
+
+\textbf{破回路を含まない集合．}
+単純な和による評価の重複を減らすため，全順序を一様に選ぶ．
+$k$ 元の独立集合 $S$ を固定する．その線形包に入る $S$ 外の各列 $x$ に対し，
+$S\cup\{x\}$ の唯一の回路を $D_x$ と書く．$S$ が破回路を含まない条件は，
+どの $x$ も $D_x$ の最小元でないことである．$S$ の内部の順序を指定し，
+その末尾 $h$ 元を $S_h$ とする．$D_x\setminus\{x\}\subset S_h$ となる
+$x$ の個数を $m_h$ とすれば，条件を満たす確率は
+\[
+                         \prod_{h=1}^k\frac h{h+m_h}
+\]
+である．実際，順に最小元を開示する際，既に現れた $S$ の元を
+回路に含む外部の列は以後無視できる．残りの $S$ の $h$ 元と，
+なお条件が課される $m_h$ 元との相対順序は，指定した内部順序を除き一様である．
+その最初が $S$ に属する必要があり，これを取り除いて同じ操作を続ければよい．
+
+$S$ とその内部順序を一様に選ぶと，
+\[
+ a_k\,\mathbb E m_h\ \le\ M_{kh}
+ =\sum_{j=2}^{h+1}jN_j\binom{101-j}{k+1-j}
+                      \frac{\binom h{j-1}}{\binom k{j-1}} .
+\]
+これは $j$ 元回路とその外部の一元を選び，残りを含む $S$ の候補を数え，
+その $j-1$ 元が $S_h$ に入る確率を掛けたものである．
+破回路を含まない $k$ 元集合の数は順序によらない
+\cite[Theorem~4.12]{rf-Stanley}．上の積の対数は各 $m_h$ の凸関数の和なので，
+対数と指数関数に順に Jensen の不等式を用いれば，この数の下界として
+\[
+ B_k=\left\lceil I_k\prod_{h=1}^k
+                   \frac{hI_k}{hI_k+M_{kh}}\right\rceil
+\]
+を得る．実際，積の期待値はその対数の期待値の指数以上であり，
+各因子は $m_h$ に関し減少する．最小元の付け外しは破回路を含まない
+集合の偶数次と奇数次を一対一に対応させる．
+
+\textbf{整数計算と適用．}
+行列 $C$ の上から八行ずつ二組の張る空間を $V_1,V_2$ とする．
+最後の五行の結合 $v$ ごとに，$a\in V_1,b\in V_2$ について
+$a-(b+v)$ の台を数える．$v$ と $-v$ で分布は同じである．
+最後の五係数が $(w,w^{\mathsf t}\lambda)$，
+$w\in\mathbb F_3^4$ となる分布を足せば $A_s$ を得る．
+各列を三を法として作る段階，この集計，および続く有理数の計算は
+\texttt{scripts/overlap.py} と \texttt{scripts/ternary.cpp} で再現できる．
+$81$ 通りでの最小値は次の通りで，いずれも $\lambda=(2,0,2,0)^{\mathsf t}$
+で達成される．これが実際の $\theta$ の剰余とは主張しない．
+\[
+ \begin{array}{c|r}
+ I_{20}&329\,313\,701\,021\,786\,010\,465\\
+ \sum_{k=0}^{20} I_k &509\,517\,984\,935\,597\,916\,094\\
+ B_{19}&22\,005\,682\,276\,157\,107\,224\\
+ 2\sum_{k=1,3,\ldots,19} B_k&56\,440\,321\,150\,775\,036\,396
+ \end{array}
+\]
+定理~\ref{thm:binary} の部分和と超平面配置の議論を $\mathbf L$ に適用する．
+第二行は異なる部分和の数の下界となり，第四行は他の全選択から
+区別できる選択の数の下界となる．負符号の排除は定理~\ref{thm:no-negative}
+による．第二行に他の奇数幅から $5\,783\,540\,632-596\,691$ を加えれば
+$K$ が得られる．
+\end{proof}

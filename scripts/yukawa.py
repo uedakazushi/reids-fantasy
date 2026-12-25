@@ -77,7 +77,7 @@ print("Difference and reduction mod 27:", res, red)
 
 # The four coefficient rows of 10 * 125^3 * (J-H), evaluated formally
 # at m_E. Here the linear argument is allowed to vary on all 101 labels.
-def test_rows():
+def test_rows(overlap=False):
     fm = fourier(m[:125, :])
     weights = {a: [0]*5 for a in mon.values()}
     for a in mon.values():
@@ -87,10 +87,12 @@ def test_rows():
                 continue
             r = (a[4]+c[4]+g[4]) % 5
             t = (3-r)*10 - sum((x-1)**2 for x in a)
+            if overlap:
+                t += 5-sum((x-1)**2 for x in c)-sum((x-1)**2 for x in g)
             for l, val in enumerate(mul(fm[c], fm[g])):
                 weights[a][l] += t*val
     rows = zeros(4, 125)
-    for i in J:
+    for i in (range(125) if overlap else J):
         poly = [0]*5
         for a, wt in weights.items():
             s = -sum(x*y for x, y in zip(a, P[i])) % 5
