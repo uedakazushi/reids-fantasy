@@ -1,0 +1,317 @@
+% !TeX root = ../reids-fantasy.tex
+\subsection{例外集合を忘れたときの一意性}\label{subsec:unmarked}
+
+一つの $V_z$ の小解消から双正則同型類をとる写像を考える．
+この写像のファイバーが一点であることを，指定した例外集合の内在的な
+特徴付けを使わずに判定できる場合がある．鍵は $c(X_z^\sigma,\Omega_z)$
+自体の定数項を求めることである．二つの選択の差しか分からなければ，
+三次に負符号で作用する同型については基準をどこにとるかが残る．
+
+\begin{lemma}\label{lem:curve-chern}
+射影的な小解消 $Y$ 上で，滑らかな連結曲線 $i:C\hookrightarrow Y$ と
+その上の直線束 $L$ に対し
+\[
+               \widehat c_2(i_*L)=-\widehat{[C]}
+                \quad\text{in }H^3(Y,\mathcal O^\times)
+\]
+である．左辺は有限局所自由分解を使って定める．
+\end{lemma}
+\begin{proof}
+Harvey--Lawson の完全列に対する積公式と $K$ 群への降下
+\cite[Theorem~12.4, Corollary~12.5]{rf-Harvey-Lawson} を用いる．
+滑らかな射影多様体では有限局所自由分解により連接層の類を扱える．
+余次元二に台を持つ層の行列式は台の外での自明化が延長するので自明である．
+
+$W=\operatorname{Bl}_{C\times\{0\}}(Y\times\mathbb P^1)$ 上で
+$C\times\mathbb P^1$ の狭義変換を $j:\Sigma\hookrightarrow W$ とする．
+$\Sigma\simeq C\times\mathbb P^1$ は $Y\times\{0\}$ の狭義変換
+$B_0=\operatorname{Bl}_C Y$ と交わらない．$L$ を $\Sigma$ に引き戻す．
+$\rho\widehat c_2(j_*L)$ は $-[\Sigma]$ の双対である．実際，
+横断四円板での二変数の Koszul 分解から，四次の相対 Chern 指標は
+命題~\ref{prop:wang} と同じく Thom 類となり，第二 Chern 類とは逆符号である．
+$H^4(W,\mathbb Z)$ は整数係数のブローアップ公式により自由である．
+従って $\widehat c_2(j_*L)+\widehat{[\Sigma]}$ は
+\eqref{eq:flop-exponential} の左の商群に属し，$B_0$ の近傍で零である．
+$H^3(W,\mathcal O)\to H^3(B_0,\mathcal O)$ はブローアップ公式で同型である．
+整数三次の制限も全射である．実際，$Y$ からの部分に加え，
+例外因子からの $H^1(C,\mathbb Z)$ の寄与は，ブローアップの例外因子と
+$B_0$ が横断的に交わるので同じ寄与に制限される．従って商群での制限も
+単射で，上の和は零である．$0$ 以外の点上では台が積で，分解の制限も
+$\mathbb P^1$ 上の平坦性で完全であるから，命題~\ref{prop:flop-class} と
+同じく積の切断で引き戻せばよい．
+\end{proof}
+
+以下 $H^2$ のサイクル代表には，$x_4=0$ と一般超平面との切断を使う．
+$D_*=10H^2+L_0+L_1$ と書き，系~\ref{cor:wang-schoen} の $x$ に対し
+$Ma_*=t_*d+x$ を整数で解く．
+\[
+ r_* = D_*+t_*L_0-(t_*+52)L_1-\sum_i a_{*i} E_{A_i},\qquad
+ w_*=(2t_*+52)h+c^{\mathsf t}a_* .
+\]
+$\sigma$ は小解消の選択を表す．各奇数幅で定理~\ref{thm:moduli-count}
+の二列交換による最初の代表を使う．
+
+\begin{proposition}\label{prop:absolute-aj}
+精密第二 Chern 類の一周と定数項を比較するには，
+\[
+ r^\sigma=r_*-\sum_{j\in J_0}\sigma_j r_j,\qquad
+ w^\sigma=w_*-\sum_{j\in J_0}\sigma_j w_j
+\]
+を用いればよい．すなわち $\varepsilon=\pm1$ とすると，
+$c(X_z^\sigma,\Omega_z)-\varepsilon c(X_z^{\sigma'},\Omega_z)$ の持ち上げが
+ある整数周期と一周の差及び定数項を共有するための必要十分条件は
+\begin{equation}\label{eq:absolute-test}
+ l=(w^\sigma-\varepsilon w^{\sigma'})/\kappa\in\mathbb Z,\qquad
+ \operatorname{AJ}(r^\sigma-\varepsilon r^{\sigma'}-lm)=0
+\end{equation}
+である．$r_*$ にも \eqref{eq:aj-lattice} が適用でき，
+$s_*=-\sum_i a_{*i}/5$ である．
+\end{proposition}
+\begin{proof}
+\textbf{精密類の特殊化．}
+まず射影的な $Y$ と整合する一つの選択をとる．
+$\widehat\Xi=\widehat c_2(\Omega^1_{\mathcal X})$ を中心を含む滑らかな全空間で考える．
+滑らかなファイバーでは余法束が自明なので目的の精密類に制限される．
+命題~\ref{prop:wang} の $f$ に対し，その証明中の三項複体のコホモロジーは
+右端の $\bigoplus_{i\in T}\Omega^1_{C_i}$ の押出しだけである．局所計算での
+余核への射は曲線上の微分への制限である．射影的な $Y$ 上のこの複体は
+GAGA により代数的である．従って補題~\ref{lem:curve-chern} を使うと
+\[
+ f^*\widehat\Xi=\widehat c_2(\Omega^1_Y)+\sum_{i\in T}\widehat{[C_i]}
+ =\widehat{[D^\sigma]},\qquad
+ D^\sigma=D_*-\sum_{j\in J_0}\sigma_j E_j .
+\]
+第二の等号には同じ計算を Dwork 族で行った．その余接束は Euler 列と
+余法束列で計算できる．$\widehat c_1(\mathcal O_Y(-H))$ の二乗が
+$\widehat{[H^2]}$ であることは，二超平面による Koszul 分解と同補題から従う．
+ここで $H^1(Y,\mathcal O)=0$ より精密第一 Chern 類は位相的な類で決まる．
+
+$D^\sigma$ とホモローグな整数サイクル $Z$ を，残した例外曲線と $L_2$ だけで
+選べる．実際，二列交換前の $A_*$ の補集合から，$P$ の辞書順最初の独立な
+$24$ 列を取り出して除く操作を三回繰り返すと，行列式は順に $-1,1,-1$
+となる（\texttt{scripts/moduli.py}）．交換後にも一組以上が残り，
+$L_2$ が次数一を与える．命題~\ref{prop:other-lines} と同じ構成により，
+$Z$ は全空間の滑らかな部分で各成分の近傍が積になる水平サイクル
+$\mathcal Z$ に延びる．
+このとき $f^*\widehat{[\mathcal Z]}=\widehat{[Z]}$ であり，滑らかなファイバー
+への制限も同様である．実際，各成分の台付き類を，カレント複体から台の
+補集合上の同じ複体への制限の写像錐を一つずらした複体で考える．
+サイクルの組 $(0,[\mathcal Z])$ と補集合上の零がその代表である．
+切除により積近傍で確認すればよく，そこでは積射影がこの組を引き戻し，
+定数切断による引戻しが左逆となる．
+
+$f^*$ は整数四次で同型なので $\widehat\Xi-\widehat{[\mathcal Z]}$ は
+$H^3(\mathcal X,\mathcal O)$ に持ち上がる．これを正規化した体積形式で
+評価した関数は中心まで正則で，中心値は周期を法として
+$\operatorname{AJ}(D^\sigma-Z)$ となる．実際，中心の節点は有理特異点なので
+$H^3(\mathcal O)$ は小解消への引戻しで同型となり，全ファイバーで一次元である．
+従って Grauert の底変換定理により $R^3\pi_*\mathcal O$ は直線束である．
+正則な評価は平滑部分の一つの座標球と円板の積で確かめられる．球に
+コンパクトな台を持ち，中心の体積形式に対する積分が非零の
+$(0,3)$ 形式をパラメータによらずとり，零で延長すれば，その類は
+原点で $Y$ に引き戻しても非零なので局所枠を与える．この枠の積分は
+正則であり，原点では $Y$ 上の積分と一致する．ここで規格化に使う
+外部周期は原点でも非零である．最後に \eqref{eq:flop-current} を使う．
+
+$Z$ に $r^\sigma-D^\sigma$ を加えた関係を用いて，補題~\ref{lem:relative-jet}
+と同じく $Z(z)$ の三鎖積分をとる．この一周の係数は $w^\sigma$，
+定数項に上の中心値を足すと $\operatorname{AJ}(r^\sigma)$ である．
+他の選択には \eqref{eq:flop-class} を適用すればよい．$\sigma_j$ を反転すると
+$r^\sigma$ に $2\sigma_j r_j$ が加わり，一周の係数も同じ規則で変わる．
+従って同補題の $U_m$ による補正から \eqref{eq:absolute-test} を得る．
+
+\textbf{超平面切断の消去．}
+$L_{k,l}=[s:-\zeta^k s:v:-\zeta^l v:0]$ とおく．
+$H^2$ は滑らかな Fermat 曲面 $x_4=0$ の中で
+$\sum_l L_{1,l}$ と線形同値である．この差の三鎖を曲面内にとれば積分は零である．
+$a=(l+1)/2\in\mathbb F_5$ とし
+\[
+ \iota_l(x)=(\zeta^{-1}x_1,\zeta x_0,\zeta^{-a}x_3,\zeta^a x_2,x_4)
+\]
+とおく．これは体積形式を保ち，$L_1$ と $L_{1,l}$ を入れ替え，
+$L_{1,a}$ を固定する．
+
+全節点をブローアップした共通の空間で，符号付き $E_p$ を例外二次曲面の
+二つの ruling の直線の差に持ち上げる．符号は $Y$ への像で定める．
+これらは例外因子との交点数が零なので，直線と $E_p$ の関係は
+この表示でも関係となる．実際，$Y$ への押出しの核は各例外ファイバーで
+生成され，対応する例外因子との交点数が係数を検出する．
+$\iota_l$ は共通空間に作用し，定理~\ref{thm:schoen-widths} の局所座標では
+偶置換なので符号付きの差をそのまま置換する．
+$L_1-L_{1,a}$ に例外曲線の整数結合を加えて零ホモローグとし，それを
+境界とする三鎖から $\iota_l$ による像を引いて $Y$ に戻す．すると
+$L_1-L_{1,l}$ に係数和零の例外曲線を加えた関係で積分が零となる．
+各 ruling の代表の違いは二次曲面内で補える．従って
+$10(H^2-5L_1)$ を消去する補正は係数和零かつ全係数が五の倍数にとれる．
+残る $(1+t_*)(L_0-L_1)$ には幅 $26$ の関係を使う．これで $s_*$ の式を得る．
+\end{proof}
+
+\begin{theorem}\label{thm:singletons}
+幅 $155825$ の場合，$2^{101}$ 個の選択のうち，少なくとも $162\,191$ 個の
+各 $\sigma$ について，十分小さな穿孔円板上で
+\[
+ X_z^\sigma\simeq X_{z'}^{\sigma'}\quad\Longrightarrow\quad
+ z=z',\quad \sigma=\sigma'
+\]
+が任意の $\sigma'$ に対して成り立つ．これらの $\sigma$ の自己同型は
+三次ホモロジーに自明に作用する．同じ判定を奇数幅の代表に行うと，
+$16\,889$ 通りの幅で，合計少なくとも $8\,695\,600$ 個の選択に
+この結論が成り立つ．
+\end{theorem}
+\begin{proof}
+同型があれば $z=z'$ であり，定理~\ref{thm:all-pairs} の冒頭と同じく
+倉西族の同型芽に延び，三次への作用は $\varepsilon=\pm1$ である．従って
+\eqref{eq:absolute-test} が必要である．定理~\ref{thm:aj-count} の $g_j$ と
+$g_*=\kappa s_*-s_m w_*$ について，奇数幅の各代表で
+\[
+ \left\lfloor 2\bigl(|g_*|+\sum_j|g_j|\bigr)/\kappa\right\rfloor\le1718
+\]
+である．よって同定理と同じ位数評価で，$g^\sigma=g_*-\sum_j\sigma_jg_j$ は
+$\varepsilon g^{\sigma'}$ に等しい．
+
+幅 $155825$ では \eqref{eq:aj-label} の元を $K_j$ とし，
+$K_*$ も同じ式で定めると
+\[
+ (s_*,w_*,u(r_*),v(r_*))=(105,-146875,0,0),\qquad
+ K_*=(187950,0,0,0).
+\]
+実際，超平面切断を消す補正も，$1+t_*=105$ 倍した幅 $26$ の補正も
+五の倍数である．従って $-a_*$ だけを $A$ に置いて
+補題~\ref{lem:aj-lattice} の $H_k$ を計算すれば，五を法として
+$(-473,0,292,-443,-858)$ に合同になる．
+$u(m)=v(m)=0$ なので \eqref{eq:absolute-test} は
+\begin{equation}\label{eq:signed-label}
+ K_*-\sum_j\sigma_j K_j
+       =\varepsilon\left(K_*-\sum_j\sigma'_j K_j\right)
+\end{equation}
+と同値である．他の幅では必要条件だけを使い，
+$K_*,K_j$ をそれぞれ $g_*,g_j$ の $\gcd(\kappa,s_m)$ による商とする．
+
+全体の符号を $K_*$ の第一成分が非負となるようにとる．各 $K_j$ にも
+第一成分を非負にする符号を掛け，$\sigma_j$ も合わせて変える．
+変更後の $K_j$ の総和を $A'$，$\sigma_j=1$ の部分和を $y$，
+部分和の集合を $T'$ とする．$K_*+A'-2y$ を符号を許して比べるには，
+二倍写像が単射なので $y$ と $K_*+A'-y$ を同一視すればよい．
+$A'-T'=T'$ より，負符号の相手がある条件は $y\in K_*+T'$ である．
+
+二つ以上の部分集合で実現される値の集合を $R'$ とする．
+空列で $T'=\{0\}, R'=\varnothing$ から始め，一列 $K$ を加えるごとに同時に
+\[
+ R'\gets R'\cup(R'+K)\cup\bigl(T'\cap(T'+K)\bigr),\qquad
+ T'\gets T'\cup(T'+K)
+\]
+と更新する．従って $T'\setminus(R'\cup(K_*+T'))$ の元が主張の選択を
+一意に指定する．$n=|T'|$，$p=|T'\cap(K_*+T')|$ とし，反射の不動点が
+$T'$ に入るとき $f_0=1$，それ以外で $f_0=0$ とおく．
+符号を許した値の個数は $n-(p-f_0)/2$ である．
+
+幅 $155825$ では $A'=(1012026,3,3,1)$，
+$(n,p,f_0)=(124360647,100866897,1)$ であり，
+不動点は $(599988,4,4,3)$ である．
+\texttt{scripts/ajflops.py} と \texttt{scripts/moduli.py} による結果は
+\[
+\begin{array}{l|r|r}
+ &\text{符号を許した値の個数}&\text{上記の一意な選択数}\\ \hline
+ 155825\text{ で四成分}&73\,927\,199&162\,191\\
+ 155825\text{ で整数成分のみ}&596\,691&838\\
+ \text{全奇数幅で整数成分のみ}&5\,783\,540\,632&8\,534\,247
+\end{array}
+\]
+である．最下行で一意な選択が得られる幅は $16\,889$ 通りである．
+この行から第二行を引き第一行を足せば結論を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:missing-curves}
+幅 $155825$ の異なる選択の間に同型があれば，指定した $101$ 本のうち
+少なくとも四本が相手の指定集合の外に移る．三次への作用が負符号なら
+少なくとも九本である．これらの像は互いに交わらず，
+命題~\ref{prop:other-lines} の $304$ 本にも含まれない．
+\end{corollary}
+\begin{proof}
+相手の指定曲線に移る番号では，定理~\ref{thm:all-pairs} の一曲線ごとの
+比較により同じ番号で $\sigma_j=\varepsilon\sigma'_j$ である．
+この等式が破れる番号集合を $I$ とすると \eqref{eq:signed-label} より
+\[
+ \sum_{j\in I}\sigma_j K_j=
+ \begin{cases}0&(\varepsilon=1),\\ K_*&(\varepsilon=-1).\end{cases}
+\]
+正符号では $I$ は空でなく，異なる番号の符号付き和で零になる最小項数は四である．
+実際，$\pm K_j$ は相異なる非零元で，その二元の和はこの集合に入らず，
+$K_3+K_{41}=K_9+K_{84}$ である．負符号では八項以下では足りず，
+$(18,122,113,39,83,20,9,14,-47)$ の符号付き九項で $K_*$ を得る．
+この検算では第一成分の絶対値が大きい順に，次に使う項と符号を選び，
+残る項数で可能な絶対値の和の最大を超えた枝を除く
+（\texttt{scripts/ajflops.py}）．いずれの等式も同型の存在は意味しない．
+\end{proof}
+
+\subsubsection*{定数項で消える関係の有理同値}
+
+次の計算は，定数項の比較がどの関係を見落とすかを示す．
+$Y$ には射影的な選択を用いる．
+
+\begin{proposition}\label{prop:conic-relations}
+$\sum_p b_p E_p$ を零ホモローグな符号付き例外曲線の整数結合とし，
+$\sum_p b_p=0$ とする．これらが生成する $\mathrm{CH}^2(Y)$ の部分群を
+Abel--Jacobi 写像は $E_\tau[5]$ に同型に写す．特にこの範囲では
+定数項の消滅は有理同値による消滅と同値である．
+\end{proposition}
+\begin{proof}
+$0\le i<j\le4$ とし，$r=q+\mathbf e_i-\mathbf e_j$ の最後の座標を
+共通平行移動で零に戻す．$y_\nu=\zeta^{q_\nu}x_\nu$ と書くと，
+$Q_q,Q_r$ は互いの超平面で切った共通の二次曲線をもつ．
+実際，二超平面の交わりでは $y_j=\zeta y_i$ となり，二つの二次式は一致する．
+この平面上の $\sum y_\nu^2$ は
+$3(1+\zeta^2)+(1+\zeta)^2\ne0$ により非退化である．
+曲線は六節点を通り，そこで $B_{qp}=-B_{rp}\ne0$ となる．
+共通の五乗根の組のうち二座標を入れ替えるためである．
+
+この六点の上では二つの面の一方が点のブローアップとなり，他方は変わらない．
+実際，節点のブローアップで面は点のブローアップとなり，
+例外二次曲面上の二直線は別の ruling に属する．
+一方の ruling を潰すと，その方向の直線をもつ面は元の滑らかな面に戻る．
+他方の面への制限は埋め込みである．直線上で微分の核は反対の ruling の
+方向であり，面は例外因子に横断的なのでよい．
+変わらない面は例外曲線に一点で横断的に交わるから，その交点数が $+1$，
+もう一方の交点数は $-1$ である．二次曲線の全変換の差をとると，
+狭義変換を同じ文字で書いて
+\[
+ H(Q_q-Q_r)=-\sum_p R_{qr,p}E_p,\qquad
+ R_{qr,p}=B_{qp}\mathbf1_{\{B_{qp}B_{rp}\ne0\}}
+ \quad\text{in }\mathrm{CH}^2(Y).
+\]
+
+$N\subset\mathbb Z^{125}$ を和零の行格子，$R_0$ を上の $1250$ 行の行列，
+$N_0$ をその行格子とする．$J$ を定理~\ref{thm:moduli-count} の行番号とし，
+$X=B_{\bullet,J}$ とする．$B$ は対称であり，関係の条件は $bX=0$ である．
+$D_0$ を第 $(q,r)$ 行が $(B_{qp}-B_{rp})_{p\in J}$ の行列とする．
+\texttt{scripts/conics.py} で確かめる整数計算は次である．
+\[
+ \begin{gathered}
+ N_0\subset N,\quad [N:N_0]=5^{14},\quad
+ [\mathbb Z^{24}:N_0X]=5^{13},\quad [\mathbb Z^{24}:NX]=5,\\
+ A_0=R_0X,\qquad
+ A_0(A_0^{\mathsf t}A_0)^{-1}A_0^{\mathsf t}D_0=D_0 .
+ \end{gathered}
+\]
+指数は転置の Hermite 標準形の行列式で計算し，$N$ では最後の座標を除く．
+
+$b=\lambda R_0$，$bX=0$ ならば $\lambda D_0=0$ であり，
+対応する因子の和 $\sum\lambda_{qr}(Q_q-Q_r)$ は全例外曲線との交点数が零である．
+実際，$J$ の列は $B$ の列空間の基底である．また $H^2$ との交点数も
+零なので，$H_2(Y,\mathbb Q)$ 上で消える．$H^2(Y,\mathbb Z)$ は自由で
+$H^1(\mathcal O_Y)=0$ だから，この因子は線形同値で零である．
+ゆえに $N_0\cap\ker X$ の関係は有理同値で零となり，
+$N\cap\ker X$ における指数は $5^{14}/5^{12}=25$ である
+（ここで核は右から $X$ を掛ける写像の核）．
+他方，補題~\ref{lem:aj-lattice} の $U$ の行から
+$\sum a_i\equiv k$ であるものを一つずつ選んで $U_k'$ と書けば，
+$U_0'+U_2'$ と $U_3'-2U_0'$ は係数和零で，周期計算から
+$(u,v)=(1,0),(-2,1)$ を与える．従って Abel--Jacobi 像は位数 $25$ である．
+有理同値はこの像を消すので主張が従う．実際，面上の有理関数の主因子は
+面の解消上で零ホモローグであり，その三鎖に体積形式を引き戻すと零である．
+\end{proof}
+
+例えば正符号で \eqref{eq:relative-jet} が成立する場合には，
+比較に現れる関係から直線係数に応じた幅 $26$ の関係の倍数を引くと，
+この命題で有理同値が得られる．幅 $26$ の関係自体の有理同値や，
+その平滑化での相対周期の一致はここからは従わない．

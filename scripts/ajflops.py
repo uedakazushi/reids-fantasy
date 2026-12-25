@@ -132,7 +132,21 @@ def relation_data():
         (-119960,(81,2,0)), (-119960,(81,3,0))]
     print("Signed single-curve ties:",pairs,"distinguished by AJ. Wang residue: 8950")
     check_lines(R,c,h,weights)
-    return data
+    # The correction 10(H^2-5L_1)+105(L_0-L_1) has a lift with
+    # coefficient sum zero, vanishing AJ and all coefficients divisible by 5.
+    # Only -a_star is needed modulo 5; s_star uses the exact sum.
+    b = zeros(125,1)
+    for j,x in zip(A,a_star):
+        b[j] = -x
+    assert sum(b)==525
+    lam = U.extract(rows,L).T.inv()*b.extract(L,[0])
+    assert all(x%5==0 for x in U.extract(rows,range(125)).T*lam-b)
+    hs = [0]*5
+    for r,coeff in zip(rows,lam):
+        hs[sum(r//(5**j)%5 for j in range(4))%5] += int(coeff)
+    assert hs==[-473,0,292,-443,-858]
+    assert (hs[2]-2*hs[3]+hs[4])%5==(hs[3]-hs[4])%5==0
+    return J,data+[(-146875,(105,0,0))]
 
 
 def keys(data):
@@ -143,25 +157,78 @@ def keys(data):
         d,rem = divmod(w-e*g,31165)
         assert not rem
         result.append((g,d%5,u,v))
-    assert sum(abs(g) for g,*_ in result) == 1012026
+    assert result[-1] == (187950,0,0,0)
     return result
 
-
-def counts(labels):
-    # Changing any vector's sign only translates its subset sum set.
-    # Slots encode d+5*u+25*v; a set bit in position n encodes n in Z.
+def counts(labels,star):
+    # T: reachable sums; R: sums attained by at least two different subsets.
+    # Slot d+5*u+25*v, bit g.  Replace each key by the one with positive g.
     T = [1]+[0]*124
+    R = [0]*125
+    A = [0]*4
     for g,d,u,v in labels:
+        assert g
         if g<0:
             g,d,u,v = -g,-d,-u,-v
-        T = [old | (T[(i-d)%5 + 5*((i//5-u)%5) + 25*((i//25-v)%5)] << g)
-             for i,old in enumerate(T)]
-    return sum(x.bit_count() for x in T)
+        A[0] += g
+        for k,b in enumerate((d,u,v),1):
+            A[k] = (A[k]+b)%5
+        sources = [(i-d)%5 + 5*((i//5-u)%5) + 25*((i//25-v)%5) for i in range(125)]
+        R = [R[i] | (R[j]<<g) | (T[i] & (T[j]<<g)) for i,j in enumerate(sources)]
+        T = [T[i] | (T[j]<<g) for i,j in enumerate(sources)]
+    assert A==[1012026,3,3,1]
+    # Reflection y -> A+star-y. Its image of T is star+T.
+    assert star==(187950,0,0,0)
+    fixed = [(A[0]+star[0])//2]+[(3*x)%5 for x in A[1:]]
+    assert fixed==[599988,4,4,3] and (T[4+5*4+25*3]>>fixed[0])&1
+    n = sum(t.bit_count() for t in T)
+    overlap = sum((t & (t<<star[0])).bit_count() for t in T)
+    orbits = n-(overlap-1)//2
+    singles = sum((t & ~(r | (t<<star[0]))).bit_count() for t,r in zip(T,R))
+    assert (n,overlap,orbits,singles)==(124360647,100866897,73927199,162191)
+    assert 5783540632-596691+orbits==5856871140
+    assert 8534247-838+singles==8695600
+    print("Labels, reflected overlap, orbits, unique orientations:",n,overlap,orbits,singles)
+
+def minimum_support(J,labels,star):
+    zero = (0,0,0,0)
+
+    def plus(a,b,sign=1):
+        return (a[0]+sign*b[0], *((a[i]+sign*b[i])%5 for i in range(1,4)))
+
+    signed = {plus(zero,b,s) for b in labels for s in (-1,1)}
+    assert len(signed)==202 and zero not in signed
+    assert all(plus(x,y) not in signed for x in signed for y in signed)
+    K = dict(zip(J,labels))
+    assert plus(K[3],K[41])==plus(K[9],K[84])
+
+    # Negative action: bound the first coordinate of the unchosen terms.
+    order = sorted(labels,key=lambda x:-abs(x[0]))
+    sums = [0]
+    for a in order:
+        sums.append(sums[-1]+abs(a[0]))
+
+    def possible(start,k,target):
+        if k==0:
+            return target==zero
+        for i in range(start,len(order)-k+1):
+            if sums[i+k]-sums[i]<abs(target[0]):
+                break
+            for sign in (1,-1):
+                if possible(i+1,k-1,plus(target,order[i],sign)):
+                    return True
+        return False
+    assert not any(possible(0,k,star) for k in range(9))
+    value = zero
+    for j in (18,122,113,39,83,20,9,14,-47):
+        value = plus(value,K[abs(j)],1 if j>0 else -1)
+    assert value==star
+    print("Minimum supports in the two necessary tests: 4 and 9")
 
 
 if __name__ == "__main__":
-    labels = keys(relation_data())
-    z = counts(labels)
-    assert z == 124360647
-    assert 4479410849 - (1005431+1)//2 + (z+1)//2 == 4541088457
-    print("Monodromy and constant-term labels / lower bound:",z,(z+1)//2)
+    J,data = relation_data()
+    labels = keys(data)
+    star = labels.pop()
+    minimum_support(J,labels,star)
+    counts(labels,star)

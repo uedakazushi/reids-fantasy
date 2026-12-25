@@ -8,7 +8,7 @@ from itertools import combinations
 from math import gcd
 import numpy as np
 from sympy import Matrix
-from schoen import B, D, Q
+from schoen import B, D, Q, degree, P as node_table
 
 seed = [1,5,10,16,27,34,43,44,49,51,60,64,71,74,77,80,87,97,98,109,110,112,117,118]
 nodes = sorted(set(range(125)) - set(seed))
@@ -90,10 +90,24 @@ def subsets(width,weights):
     return bits.bit_count()
 
 
+def horizontal_basis():
+    # Three disjoint unimodular bases survive any two deletions in aggregate.
+    remaining = nodes.copy()
+    for sign in (-1,1,-1):
+        N = Matrix(P[:,remaining])
+        pivots = N.rref()[1]
+        assert len(pivots)==24 and N[:,pivots].det(method="domain-ge")==sign
+        remaining = [j for i,j in enumerate(remaining) if i not in pivots]
+
+
 def check_refinements(reps):
     widths = sorted(w for w in reps if w%2)
     assert len(widths) == 17221 and widths[-1] == 155825
+    horizontal_basis()
     total = signed = max_order = 0
+    orbits = singles = widths_with_single = max_signed = 0
+    x = np.array([20+degree(node_table[b],0)-51*degree(node_table[b],1)
+                  for b in B],dtype=np.int64)
     for start in range(0,len(widths),128):
         part = widths[start:start+128]
         A,q,c = map(np.array,zip(*(reps[w] for w in part)))
@@ -103,14 +117,20 @@ def check_refinements(reps):
         R = np.rint(approx).astype(np.int64)
         assert np.all(H@R == np.eye(24,dtype=np.int64)*q[:,None,None])
         assert np.all(R@d == c)
-        for width,I,h,v,U in zip(part,A,q,c,R@P):
+        for width,I,h,v,U,V in zip(part,A,q,c,R@P,R@x):
             # Relations have coefficients (t,-t,-a,1) on the two lines,
             # the 24 selected nodes and one unselected node.
             h = int(h)
             J = np.ones(125,dtype=bool)
             J[I] = False
             U = U[:,J]
-            t = (-bezout(h,v)@U)%abs(h)
+            dual = bezout(h,v)
+            t = (-dual@U)%abs(h)
+            tstar = (-dual@V)%abs(h)
+            astar = (V+tstar*v)//h
+            assert np.all(P[:,I]@astar == x+tstar*d) and sum(astar)%5==0
+            wstar = (2*int(tstar)+52)*h+int(v@astar)
+            sstar = -int(astar.sum())//5
             E = v[:,None]*t+U
             assert not (E%h).any()
             a = E//h
@@ -126,14 +146,33 @@ def check_refinements(reps):
             max_order = max(max_order,order)
             divisor = gcd(width,sm)
             assert not (g%divisor).any()
-            bits = 1
+            gstar = width*sstar-sm*wstar
+            max_signed = max(max_signed,2*(int(abs(g).sum())+abs(gstar))//width)
+            assert gstar%divisor==0
+            # Reverse all signs together to make the offset nonnegative.
+            offset = abs(gstar)//divisor
+            bits, repeated, length = 1, 0, 0
             for shift in sorted(map(int,abs(g)//divisor)):
-                bits |= bits << shift
+                add = bits << shift
+                repeated |= (repeated << shift) | (bits & add)
+                bits |= add
+                length += shift
             count = bits.bit_count()
+            inside = bits << offset
+            fixed = int((offset+length)%2==0 and ((bits>>((offset+length)//2))&1))
+            pairs = (inside & bits).bit_count()-fixed
+            assert pairs%2==0
+            distinct = count-pairs//2
+            single = (bits & ~(inside | repeated)).bit_count()
+            orbits += distinct
+            singles += single
+            widths_with_single += int(single>0)
             if width == 155825:
-                assert count == 1005431
+                assert (count,offset,distinct,single)==(1005431,187950,596691,838)
             total += count
             signed += (count+1)//2
+    assert (max_signed,orbits,singles,widths_with_single)==(1718,5783540632,8534247,16889)
+    print("Signed bound, free orbits, singles, widths:",max_signed,orbits,singles,widths_with_single)
     assert max_order == 994
     assert total == 8958804477 and signed == 4479410849
     print("Free coefficient labels / lower bound:",total,signed)
