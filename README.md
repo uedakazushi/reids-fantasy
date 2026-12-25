@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-25 / v0.23　日本語研究草稿・研究ノート・計算
+2026-12-25 / v0.24　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -11,14 +11,14 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則同型で割る。全同型類を覆う族と同型判定、貼り合わせと成分を決定するのが目標。三次の偏極をもつ部分の明示例から始める。これまでの十三の退化における周期による同型判定は、指定した小解消の範囲で成り立つ。
 
 - **曲線を指定した対の分類**　[定理 6.41](papers/sections/wang.tex) で、幅 155,825 の例で残る101節点について、小解消と例外集合の対を決定した。曲線の番号も収縮写像も忘れて $2^{101}$ 通りの選択が全て異なる。命題 6.42 で残る101本のどれも、座標超平面内の直線から来る別の304本へ移せないことを示した。例外集合を忘れると異なる選択が同型になるかは未解決。
-- **例外集合を忘れた分類**　[定理 6.56](papers/sections/negative.tex) で、上の全選択間の双正則同型は自己同型も含め三次ホモロジーに恒等的に作用することを示した。[定理 6.69](papers/sections/support.tex) により、異なる選択の同型は少なくとも16本の指定曲線を指定外に移す。[定理 6.65](papers/sections/overlap.tex) により少なくとも 56,440,321,150,775,036,396 通りは他のどの選択とも同型にならない。
-- **同一周期上の双正則同型類**　[定理 6.70](papers/sections/fibres.tex) は同じ穿孔円板の各点で少なくとも 3,434,549,758,257,061,124,117 個を区別する。平滑化の台の係数を加えて部分和を数え、この補助情報を忘れる際の重複度を十次元格子の射影から高々122と評価した。各点で双有理型同値であり、同じ偏極付き整 Hodge 構造の変動をもつ。
+- **例外集合を忘れた分類**　[定理 6.56](papers/sections/negative.tex) で、上の全選択間の双正則同型は自己同型も含め三次ホモロジーに恒等的に作用することを示した。[定理 6.69](papers/sections/support.tex) により、異なる選択の同型は少なくとも16本の指定曲線を指定外に移す。[定理 6.65](papers/sections/overlap.tex) により少なくとも 56,549,620,857,443,358,284 通りは他のどの選択とも同型にならない。
+- **同一周期上の双正則同型類**　[定理 6.70](papers/sections/fibres.tex) は同じ穿孔円板の各点で少なくとも 46,312,162,643,661,328,128,379 個を区別する。平滑化の台の係数を加えて部分和を数え、この補助情報を忘れる際の重複度を十次元格子上の候補の差が作るグラフから高々18と評価した。各点で双有理型同値であり、同じ偏極付き整 Hodge 構造の変動をもつ。
 - **一次係数の決定**　[精密第二 Chern 類](papers/sections/flop-class.tex) と [相対周期](papers/sections/firstjet.tex) の比較に使う実対称形式を、係数和と内積が零の範囲で求めた。[命題 6.50](papers/sections/logarithms.tex) の二次曲面の閉路、[定理 6.51・補題 6.52](papers/sections/finite-part.tex) の Clebsch 三次曲面上の有理関数と局所積分で、二直線に由来する定数は $\gamma=\log 5-\frac45\log((1+\sqrt5)/2)$ と決まる。[命題 6.54](papers/sections/phase.tex) で実部の整数条件も使う。一方、12か所が異なる $2^{89}$ 組で精密類の差が整数絶対周期を法として複素一次項まで消える。
 - **二次係数による判別**　[定理 6.58・補題 6.59–6.60](papers/sections/second-jet.tex) はこの $2^{89}$ 組それぞれで二つの多様体が同型でないことを示す。台が交わらない湯川結合の極限をブローアップ上の三重積で表し、3での整性を証明した。直線係数が27の倍数であるため、五次式の Jacobian 環の積と節点の Hessian から非消滅が判定できる。定理 6.61 はこの合同式を線形に拡張し、一次までの16条件を含め、少なくとも20本の独立な有理線形条件を与える。
-- **台が重なる二次係数**　[命題 6.62–定理 6.64](papers/sections/overlap.tex) は体積形式の尺度を補正した正則三次形式が関係格子全体で $\mathbb Z_{(3)}[\zeta_5]$ に値をとることを示す。一次の16条件と正則二次係数を合わせた写像の有理階数はちょうど20。27を法とする二次の必要条件に残る未知量は一つの共通係数。三を法として可能な81通りを全て検査した。[命題 6.68](papers/sections/support.tex) では一周・定数項と一次の16条件の下で、平滑化の台に係数が現れる差の最小長は27、二直線に係数が現れる最小長は31と決まる。
-- **一次の実部と短い差**　[命題 6.66・系 6.67](papers/sections/circulation.tex) は平滑化の台を避ける全関係で、複素一次項までの一致を判定する。二次曲面の閉路から得られる境界格子の指数は25で、虚部の消滅後に実部の整数条件がさらに指数5の部分格子を切り出す。七元部分和で残る四対のうち三対は Abel–Jacobi 条件、最後の一対はこの実部の条件で排除できる。
+- **台が重なる二次係数**　[命題 6.62–定理 6.64](papers/sections/overlap.tex) は体積形式の尺度を補正した正則三次形式が関係格子全体で $\mathbb Z_{(3)}[\zeta_5]$ に値をとることを示す。一次の16条件と正則二次係数を合わせた写像の有理階数はちょうど20。[二直線の相対周期](papers/sections/mixed.tex) を使い、全ての差で27を法とする二次係数、直線係数が零なら729を法とする値を一次の16条件の下で求めた。次元78の部分空間では二次係数の厳密値を決定し、一般の場合に残る混合項を七方向に絞った。[命題 6.68](papers/sections/support.tex) では一周・定数項と一次の16条件の下で、平滑化の台に係数が現れる差の最小長は27、二直線に係数が現れる最小長は31と決まる。
+- **一次の実部と短い差**　[命題 6.66・系 6.67](papers/sections/circulation.tex) は平滑化の台を避ける全関係で、複素一次項までの一致を判定する。二次曲面の閉路から得られる境界格子の指数は25で、虚部の消滅後に実部の整数条件がさらに指数5の部分格子を切り出す。[系の一般形](papers/sections/phase-full.tex) で二直線と重なる場合も含めて全ての符号差を複素一次項まで判定した。台にかかる長さ27と二直線にかかる長さ31の最短例は一次まで一致し、二次で区別できる。七元部分和で残る四対のうち三対は Abel–Jacobi 条件、最後の一対はこの実部の条件で排除できる。
 - **中心での有理同値**　[命題 6.71](papers/sections/coordinate-lines.tex) で、375本の座標直線と125本の符号付き例外曲線の零ホモローグな結合のうち、例外係数和零のものの Chow 群での像を $E_\tau[5]$ と同定する。幅 26, 32, 2198 の三関係は整数係数で有理同値に零となる。
-- **モジュライの位相**　[命題 6.29–定理 6.31](papers/sections/ends.tex) と [命題 6.72–系 6.74](papers/sections/hausdorff.tex) では、倉西円板から位相を定めた同型類空間の分離的な解析空間への普遍写像を構成した。奇数幅17,221通りを用いて $b_0+b_1\ge 3\,434\,549\,758\,262\,844\,068\,058$ を得た。連結なら基本群は階数 3,434,549,758,262,844,068,057 の自由群を分裂商にもつ。連結性と全同型類の網羅は未解決。[命題 6.34・系 6.35](papers/sections/packing.tex) は指定した十三の端を含む有限型の周期曲線の種数を制約する。
+- **モジュライの位相**　[命題 6.29–定理 6.31](papers/sections/ends.tex) と [命題 6.72–系 6.74](papers/sections/hausdorff.tex) では、倉西円板から位相を定めた同型類空間の分離的な解析空間への普遍写像を構成した。奇数幅17,221通りを用いて $b_0+b_1\ge 46\,312\,162\,643\,667\,111\,072\,320$ を得た。連結なら基本群は階数 46,312,162,643,667,111,072,319 の自由群を分裂商にもつ。連結性と全同型類の網羅は未解決。[命題 6.34・系 6.35](papers/sections/packing.tex) は指定した十三の端を含む有限型の周期曲線の種数を制約する。
 - **検証と次の課題**　原稿に証明を記載し、下記の整数計算と周期区間を検算した研究段階。外部査読は未実施で新規性は未確定。[研究ノート §4](research/NOTES.md) に例外集合を忘れた後の同型問題と、十一の退化に共通する周期の補間式を整理した。
 
 ## 共通の既約族に関する成果
@@ -87,11 +87,14 @@ build/short < build/short.txt
 python3 scripts/phase.py
 python3 scripts/negative.py
 python3 scripts/yukawa.py
+python3 scripts/mixed.py
+python3 scripts/phase_full.py
 g++ -std=c++17 -O3 -march=native -fopenmp scripts/ternary.cpp -o build/ternary
 OMP_NUM_THREADS=5 python3 scripts/overlap.py build/ternary build/sums.txt
 g++ -std=c++17 -O3 scripts/support.cpp -o build/support
 python3 scripts/support.py build/support
-python3 scripts/fibres.py
+g++ -std=c++17 -O3 -march=native scripts/light.cpp -o build/light
+OPENBLAS_NUM_THREADS=1 python3 scripts/fibres.py build/light
 g++ -std=c++17 -O3 -march=native -fopenmp scripts/six.cpp -o build/six
 OMP_NUM_THREADS=5 build/six < build/sums.txt
 g++ -std=c++17 -O3 -march=native -fopenmp -DSEVEN scripts/six.cpp -o build/seven
@@ -135,8 +138,10 @@ VS Code ではリポジトリをフォルダとして開き、LaTeX Workshop で
 | [short.cpp](scripts/short.cpp) ・ [phase.py](scripts/phase.py) | 定理 6.55 の正符号八項以下を全列挙し、命題 6.54 の整数閉路と四つの積の剰余、十二項の積を検算。C++17 が必要 |
 | [negative.py](scripts/negative.py) | 定理 6.56 の304本の階数、六素数の台、分離不等式 $78<80$ |
 | [yukawa.py](scripts/yukawa.py) | 定理 6.58・6.61 の補正列、五次円分体での三次式、27で割った剰余、長さ十以下の単純閉路、三を法とする行空間の台と独立な部分列の下界 |
-| [overlap.py](scripts/overlap.py) ・ [ternary.cpp](scripts/ternary.cpp) | 命題 6.63–定理 6.65 の三つの列基底、合同式の二例、21行の階数、81通りの重み分布と二つの下界。後続の部分和入力を生成 |
-| [fibres.py](scripts/fibres.py) | 定理 6.70 の補助情報付き部分和と重複度122の上界。列格子の二進計算、平方完成と区間ごとの有理数評価 |
+| [overlap.py](scripts/overlap.py) ・ [ternary.cpp](scripts/ternary.cpp) | 命題 6.63–定理 6.65 の三つの列基底、合同式の三例、21行の階数、81通りの重み分布と二つの下界。後続の部分和入力を生成 |
+| [mixed.py](scripts/mixed.py) | 式 (6.65)–(6.70) の管積分の係数、次数10の辺と次数15の閉路、共通係数と三例の剰余 |
+| [phase_full.py](scripts/phase_full.py) | 系 6.67 の一般形。全2,500三角形の境界から作る基底、六つの小行列式、反正則対合と指標の一致 |
+| [fibres.py](scripts/fibres.py) ・ [light.cpp](scripts/light.cpp) | 定理 6.70 の補助情報付き部分和と補助係数18通りの上界。二進計算、双対不等式と最大クリーク、三元の重み26以下を検算 |
 | [support.py](scripts/support.py) ・ [support.cpp](scripts/support.cpp) ・ [six.cpp](scripts/six.cpp) | 命題 6.68 の整数格子と残り三例の照合、定理 6.69 の六元・七元部分和 |
 | [circulation.py](scripts/circulation.py) | 命題 6.66・系 6.67 の整数閉路の指数と指標、定理 6.69 の七元部分和で残る四対の再検査 |
 | [periods.py](scripts/periods.py) | 命題 6.13 の整数基底の交叉数と留数周期比の有理区間評価。実部の等式には複素共役も用いる。定理 6.26 の第二の関係の Abel–Jacobi 像の虚部の比と二倍の非消滅 |

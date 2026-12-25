@@ -1,0 +1,200 @@
+% !TeX root = ../reids-fantasy.tex
+\subsubsection*{二直線の相対周期による混合項の決定}\label{subsec:mixed}
+
+$u=(-P^{\mathsf t}(PP^{\mathsf t})^{-1}d,1,-1)$ とおく．
+$\mathcal T^*(u,a,b)$ を任意の純五次方向 $a,b$ に対して求める．
+$e_\alpha=(\zeta^{p\cdot\alpha})_p$，$U_g=\langle u_E e_g\rangle$ と書き，
+$\alpha,\beta\in\mathcal A$ に対し $g=\alpha+\beta$ とする．
+
+\textbf{規格化した相対周期．}
+二直線を小解消した五次の族上で標準留数形式を使い，
+その消滅周期を $D$ で割って $y$ と書く．
+$W_u$ をこの族に制限し，同じ標準留数形式に対する周期に戻す．
+$G_u(0)=0$ は二直線を交換する $\iota$ と $u$ の反変性による．
+実際，外部二周期の $u$ 微分が零であり，体積形式と一次変分の
+交叉が零という式の極限をとればよい．消滅周期の複素線形結合を加え，
+正則部分の純五次方向の一次微分を全て零にする．
+これは $y$ が $R_{\mathbb C}$ の座標であるため可能である．
+$u_E^{\mathsf t}y=0$ なので体積形式を単元倍したとき対数の中の単元による項も消える．
+従って $D/(2\pi i)^3$ を掛けたこの相対周期を $I$ と書くと
+\[
+ I(y)=-\frac1{125}\sum_p u_p y_p\log y_p+
+        \frac12\mathcal T^*(u,y,y)+O(\|y\|^3).
+\]
+実際，$\mathcal T^*$ の尺度補正は $\mu(u)=0$ と $u_E\perp R$ で消え，
+正則部分の二次項は原点で一となる尺度の変更で変わらない．
+
+変数 $t$ はこの小節では $F_t$ のパラメータとし，$k=t-1$ とおく．
+$\delta_\alpha$ は $F_t-\epsilon x^\alpha$ による微分である．
+命題~\ref{prop:regular-pure-cubic} の計算から
+\[
+ y_p=k-k^2/2+O(k^3),\qquad
+ \delta_\alpha y_p=(e_\alpha)_p
+     \left(1+k\left(\|\alpha-\mathbf1\|^2/10-1\right)+O(k^2)\right).
+\]
+$y_p$ は Dwork 族上で全て等しく，二次微分も $R_{\mathbb C}$ に入るから
+$\sum u_p(1+\log y_p)\delta_\alpha\delta_\beta y_p=0$ となる．
+従って
+\begin{equation}\label{eq:relative-finite}
+ \delta_\alpha\delta_\beta I
+ =-\frac{U_g}k+\mathcal T^*(u,e_\alpha,e_\beta)
+  -\frac{\|\alpha-\mathbf1\|^2+\|\beta-\mathbf1\|^2-15}{10}U_g+O(k).
+\end{equation}
+同じ理由で任意の五次単項式での一次微分は $k=0$ まで正則で値は零である．
+
+\textbf{管と境界項．}
+$W_u$ の制限は定理~\ref{thm:jet-count} の部分小解消の議論から，
+境界が共通符号を除いて $L_0-L_1$ の三鎖 $\Gamma$ による．
+上で加えた絶対サイクルも含める．
+$\omega=\iota_{\sum x_i\partial_i}(dx_0\wedge\cdots\wedge dx_4)$ とし，
+$|g|=5(r-1)$ に対し
+\[
+ I_g=\frac{D}{(2\pi i)^4}(r-1)!\int_{T\Gamma}
+                     \frac{x^g\omega}{F_t^r}
+\]
+とおく．$T\Gamma$ は円周の管で $I_0=I$ となる向きをとる．
+管の境界は超平面 $x_4=0$ の中にとれる．
+実際，この超平面上の切断は滑らかな Fermat 曲面で，
+$F_t$ はそこで $t$ によらない．管の境界をこの超平面に保つ限り
+四形式は境界の変形の上で零だから，積分は半径に依存せず，
+$t$ 微分も被積分形式だけに施せる
+\cite[Proposition~2.5 とその直前]{rf-relative-PF}．特に
+$I'_g=I_{g+\mathbf1}$ である．
+
+線が動く場合でも一次微分は $I_\alpha$ となる．
+各線に沿って，$F_t$ の微分を一にする滑らかな法方向の持ち上げ $N$ を
+局所枠でとり，管を $x=x_L+zN$，$|z|\asymp\epsilon$ と書く．
+動く線に合わせてこの表示を変形する．単純極の四形式に移動ベクトルを入れると，
+円周の接ベクトルと線の反正則方向の成分がともに $O(\epsilon)$ で，
+境界積分は $O(\epsilon)$ となる．よって一次では移動の寄与が消える．
+線の変形は一意に存在する．実際，$L_j$ 上で
+$(x_0,x_1,x_2,x_3,x_4)=(s,-\zeta^j s,v,-\zeta^j v,0)$ とすると，
+三つの法方向に対する偏微分は定数倍を除いて
+$s^4,v^4,-t\zeta^{2j}s^2v^2$ であり，一次式を掛けて五次式の空間を
+同型に与える．
+
+$g_i\ge4$ に対し $g'=g+\mathbf1-5\mathbf e_i$ と書く．部分積分すると
+\begin{equation}\label{eq:tube-reduce}
+ I_g-tI_{g'}=(g_i-4)I_{g-5\mathbf e_i}+K_i(g)
+\end{equation}
+となる．係数が零の項は省く．実際，$x^{g-4\mathbf e_i}\partial_i$ と
+$\omega$ の縮約を $F_t^{r-1}$ で割った三形式の外微分をとると，
+Euler 方向の項は斉次性で消え，分子の微分と
+$-(r-1)x^{g-4\mathbf e_i}\partial_i F_t$ の項が残る．
+$K_i(g)$ はこの三形式の境界積分に $-D(r-2)!/(2\pi i)^4$ を掛けたものとする．
+従って $i\ne4$ または $g_4>4$ なら零である．
+
+$|g|=10$ の場合，$i=4,\ g_4=4$ でも寄与は
+$x^{g-4\mathbf e_4}|_{L_j}$ の $s^3v^3$ 係数だけによる．
+まず二重極の場合，上記の管で円周方向と反正則方向から
+$O(\epsilon^2)$ が出るため分子の線への制限だけが効く．
+次に $x_4=0$ 内で $(x_0,x_1)$ だけを $\zeta$ 倍すると，線と
+Fermat 曲面は保たれ，$\iota_{\partial_4}\omega$ は $\zeta^2$ 倍となる．
+この超平面内で管を移しても三形式は補集合上で閉じているので，
+$s$ の指数は $3$ である．従って $j(g)=g_1+g_3$ と書くと
+\[
+ K_i(g)=
+ \begin{cases}
+ B(j(g))&i=4,\ g_4=4,\ g_0+g_1=3,\\
+ 0&\text{その他},
+ \end{cases}\quad
+ B(j)=(-1)^j(C_0+C_1\zeta^j).
+\]
+$C_0,C_1$ は $t$ によらない．その値は下で極の係数から決める．
+
+\textbf{二次での線の移動．}
+$F_t-\epsilon x^\beta$ に沿って動く二直線を元の位置に戻すため，
+元の二直線を動く二直線へ送る射影変換をとり，積分を引き戻す．
+二直線は交わらないので各々の二次元部分空間の枠を同時に延長すればよい．
+その無限小行列を $V$ と書き，$V_i=(Vx)_i$ とする．
+$L_j$ 上で $\sum V_i\partial_i F_t=x^\beta$ となる．
+一次微分 $I_\alpha$ の管の境界を引き戻した座標で $x_4=0$ に保つ．
+引き戻し後もこの超平面は線の近くで横断的である．
+分子の変化は $\sum_i\partial_i(x^\alpha V_i)$，
+分母の変化には $x^\beta-\sum V_i\partial_i F_t$ が現れる．
+\eqref{eq:tube-reduce} により発散の項は相殺し，$I_g$ から
+$x^\alpha V_4$ の境界項だけを引く．
+$V_4|_{L_j}$ は $x^\beta|_{L_j}$ の $s$ 次数が $2,3$ の部分を
+$-t\zeta^{2j}s^2v^2$ で割ったものなので
+\begin{equation}\label{eq:moving-line}
+ \delta_\beta\delta_\alpha I=I_g+t^{-1}D_{\alpha\beta},\quad
+ D_{\alpha\beta}=
+ \begin{cases}
+ B(j(g)-2)& g_4=0,\ g_0+g_1=5,\ \beta_0+\beta_1\in\{2,3\},\\
+ 0&\text{その他}.
+ \end{cases}
+\end{equation}
+ここでは各点で一次微分を計算する際にその点で指定した管を使い，
+線の移動による単純極の境界項を零に収束させた．二重極の積分は
+選んだ横断超平面内で半径に依存しないので，その後で微分できる．
+
+\textbf{次数十の極による境界項の決定．}
+$g_0+g_1\equiv g_2+g_3\bmod5$ の場合だけを扱えばよい．実際，
+対角変換 $(1,1,-1,-1,0)$ は二直線を固定し，$R$ 上の内積と
+$u$ を保つ．外部サイクルも不変だから $\mathcal T^*$ も不変であり，
+この合同を満たさない混合項は零である．指標は
+$[g]=(g_i-g_4\bmod 5)_i$ で表す．
+次数十で $[g]$ が $\mathcal A$ に現れないとき，$g$ は
+$(0,1,2,3,4)$ の置換である．実際この置換は共通平行移動を除いて
+$24$ 指標を占め，どれも $\mathcal A$ に現れない．
+この型の指標で次数十を実現するには最小非負剰余を並べるしかない．
+いずれも $\alpha+\beta$ に分解できる．例えば $(0,1,2,3,4)$ には
+$(0,0,1,2,2)+(0,1,1,1,2)$ を使う．
+
+指数 $4$ の場所で \eqref{eq:tube-reduce} を五回繰り返すと一周し，
+$g_4=4$ の段にだけ境界項が出る．その段の指数を $g_*$ とすると
+\[
+ I_g=\frac{t^{4-g_4}}{1-t^5}K_4(g_*),\qquad
+ K_4(g_*)=5U_g,\qquad
+ I_g=-U_g/k+(g_4-2)U_g+O(k).
+\]
+第二式には \eqref{eq:relative-finite}，\eqref{eq:moving-line} を使った．
+$g_*=(0,3,1,2,4),(3,0,2,1,4)$ に対し
+$125(-1)^{j(g_*)}U_{g_*}$ の四係数は，$u_E$ を代入して順に
+$(1,2,3,4),(-1,-2,2,1)$ である．従って
+\[
+ C_0=(1+2\zeta^2+2\zeta^3)/25,\qquad C_1=-\zeta^2 C_0 .
+\]
+これで管の向きに関する共通符号も決まる．
+
+\textbf{次数十五の閉路で有限部分を求める．}
+残る場合は $[g]=[\nu]$，$\nu\in\mathcal A$ であり，$U_g=0$ である．
+同じ指標の次数十の指数を頂点とし，\eqref{eq:tube-reduce} の
+$g\to g'$ を辺とする．向きを忘れると各指標で連結である．
+実際，該当する $17$ 指標ごとに $\nu+\mathbf1$ に印を付け，
+辺の一端に印があれば両端に付ける操作を頂点数だけ反復すれば
+全頂点に印が付く（下記の検算に含めた）．
+$I_{\nu+\mathbf1}=I'_\nu$ は正則だから，全ての $I_g$ が正則で，
+$A_g=I_g(1)$ とおけば
+\[
+                       A_g-A_{g'}=K_i(g)
+\]
+となる．ここで次数五の値が全て零であることを使った．
+自明指標では $A_{2\mathbf1}=0$ である．実際，
+\eqref{eq:relative-finite} で $\alpha=\beta=\mathbf1$ とすると
+$\iota$ の反変性で混合項が零となる．
+
+他の各指標では $e=\nu+2\mathbf1$ から始め，
+五添字の置換の順に $e\gets e+\mathbf1-5\mathbf e_i$ とする．
+各段で更新前に $e_i\ge4$，さらに $i=4$ なら $e_i\ge5$ とする．
+この条件を満たす置換は各指標で存在し，延べ $176$ 個である．
+一周すると出発点に戻り，途中の境界項は全て零である．
+出発点の $I_{\nu+2\mathbf1}=I_\nu''$ が正則なので，
+\eqref{eq:tube-reduce} を順に $1,t,\ldots,t^4$ 倍して足し，$t=1$ とすると
+\[
+                    \sum_{\text{各段}}(e_i-4) A_{e-5\mathbf e_i}=0 .
+\]
+例えば $\nu=(2,0,2,0,1)$，順序 $(0,2,1,3,4)$ では
+$A_{03034}+A_{20206}+3A_{31312}=0$ となる．
+係数和は $5$ なので各指標の残る加法定数が決まる．
+
+以上をまとめ，極をもつ場合も $A_g=(g_4-2)U_g$ と定義すると
+\begin{equation}\label{eq:one-line-pair}
+ \mathcal T^*(u,e_\alpha,e_\beta)
+ = A_g+D_{\alpha\beta}
+    +\frac{\|\alpha-\mathbf1\|^2+\|\beta-\mathbf1\|^2-15}{10}U_g
+\end{equation}
+となる．式は対角変換で許される指標について用いる．
+\texttt{scripts/mixed.py} で該当する次数十の $201$ 単項式，
+全ての辺，次数十五の上記の全閉路を検算できる．
+順序付きの $2053$ 組中，非零は $1044$ 組である．

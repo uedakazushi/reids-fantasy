@@ -1,4 +1,4 @@
-"""The common unknown line contribution and the 81 tests for width 155825."""
+"""The common line contribution and the 81 tests for width 155825."""
 import random
 import sys
 from itertools import product
@@ -72,16 +72,22 @@ def dependencies(weights):
     return z
 
 
+samples = [
+        [-15,22,23,-25,28,35,-36,37,-40,49,53,54,-55,65,-69,-70,72,81,-82,-89,
+         92,95,104,108,111,114,120],
+        [-4,-18,19,20,-22,-24,-32,-45,46,-50,55,56,-57,-62,-68,-73,81,82,
+         -84,85,-86,88,-94,-101,104,-106,-107,111,-113,-119,-120],
+        [-6,19,22,23,-29,35,-36,46,-47,-48,49,54,-55,58,59,-61,65,-70,81,86,92,
+         102,104,108,111,114,-119]]
+
+
 def examples(H, q, data):
+    from phase_full import g_full
     from ajflops import keys, relation_data
     indices, labels = relation_data()
     assert indices == J
     K = Matrix(keys(labels)[:-1]).T
-    for words in [
-        [-15,22,23,-25,28,35,-36,37,-40,49,53,54,-55,65,-69,-70,72,81,-82,-89,
-         92,95,104,108,111,114,120],
-        [-4,-18,19,20,-22,-24,-32,-45,46,-50,55,56,-57,-62,-68,-73,81,82,
-         -84,85,-86,88,-94,-101,104,-106,-107,111,-113,-119,-120]]:
+    for sample, words in enumerate(samples):
         x = zeros(101, 1)
         for i in words:
             x[J.index(abs(i))] = 1 if i > 0 else -1
@@ -90,7 +96,8 @@ def examples(H, q, data):
         assert (K*x)[0] == 0
         a = q*x
         assert (a[1], a[125]) == {27: (-1, 0), 31: (-5, -1)}[len(words)]
-        assert list(data*x % 27) == {27: [11, 15, 15, 23], 31: [6, 9, 3, 6]}[len(words)]
+        assert (g_full*a[:125, :])[0] % 5 == (1, 0, 0)[sample]
+        assert list(data*x % 27) == ([11,15,15,23], [6,9,3,6], [7,8,15,18])[sample]
         print("Size, line, overlap, U mod 27:", len(words), a[125],
               [(i, a[i]) for i in range(125) if i not in J and a[i]],
               list(data*x % 27))
@@ -120,8 +127,10 @@ def verify(path):
         results.append((u, sum(ind), 2*sum(nbc), ind[20], nbc[-1]))
     for i in range(1, 5):
         print(i, min(results, key=lambda r: r[i]))
-    total = min(r[1] for r in results)
-    single = min(r[2] for r in results)
+    actual = next(r for r in results if r[0] == (1, 0, 2, 1))
+    total, single = actual[1:3]
+    assert actual[1:] == (509794653046746819081, 56549620857443358284,
+                          329543282550752283100, 22053749844489184005)
     assert [min(r[i] for r in results) for i in range(1, 5)] == [
         509517984935597916094, 56440321150775036396,
         329313701021786010465, 22005682276157107224]

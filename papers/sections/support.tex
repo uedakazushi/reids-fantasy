@@ -15,8 +15,9 @@ $b\in\{0,\pm1\}^{J_0}$ に対して $q=\sum b_jq_j$ とおき，
  \min_{q|_T\ne0}\#\operatorname{supp} b=27,\qquad
  \min_{t(q)\ne0}\#\operatorname{supp} b=31 .
 \]
-これは一周，定数項と補題~\ref{lem:log-quotient} の条件についての最小値であり，
-精密類の芽の一致を主張しない．
+さらに系~\ref{cor:phase-five} の一般形の $\widehat\chi(q)=0$ も課し，
+複素一次項までの一致を要求しても両方の最小値は変わらない．
+精密類の芽全体の一致を主張するものではない．
 \end{proposition}
 
 \begin{proof}
@@ -93,6 +94,18 @@ $Cb=f$ は分母を払った後に一つの整数線形結合を $2^{64}$ を法
 定理~\ref{thm:finite-tests} の後の $c_1,c_2$ はともに
 \eqref{eq:overlap-tests} を満たし，$(q_1,t(q))$ は順に
 $(-1,0),(-5,-1)$ となる．従って両方の最小値が達成される．
+複素一次までの一致については，$c_2$ はそのまま使え，$c_1$ に代えて
+\[
+\begin{aligned}
+ c_3={}&(-6,19,22,23,-29,35,-36,46,-47,-48,49,54,-55,58,\\
+        &59,-61,65,-70,81,86,92,102,104,108,111,114,-119)
+\end{aligned}
+\]
+を使う．これは \eqref{eq:overlap-tests} と $\widehat\chi(q)=0$ を満たし，
+$(q_1,t(q))=(-1,0)$ となる．\eqref{eq:full-729} の右辺は
+$729$ を法として $(196,548,285,693)$ である．従って最短例 $c_3,c_2$ の
+それぞれ $2^{74},2^{70}$ 組を二次で判別できる
+（\texttt{scripts/overlap.py}，\texttt{scripts/mixed.py}）．
 \end{proof}
 
 \begin{theorem}\label{thm:short-full}
