@@ -32,7 +32,7 @@ def safe_edges():
     return sorted(edges.items(), reverse=True)
 
 
-def circulations(edges):
+def circulations(edges, cases=cases, denominator=357866):
     # The top 125 rows record the common conics, the bottom rows the divergence.
     M = zeros(250, len(edges))
     for j, ((a, b), _) in enumerate(edges):
@@ -54,7 +54,7 @@ def circulations(edges):
     W = zeros(len(edges), len(cases))
     for i, j in enumerate(pivots):
         W[j, :] = n*rhs[i, :]
-    assert n == 357866 and all(x.is_Integer for x in W)
+    assert n == denominator and all(x.is_Integer for x in W)
     assert M*W == n*U
     return W
 

@@ -1,0 +1,119 @@
+% !TeX root = ../reids-fantasy.tex
+\subsubsection*{平滑化の台を避ける全ての関係についての一次判定}
+
+命題~\ref{prop:eight-phase} では整数倍の閉路一つで必要条件を得た．
+ここでは関係格子の指数を決め，倍率を一にできる範囲を特定する．
+$P_{J_0}$ に係数和の行を加えた行列を $V_0$ とし，
+\[
+ \mathcal D=\ker(V_0:\mathbb Z^{J_0}\to\mathbb Z^{25}),\qquad
+ \mathcal D_0=\{b\in\mathcal D:\textstyle\sum b_jK_j=0\}
+\]
+とおく．$b\in\mathcal D$ を零延長すると $q(b)$ に一致する．
+命題~\ref{prop:eight-phase} の $288$ 辺で各頂点の流出入が等しい
+整数重みを閉路と呼び，\eqref{eq:phase-weights} の左辺を $\partial w$ と書く．
+
+\begin{proposition}\label{prop:phase-lattice}
+整数閉路の像はちょうど $\mathcal D_0$ であり，
+$\mathcal D/\mathcal D_0\simeq(\mathbb Z/5)^2$ である．
+$b=(\sigma-\sigma')/2\in\mathcal D$ に対し，精密類の差が整数絶対周期を
+法として対数項・定数項・複素一次項まで零になるための必要十分条件は
+$b\in\mathcal D_0$ かつ $\partial w=b$ を満たす一つの整数閉路で
+$D(w)^2=1$ となることである．
+\end{proposition}
+
+\begin{proof}
+\textbf{二つの指数．}
+辺を命題~\ref{prop:eight-phase} の順に走査し，成分をつなぐ辺を順に採用して
+全域森を作る．採用しなかった各辺をその向きに進み，森の中を戻れば
+整数閉路の基底が得られる．実際，これらを引けば森に台をもつ閉路が残り，
+端点から順に零になる．この基底の像を並べた行列を $M_0$ とする．
+$V_0$ で左から順に階数を増す $25$ 列の集合を $I$ とし，
+残りの $76$ 座標への射影を $\pi$ とする．
+$V_{0,I}$ の行列式は $-5$ で，
+$V_{0,I}^{-1}V_0$ の全成分が整数だから，
+$\pi:\mathcal D\to\mathbb Z^{76}$ は同型である．
+この同型の逆行列を $Y_0$ とする．\eqref{eq:aj-label} の四行を
+$K$ と書くと，$KY_0$ の上二行はそれぞれ整数と五を法として零，
+下二行は五を法として階数二である．これで $\mathcal D_0$ の指数は $25$ となる．
+
+また $M_0$ の大きさは $101\times165$ であり，
+$V_0M_0=0,\ KM_0=0$ である．$\pi M_0$ の列 Hermite 標準形の
+行列式も $25$ となるので，指数を比べれば像の等式が従う．
+これらは \texttt{scripts/circulation.py} で整数計算する．
+例えば $\pi M_0$ で左から最初の独立な $76$ 列の行列式の絶対値は
+$8\,946\,650$ であり，標準形の計算にはこれを法として使える．
+
+\textbf{複素一次項．}
+一周と定数項には $\sum b_jK_j=0$ が必要である．このとき上の等式により
+命題~\ref{prop:eight-phase} の鎖が $n=1$ でとれる．
+積分 $I$ は定数項零で一価であり，精密類の差は絶対周期を法として
+符号を除き $2I$ である．従って $2I'(0)$ が整数ならその整数倍の消滅周期を
+引いて二次以上にでき，逆は \eqref{eq:phase-integral} による．
+$\exp(2\pi i I'(0))=D(w)^{\pm1}$ より結論を得る．
+二つの鎖の差の周期は定数項零で一価な整数絶対周期だから，
+この判定は閉路の選択によらない．
+\end{proof}
+
+\begin{corollary}\label{cor:phase-five}
+$\mathcal D_0$ 上に次の加法的な指標
+$\chi:\mathcal D_0\to\mathbb F_5$ がある．
+各有向辺 $a\to b$ に対して $F_{ab}=y_j-\zeta y_i$ と書き，
+\[
+ n_{ab}=\sum_{p\in A}m_p B_{ap}(a_i+p_i+a_j+p_j+1)
+              \quad\bmod5,\qquad
+ \chi(\partial w)=\sum_{a<b}w_{ab}(n_{ab}-n_{ba})
+\]
+とする．このとき $\mathcal D_0$ 上で
+\[
+ D(w)^2=1\quad\Longleftrightarrow\quad
+ \Psi(\partial w,m)=0,\qquad\chi(\partial w)=0 .
+\]
+特に $\mathcal D_0\cap\ker\Psi(-,m)$ において，実部の整数条件が切り出す
+部分格子の指数はちょうど五である．
+\end{corollary}
+\begin{proof}
+命題~\ref{prop:eight-phase} の積を複素共役で割る．
+節点で $F_{ab}(P_p)$ は二つの五乗根の差だから，比は
+$-\zeta^{a_j+p_j+1+a_i+p_i}$ である．負号は頂点ごとに流出入が等しいことで消える．
+二直線の寄与については，まず $m_{L_0},m_{L_1}$ を $1,-1$ として計算する．
+このときの積を複素共役で割ったものは，各基底閉路で五乗して一になる．
+従って $135$ が五の倍数であるため実際の二直線の寄与は消える．
+
+ここで用いた $165$ 回の検算は $\mathbb Q(\zeta)$ の四則演算で行える．
+命題~\ref{prop:eight-phase} の $g,h,q,s$ の記号で，$F_{ab}$ を
+$(g,-h,qv,-sv,0)$ で評価して $B+Cv$ と書く．交点数が $0,1,2$ のとき
+各直線の積にはそれぞれ
+\[
+             1,\qquad B+C(h-g)/(q-s),\qquad B^2+C^2g^2/q^2
+\]
+を使う．逆向きでも同じ計算を行い，二直線の比の両端での商を
+辺に沿って掛ければよい．複素共役には $\zeta\mapsto\zeta^4$ を用いる．
+辺ごとの商だけで五乗根になるとは仮定していない．
+
+以上で $D(w)/\overline{D(w)}=\zeta^{\chi(\partial w)}$ を得た．
+同じ境界の鎖の差は命題~\ref{prop:phase-lattice} の証明により
+微分が整数となり，全体の向きの規約をそろえれば積自体が一致する．
+よって指標は境界だけで決まる．一方，$|D(w)|=1$ は $I'(0)$ が
+実数であることと同値である．$\partial w$ と $m$ の台が交わらないので
+\eqref{eq:golden-jet} から，これは $\Psi(\partial w,m)=0$ と同値である．
+詳しくは $W_{\partial w}$ の定数項は零で，鎖との差は共通符号を合わせると
+消滅周期の実数倍である．従って一次係数の虚部には同じ公式を使える．
+これで同値が従う．
+
+具体的には $J_0$ の節点番号の昇順に次の五進数字を並べた行 $g$ で
+$\chi(b)=gb\bmod5$ となる．
+\[
+ \begin{gathered}
+ \mathtt{00222100320220132120\ 44332023030114432342\ 14121003234300123422}\\
+ \mathtt{10110110330000300000\ 00101330000000000000\ 0}
+ \end{gathered}
+\]
+これは $gM_0$ と各基底閉路の指標値を照合すればよい．
+$M_0$ の五を法とする階数は $74$ であり，このような延長の
+一意性は要求しない．命題~\ref{prop:eight-phase} の四つの関係では
+順に $4,1,3,3$ となる．
+
+最後に命題~\ref{prop:eight-phase} の第一の八項関係は
+$\mathcal D_0\cap\ker\Psi(-,m)$ に属し，その整数倍に対し $D(w)^2\ne1$
+であった．従って指標のこの格子への制限は非零であり全射となる．
+\end{proof}
