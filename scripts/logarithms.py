@@ -257,9 +257,9 @@ def bounds():
         print("Total, loss, bound:", total, bad, lower)
         if not g:
             assert lower == 176529385131982966
-            assert lower//2+5783540632-596691 == 88264698348935424
+            assert lower+5783540632-596691 == 176529390914926907
         else:
-            assert lower == 59007569021011
+            assert 2*lower == 118015138042022
 
 
 if __name__ == "__main__":

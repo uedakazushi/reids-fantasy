@@ -1,0 +1,243 @@
+% !TeX root = ../reids-fantasy.tex
+\subsubsection*{精密第二 Chern 類の基準項と負符号の排除}
+
+\begin{theorem}\label{thm:no-negative}
+幅 $155825$ の例で，任意の二つの選択 $\sigma,\sigma'$ に対して
+$c(X_z^\sigma,\Omega_z)+c(X_z^{\sigma'},\Omega_z)$ は整数絶対周期を法として
+芽として零にならない．従って十分小さい穿孔円板上の小解消の間の
+双正則同型は，自己同型も含め，三次ホモロジーに恒等的に作用する．
+\end{theorem}
+
+二つの精密類の差をとると消えていた基準項の一次係数を調べる．
+収縮した $127$ 節点の全変形を用いるのは，二直線の交換で符号の変わる
+方向と，五次超曲面の変形から来る方向を別々に扱うためである．
+
+\begin{proof}
+\textbf{小解消後の比較．}
+定理~\ref{thm:arrange} により全収縮先の半普遍族を
+$\mathcal X\to R'_{\mathbb C}$ と書く．底は原点での芽とし，
+定理~\ref{thm:jet-count} の周期座標 $x$ を使う．
+$\mathbf 1,u$ の一般の線形結合は全成分が非零なので全空間は滑らかである．
+$\widehat\Xi=\widehat c_2(\Omega^1_{\mathcal X})$ とおく．
+あるファイバーの全節点を小解消して得た $X$ からの写像を
+$f:X\to\mathcal X$，実際の例外曲線を $C_i$ と書く．
+$\widehat\Xi$ の引戻しには $\widehat c_2(\Omega_X^1)$ 以外に，
+各 $C_i$ が係数一で寄与する．このことを $X$ の射影性を用いずに，
+以下で必要な三鎖積分の形で示す．
+
+各節点の超平面に横断的な一つの円板に制限する．
+その上の全空間も滑らかで，もとの全空間内で余法束は自明なので，
+そこから引き戻した余接束 $F$ は $\widehat c_2(F)=f^*\widehat\Xi$ を満たす．
+$p:\widetilde X\to X$ を全 $C_i$ でのブローアップ，$E=\coprod E_i$ を例外因子とする．
+各 $E_i=\mathbb P^1\times\mathbb P^1$ では第一射影が $p$ を与える．
+命題~\ref{prop:wang} の局所計算から
+\[
+ 0\longrightarrow\mathcal O(E)\longrightarrow p^*F\longrightarrow V\longrightarrow0,\qquad
+ V=\ker\left(p^*\Omega_X^1\longrightarrow
+                  \bigoplus_i\mathcal O_{E_i}(-2,0)\right).
+\]
+実際，$(t,-s)^{\mathsf t}$ を例外因子の局所方程式で割ると直和因子への
+単射になり，$(s,t)$ の像は $\mathcal O(-E)$ となる．
+$K_X$ は自明だから
+$p^*f^*\widehat\Xi=\widehat c_2(V)-\widehat c_1(\mathcal O(E))^2$ である．
+
+命題~\ref{prop:flop-class} と同様に
+$W=\operatorname{Bl}_{E\times\{0\}}(\widetilde X\times\mathbb P^1)$，
+$r:W\to\widetilde X$，$\Sigma$ を $E\times\mathbb P^1$ の狭義変換とする．
+$r^*p^*\Omega_X^1$ から $\Sigma$ 上の同じ商束への写像の核を $V_W$ とする．
+\[
+ \widehat c_2(V_W)-\widehat c_2(r^*p^*\Omega_X^1)
+       -\widehat c_1(\mathcal O(\Sigma))^2
+\]
+の整数類は $\Sigma$ に台をもち，各成分からの Gysin 像の係数は
+$-2h_1-n=-h_1+h_2+h_3$ である．実際，同命題の記号で
+$n=-h_1-h_2-h_3$，制限は $-2h_1n-n^2$ であり，$n$ 倍は単射である．
+このサイクルの精密類を引いた差は $\widetilde X\times\{0\}$ の狭義変換の
+近傍で零なので，同命題の $H^3(\mathcal O)$ の同型で差は零となる．
+$h_3$ の代表を避けて一般の切断に制限すれば
+\begin{equation}\label{eq:negative-blowup}
+ p^*f^*\widehat\Xi
+   =p^*\widehat c_2(\Omega_X^1)+\sum_i\widehat{[h_{2i}-h_{1i}]} .
+\end{equation}
+右辺の各差を $p$ で押し出すと $C_i$ になる．
+従って両辺から共通の外部のサイクルの精密類を引いて整数類が零になるとき，
+右辺のサイクルによる寄与は $X$ 上の対応する三鎖積分で計算できる．
+実際，$\widetilde X$ 上で境界を埋め，$p^*\Omega$ で評価して三鎖を押し出せばよい．
+絶対周期はブローアップで変わらない．
+
+\textbf{全空間上の持ち上げ．}
+以下，分母を払って有理係数のサイクルを用い，周期も有理絶対周期を法とする．
+$D_*=10H^2+L_0+L_1$ とホモローグな有理サイクル $Z$ を
+命題~\ref{prop:other-lines} の $304$ 本から選ぶ．実際，
+下記のスクリプトの列順で次数と $24$ 行の交点数を並べた最初の独立な
+$25$ 列の行列式は $-78125$ である（\texttt{scripts/negative.py}）．
+各直線は同命題の構成により全族の外部に延びる．
+$Z$ の延長を $\mathcal Z$ と書く．
+
+$\widehat\Xi-\widehat{[\mathcal Z]}$ は全空間上で $H^3(\mathcal O)$ に持ち上がる．
+実際，命題~\ref{prop:absolute-aj} の中心での計算を全節点について行うと，
+$Y$ 上での整数類の差は零である（分母を払う）．
+全空間から $Y$ への四次の制限は命題~\ref{prop:wang} と同様に同型であり，
+局所的には節点の式の底変数を一つ消した後，残りの底変数を半径方向に，
+節点の座標をその平方根で縮めればよい．
+命題~\ref{prop:absolute-aj} と同じ底変換と評価により，
+持ち上げを体積形式で評価した正則関数 $\Theta(x)$ を得る．
+原点で定めたこの枠を底を縮めて用いると，各小解消においてその値は $f^*(\widehat\Xi-\widehat{[\mathcal Z]})$
+の評価である．平滑部の積座標球による評価では球を変えずに引き戻せるためである．
+
+\textbf{関係のアフィン空間．}
+$d_i=(d_q(i))_{q\in J}$ を $L_i$ の交点数の列とし，$d=d_0-d_1$，
+$\mathbf e$ を $24$ 成分の全一列とする．
+次の条件を満たす $127$ 成分の有理列 $a$ を考える．
+\begin{equation}\label{eq:negative-affine}
+ (a_{L_0},a_{L_1})=(t-26,-26-t),\qquad
+ P a_E+t d=b_0,\qquad b_0=25(d_0+d_1)-20\mathbf e .
+\end{equation}
+これは $Z+\sum_p a_p E_p+\sum_{i=0,1}a_{L_i}L_i$ が零ホモローグである
+条件である．$Z$ を境界に残し，この関係から
+\eqref{eq:flop-pl} のように全節点で相対三円板を付けた周期を $I_a$ と書く．
+境界の規約と \eqref{eq:many-log} の規約を合わせる共通の符号 $\delta$ を用いて
+\[
+ \delta(\Theta(x)+I_a(x))=G^*_a(x)
+           -\frac1{2\pi i}\sum_i a_i x_i\log x_i
+\]
+と書け，$G^*_a$ は原点まで正則である．
+\eqref{eq:many-log} の証明で変わるのは外部に水平な境界があることだけである．
+各成分を別の写像とみて動かせば，成分同士が交わっても外部での鎖を
+各境界の移動の跡で補える．正則性は \eqref{eq:flop-pl} の Stokes の議論，
+対数の係数と有界性は同じ局所円板から従う．
+部分小解消への制限で $x_i\log x_i$ を零とおくと，
+$I_a$ の境界にはその曲線が符号付きの係数 $a_i$ で戻る
+（定理~\ref{thm:jet-count}）．
+
+$G_a^*(0)=\alpha+\beta\tau$，$\alpha,\beta\in\mathbb R$ と書き，
+\[
+ B_*(a,v)=2\pi\operatorname{Im}\partial_v(G_a^*-\alpha-\beta f)(0)
+ \qquad(v\in R')
+\]
+とする．ここで $f$ は外部の第二周期である．$G^*_a$ は一次係数を比較するまでの補助関数であり，持ち上げ自体の一意性は要らない．
+$a-a'\in R'$ に対し
+\begin{equation}\label{eq:negative-translation}
+ B_*(a,v)-B_*(a',v)=B(a-a',v)
+\end{equation}
+となる．実際，$\Theta$ と境界が相殺されて双対周期の定義に戻る．
+
+比較の際の曖昧さを確認する．対数項が同じで有理絶対周期を法として
+一致する二つの式の差は，一つの一価な有理絶対周期である．
+局所的には可算性と Baire の定理から一つの周期でよく，これを解析接続する．
+その交点ベクトルを $r\in R'$ とすると，一般の直線 $x=zv$ で
+原点の周りの増分が零なので $r^{\mathsf t}v=0$，従って $r=0$ となる．
+残る外部周期と消滅周期は $B_*$ の定義で消える．この議論は
+$R$ 上で五次の絶対周期を用いても成立する．特に $Z$ の選択を替えても，
+全平滑化上では $\Theta+I_a$ が精密第二 Chern 類を表すので $B_*$ は変わらない．
+外部基底の変更についても定理~\ref{thm:jet-count} と同じである．
+
+\textbf{対称な基点．}
+\[
+ y=P^{\mathsf t}(PP^{\mathsf t})^{-1}b_0,\qquad a^0=(y,-26,-26)
+\]
+とおく．$a^0$ は \eqref{eq:negative-affine} の解であり，
+$R'$ に直交する．実際，$y$ は $P$ の行空間にあり，さらに
+定理~\ref{thm:schoen-widths} の二直線交換の対合が $a^0$ を固定し
+$u$ を $-u$ に移す．前者は $t=0$ の解のうち例外部分が
+$R$ に直交するものの一意性から従う．
+対合は全収縮先に降下し，体積形式を保つ．従って全半普遍族の同一視を
+この対合で変更すれば，精密類の自然性と上の不変性から
+\[
+ B_*(a^0,u)=0 .
+\]
+
+$R_{\mathbb C}$ 上で二直線を小解消すると，節点五次の半普遍族となる．
+これは五次式の変形で実現される．実際，Euler 列と超曲面の制限列から
+$H^1(T_{\mathbb P^4}|_V)=0$ であり，方程式の変形から接空間への写像は
+全射なので，滑らかな半普遍底に局所切断をとれる．
+滑らかな五次上の精密第二 Chern 類は命題~\ref{prop:absolute-aj} と同様に
+$10H^2$ である．従って \eqref{eq:negative-blowup} より，
+$\Theta$ は五次上で $10H^2+L_0+L_1-Z$ を境界とする三鎖の周期に等しい．
+ここで $H^2$ は節点と二直線を避ける一般の二超平面切断で表す．
+$I_{a^0}$ を足すと境界は
+\[
+                  10H^2-25(L_0+L_1)
+\]
+となり，対数の係数列は $y$ のままである．
+
+定理~\ref{thm:jet-count} の $25$ 本の直線 $L=L_{k,l}$ の各々に対し，
+$L-H^2/5$ に例外曲線の係数 $y_L$ を加えた関係をとる．
+$y_L$ は $P$ の行空間に属するように一意に選ぶ．
+五次の変形上でその関係から同じ方法で相対周期をとり，
+$B_*$ と同じ符号と外部周期の補正で得る汎関数を $\lambda_L$ と書く．
+$-25(y_{L_0}+y_{L_1})=y$ なので，先の一価な差の議論から
+\[
+ B_*(a^0,v)=-25(\lambda_{L_0}+\lambda_{L_1})(v)\qquad(v\in R).
+\]
+また同定理の辺 $e=(L,L')$ について
+$\lambda_L-\lambda_{L'}=B_e(u_e,-)|_R$ である．実際，
+$y_L-y_{L'}$ は $u_e$ の例外部分であり，二本を小解消した制限で
+境界と対数の係数がともに一致する．
+
+$\sum_L\lambda_L=0$ であることも確認する．二超平面切断の代表を替えても
+精密類と対数の係数が変わらないので，汎関数は変わらない．
+従って $25$ 本の和は対角変換に不変であり，一つの組内の座標交換により
+符号を変える．実際，交換は体積形式に負符号で作用し，消滅球面の向きも
+反転するため，規格化後の入力 $v$ には節点の置換だけが残り，
+境界の直線に向きの反転はない．$R$ への直交射影で延長すると，
+対角変換が節点に推移的に作用するので和の係数は一定であり，
+座標交換の条件から零となる．各辺での差は
+命題~\ref{prop:polygon-jet} により有理方向で $\mathbb Q\log\varphi$ に属する．
+実際，$u_e$ に直交する $v\in R$ から $\mathbf 1$ 成分を除き，
+$B_e(u_e,\mathbf 1)=0$ と対称性を用いればよい．
+辺のグラフは連結だから，各 $\lambda_L$ 自身も有理方向でこの性質をもつ．
+以上により
+\begin{equation}\label{eq:negative-rational}
+ B_*(a^0,m)=B_*(a^0,m^\circ)\in\mathbb Q\log\varphi .
+\end{equation}
+
+\textbf{六つの素数による分離．}
+負符号の一致があると仮定し，$b=(\sigma+\sigma')/2$ とする．
+$r_*-\sum_j b_jr_j-lm$ の $D_*$ 以外の係数を $a$ とする．ここで
+$l=(w_*-\sum_j b_jw_j)/\kappa$ とすれば
+\[
+ a^{\mathsf t}m=0,\quad a_j=-b_j\ (j\in J_0),\quad
+ \sum_p a_p=0
+\]
+である．最後の和は例外部分であり，\eqref{eq:signed-label} の第一成分である．
+$a$ は \eqref{eq:negative-affine} を満たす．$\mathbf 1\in R$ より
+$\sum_p y_p=0$ でもある．従って $a-a^0\in R'$ は
+定理~\ref{thm:gamma} の直交条件を満たし，
+\eqref{eq:negative-translation} と \eqref{eq:negative-rational} から
+\[
+                 B_*(a,m)\in\mathbb Q\log\varphi+\mathbb Q\log 5 .
+\]
+
+$x=zm$ に制限して $J_0$ の節点を $\sigma$ で小解消する．
+\eqref{eq:negative-blowup} と $I_a$ の境界の記述より，
+$\Theta+I_a$ は有理絶対周期を法として
+\[
+ c(X_z^\sigma,\Omega_z)+\sum_j(\sigma_j-b_j)F_j
+ =\tfrac12\big(c(X_z^\sigma,\Omega_z)+c(X_z^{\sigma'},\Omega_z)\big)
+\]
+を表す．最後にフロップ公式を使った．仮定の下でこれは絶対周期となり，
+$a^{\mathsf t}m=0$ より一価だから，\eqref{eq:jet-necessary} と同じく
+\[
+ 0=B_*(a,m)+\sum_{i\in T} a_i m_i\log|m_i|
+\]
+を得る．$\mathbb Q(\sqrt5)$ のノルムを用いれば，任意の素数 $p>5$ について
+$\sum_{i\in T} a_i m_i\operatorname{ord}_p|m_i|=0$ である．
+$p=13,79,43,101,151,67$ はそれぞれ $m$ の台のうち
+$43,44,74,87,110,117$ の一か所だけを割るので，これら六か所で $a_i=0$ となる．
+
+最後に $P$ の行順で
+\[
+ \lambda=(1,0,1,0,0,0,1,0,-1,0,0,-1,0,1,1,1,-2,1,1,0,0,2,0,0)
+\]
+とおく．$\lambda d=0$ であり，$\lambda P$ の $A$ 上の非零成分は
+上記の六か所における $(-2,1,-2,-1,1,1)$ に尽きる．
+従って \eqref{eq:negative-affine} は
+\[
+ 80=\lambda b_0=\sum_{j\in J_0}(\lambda P)_j a_j
+       \ \le\ \sum_{j\in J_0}|(\lambda P)_j|=78
+\]
+という矛盾を与える（\texttt{scripts/negative.py}）．
+同型については定理~\ref{thm:all-pairs} の冒頭と同じく倉西族への延長と
+三次の作用が $\pm\mathrm{Id}$ に限られることを用いる．
+\end{proof}
