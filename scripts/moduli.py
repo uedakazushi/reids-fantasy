@@ -93,6 +93,7 @@ def subsets(width,weights):
 def check_refinements(reps):
     widths = sorted(w for w in reps if w%2)
     assert len(widths) == 17221 and widths[-1] == 155825
+    total = signed = max_order = 0
     for start in range(0,len(widths),128):
         part = widths[start:start+128]
         A,q,c = map(np.array,zip(*(reps[w] for w in part)))
@@ -114,7 +115,28 @@ def check_refinements(reps):
             assert not (E%h).any()
             a = E//h
             assert np.all(P[:,I]@a == d[:,None]*t+P[:,J])
-            assert subsets(width,2*(2*h*t+v@a)) == width
+            weights = 2*h*t+v@a
+            assert subsets(width,2*weights) == width
+            sm = -int(v.sum())//5
+            s = (1-a.sum(axis=0))//5
+            assert 5*sm == -v.sum() and np.all(5*s == 1-a.sum(axis=0))
+            # Free part of the constant coefficient, before reduction modulo signs.
+            g = width*s-sm*weights
+            order = 2*int(abs(g).sum())//width
+            max_order = max(max_order,order)
+            divisor = gcd(width,sm)
+            assert not (g%divisor).any()
+            bits = 1
+            for shift in sorted(map(int,abs(g)//divisor)):
+                bits |= bits << shift
+            count = bits.bit_count()
+            if width == 155825:
+                assert count == 1005431
+            total += count
+            signed += (count+1)//2
+    assert max_order == 994
+    assert total == 8958804477 and signed == 4479410849
+    print("Free coefficient labels / lower bound:",total,signed)
     bound = sum((w+1)//2 for w in widths)
     assert bound == 167289855
     print("Odd widths / largest / lower bound:", len(widths), widths[-1], bound)

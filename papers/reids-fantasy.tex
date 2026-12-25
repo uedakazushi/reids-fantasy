@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月25日\quad v0.15\quad 研究草稿}
+\date{2026年12月25日\quad v0.16\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -83,9 +83,11 @@ $M_2$ の十一の異なる退化が，それぞれ一曲線の収縮を介し�
 三次整 Hodge 構造が，指定した小解消の中で双正則同型類を決定する．
 小解消を変えると状況は異なる．精密第二 Chern 類のフロップ公式から，
 一つの穿孔円板上で同じ周期をもち，各点で互いに双正則同型でない
-少なくとも $77\,913$ 個の族を構成する．倉西円板から位相を定めた
+少なくとも $62\,180\,324$ 個の族を構成する．同じ例で百一節点の
+小解消と被約例外集合の対を比較すると，曲線に番号を付けずに
+$2^{101}$ 通りの選択をすべて区別できる．倉西円板から位相を定めた
 $M_2$ の標準束自明な $\partial\bar\partial$ 構造の同型類空間で，
-零次と一次の有理 Betti 数の和は少なくとも $167\,289\,855$ となる．
+零次と一次の有理 Betti 数の和は少なくとも $4\,541\,088\,457$ となる．
 さらに $M_1$ の存在問題について，
 剛性から生じる水平持ち上げの極を調べ，特異曲線上の誘導作用と
 横断周期の初項を制約する．
@@ -456,7 +458,17 @@ Pham の交叉形式 \cite{rf-Pham,rf-PhamLoo} と留数周期を使って小解
 そこで周期曲線とその上の正則切断の芽の組を用いて分離的な曲面を作り，
 実際の族の周回が同型類の空間の一次ホモロジーに残ることを調べる
 （命題~\ref{prop:period-germ-quotient}，定理~\ref{thm:moduli-ends}）．
-Schoen の同じ小解消上での有限計算から定理~\ref{thm:moduli-count} の下界を得る．
+Schoen の小解消上での有限計算から定理~\ref{thm:moduli-count} の下界を得る．
+次に，相対周期の定数項を中心の三鎖積分で計算し，
+五等分点の寄与も使って下界を強める（定理~\ref{thm:aj-count}）．
+一つの例では相対周期の一周だけで区別できない例外曲線の二組を，
+この五等分点が区別する．さらに全空間の第二 Chern 類を周回上で比較して
+三次に負符号で作用する対の同型を排除し，例外集合を指定した場合の
+全小解消を分類する（命題~\ref{prop:wang}，定理~\ref{thm:all-pairs}）．
+最後に，倉西の局所表示 \cite[Theorem~3.4]{rf-Meersseman} と
+精密類を伴う周期曲線の芽を用い，分離的な解析空間への普遍写像を構成し，
+穿孔端の個数と基本群を調べる（命題~\ref{prop:hausdorff}，
+系~\ref{cor:hausdorff-ends}）．
 局所族の網羅性，この精密化の単射性，異なる端の間の解析接続は未解決である．
 
 $M_1$ の問題では，定理~\ref{thm:exact-center} が
@@ -599,6 +611,9 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/ends}
 \input{sections/moduli}
 \input{sections/packing}
+\input{sections/relative-aj}
+\input{sections/wang}
+\input{sections/hausdorff}
 \input{sections/rigid}
 \input{sections/obstruction}
 \input{sections/rigidmore}

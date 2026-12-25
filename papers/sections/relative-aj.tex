@@ -1,0 +1,209 @@
+% !TeX root = ../reids-fantasy.tex
+\subsection{相対周期の定数項と例外曲線の識別}\label{subsec:relative-aj}
+
+以下，定理~\ref{thm:moduli-count} の構成を用いる．
+収縮する $26$ 本を $T$，残る $101$ 本の番号集合を $J_0$ とし，
+$E_j$ は定理~\ref{thm:schoen-widths} と同じ符号付き曲線とする．
+まず，この構成のすべての幅に共通する定数項の計算法を与える．
+
+\begin{lemma}\label{lem:aj-lattice}
+$\gamma$ の周期で正規化し，命題~\ref{prop:schoen-lattice} の記号で
+$D=P_0+P_2$，$\omega=P_0/(5D)$ とおく．整数関係
+\[
+ r=t(L_0-L_1)+\sum_{p=0}^{124}r_p E_p,\qquad s(r)=\tfrac15\sum_p r_p
+\]
+について $s(r)$ は整数であり，その Abel--Jacobi 像は
+全ての関係に共通な符号を除き
+\begin{equation}\label{eq:aj-lattice}
+ \operatorname{AJ}(r)=
+ \left[s(r)\omega+\frac{u(r)+v(r)\tau}{5}\right]\in E_\tau
+\end{equation}
+となる．$u,v$ は以下で計算する $\mathbb Z/5$ 値の準同型である．
+また $0<|k|\le10^6$ の整数に対し $5k[\omega]\ne0$ である．
+\end{lemma}
+\begin{proof}
+幅 $26$ の関係は直線の係数が $(1,-1)$，例外曲線の係数和が零で，
+Abel--Jacobi 像も零である．その $t$ 倍を引き，例外曲線だけの
+関係を列 $b$ で表す．幅 $26$ の例外曲線の番号集合を $I$ とし，
+定理~\ref{thm:schoen-widths} の行集合 $R$ を使って
+\[
+ \lambda=(U_{R,I^c}^{\mathsf t})^{-1} b_{I^c},
+ \qquad H_k=\sum_{\substack{a\in R\\ \sum a_i\equiv k\bmod5}}\lambda_a
+\]
+とおく．$\lambda$ は整数列で，$U_{R,\bullet}^{\mathsf t}\lambda=b$ である．
+実際，$BU^{\mathsf t}=0$ は整数計算で確認でき，$I$ の列は独立である．
+
+消滅球面の向きと符号付き例外曲線の対応が全列で共通の符号を除いて
+合うことを確認しておく．手術の完全列から，実際の向きへの対角符号行列は
+$\ker B=\operatorname{im}U^{\mathsf t}$ を保つ．
+$I$ 以外の各列を $I$ の列で展開すると，その列と展開の非零係数に
+現れる各列の符号は一致する．この規則だけで全列の符号が一致する．
+実際，幅 $26$ の $I$ の先頭から始め，各列とその展開の台を一組として，
+既に得た番号と交わる組を全て加える操作を安定するまで繰り返すと
+$125$ 番号全てを得る（\texttt{scripts/ajflops.py}）．
+従って定理~\ref{thm:eleven-lines} の相対三円板の極限の議論により，
+$\sum\lambda_a C_a$ の周期の極限が所要の三鎖積分を与える．
+
+$U$ の各行の成分和は，$\sum a_i\bmod5$ の順に $5,0,-5,10,-10$ である．
+これは十六個の頂点を重み別に数えればよい．また
+$P_2=\overline{P_0}$，$P_4=\overline{P_3}$，
+$\sum P_k=0$，$2\operatorname{Re}\tau=1$ より
+\[
+ (P_k/(5D))_{k=0}^4=
+ \left(\omega,0,\tfrac15-\omega,
+  2\omega+\tfrac{\tau-2}5,-2\omega+\tfrac{1-\tau}5\right).
+\]
+従って $s=H_0-H_2+2H_3-2H_4$，
+$u=H_2-2H_3+H_4$，$v=H_3-H_4$ である．
+
+\textbf{有限範囲での位数の検証．}
+$a=\operatorname{Im}P_0,\ b'=\operatorname{Im}P_3$ とすると
+\[
+ 135816743226691139
+ < 10^{18}\,\frac{5\operatorname{Im}\omega}{\operatorname{Im}\tau}
+ =10^{18}\,\frac{a}{b'-2a}
+ <135816743226691140 .
+\]
+この開区間を $10^{18}$ で割り，$1$ から $10^6$ までの各整数を掛けても
+整数を含まない．非捩れ性そのものは用いない．
+この計算は \texttt{scripts/order.py} で有理数により行う．
+\eqref{eq:schoen-series} の末尾評価を詳述する．$m=j+5r$，
+$x=1/m$，$A(x)=\prod_{i=1}^4(1+ix)$，
+$F(m)=m f(x)$ とする．次数 $12$ 以下の $f$ の係数を，
+\[
+ B(x)=A(x)(1+5x)^{11}(f(x)-x)
+      -\sum_{\ell=0}^{12} f_\ell x^\ell(1+5x)^{12-\ell}
+\]
+が $13$ 次まで零になるように決める．$f_\ell$ が最初に現れる
+$\ell+1$ 次での係数は $5(\ell+1)$ である．
+$m\ge501$ のとき
+\[
+ \left|F(m)-F(m+5)/A(x)-1\right|
+ =\frac{|B(x)|}{x A(x)(1+5x)^{11}}
+ \le \sum_{\ell\ge14}|B_\ell|501^{1-\ell}<10^{-18}.
+\]
+$v_{j,r}F(m)\to0$ なので，$v_{j,r}$ を掛けて足すと
+$r\ge100$ の尾部は $v_{j,100} F(j+500)$ を $1\pm10^{-18}$ で
+割った二数の間にある．ガンマ積分は $(5/2)^5$ で切り，$399,400$ 次の
+Taylor 多項式と尾部の上界 $2^{-97}$ を使う．根号は整数平方根で上下を
+幅 $10^{-29}$ に挟む．残りの代入は命題~\ref{prop:schoen-lattice} と同じである．
+\end{proof}
+
+各 $j\in J_0$ について，\eqref{eq:moduli-weight} で選んだ整数関係を
+$r_j$ とする．従って $E_j$ の係数は一，$T$ 上の係数は
+$(t_j,-t_j,-a_j^{\mathsf t})^{\mathsf t}$ である．以下 $w_j$ は
+この選択での整数 $2ht_j+c^{\mathsf t}a_j$ とし，$m$ は $T$ 以外で
+零とする．符号付き $E_j(z)$ を境界とする三鎖の周期を $F_j$ と書き，
+別の小解消に移ったときは共通の外部で同じ符号付き類に対応させる．
+
+\begin{lemma}\label{lem:relative-jet}
+$\sum n_j F_j$ が一つの整数絶対周期と芽として一致すれば，
+\begin{equation}\label{eq:relative-jet}
+ l=\frac{\sum n_j w_j}{\kappa}\in\mathbb Z,\qquad
+ \operatorname{AJ}\left(\sum n_j r_j-lm\right)=0 .
+\end{equation}
+これらは一周の差と定数項を同じ絶対周期のものに合わせられるための
+必要十分条件である．選んだ関係を替えても条件は変わらない．
+\end{lemma}
+\begin{proof}
+$Y$ 上で $r_j$ を境界とする三鎖から，$T$ で相対三円板を付けた
+$F_j$ の代表を選ぶ．同じ操作を $m$ に行った閉鎖の周期を $U_m$ とする．
+命題~\ref{prop:aj} の証明より，これは $b_1$ の周期と符号及び
+$a_0,b_0,\delta$ の整数周期の加算を除いて一致する．
+\eqref{eq:flop-pl} の鎖の計算で，この代表では一周の差がそれぞれ
+$\epsilon w_j z,\epsilon\kappa z$ となり，符号は共通である．
+従って絶対周期の $U_m$ 係数は $l$ に決まる．
+$\sum n_j F_j-l U_m$ の極限は命題~\ref{prop:aj} と同じ局所積分の評価で，
+格子を法として \eqref{eq:relative-jet} の Abel--Jacobi 像となる．
+残る絶対周期 $1,f,z$ の極限は $1,\tau,0$ であり，主張を得る．
+$r_j$ への $m$ の加算は $l$ の変更で相殺される．
+
+フロップ前後の有効曲線の三鎖積分は絶対周期を法として互いに負である．
+実際，命題~\ref{prop:flop-class} の共通ブローアップで
+$h_2-h_1$ は二次ホモロジーで零である．$H_2(X)=0$ なので二次は
+例外ファイバーで生成され，その類は例外因子との交点数で決まるが，
+両 ruling の交点数はともに $-1$ である．差を境界とする三鎖を
+両側に押し出して体積形式を積分すればよい．他の曲線でのフロップは
+三鎖をその曲線から離せるので値を変えない．この一致も可算性と恒等定理から
+切断の芽の一致となる．
+\end{proof}
+
+\begin{theorem}\label{thm:aj-count}
+定理~\ref{thm:moduli-count} の幅 $155825$ の一つの例で，
+同じ周期をもつ双正則同型類の各点での下界を $62\,180\,324$ にできる．
+また相異なる奇数幅を合わせて，$\mathcal R$ への写像が非交和上の
+開埋め込みとなる $K=4\,541\,088\,457$ 枚の穿孔円板がとれる．従って
+\[
+ b_0(\mathcal M_2)+b_1(\mathcal M_2)
+ \ \ge\ b_0(\mathcal M_2^{\mathrm{pol}})+b_1(\mathcal M_2^{\mathrm{pol}})
+ \ \ge\ 4\,541\,088\,457 .
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{一つの幅での比較．}
+定理~\ref{thm:flop-sheets} で二つの選択の精密類が正符号で一致するためには，
+フロップする曲線の指示関数の差を $b_j$ として，$n_j=2b_j$ に対し
+\eqref{eq:relative-jet} が必要である．ここで基準となる有効曲線と
+符号付き $E_j$ の向きが異なる添字では $b_j$ の符号を反転する．
+その添字で二つの指示関数をともに補数に替えることに相当し，全部分集合を
+動かす際の個数は変わらない．
+
+$s_m=s(m)$，$s_j=s(r_j)$ とし，
+\[
+ g_j=\kappa s_j-s_m w_j,\qquad
+ s_j=(1-\textstyle\sum_i a_{ij})/5,\qquad s_m=-\textstyle\sum_i c_i/5
+\]
+とおく．$g_j$ は $r_j$ への $m$ の加算で変わらない．$l$ が整数なら
+\[
+ s\left(2\sum b_jr_j-lm\right)=\frac{2}{\kappa}\sum b_jg_j .
+\]
+定理~\ref{thm:moduli-count} の奇数幅の各代表で
+$\lfloor 2\sum|g_j|/\kappa\rfloor$ を計算すると最大は $994$ である．
+従って補題~\ref{lem:aj-lattice} より \eqref{eq:relative-jet} の成立には
+$\sum b_jg_j=0$ が必要であり，そのとき残る Abel--Jacobi 条件は
+$u,v$ の合同だけである．
+
+\textbf{幅 $155825$ の完全な一周・定数項の判定．}
+\texttt{scripts/ajflops.py} で補題~\ref{lem:aj-lattice} の整数計算を行うと
+$(s_m,u(m),v(m))=(-105,0,0)$ である．
+$k_0=31165$，$e=21^{-1}\bmod k_0$ の一つの整数代表をとり，
+\[
+ G_j=g_j/5=k_0s_j+21w_j,\qquad
+ d_j=(w_j-eG_j)/k_0
+\]
+とすると $d_j$ も整数である．$\kappa=5k_0$ が奇数だから，
+$\sum b_jG_j=0$ の下で $l\in\mathbb Z$ は
+$\sum b_j d_j=0\bmod 5$ と同値である．従って比較する二つの選択について，
+\eqref{eq:relative-jet} は
+\begin{equation}\label{eq:aj-label}
+       (G_j,d_j,u(r_j),v(r_j))\in\mathbb Z\oplus(\mathbb Z/5)^3
+\end{equation}
+の部分和が等しいことと同値である．これは一周と定数項を合わせる判定であり，
+正則部分の全係数が一致することまでは含まない．
+
+この部分和は $124\,360\,647$ 種類ある．実際，第一成分を非負にするよう
+必要なら各ベクトルの符号を替えると，第一成分の総和は $1\,012\,026$ となる．
+後三成分の各値 $\nu$ について，第一成分として $a$ が現れるときに
+第 $a$ ビットを立てた整数 $B_\nu$ をとる．$B_0=1$，他は零から始め，
+$(G,\mu)$ を加えるごとに，全成分を同時に
+\[
+               B_\nu\gets B_\nu\ \mathbin{\mathrm{OR}}\ 2^G B_{\nu-\mu}
+\]
+と更新し，最後に立ったビットの総数をとる．異なる値から一つずつ取り，
+さらに全体の符号による一致を考慮しても，定理~\ref{thm:flop-sheets} と同じく
+少なくとも $62\,180\,324$ 枚の像が互いに交わらない．
+
+\textbf{全奇数幅での下界．}
+各幅で $g_j$ だけの部分和の個数を $N_\kappa$ とする．
+\texttt{scripts/moduli.py} は $\gcd(\kappa,s_m)$ で割った絶対値を使い，
+一つの整数で同じビット演算を行う．その結果は
+\[
+ \sum_{\kappa\in W} N_\kappa=8\,958\,804\,477,\quad
+ \sum_{\kappa\in W}\left\lceil N_\kappa/2\right\rceil=4\,479\,410\,849,\quad
+ N_{155825}=1\,005\,431 .
+\]
+このうち最後の幅の寄与 $502\,716$ を $62\,180\,324$ に置き換える．
+異なる幅の像は定理~\ref{thm:rank-four-separation} で分離され，各幅での
+開埋め込みと Betti 数の主張は定理~\ref{thm:moduli-ends} から従う．
+\end{proof}
