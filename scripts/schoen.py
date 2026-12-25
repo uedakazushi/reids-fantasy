@@ -114,3 +114,28 @@ for j, value in zip(rows, h):
     sums[sum(j//(5**i)%5 for i in range(4)) % 5] += value
 assert sums == [2, 0, -3, -5, -2]
 print("Dwork cycle coefficients by residue class:", sums)
+
+# Quadratic interpolation of the invariant I in research/NOTES.md, section 4.
+# The columns with prime valuations record the logarithmic correction.
+directions = [(1,0),(1,2),(1,-2),(1,-3),(1,5),(1,-5),(2,-5),
+              (1,-12),(1,-23),(1,-10),(2,-23)]
+primes = (2,3,5,7,11,13,17,19)
+
+
+def log_column(m,p):
+    total = 0
+    for value in m:
+        n = abs(int(value))
+        while n and n%p == 0:
+            total += int(value)**2
+            n //= p
+    return total
+
+
+block = []
+for a,b in directions:
+    m = relations*Matrix([a,b])
+    assert list(m).count(0)==1 and m.dot(m)==widths[labels[list(m).index(0)]]
+    block.append([a*a,a*b,b*b]+[log_column(m,p) for p in primes])
+assert Matrix(block).det(method='domain-ge') == -467190581051632711402829700
+print("Quadratic and logarithmic interpolation determinant mod 43:", Matrix(block).det()%43)

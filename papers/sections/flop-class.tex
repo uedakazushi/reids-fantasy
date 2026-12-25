@@ -1,0 +1,157 @@
+% !TeX root = ../reids-fantasy.tex
+\subsection{フロップと第二 Chern 類の精密化}\label{subsec:flop-class}
+
+二つの小解消は三次の周期を共有しても，正則余接束の情報まで共有するとは
+限らない．射影的 Calabi--Yau 三次元多様体の互いに交わらない
+$(-1,-1)$ 曲線 $C_i$ のフロップについては，対応する因子 $D,D'$ に対して
+\[
+ c_2(X')\cdot D'-c_2(X)\cdot D=2\sum_i D\cdot C_i
+\]
+という数値公式がある \cite[\S2, Proposition~2.1 の直前]{rf-Wilson-flop}．
+$M_2$ では両辺の交点数はすべて零である．そこで正則ベクトル束の
+第二 Chern 類を $H^3(\mathcal O^\times)$ で比較し，曲線を境界とする
+三鎖の積分を取り出す．
+
+複素多様体 $V$ 上の正則ベクトル束 $F$ に対し，Harvey--Lawson の
+精密 Chern 類 $\widehat c_2(F)\in H^3(V,\mathcal O^\times)$ を用いる
+\cite[Theorems~9.1, 11.1, 12.3]{rf-Harvey-Lawson}．
+この群を加法的に書き，符号の規約を記す．同論文の式 (9.1) では，
+次数 $k$ の組 $(a,R)$ は $(0,k)$ 型のカレントと次数 $k+1$ の
+局所整平坦カレントからなり，微分は
+\[
+ D(a,R)=(\bar\partial a+R^{0,k+1},-dR)
+\]
+である．$\mathbb Z\to\mathcal O$ を通常の包含とし，
+指数写像に $u\mapsto\exp(2\pi i u)$ を用いる．次の完全列で
+$\rho[(a,R)]=[R]$，左の単射は $[a]\mapsto[(a,0)]$ である．
+\begin{equation}\label{eq:flop-exponential}
+ 0\longrightarrow
+ \frac{H^3(V,\mathcal O)}{\operatorname{im}H^3(V,\mathbb Z)}
+ \longrightarrow H^3(V,\mathcal O^\times)
+ \xrightarrow{\rho} H^4(V,\mathbb Z).
+\end{equation}
+$\widehat c_2$ は正則写像による引戻しに関して自然で，
+$\rho\widehat c_2(F)=c_2(F)$ である．複素余次元二の整解析サイクル $Z$ は
+積分カレントが $(2,2)$ 型なので
+$\widehat{[Z]}=[(0,[Z])]$ を定める．$Z=\partial\Gamma$ のとき
+\begin{equation}\label{eq:flop-current}
+ \widehat{[Z]}=[([\Gamma]^{0,3},0)] .
+\end{equation}
+実際，$(0,[Z])$ に $D(0,[\Gamma])$ を加えればよい．ここで
+次数三のカレントに対して $d[\Gamma](\eta)=[\Gamma](d\eta)$ とする．
+
+$X$ を連結なコンパクト複素三次元多様体，$\Omega$ を零点のない正則三形式とし，
+$H^4(X,\mathbb Z)=0$ と仮定する．
+\[
+ \mathcal P(X,\Omega)
+   =\left\{\int_\gamma\Omega:\gamma\in H_3(X,\mathbb Z)\right\}
+   \subset\mathbb C
+\]
+とおく．Serre 双対性より $H^3(X,\mathcal O)$ は $[a]\mapsto a(\Omega)$
+で $\mathbb C$ と同型であり，$H^3(X,\mathbb Z)$ の像は Poincar\'e 双対性により
+$\mathcal P(X,\Omega)$ となる．従って \eqref{eq:flop-exponential} から
+\[
+ c(X,\Omega)\in\mathbb C/\mathcal P(X,\Omega)
+\]
+を $\widehat c_2(\Omega_X^1)$ の像として定められる．ここでは加法群の商をとり，
+周期群の離散性は仮定しない．$\Omega$ を $\lambda\Omega$ に取り替えると，
+$\lambda\ne0$ による乗法が商を同定し，$c$ も $\lambda$ 倍される．
+双正則写像 $f:X\to X'$ に対して
+$c(X,f^*\Omega')=c(X',\Omega')$ である．
+
+\begin{proposition}\label{prop:flop-class}
+$X,\Omega$ を上の通りとし，互いに交わらない有限本の $(-1,-1)$ 曲線
+$C_i\subset X$ のフロップを $X\dashrightarrow X'$ とする．
+共通開集合で $\Omega$ と一致する体積形式を $\Omega'$ とすると，
+$H^4(X',\mathbb Z)=0$ かつ $\mathcal P(X',\Omega')=\mathcal P(X,\Omega)$
+である．$\partial\Gamma_i=C_i$ となる任意の整数三鎖に対して
+\begin{equation}\label{eq:flop-class}
+ c(X',\Omega')-c(X,\Omega)
+   =2\sum_i\int_{\Gamma_i}\Omega\pmod{\mathcal P(X,\Omega)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+共通のブローアップを $X\xleftarrow{p} B\xrightarrow{q} X'$ とする．
+$\Omega'$ とその逆の切断は余次元二の集合を越えて延長され，
+$p^*\Omega=q^*\Omega'$ となる．整数係数のブローアップ公式により三次は両側とも
+$B$ と同型であり，四次は各曲線につき自由な一因子を加えたものが $B$ の
+四次になる．従って周期群は一致し，$H^4(X',\mathbb Z)=0$ である．
+また $H_2(X,\mathbb Z)=0$ なので $\Gamma_i$ は存在する．
+
+まず一本について証明する．例外面 $E=\mathbb P^1\times\mathbb P^1$ 上で
+$p,q$ はそれぞれ第一，第二射影である．$h_1,h_2$ は各因子の一点の逆像と
+その双対類を表す．$E$ の二つの相対余接束を
+\[
+ L_p=\mathcal O_E(0,-2),\qquad L_q=\mathcal O_E(-2,0)
+\]
+とおく．$p^*\Omega_X^1$ は $\Omega_B^1$ から $E$ 上の $L_p$ への
+自然な全射の核である．実際，ブローアップの座標
+$(x,t,u)\mapsto(x,xt,u)$ で微分の余核は $x=0$ 上の $dt$ が生成する．
+$q$ に対しても同様である．
+
+\textbf{整数係数での比較．}
+\[
+ W=\operatorname{Bl}_{E\times\{0\}}(B\times\mathbb P^1),\qquad
+ r:W\longrightarrow B
+\]
+とし，$E\times\mathbb P^1$ の狭義変換を $j:\Sigma\hookrightarrow W$ とする．
+$\Sigma\simeq E\times\mathbb P^1$ であり，$B\times\{0\}$ の狭義変換
+$B_0\simeq B$ と交わらない．$L_p,L_q$ を $\Sigma$ に引き戻して同じ記号で書き，
+$F=r^*\Omega_B^1$ に対し
+\[
+ V_i=\ker(F\longrightarrow j_*L_i)\qquad(i=p,q)
+\]
+をとる．ここで射は $F|_\Sigma$ からの先の全射である．
+滑らかな因子上の直線束への全射の核なので $V_i$ は局所自由である．
+$B_0$ の近傍では両者とも $F$ に一致し，$0$ 以外のパラメータ上では
+それぞれ $p^*\Omega_X^1,q^*\Omega_{X'}^1$ を積に引き戻したものとなる．
+
+$\Delta=c_2(V_q)-c_2(V_p)$ は $W\setminus\Sigma$ 上で零なので，
+Thom 同型により $\Delta=j_*\eta$，$\eta\in H^2(\Sigma,\mathbb Z)$ と書ける．
+第三の因子にも $h_3$ を同様に定めると
+\[
+ n=c_1(N_{\Sigma/W})=-h_1-h_2-h_3 .
+\]
+実際，$N_{E/B}=\mathcal O_E(-1,-1)$ であり，狭義変換をとると
+$E\times\{0\}$ の分だけ法束を捻る．従って自己交叉公式から
+$j^*\Delta=n\eta$ となる．$H^2(\Sigma,\mathbb Z)$ から
+$H^4(\Sigma,\mathbb Z)$ への $n$ 倍写像は，$h_i$ と $h_i h_j$ $(i<j)$
+の基底で行列式の絶対値が二なので単射である．一方，定義列を $\Sigma$ に
+制限すると，最初の $\operatorname{Tor}$ 項が $L_i\otimes N_{\Sigma/W}^*$ なので
+\[
+ 0\to L_i\otimes N_{\Sigma/W}^*\to V_i|_\Sigma
+   \to F|_\Sigma\to L_i\to0 .
+\]
+従って $c_2(V_i|_\Sigma)=c_2(F|_\Sigma)-n c_1(F|_\Sigma)+n c_1(L_i)$ であり，
+単射性から $\eta=c_1(L_q)-c_1(L_p)=2(h_2-h_1)$ を得る．
+
+\textbf{精密 Chern 類への持ち上げ．}
+$\Sigma$ 上の因子 $2(h_2-h_1)$ を $W$ 上の余次元二のサイクル $Z_W$ とみなす．
+いま示した等式により，
+\[
+ \widehat c_2(V_q)-\widehat c_2(V_p)-\widehat{[Z_W]}
+\]
+は \eqref{eq:flop-exponential} の左の商群に属し，$B_0$ の近傍で零となる．
+ところが $r^*:H^3(B,\mathcal O)\to H^3(W,\mathcal O)$ は
+K\"unneth 公式と Dolbeault コホモロジーのブローアップ公式
+\cite[Theorem~1.2]{rf-Meng-blowup} により同型で，$B_0$ への制限が逆である．
+整数類の像も両写像が保つので，この差は $W$ 上で零である．
+$0$ を含まない円板 $U$ の上では $Z_W$ は $B$ 上のサイクル
+$Z_B=2(h_2-h_1)$ と $U$ の積である．積射影の引戻しは上記カレントの
+複体で定義でき，$(0,[Z_B])$ を $(0,[Z_B\times U])$ に移す．
+従って $B\times U$ での等式を定数切断で引き戻すと
+\[
+ q^*\widehat c_2(\Omega^1_{X'})-p^*\widehat c_2(\Omega^1_X)=\widehat{[Z_B]}
+       \quad\text{in }H^3(B,\mathcal O^\times)
+\]
+を得る．
+
+左辺の両項は $\rho$ で零に写るから，$\partial\Lambda=Z_B$ となる整数三鎖を
+$B$ 上でとれる．左辺を $p^*\Omega=q^*\Omega'$ で評価すると，$p,q$ の次数が
+一なので $c(X',\Omega')-c(X,\Omega)$ となる．右辺の評価は
+\eqref{eq:flop-current} より $\int_\Lambda p^*\Omega$ である．
+$p$ は $h_2$ を $C$ に同型に写し $h_1$ を点に潰すので，カレントとして
+$\partial(p_*\Lambda)=2[C]$ である．これで一本の場合の式を得た．
+複数本のときは $E$ を例外面の非交和とし，各成分で同じ計算を行えば，
+$Z_B$ は各面のサイクルの和となり \eqref{eq:flop-class} が従う．
+\end{proof}

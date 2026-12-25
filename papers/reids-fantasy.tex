@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月25日\quad v0.14\quad 研究草稿}
+\date{2026年12月25日\quad v0.15\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -80,7 +80,13 @@ $102$ 次元の半普遍底で，鏡に対応する曲線は五次に対応す�
 同じ方法を Schoen の剛な小解消に用いると，$M_3$ の二次元変形の判別式に
 $M_2$ の十一の異なる退化が，それぞれ一曲線の収縮を介して現れる．
 追加の二例を含め，十三の穿孔円板の十分小さい範囲で，無標識の偏極付き
-三次整 Hodge 構造が双正則同型類を決定する．さらに $M_1$ の存在問題について，
+三次整 Hodge 構造が，指定した小解消の中で双正則同型類を決定する．
+小解消を変えると状況は異なる．精密第二 Chern 類のフロップ公式から，
+一つの穿孔円板上で同じ周期をもち，各点で互いに双正則同型でない
+少なくとも $77\,913$ 個の族を構成する．倉西円板から位相を定めた
+$M_2$ の標準束自明な $\partial\bar\partial$ 構造の同型類空間で，
+零次と一次の有理 Betti 数の和は少なくとも $167\,289\,855$ となる．
+さらに $M_1$ の存在問題について，
 剛性から生じる水平持ち上げの極を調べ，特異曲線上の誘導作用と
 横断周期の初項を制約する．
 \end{abstract}
@@ -175,7 +181,9 @@ $K\simeq\mathcal O$ を要求する．標識は付けない．
 \end{problem}
 \begin{problem}[B]\label{prob:B}
 $M_2$ の標準束が自明で $\partial\bar\partial$ 補題を満たす構造の
-一次元の局所モジュライは，どのような周期曲線をなし，互いにどう接続するか．
+無標識のモジュライ $\mathcal M_2$ を明示的に決定せよ．すなわち全ての
+双正則同型類を覆う一次元の局所族を与え，底の点の間の同型関係と
+貼り合わせを決定し，連結成分と各成分の大域構造を求めよ．
 \end{problem}
 \begin{problem}[C]\label{prob:C}
 $S^3\times S^3$ に，標準束が正則に自明で $\partial\bar\partial$ 補題を満たす
@@ -438,6 +446,19 @@ Pham の交叉形式 \cite{rf-Pham,rf-PhamLoo} と留数周期を使って小解
 この変動の引き戻しと符号指標による捻りに限られる
 （定理~\ref{thm:normalized-period}，\ref{thm:global-extension}）．
 
+問題~\ref{prob:B} で全ての双正則同型類を扱う際には，周期から見えない
+小解消の選択が障害になる．Wilson の射影的な数値公式
+\cite[\S2]{rf-Wilson-flop} と Harvey--Lawson の正則ベクトル束の精密 Chern 類
+\cite[Theorem~12.3]{rf-Harvey-Lawson} を踏まえ，命題~\ref{prop:flop-class}
+では二次ホモロジーが零のときにも比較できる三鎖積分の公式を示す．
+定理~\ref{thm:flop-sheets} はこの積分のモノドロミーを使って同じ周期上の
+異なる双正則同型類を検出する．精密 Chern 類の値をとる群は分離的とは限らない．
+そこで周期曲線とその上の正則切断の芽の組を用いて分離的な曲面を作り，
+実際の族の周回が同型類の空間の一次ホモロジーに残ることを調べる
+（命題~\ref{prop:period-germ-quotient}，定理~\ref{thm:moduli-ends}）．
+Schoen の同じ小解消上での有限計算から定理~\ref{thm:moduli-count} の下界を得る．
+局所族の網羅性，この精密化の単射性，異なる端の間の解析接続は未解決である．
+
 $M_1$ の問題では，定理~\ref{thm:exact-center} が
 Kebekus--Schnell \cite{rigid-ks} の反射的微分形式の引き戻しを用いて
 解消上の二形式の完全性を示し，平滑化の障害を強める．
@@ -574,6 +595,10 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/five}
 \input{sections/normalization}
 \input{sections/nested}
+\input{sections/flop-class}
+\input{sections/ends}
+\input{sections/moduli}
+\input{sections/packing}
 \input{sections/rigid}
 \input{sections/obstruction}
 \input{sections/rigidmore}
