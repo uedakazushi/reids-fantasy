@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-26 / v0.25　日本語研究草稿・研究ノート・計算
+2026-12-26 / v0.26　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -15,7 +15,10 @@ $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則�
 - [定理 6.76・命題 6.77](papers/sections/elliptic-pencil.tex)　Schoen の五次の同じ射影的小解消の中に有理楕円曲面を作る。切断一本を替え、幅 $704n^4+52n^3+56n^2+12n+11$ の無限列を得た。各円板を個別に縮めると、非交和の全点を無標識の周期で区別できる。別の列を挟むと、隣り合う二つを各々一本の収縮を介して一般ファイバーが $M_3$ の二次元族に置ける。
 - [定理 6.78](papers/sections/elliptic-flops.tex)　幅245の一つの退化で、同じ三次の偏極付き整 Hodge 構造をもつ双有理型モデルの同型類数が退化点に近づくにつれて無限大に向かう。切断を一本ずつフロップし、精密第二 Chern 類の芽を相対周期の一次係数で区別した。任意の有限個について共通の穿孔円板をとれる。固定した一点での無限性は未決定。
 - [定理 6.79・系 6.80](papers/sections/infinite-ends.tex)　通常の周期曲線の芽への写像は、零次と一次の有理ホモロジーの直和で、像も核も無限次元になる。特に $b_0(\mathcal M_2)+b_1(\mathcal M_2)=\infty$。偏極部分の成分が有限個なら、ある一成分の基本群は可算無限階数の自由群を分裂商にもつ。偏極部分は、その中に全ファイバーをもつ滑らかな準射影底上の滑らかな固有正則族を有限個集めても覆えない。成分数と解析的な貼り合わせは未解決。
-- [検証と次の課題](research/NOTES.md)　主稿に証明を記載し、[配置と周期の係数](scripts/elliptic.py)を整数計算で検算した。新規性は未確定。外部査読・形式検証は未実施。
+- [定理 6.81–系 6.87](papers/sections/simultaneous.tex)　同じ幅245の族 $X_z$ で、最初の $m$ 本の切断を $0<|z|<e^{-Cm}$ で互いに交わらないように変形した。そのうち $k\ge m-O(\log m)$ 本で、フロップの $2^k$ 通り、節点への収縮も許すと $3^k$ 通りすべてを曲線の指定なしに区別できる。同じ周期をもつ滑らかな双有理型モデルはある $\alpha>0$ に対して少なくとも $|z|^{-\alpha}$ 個。無限個の番号を一度選んで全ての有限部分集合を芽として区別できる。半径は最大番号に依存する。
+- [定理 6.88](papers/sections/higher-flops.tex)　任意の $b\ge2$ で、出発点の連結成分を一つ固定できる。任意の $k$ について、その成分内のある開集合の各点から、同じ偏極付き三次の整変動をもつ $2^k$ 個の相異なるモデルが得られる。フロップ後にどの成分に入るかは未決定。
+- [定理 6.89・系 6.90](papers/sections/elliptic-star.tex)　$X_z$ を共有する互いに異なる無限個の二次元変形を構成した。一般ファイバーは $M_3$ で、各々の27判別直線のうち22本で残る節点の小解消が $M_2$ となる。共有する一本以外の21本は別の変形のものも含めすべて幅が異なる。
+- [検証と次の課題](research/NOTES.md)　主稿に証明を記載し、[配置と周期の係数](scripts/elliptic.py)を整数計算、[交点の座標](scripts/specialization.py)を有理区間で検算した。新規性は未確定。外部査読・形式検証は未実施。
 
 ### 有限個の節点での同型判定
 
@@ -85,6 +88,7 @@ python3 scripts/common_ci.py
 OPENBLAS_NUM_THREADS=1 python3 scripts/moduli.py
 python3 scripts/periods.py
 python3 scripts/elliptic.py
+python3 scripts/specialization.py
 python3 scripts/order.py
 python3 scripts/ajflops.py
 python3 scripts/conics.py
@@ -138,7 +142,8 @@ VS Code ではリポジトリをフォルダとして開き、LaTeX Workshop で
 | [common_ci.py](scripts/common_ci.py) | 補題 5.32・5.33 の固定点和を二組の重みで有理数計算し、定理 5.35 と系 5.37 の整数条件を列挙。Python 3.8 以上、標準ライブラリ。assert を有効にする |
 | [toric.py](scripts/toric.py)・[入力](scripts/toric-seeds.txt) | 59個の指数行列と境界の生成格子を整数上で、二直線の条件を有限体上で確認。下端での孤立性、命題 5.23 の三つの最大値を検算し、逆行列を出力 |
 | [intervals.cpp](scripts/intervals.cpp) | 格子点の極を二度取って列挙、Hodge 数と補正項、格子不変量、特異集合の有限性を集計。系 5.21 と命題 5.22–5.23 |
-| [elliptic.py](scripts/elliptic.py) | 補題 6.75–定理 6.78。八点の共面条件、二十面の関係、二つの幅多項式、幅245の対数係数とノルム。schoen.py を読み込む |
+| [elliptic.py](scripts/elliptic.py) | 補題 6.75–定理 6.78。八点の共面条件、二十面の関係、二つの幅多項式、幅245の対数係数とノルム、定理 6.89 の27直線・幅・モノドロミー指数。schoen.py を読み込む |
+| [specialization.py](scripts/specialization.py) | 補題 6.82 の二つの交点、切断の乗法座標と公比を整数平方根と有理数で囲う。標準ライブラリのみ |
 | [double_insertion.py](scripts/double_insertion.py) | [研究ノートの七方向の候補値](research/DOUBLE-INSERTION.md) とイデアルの積315通り。解析的な比較は未証明 |
 | [schoen.py](scripts/schoen.py) | 主稿 §6 の三配置での整数小行列式、関係、幅。定理 6.26–6.27 の 27 本に対する直線の重複度と 11 通りの除去での全最大小行列式、第二の関係の三鎖係数、三配置の和集合、ノート §4 の補間行列式。moduli.py が読み込んで実行する |
 | [moduli.py](scripts/moduli.py) | 定理 6.33 の単独例は有理数と整数で検算。二列交換 1,393,800 通り、相異なる幅 38,390 通り。奇数幅の各代表で逆行列の分子候補を整数行列積で認証し、101 本の関係式、剰余の全到達、定理 6.38 の整数部分和を検算。Python 3.10 以上で assert を有効にして実行 |

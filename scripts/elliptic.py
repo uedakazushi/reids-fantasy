@@ -118,6 +118,53 @@ def check_fixed():
             a = dot_counts(i, j)
             assert Matrix(4, 4, lambda r, s: a[(r-s) % 5]-a[(4-s) % 5]).det() == 25
     print('Prime logarithms:', logs, 'All eight cyclotomic norms: 25')
+    # Width 245 and the 27 possible node deletions. Rows are indexed from 0.
+    from math import gcd
+    from sympy import Poly, symbols
+    n = symbols("n")
+    c = M.inv()*x[B, :]
+    assert Q[:, indices]*c == x and all(v.is_Integer for v in c)
+    a = Matrix.vstack(Matrix([-1, 1]), m[indices, :], Matrix([0]))
+    b = Matrix.vstack(Matrix([-77672*n**2, 0]), -c*Matrix([1, n, n**2]), Matrix([1]))
+    assert len(a) == len(b) == 27
+    assert set(abs(z) for z in a) == set(range(7))
+    assert all(u == 0 or 60 % abs(u) == 0 for u in a)
+    assert list(a)[-1] == 0 and b[-1] == 1
+    G = Matrix.hstack(a, b)
+    gram = (G.T*G).applyfunc(lambda h: h.expand())
+    assert gram[0, 0] == 245 and gram[0, 1] == -49+8213814*n**2
+    assert gram[1, 1] == (295236980892*n**4+45049760*n**3
+                           -3269468*n**2-372*n+15)
+    det = gram.det().expand()
+    assert det == (4866319891944*n**4 + 11037191200*n**3
+                   +3934112*n**2 - 91140*n + 1274)
+    g = [gcd(u, v.subs(n, 0)) for u, v in zip(a, b)]
+    assert [(i, d) for i, d in enumerate(g) if d > 1] == [
+        (3, 2), (5, 2), (8, 3), (9, 2), (13, 4)]
+    primitive = [i for i in range(27) if g[i] == 1]
+    W = [(gram[0, 0]*v**2-2*gram[0, 1]*u*v+gram[1, 1]*u**2).expand()
+         for u, v in zip(a, b)]
+    assert W[-1] == 245
+    assert [i for i in primitive if W[i].subs(n, 0) % 2 == 0] == [7, 11, 18, 23, 24]
+    assert all(Poly(h, n).degree() == 4 for h in W[:-1])
+
+    def separated(h):
+        # h cannot vanish on n >= 60 if its leading term dominates there.
+        p = Poly(h, n)
+        if p.is_zero:
+            return False
+        return abs(p.LC()) * 60**p.degree() > sum(
+            abs(p.nth(i)) * 60**i for i in range(p.degree()))
+
+    for i, j in combinations(range(27), 2):
+        assert separated(a[i]*b[j]-a[j]*b[i]), (i, j, 'minor')
+        assert separated(W[i]-W[j]), (i, j, 'width')
+    for h in W[:-1]:
+        p = Poly(h, n)
+        error = sum(abs(p.nth(i))*60**i for i in range(4))
+        assert 2*10**10 * 60**4 < p.LC()*60**4-error
+        assert p.LC()*60**4+error < 2*10**12 * 60**4
+    print("Width 245:", len(primitive), "primitive axes, 17 odd widths")
 
 
 if __name__ == '__main__':

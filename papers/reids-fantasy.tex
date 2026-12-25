@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月26日\quad v0.25\quad 研究草稿}
+\date{2026年12月26日\quad v0.26\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -46,7 +46,9 @@ $b_0(\mathcal M_2)+b_1(\mathcal M_2)=\infty$ を示す．
 Schoen の五次の一つの小解消上で有理楕円曲面の切断を使い，
 無標識の周期で区別される無限個の退化を作る．また幅 $245$ の一つの退化では，
 各点で同じ三次の偏極付き整 Hodge 構造をもつ双有理型モデルの同型類数が
-退化点に近づくにつれて無限大に向かう．固定した一点での無限性は未決定である．
+ある $\alpha>0$ に対して退化座標 $z$ の $|z|^{-\alpha}$ 以上となる．
+任意の $b\ge2$ でも，一つの変形成分に出発点をとり，同一周期上で区別できる
+フロップの個数をいくらでも大きくできる．固定した一点での無限性は未決定である．
 
 Reid の有界族についての構想も具体的な射影族で検証する．射影空間内の Calabi--Yau 完全交叉
 三次元多様体の五つの型を一緒に考える．各 $142\le N\le401$ に対し，
@@ -453,6 +455,20 @@ Szendr{\H o}i \cite[Theorem~4.1]{rf-Szendroi} は重み付き射影空間内の
 定数でないことを示す．この証明は後述する大きな有限集合での数え上げや
 湯川結合の二次係数の計算には依存しない．
 
+さらに別の切断の列を使うと，中心で交わる多数の切断を一度の平滑化で
+互いに離すことができる．定理~\ref{thm:flop-cube} は最初の $m$ 本を
+$0<|z|<e^{-Cm}$ で変形し，そのうち $m-O(\log m)$ 本のフロップの
+全選択を曲線の指定なしに区別する．法束上に共通の一次変位を測る写像を作り，
+楕円曲面の自己同型の反復から変形半径を評価する．相対周期については，
+可約ファイバー上の乗法座標から得る複素対数が等比級数的に減少することを使う．
+定理~\ref{thm:higher-flops} では，一部を収縮して平滑化した後もこの区別を保つ．
+その際，三次の偏極と $\partial\bar\partial$ 補題を仮定した $M_b$ からの
+独立な平滑化を扱い，改変による保存には Yang--Yang \cite{rf-YY} を使う．
+また定理~\ref{thm:elliptic-star} は最初の一本ずつのフロップに戻り，
+同じ $X_z$ からの収縮を含む相異なる無限個の二次元変形を与える．
+各変形に現れる $27$ 判別直線のうちちょうど $22$ 本で，残る一節点を
+小解消したものが $M_2$ となる．
+
 定理~\ref{thm:eleven-lines}，\ref{thm:schoen-nested} は部分小解消の別の応用である．
 Schoen の小解消上の $27$ 本から，判別式が $14$ 直線となる二次元の変形を得る．
 一節点だけを残す $11$ 直線で小解消すると，相異なる幅の $M_2$ の退化を得る．
@@ -750,6 +766,9 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/elliptic-pencil}
 \input{sections/elliptic-flops}
 \input{sections/infinite-ends}
+\input{sections/simultaneous}
+\input{sections/higher-flops}
+\input{sections/elliptic-star}
 \input{sections/rigid}
 \input{sections/obstruction}
 \input{sections/rigidmore}
