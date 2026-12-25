@@ -4,6 +4,8 @@
 # Resolve \input and bibliography paths from each main document's directory.
 $do_cd = 1;
 $pdf_mode = 4;  # LuaLaTeX
+# Changes in section titles, the contents and bibliography can move page references.
+$max_repeat = 8;
 $lualatex = 'lualatex -synctex=1 -interaction=nonstopmode -halt-on-error -file-line-error %O %S';
 $bibtex_use = 2;
 
