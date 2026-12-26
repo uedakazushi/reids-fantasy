@@ -1,0 +1,383 @@
+% !TeX root = ../algebraic-dimension.tex
+\subsection{周期集合の共通部分}
+
+以下では，端における標識を外すために，まず二つの端から来る周期の集合が
+部分的に一致する場合を考える．比較のための端は後で周期集合から見付ける．
+一つの上側の双曲型の端で，定理~\ref{sparseperiods} の最初の集合，
+すなわち整数 $j$ を間引く前の $Q_j$ の集合を $\mathcal Q$ と書く．
+有界区間に有限個の点しかもたない実数の集合 $B$ について
+\[
+             \overline d(B)=\limsup_{T\to\infty} \#(B\cap[0,T])/T
+\]
+とおく．
+
+\begin{theorem}\label{positivedensity}
+二つのデータについて $\overline d(\mathcal Q\cap\widehat{\mathcal Q})>0$
+であれば，$D,(m,k),y$ は一致し，選んだ端も三つのうち同じものとなる．
+個々の周期の添字，および一致する添字の指定は不要である．
+\end{theorem}
+\begin{proof}
+\textbf{添字の比．}
+定理~\ref{sparseperiods} の証明の記号で
+\[
+ Q_j=A_0 j+A_1+O(|\lambda|^j),\qquad
+ A_0=D(\varphi(x)-y)/2>0,\quad A_1=D C_x .
+\]
+従って $Q_j=\widehat Q_{j'}$ となる対は $j$ について正の上密度をもつ．
+両方の列とも末尾では狭義増加である．このような $j$ の中で
+隣り合うものの間隔が無限大に発散することはなく，その間隔が有界なら
+対応する $j'$ の間隔も有界である．両方の間隔が一定となる部分列を
+選び，差の極限をとると
+$A_0/\widehat A_0=p/q$ は正の有理数である．$p,q$ は互いに素とする．
+従って全ての一致する対について $pj-qj'$ は整数であり，
+$q(\widehat A_1-A_1)/\widehat A_0$ に収束するから十分先で一定となる．ゆえに
+\[
+ j=q l+r,\qquad j'=p l+s,\qquad
+ 0\le r<q,\qquad A_0r+A_1=\widehat A_0s+\widehat A_1
+\]
+と書ける．$l$ は正の上密度の集合を動く．
+
+\textbf{位相の比較．}
+$\rho=|\lambda|,\ \xi=\lambda/\rho$ とおく．
+式~\eqref{periodjet} を双方に使い，差を
+$\rho^{nq l}$ と $\widehat\rho^{np l}$ を合わせた指数の底の大きい順に，
+同じ底では $l$ の次数が高い順に整理する．各項の係数は
+$(\xi^{q l},\widehat\xi^{p l})$ の三角多項式である．例えば第一の列では
+底 $\rho^{nq}$ の項は
+\[
+ D\,\rho^{nq l+nr}\operatorname{Re}
+      \bigl(\xi^{n(q l+r)}P_n^*(-\pi(q l+r))\bigr)
+\]
+である．任意の底までの比較で，両辺ともそれより小さな底が剰余項に来るように
+展開しておく．
+定理~\ref{sparseperiods} の一様分布の議論により，
+ある $d$ について各剰余類 $l=l_0+d h$ で，位相の組は
+$(\xi^{q l_0},\widehat\xi^{p l_0})$ に連結トーラスの準同型の値を
+掛けたもので，その定義域の点列は一様分布する．一致する $l$ が正の
+上密度をもつ剰余類を一つとる．そのトーラスに引き戻した全ての係数が
+恒等的に零である．実際，最初の恒等的に零でない係数があれば，
+一致する添字に沿って係数が零に収束する．非零三角多項式の零集合は
+測度零だから一様分布に反する．ここで零集合の主張は一変数から
+Fubini の定理による帰納法で従い，トーラスが一点のときもよい．
+
+\textbf{芽の比較．}
+トーラスの単位元で比較し，$u=\xi^{q l_0+r}$，
+$\widehat u=\widehat\xi^{p l_0+s}$ と書く．$\rho^q>\widehat\rho^p$ なら
+$\operatorname{Re}((\gamma_1u)^n)\ne0$ となる $n=1$ または $2$ に対して，
+底 $\rho^{nq}$ の係数の次数は $n-1$ であり，相手側はあっても次数が真に低い．
+逆の不等号も同様だから $\rho^q=\widehat\rho^p$，すなわち
+$q C_x=p\widehat C_{\hat x}$ である．同じ指数ごとに最高次の係数を比較すれば
+\[
+ \frac Dq \operatorname{Re}\big((q\gamma_1 u\rho^r)^n\big)
+ =\frac{\widehat D}p \operatorname{Re}\big((p\widehat\gamma_1\widehat u\widehat\rho^s)^n\big).
+\]
+定理~\ref{sparseperiods} の母関数の無限遠での値により
+$D/q=\widehat D/p$ となる．従って $A_1=\widehat A_1$，
+$A_0r=\widehat A_0s$ より $r=s=0$ である．
+ここで $G=-ig$ の規約で
+\[
+       q G(ut)=\sum_{n\ge1}\delta_n t^n,\qquad
+       p\widehat G(\widehat u t)=\sum_{n\ge1}\widehat\delta_n t^n
+\]
+とおく．定数項と一次係数の比較および $D/q=\widehat D/p$ により
+\[
+ \operatorname{Re}\delta_n=\operatorname{Re}\widehat\delta_n,\qquad
+ \sum_{a+b=n} a^2\operatorname{Re}(\delta_a\delta_b)
+  =\sum_{a+b=n} a^2\operatorname{Re}(\widehat\delta_a\widehat\delta_b)
+           \qquad(a,b\ge1)
+\]
+となる．実際，定数項では $D\gamma_n u^n=(D/q)\delta_n$，
+一次項では $Dq\gamma_a\gamma_b u^n=(D/q)\delta_a\delta_b$ を使う．
+よって定理~\ref{sparseperiods} で虚部を順に復元したのと同じく，
+この二つの芽は係数の一斉複素共役を除き等しい．
+
+\textbf{実枠での端の判定．}
+$t$ の回転により $\tau$ 座標には実平行移動が残るため，
+整数枠を指定しない減衰判定が要る．定理~\ref{sparseperiods} の
+$S,\Pi,a(\tau)$ を用いる．$a$ は上半平面上で零点をもたない．
+実際，補題~\ref{mirrorperiod} で用いた
+$A_W\otimes K_C\simeq\OO_C$ の切断が消えず，$\tau$ は局所座標だからである．
+$M\in\mathrm{SL}_2(\R)$ に対しても同じ重さ三の式で $a_M$ を定める．このとき
+\[
+           \lim_{Y\to\infty}-Y^{-1}\log|a_M(iY)|=2\pi
+\]
+となるための必要十分条件は，端の幅一の枠 $M_0$ により
+$M=\pm M_0\left(\begin{smallmatrix}1&b\\0&1\end{smallmatrix}\right)$，
+$b\in\R$ と書けることである．ここで $M_0$ は，ある端を無限遠に
+置いて周回を $+1$ とした整数座標から，現在の座標への変換とする．
+
+実際，$H(\tau)=(\operatorname{Im}\tau)^{3/2}|a(\tau)|$ は
+$\Pi$ 不変で $S$ 上の正の関数を与え，
+$H(M(iY))=Y^{3/2}|a_M(iY)|$ である．減衰条件が成り立てば，
+半直線 $M(iY)$ の射影は任意のコンパクト集合を離れる．
+$\Gamma$ 側の襟では，滑らかな境界定義関数を $r$ とすると，
+$H$ は $r^{3/2}$ と同程度であり，双曲計量で $|d\log r|$ は有界である．
+実際，$\tau$ が有限な局所座標で $\Gamma$ まで $a$ は正則で消えず，
+$\operatorname{Im}\tau$ が境界定義関数となる．
+射影が $Y\ge Y_0$ でこの襟に留まるならば，双曲長が
+$\log(Y/Y_0)$ の道に沿い $|\log r|$ は高々 $O(\log Y)$ である．
+従って $H$ には $Y$ の負冪による下界があり，減衰条件に反する．
+よって半直線は十分先で一つの端の近傍の一つの持ち上げに入るので
+$M\infty=M_0\infty$ となる．
+$M_0^{-1}M$ の作用を $\tau\mapsto A\tau+b'$ と書くと，
+端で $a_{M_0}$ の Fourier 展開は一次から始まるから，極限は
+$2\pi A$ である．これで判定が従う．
+
+従ってこの条件を満たす $M$ を用いた
+$M\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)M^{-1}$ 全体が，
+三端の全ての持ち上げに対応する正の放物変換の集合である．
+$a(\tau)=-(d/d\tau)^2 g(e^{2\pi i\tau})$ だから，
+芽の比較と解析接続により $a$ と $\widehat a$ は非零定数倍と
+実平行移動と鏡映 $a(\tau)\mapsto\overline{a(-\bar\tau)}$ を除いて一致する．
+実平行移動 $N$ に対して $(a_N)_M=a_{NM}$ であり，鏡映では
+$J_0=\operatorname{diag}(-1,1)$ に対して $M$ と $J_0 M J_0$ を比べればよい．
+従ってこの放物変換の集合は同時共役と一斉の逆元への取り替えを除いて
+一致し，無限遠に対応する放物固定点も保たれる．
+この集合は $\Pi$ を生成する．二つの放物変換 $T_u,T_v$ から測る $|\det(u,v)|$ は
+$\sqrt{2-\operatorname{tr}(T_u T_v)}$ だから不変であり，
+定理~\ref{sparseperiods} と同様に整数対と端が決まる．
+従って $C_x=\widehat C_{\hat x}$，$p=q=1$ で，倍率も $y$ も一致する．
+\end{proof}
+
+
+\subsection{標識を用いない全周期集合}
+
+$D>0$ とし，$M_\sigma$ 上の閉軌道の最小周期全てを集め，$D$ 倍した
+集合を $\mathcal S_D$ とする．軌道の本数，ファイバー，周回，特異値を
+区別しない．また全ての正整数倍も含めた集合を $\mathcal S_D^+$ とする．
+構成で整数対ごとに選んだ規格化は以下でも固定する．
+
+\begin{theorem}\label{unmarkedperiods}
+全ての整数対について $y=0$ での $\mathcal S_1$ が $\mathbf Q$ 上生成する
+体を $K$ とする．これは可算である．$y\notin K$ なら，
+$\mathcal S_D$ は周期 $T$ 以下で $O(T)$ 個の異なる値の追加と除去を許しても
+\[
+                  D,\qquad(m,k),\qquad |y|
+\]
+を決定する．比較相手には例外集合の制限を課さない．
+$\mathcal S_D^+$ についても同じ結論が成り立ち，
+反復を含める規約を用いたかどうかも決定する．
+\end{theorem}
+
+誤りの個数の上界は既知でなくてよい．残す周期の値そのものには厳密な一致を要求する．
+体 $K$ に入るパラメータでの非一意性を主張するものではない．
+
+\begin{proof}
+\textbf{周期を与える行ベクトル．}
+各最小周期は
+\[
+             P_y=u-j y/2,\qquad u=P_0\in K,\quad j\in\Z
+\]
+と書ける．正則値では式~\eqref{reebperiod} の $j$ に上半球で正，
+下半球で負の符号を付け，$\Gamma$ では零とする．
+周期的になる正則値は $y$ によらない．特異値では
+二重曲線の像の周期が $|\varphi(x)-y|/2$ であり，それ以外に最小周期が
+あるときには端の乗数の位数を掛けるだけである．よってここでも式が成り立つ．
+有界周期に対する正則トーラスの有限性と特異値のこの表示より $K$ は可算となる．
+行ベクトル $(u,j)$ を全て集めた集合を $\mathcal B$ とする．
+全周期の場合は正整数倍も含める．どちらの規約でも
+\[
+ u\ge c|j|/2,\qquad (u,j)\in\mathcal B\ \Longleftrightarrow\
+ (u,-j)\in\mathcal B .
+\]
+後者は定理~\ref{strictreeb} の証明で得た鏡映による．
+実際，鏡映で正則トーラスおよび特異ファイバーが対応し，
+$2v$ の符号の変化と原始方向の取り直しにより $|j|$ は変わらず，
+上半球と下半球が入れ替わる．また十分大きい全ての正整数 $j$ で，
+$E_+$ の一つの端で任意に固定した $a\ge1$ と $b=1\bmod a$ を使えば
+\[
+                    u_{a,j}=cj/2+a C_x+o(1)
+\]
+の元がある．実際，原始条件は自動的で，式~\eqref{periodexact} を用いればよい．
+有限個の $a$ について，これらの行は同じ $j$ でも十分先で互いに異なる．
+さらに $D(u-jy/2)$ は $D(1-|y|/c)u$ と $D(1+|y|/c)u$ の間にある．
+
+\textbf{二次元の線形写像．}
+第二のデータに帽子を付け，二つの周期集合の対称差は $T$ 以下で $O(T)$ 個とする．
+$w=D(1,-y/2)^{\mathsf t}$，$\widehat w=\widehat D(1,-\widehat y/2)^{\mathsf t}$
+とする．$y\notin K$ より $b\mapsto b w$ は $K^2$ 上で単射である．
+従って $\mathcal B$ のうち，値が相手の集合にも現れる行を残すと，
+$u\le T$ で高々 $O(T)$ 行しか失わない．このとき任意の $\epsilon>0$ に対し
+ある一つの $a$ を固定して，$j\le N$ のうち
+$(u_{a,j},j)$ と $(u_{a,j},-j)$ の両方が残るものを
+無限に多くの $N$ で $(1-\epsilon)N$ 個以上にできる．
+実際，$1\le a\le A$ とすると，十分大きい $N$ でこれらの行は
+有限個の初項を除き全て相異なり，$u\le cN$ に入る．
+失う行は $A$ によらない定数 $B_0$ に対して $B_0N$ 以下だから，
+$A>B_0/\epsilon$ として鳩の巣原理を二度使えばよい．
+特に残った行の中に独立な二行がある．
+これらを並べた行列を $B_1$，第二の集合で同じ二つの値を実現する
+行を並べたものを $\widehat B_1$ とする．$B_1w=\widehat B_1\widehat w$ で，
+$B_1w$ の成分は $K$ 上一次独立だから $\widehat B_1$ も可逆である．従って
+\[
+               \widehat w=T_0 w,\qquad T_0=\widehat B_1^{-1} B_1\in\mathrm{GL}_2(K).
+\]
+特に $\widehat y\notin K$ も自動的に従う．任意の二行で
+\[
+        b w=\widehat b\widehat w\quad\Longleftrightarrow\quad b=\widehat b T_0
+\]
+である．この対応から漏れる行は，どちらの側でも第一座標 $T$ 以下で
+$O(T)$ 行である．従って先の $a$ の選び方は両側で使える．
+
+\textbf{整数方向の復元．}
+$T_0=(T_{ab})_{1\le a,b\le2}$ とし，$T_{12}=0$ を示す．
+第二のデータで $\epsilon=1/10$ として上のように
+$a$ と端を選び，$(\widehat u_{a,j},j)$ を考える．
+無限に多くの $N$ で，$j,j+1,j+2$ が全て対応する添字は
+$N$ 以下に $7N/10-O(1)$ 個以上ある．
+このような $j$ で前進差分 $\Delta f_j=f_{j+1}-f_j$ を二度とると，
+第二座標の整数性から
+\[
+                T_{12}\Delta^2\widehat u_{a,j}\in\Z .
+\]
+二階差分は零に収束するので，この整数は十分先で零になる．
+
+しかし二階差分が非零となる添字の下密度は少なくとも $1/2$ である．
+実際，式~\eqref{periodjet} の $z$ を $-\pi j/a$，
+$w$ を $U\mu^j$，$U=e^{2\pi i/a}$，$\mu=e^{\pi i\widehat B/a}$ とし，
+式~\eqref{periodexact} の係数 $a$ を掛ければ，その最初の項は
+\[
+       a|\mu|^j\operatorname{Re}\bigl(
+          \widehat\gamma_1 U(\mu-1)^2\zeta^j\bigr),\qquad
+            \zeta=\mu/|\mu|
+\]
+である．$\zeta$ が無限位数なら，一様分布よりこの実部の絶対値が
+任意の小さい正定数以下になる割合は，定数とともに零に近づく．
+それ以外では $O(j|\mu|^{2j})$ の剰余を支配する．
+有限位数で実部が恒等的に零でなければ，零となる点は巡回群の元の高々半数である
+（零を与えるのは円周上の相対する二点だけである）．
+恒等的に零なら $\zeta=\pm1$ で $\widehat\gamma_1 U$ は純虚だから，
+$|\mu|^{2j}$ の項の $j$ の係数は
+$-\pi(\widehat\gamma_1 U)^2(|\mu|^2-1)^2/2\ne0$ である．
+従ってこの場合も主張が従い，$T_{12}=0$ が分かる．
+
+よって $T_{11}=\widehat D/D>0$ である．連続する添字 $j,j+1$ の対応が
+あるから，第二座標の差より $T_{22}\in\Z$ である．逆行列についても同じだから
+$T_{22}=\pm1$ となる．さらに第二の $\widehat E_+$ の一つの端で
+上のように選んだ $a$ の列とその鏡像に第一の不等式 $u\ge c|j|/2$ を適用すれば，
+絶対値が無限大になる対応する添字に沿って
+\[
+        T_{11}\widehat c/2\pm T_{21}\ \ge\ c/2
+\]
+を得る．実際，第二の列では $\widehat u/|j|\to\widehat c/2$ である．
+逆行列でも同様に二つの不等式を得て，両方で和をとれば
+$T_{11}\widehat c=c$，従って $T_{21}=0$ となる．
+これで $Dc=\widehat D\widehat c$ と $D|y|=\widehat D|\widehat y|$ が分かった．
+
+\textbf{端どうしの比較．}
+鏡映を使い $T_{22}=1$ としてよい．対応する行では
+\[
+               D(u-cj/2)=\widehat D(\widehat u-\widehat c j/2)
+\]
+である．第一のデータの $E_+$ の端 $x$ で $a,b\bmod a$ を固定した列において，
+正の上密度の添字 $j$ で対応があるとする．このような列は
+$b=1\bmod a$ として $a$ を先の方法で選べば存在する．
+左辺は $Da C_x>0$ に収束する．従って右辺の行は，十分先で
+$\widehat E_+$ の端で $\widehat a$ が有界なものに限られる．
+実際，特異値で正の補正があるときは $j$ に比例し，
+正則値では $\widehat R-\widehat c$ が $\widehat E_+$ の任意の近傍の外で
+下から正に抑えられる．端に近づくと式~\eqref{reebneck} により補正は
+$\widehat D\widehat a(\widehat C_{\hat x}+o(1))$ である．
+反復を含む場合も，原始元の $a,b,j$ に反復数を掛ければ
+式~\eqref{periodinverse}，\eqref{periodexact} がそのまま使える．
+候補は有限個だから，ある一つの端 $\hat x$ と
+$\widehat a,\widehat b\bmod\widehat a$ について，正の上密度の $j$ で一致が起こる．
+
+ここで定理~\ref{positivedensity} の証明を，同じ添字 $j$ で比較する場合に用いる．
+実際，$Dc=\widehat D\widehat c$ だから両方で $y=0$ に戻して一致する．
+第一の列で
+\[
+  D'=Da^2,\qquad C'=C_x/a,\qquad
+  \lambda'=e^{\pi i B/a},\qquad G_{\mathrm{new}}(t)=G(e^{2\pi ib/a}t)/a
+\]
+とおけば，線形主項 $Dcj/2$ の後の部分は
+$D',C',\lambda',G_{\mathrm{new}}$ を用いて $a=1$ のときと同じ形となる．
+実際，式~\eqref{periodjet} の $P_n^*$ は $G$ をこの芽に替えると
+$e^{2\pi i nb/a}P_n^*(z/a)/a$ になる．第二の列でも同じ置換をする．
+従って同定理の位相と芽の比較で $p=q=1$，$r=s=0$ とすれば，
+$C'=\widehat C'$，$D'=\widehat D'$，さらに両方の新しい芽が
+変数の回転と係数の一斉複素共役を除き等しいことを得る．
+元の芽に戻すと非零定数倍が加わるだけだから，同定理の実枠での判定が適用でき，
+$(m,k)$ と端が一致する．特に $C_x=\widehat C_{\hat x}>0$ だから
+$a=\widehat a$，従って $D=\widehat D$ となる．
+$D|y|=\widehat D|\widehat y|$ から元の $|y|$ も一致する．
+
+\textbf{反復を含める規約の判定．}
+第一のデータだけが反復を含むとする．$x\in E_+$ を一つとり，
+$\xi=\lambda/|\lambda|$ が有限位数ならその位数を $h$，
+無限位数なら $h=1$ とおく．各 $a\ge2$ で
+\[
+                     b=0,\qquad j=ah l\quad(l=1,2,\dots)
+\]
+とする．十分大きい $l$ でこれは $a=1$ の列の $a$ 回反復である．
+任意に大きな $a$ で正の上密度の $l$ に対して相手に対応する．
+さもなければ十分大きい $a_0$ について $a_0\le a\le A$ の各列で
+対応する $l$ は上密度零である．異なる $a$ の行は十分先で相異なるから，
+$j\le N$，$u\le cN$ で失う行は
+\[
+                  \frac Nh\sum_{a=a_0}^A\frac1a+o_A(N)
+\]
+以上となり，$A$ を大きく選べば一様な $O(N)$ の上界に反する．
+
+このような $a$ で前段の比較を使えば，正の上密度の $l$ で
+同じ端，同じ $a,j$ と一つの $\widehat b\bmod a$ による一致がある．
+両方に同じ端の枠を使う．第二の原始条件から $\gcd(a,\widehat b)=1$，
+従って $U'=e^{2\pi i\widehat b/a}$ は原始 $a$ 乗根である．
+式~\eqref{periodjet} の最初の項を比較して
+\[
+           \operatorname{Re}\bigl(\gamma_1(1-U')\xi^{hl}\bigr)\longrightarrow 0
+\]
+を得る．$\xi$ が無限位数なら一様分布に反する．有限位数なら
+$\xi^{hl}=1$ なので $U'\ne1$ より $U'=\bar\gamma_1/\gamma_1$ である．
+この固定した数が任意に大きい $a$ について原始 $a$ 乗根になることはない．
+\end{proof}
+
+\subsection{双曲型閉軌道の近くを通る閉軌道}
+
+一つの点の近傍を通るという条件を付ければ $y$ の例外集合が消える．
+どの軌道が同じトーラスに載るかという情報も使わない．
+
+\begin{theorem}\label{localperiods}
+双曲型閉軌道上の一点を中心とする，任意の滑らかな Riemann 計量での
+半径 $\epsilon$ の開球をとる．この球を通る他の閉軌道の最小周期のうち
+最短のものを $P_{\min}(\epsilon)$ とする．$D>0$ として，
+十分小さい $\epsilon_0$ に対する集合
+\[
+                  \{D P_{\min}(\epsilon):0<\epsilon<\epsilon_0\}
+\]
+は上密度零の集合の追加と除去を許しても $D,(m,k),|y|$ を決定する．
+半径の値も，計量も，どの端を用いたかも指定する必要はない．
+さらに $\epsilon$ は $\epsilon_l\downarrow0$，
+$\sup_l(\epsilon_l/\epsilon_{l+1})<\infty$ を満たす任意の列に限ってよい．
+\end{theorem}
+\begin{proof}
+鏡映で計量も移すことにより端 $x$ を上側とする．端の充填座標から
+実時間の円での商をとると，閉軌道上の指定点を原点とする局所座標
+$(X,Y,V)\in\C^2\times\R$ で，底への射は $XY=q(t)$ と書ける．
+実際，充填での二重曲線を動く複素座標のうち，実時間の速度が
+非零となる実成分を固定して横断面をとればよい．幅一だから $q$ は単純零点をもつ．
+従って小さい球の像は，ある正定数 $c_1,c_2$ に対して
+$|t|<c_1\epsilon^2$ を含み $|t|<c_2\epsilon^2$ に含まれる．
+ここで局所的に計量を Euclid 計量と比較し，内側の包含には
+$V=0$，$X=Y=\sqrt{q(t)}$ を用いればよい．
+特異ファイバーには指定した軌道以外に閉軌道がない．正則値では
+ファイバーが球に出会えば，周期的な場合にその周期が読める．
+
+$L=2\log(1/\epsilon)/(\pi C_x)$ とおく．式~\eqref{periodinverse} から
+$|t|=\exp(-\pi C_x j/a)(1+o(1))$ なので，定数 $B$ があり，
+指定した軌道以外で球を通る閉軌道では $j/a\ge L-B$ で，逆に
+$j/a>L+B$ の端の周期は全て現れる．ここで式~\eqref{periodinverse} の
+誤差は $j/a\to\infty$ で剰余 $b$ によらず一様である．
+式~\eqref{periodexact} により，$a\ge2$ なら周期の $D$ 倍は
+$2 A_0 L-O(1)$ 以上である．一方，$a=1$ なら定理~\ref{sparseperiods} の
+$Q_j=A_0j+A_1+o(1)$ である．従って
+\[
+        D P_{\min}(\epsilon)=A_0 L+O(1)
+\]
+であり，十分小さい $\epsilon$ について最短周期は必ず $a=1$ の列から来る．
+$L$ を全ての十分大きい実数にわたって動かせるので，この集合の隣り合う値の差は
+有界である．指定された列に限っても $L$ の隣り合う値の差が有界なので同様である．
+従ってこの集合は正の下密度をもつ $\mathcal Q$ の部分集合である．
+二つのデータでこれらの集合の対称差の上密度が零なら，
+共通部分も正の下密度をもつから，定理~\ref{positivedensity} で結論を得る．
+\end{proof}
