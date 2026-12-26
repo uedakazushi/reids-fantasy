@@ -690,3 +690,46 @@ $\xi\in T_0B=\Ext^1(\Omega_Z^1,\mathcal O_Z)$ に対し $L$ の一次部分は�
 従って $T_0B_A$ 上のある方向で右辺が同型なら，その方向に沿った行列式の
 零の位数は $t_0$ であり，定理の第二条件は満たされる．
 一次部分だけが退化しても，高次で因子を離れる可能性は残る．
+
+\paragraph{偏極を使わない周期の局所表示}
+命題~\ref{prop:unpolarized-defect} の設定では階数の落ち幅に次の解釈もある．
+\eqref{eq:maximal-periods} の規格化を外す変数 $\lambda$ を $1$ の近くにとり，
+\[
+ \Phi(\lambda,s)=
+ \left(\lambda U(s),\,\lambda z(s),\,
+       \lambda G(s)+\frac{\lambda\log\lambda}{2\pi i}z(s)\right)
+\]
+とおく．これは $(1,0)$ の近くで正則 Lagrange 埋込みとなる．
+その点の像の接空間を $\mathcal L$，$dz_0$ の像を $A\subset\mathbb C^v$ とすると
+\[
+ \mathcal L\cap\{U'=z'=0\}
+    =\{(0,0,\gamma):\gamma\in\operatorname{Ann} A\}
+    =\{(0,0,dG_0(\xi)):\xi\in K_0\}.
+\]
+特に消滅周期の一次変分で見えない $u$ 次元の欠損を，正則化した双対周期の
+一次変分がちょうど補う．
+
+実際，判別式の外で $\lambda\Pi$ の微分は閉じた型 $(3,0)+(2,1)$ の
+形式の周期であり，二つの積は次数から零である．
+$\Phi$ はこの周期の最後の成分に
+\[
+          \frac{1}{2\pi i}\sum_j D_j^{\mathsf t}(\lambda P_j)
+                                                   \log(\lambda P_j)
+\]
+を加えたものに等しい．ここで $D^{\mathsf t}D=1$ を使った．
+補正は $\lambda z$ だけに依存し，その Jacobian は対称だから等方性は保たれる．
+恒等定理で中心にも延びる．
+
+補題~\ref{lem:maximal-cap} の記法で，$\ker(dU_0|_K)=K_0$ も成り立つ．
+残る包含を示すため $dU_0(\xi)=0$ とすると，
+$[\eta]=0$ だから $\eta=d\alpha$ と書ける．
+$\alpha^{0,2}$ は $\bar\partial$ 閉であり，\eqref{eq:defect-rank} による
+$H^2(W,\mathbb C)\to H^2(W,\mathcal O_W)$ の全射を使って
+$\alpha$ から閉形式を引けば，この成分は $\bar\partial$ 完全になる．
+さらに完全形式を引いて $\alpha^{0,2}=0$ とすれば
+$\bar\partial\alpha^{1,1}=0$ なので $[\eta^{2,1}]\in\operatorname{im}d_1$ となる．
+よって $\Phi$ の微分が零なら第一周期から $\dot\lambda=0$，
+次いで $\xi\in K_0$，最後に $dG_0|_{K_0}$ の単射性から $\xi=0$ である．
+底の次元は規格化を外せば $b$ なので局所 Lagrange 埋込みとなる．
+表示の一つ目の等号は $\mathcal L=\mathcal L^\perp$，
+二つ目は今示した核の記述による．
