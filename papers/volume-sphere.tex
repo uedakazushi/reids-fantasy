@@ -334,6 +334,10 @@ Rao--Wang \cite[Question~1.1, Theorems~1.4--1.7]{vsRW} は，
 初めから $e=1$ である．例外成分が曲面を支配する場合には交叉数と
 トーラスの周期の非定常性を用いる．最後に水平導分を割って積表示を
 延ばす段階では，中心が既約被約であることを使う．
+全空間が正規で中心の台が既約なら，系~\ref{rigidmultiple} により，
+全ての多重ファイバーを自由巡回商で分類できる．巡回商の構成は楕円曲面の
+対数変換にも現れる（藤本 \cite[\S1, pp.~92--93]{rfFujimotoLog}）．
+ここではこの形の必然性を導き，さらに冪零イデアルから作用を復元する．
 
 成分の重複度 $m_i$ と絶対四形式の位数 $a_i$ に対する比 $(a_i+1)/m_i$ は，
 代数的退化での Musta\c{t}\u{a}--Nicaise \cite[(4.2.3)--(4.2.5)]{vsMN} の
@@ -1503,6 +1507,41 @@ $s\mid r/k$ であり，この場合商の上でも位数 $s$ の類を次数 $s
 \input{sections/integral-limits}
 \input{sections/torus-projection}
 \input{sections/snc-smoothing}
+
+\subsection{台が既約な多重ファイバーの分類}
+
+\begin{corollary}\label{rigidmultiple}
+定理~\ref{cyclic} または系~\ref{torsions} の構成例 $Y$ を固定し，
+$|\operatorname{Aut}(Y)|=r$ とする．穿孔部のファイバーが $Y$ に同型な
+円板上の固有平坦族で，全空間が正規で中心の台が既約なものの芽は，
+\[
+ (Y\times\Delta_s)/\mu_e\longrightarrow\Delta_t,\qquad
+ t=s^e,\qquad \zeta(y,s)=(\iota(\zeta)y,\zeta s)
+\]
+に限る．ここで $e\mid r$，$\iota:\mu_e\hookrightarrow\operatorname{Aut}(Y)$
+は任意の単射である．全空間は滑らかである．重複度 $e$ ごとにちょうど
+$\phi(e)$ 個の同型類があり，抽象的な中心から $Y$ と族の同型類を復元できる．
+特に $r=1$ の球面の積の例では積族しかない．
+\end{corollary}
+\begin{proof}
+定理~\ref{distinguishedlimit} の $W$ で $\mu_e$ は中心成分に推移的に
+作用する．実際，正規性から商は元の全空間で，その中心の台は既約である．
+しかも $E$ が保たれるので成分は一つであり，重複度一と $S_1$ から
+$W_0$ は既約被約である．定理~\ref{integrallimit} より中心も $Y$ で，
+$W$ は滑らかな積族となる．自己同型群が有限なので群作用は表示の形で，
+$e$ の最小性より単射である．逆にどの単射も自由な作用を与え，
+商は滑らかで射は固有平坦である．
+
+中心の冪零イデアルを $\mathcal I$ とすると，その冪零指数から $e$ が分かる．
+$e>1$ なら被約化 $B=Y/\iota(\mu_e)$ の基本群は巡回群である．実際，
+系~\ref{torsions} の構成で普遍被覆の巡回自己同型群をさらに位数 $e$ 倍の
+部分群まで使って商をとったものである．従って $Y$ は $B$ の唯一の
+連結な次数 $e$ の被覆である．$\mathcal I/\mathcal I^2$ は $B$ 上の直線束で，
+$Y$ に戻した枠 $s\bmod s^2$ に対して $\iota(\zeta)$ の引き戻しは
+$\zeta$ 倍である．枠の違いは定数倍であり，$B$ の全ての自己同型は $Y$ に
+持ち上がり可換群 $\operatorname{Aut}(Y)$ の各元と可換だから，この指標で
+単射が復元される．巡回群への単射の数は Euler 関数 $\phi(e)$ に等しい．
+\end{proof}
 
 \bibliographystyle{alpha}
 \bibliography{references}
