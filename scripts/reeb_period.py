@@ -1,7 +1,7 @@
 """Exact local and arithmetic checks for algebraic-dimension, section 15."""
 from math import factorial, gcd
 
-from sympy import Matrix, Rational, expand, factorint, prod, simplify, symbols
+from sympy import Matrix, Rational, expand, factorint, prod, simplify, solve, symbols
 
 
 def check_period():
@@ -12,6 +12,26 @@ def check_period():
     phi = -h + x1*y2 - x2*y1
     R = phi + ((y1-p*y2)**2 + u**2*y2**2)/u
     assert simplify(r1*y1 + r2*y2 + s*(h+y) - s*(y-R)) == 0
+
+
+def check_period_hessian():
+    """In the frame (r,e1,e2), d2P = Im(c U tensor U), U=(0,tau,1)."""
+    p, t, re, im, d, P, l1, l2 = symbols("p t c_re c_im D P l1 l2", real=True)
+    H = Matrix([[0, 0, 0],
+                [0, (p*p-t*t)*im + 2*p*t*re, p*im+t*re],
+                [0, p*im+t*re, im]])
+    grad = Matrix([P, l1, l2])
+    determinant = (d*H + d**2*grad*grad.T).det()
+    assert expand(determinant + d**4*P**2*t**2*(re**2+im**2)) == 0
+
+    # Recover the slope and the constant phase from the first two modes.
+    A, Dh, J, Ch, delta = symbols("A Dh J Ch delta", nonzero=True)
+    D, C, z, V = symbols("D C z V")
+    # V = U_0 * gamma'_1 / gamma_1, with U_0 not necessarily of norm one.
+    solutions = solve([D-Dh*A*V, D-Dh*J*V**2, A*C-J*Ch,
+                       D*C-Dh*(A*Ch+z*delta/2)], [D, C, z, V], dict=True)
+    assert {tuple(s[t] for t in (D, C, z, V)) for s in solutions if s[D] != 0} == {
+        (Dh*A**2/J, J*Ch/A, 0, A/J)}
 
 
 def check_inverse_jets(order):
@@ -50,6 +70,8 @@ def check_primitive_counts(limit):
 
 if __name__ == "__main__":
     check_period()
+    check_period_hessian()
+    print("Bordered determinant and Fourier scaling identities verified.")
     check_inverse_jets(7)
     print("Constant, linear and leading inverse-period coefficients verified to order 7.")
     check_primitive_counts(128)
