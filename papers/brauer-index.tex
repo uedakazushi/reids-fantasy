@@ -1,0 +1,313 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+% 標準の TeX Live / MacTeX の LuaTeX-ja と和文フォントを使う。
+% 個人のホームディレクトリやOS固有のフォントパスは指定しない。
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F_2}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\Sq}{Sq}
+\DeclareMathOperator{\PU}{PU}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Tor}{Tor}
+\title{閉向き付け可能六次元多様体上の\\位相的 Brauer 類の最小実現次数}
+\author{}
+\date{2026年12月26日\quad v0.51\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+閉向き付け可能な滑らかな六次元多様体上の位相的 Brauer 類を表す
+行列代数束の次数は，その最大公約数の正の倍数を全て尽くす．
+問題になるのは指数二の場合である．$\mathrm{BSO}(3)$ の第四
+Postnikov 段階への持ち上げを変えたときの最終障害の変化を計算し，
+Wu 公式と捩れの絡み対を用いる．同じ第二 Stiefel--Whitney 類と
+第一 Pontryagin 類に対してもこの障害は変わり得る．
+\end{abstract}
+
+\section{指数と最小次数}
+
+連結な有限 CW 複体 $M$ 上の位相的 Brauer 群を
+$\Tor H^3(M,\Z)$ と同一視する．$\alpha$ をこの群の元とする．
+$\PU(k)$ 主束の $\mathrm U(k)$ への持ち上げの障害が $\alpha$ であるとき，
+$k$ を $\alpha$ の実現次数と呼び，その集合を $D(\alpha)$ と書く．
+対応する複素行列代数束のファイバーの次元は $k^2$ である．
+Serre の定理により $D(\alpha)$ は空でない
+\cite[\S1]{biCG}．$\per(\alpha)$ は $\alpha$ の位数，$\ind(\alpha)$ は
+$D(\alpha)$ の最大公約数とする．局所的なユニタリ持ち上げの
+スカラー二コサイクルの $k$ 乗は行列式によりコバウンダリなので，
+$\per(\alpha)$ は $\ind(\alpha)$ を割る．
+
+\begin{theorem}\label{minimum}
+$M$ が連結な閉向き付け可能滑らか六次元多様体ならば，任意の $\alpha$ に対し
+\[
+                  D(\alpha)=\ind(\alpha)\,\Z_{>0}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{compact}
+任意の連結コンパクト複素三次元多様体で，位相的 Brauer 類の最小実現次数は
+指数に等しく，周期の二乗を割る．
+\end{corollary}
+\begin{proof}
+複素構造は $\mathrm{spin}^c$ 構造を与えるので，後半には
+Crowley--Grant \cite[Theorem~1.2]{biCG} を用いる．
+\end{proof}
+
+Antieau--Williams \cite[\S2, Proposition~2.2 および p.~6 末尾]{biNo} は指数二が実現次数にならない
+有限 CW 複体を与え，複素六次元の滑らかなアフィン多様体上で
+Azumaya 極大整環が存在しない例を得た．六次元 CW 複体については
+同じ著者の \cite[Theorem~A]{biPI} が指数を決定する．
+この指数の計算では，次数二で実際に束を作る際の
+$\pi_5(B\PU(2))=\Z/2$ の障害が残る．本稿では多様体の双対性を使って
+これを消す．用いるのは \cite[pp.~2--3]{biSO} の Postnikov 塔と，
+Albanese--Milivojevi\'c \cite[Proposition~3.2, Theorem~3.10(2)]{biAM}
+による閉向き付け可能六次元多様体の $\mathrm{spin}^h$ 構造である．
+結論は連続な束についてであり，正則あるいは代数的な実現は含まない．
+
+指数が捩れ $K$ 理論での仮想階数の正の生成元になることは
+\cite[Lemmas~2.22--2.23]{biAWK} にあり，階数 $m$ で次元 $2m+1$ 以下の
+実現は \cite[Proposition~7.3 の証明]{biBL} にもある．従って
+定理~\ref{minimum} の要点は指数二で五次骨格から六次へ進む段階である．
+障害の変化に現れる $\Sq^2+w_2\smile(-)$ は Larmore
+\cite[(4.3.2), (4.4.2)]{biLar} の $B\mathrm O(3)$ の関係式と一次数低い
+差の計算に既に現れ，同じ論文の \S4.6 は $B\mathrm U(2)$ での
+六次の障害を与える．以下では第四段階の作用に対する式を直接導き，
+絡み対でその値を変える．また \cite[Definition~2]{biSO} の一意性の
+問題を例~\ref{rp} で示し，指定した特性類についての判定を
+系~\ref{ambiguity} で述べる．
+
+コホモロジーの係数を省略すれば整数，$\rho_j$ は法 $j$ の還元，
+$\beta_j$ は整数係数への Bockstein 準同型とする．
+
+\section{第四段階の持ち上げと障害の変化}
+
+$P=B\SO(3)[4]$ とおく．以下，Eilenberg--Mac Lane 空間への写像と
+その定めるコホモロジー類には同じ記号を使う．$\PU(2)=\SO(3)$ の Postnikov 塔には
+\[
+ K(\Z,4)\longrightarrow P\xrightarrow{w} K(\F,2),\qquad
+ K(\F,5)\longrightarrow B\SO(3)[5]\longrightarrow P
+\]
+という二つの主ファイブレーションがある．$w$ は普遍類 $w_2$ で与えられ，
+第二の主ファイブレーションを分類する類を $u\in H^6(P,\F)$ とする
+\cite[pp.~2--3]{biSO}．次元が六以下の CW 複体からの写像 $L:M\to P$
+が $B\SO(3)$ に持ち上がるための必要十分条件は $L^*u=0$ である．
+$x=L^*w$ と書く．実現されるときの Brauer 類は
+$\beta_2 x$ である．実際，$\mathrm{SU}(2)$ への持ち上げの
+符号コサイクルをスカラーとして読むと，この Bockstein が得られる．
+$t\in H^4(M)$ によるファイバー方向の移動を $L+t$ と書く．
+
+\begin{lemma}\label{variation}
+任意の $L,t$ に対し
+\[
+ (L+t)^*u-L^*u=\Sq^2(\rho_2 t)+x\smile\rho_2 t .
+\]
+\end{lemma}
+\begin{proof}
+作用 $P\times K(\Z,4)\to P$ で $u$ を引き戻す．第一因子への制限は $u$ で，
+第二因子では基本類 $\iota\in H^4(K(\Z,4))$ に対し
+$\Sq^2\rho_2\iota$ である．実際，$\mathrm{SU}(2)\to\SO(3)$ は
+高次ホモトピー群に同型を誘導し，この制限は
+$B\mathrm{SU}(2)$ の対応する障害である．これは
+$H^6(K(\Z,4),\F)=\F$ の非零元である
+\cite[p.~3]{biSO}．$\Sq^2\rho_2\iota$ の非消滅は，
+二つの複素射影平面の積で二つの超平面類の積に適用しても分かる．
+K\"unneth 公式で残るのは $w\otimes\rho_2\iota$ の係数だけである．
+
+$M=S^2\times S^4$ で調べる．$S^2$ の次数一の直線束と自明直線束の
+和の射影化から $L$ を作り，$t$ に $S^4$ の生成元をとる．
+$L$ は既に実現され，$\Sq^2\rho_2t=0$ である．
+もし $L+t$ も実現されれば，$H^3(M)=0$ より対応する束は
+$\mathrm U(2)$ に持ち上がる．その第一 Chern 類は第一因子で奇数，
+第二 Chern 類は第二因子で $\pm1$ である．後者は
+$\pi_4(B\mathrm U(2))\to\pi_4(B\SO(3))\to\pi_4(P)$ が同型で，
+$c_2$ が $\pi_4(B\mathrm U(2))$ の生成元で $\pm1$ をとるためである．
+階数二の束の分裂原理により
+$\Sq^2\rho_2 c_2=\rho_2(c_1c_2)$ だが，左辺は零で右辺は非零となる．
+従って混合項の係数は一である．
+\end{proof}
+
+$p\in H^4(P)$ を $p_1$ に対応する類とする．この対応は
+$B\SO(3)\to P$ が四次のコホモロジーに同型を誘導することによる．
+$K(\Z,4)$ の生成元の符号を選ぶと
+\begin{equation}\label{four}
+                       (L+t)^*p=L^*p+4t .
+\end{equation}
+実際，第四段階のファイバー上での制限を調べれば十分である．
+$\mathrm{SU}(2)$ 束の随伴三平面束で $p_1=-4c_2$ となることは，
+標準表現の二つの根を $\pm z$ として随伴表現の複素化の根
+$0,\pm2z$ を用いれば分かる．
+
+\begin{corollary}\label{ambiguity}
+六次元以下の CW 複体 $M$ 上で，指定された二類 $x,y$ がある $L$ によって
+$(L^*w,L^*p)$ と書けるとする．$(x,y)$ を $(w_2,p_1)$ とする
+向き付き三平面束が存在するための必要十分条件は
+\[
+ L^*u=0\quad\bmod\
+ \left\{\Sq^2\rho_2t+x\smile\rho_2t\ \middle|\ t\in H^4(M),\ 4t=0\right\}.
+\]
+\end{corollary}
+\begin{proof}
+$x$ の代表写像を固定すれば，その持ち上げは $H^4(M)$ の作用で互いに移る．
+底へのホモトピーは持ち上がるので，代表写像が異なる場合も同様である．
+\eqref{four} と補題~\ref{variation} を適用する．
+\end{proof}
+
+\begin{example}\label{rp}
+$M=\mathbf{RP}^3\times\mathbf{RP}^3$ とし，各因子の標準実直線束を
+$A,B$，その一次類を $a,b$ とする．
+$A\oplus B\oplus(A\otimes B)$ は向き付け可能で，
+$x=w_2=a^2+ab+b^2$ である．この束から来る $L$ について $L^*u=0$．
+一方，$t=\beta_2(a)\smile\beta_2(b)$ は $2t=0$，
+$\rho_2t=a^2b^2$ を満たす．よって
+\[
+ (L+t)^*p=L^*p,\qquad (L+t)^*u=\Sq^2(a^2b^2)+x a^2b^2=a^3b^3\ne0 .
+\]
+従って \cite[Definition~2]{biSO} のプレプリント版で述べられた
+$(x,y)$ による $L$ の一意性は一般には成り立たず，障害の値そのものも
+一意でない．系~\ref{ambiguity} は第四段階の写像を選ぶ不定性を含めた判定である．
+\end{example}
+
+\section{六次元多様体での障害の消去}
+
+以下 $M$ は定理~\ref{minimum} の仮定を満たすとし，
+$W_3(M)=\beta_2w_2(TM)$ と書く．
+
+\begin{proposition}\label{remove}
+$L:M\to P$，$x=L^*w$ とする．$\beta_2 x\ne W_3(M)$ ならば，
+ある捩れ類 $t\in H^4(M)$ により $L+t$ は $B\SO(3)$ に持ち上がる．
+さらに $\beta_2 x+W_3(M)\notin 4\Tor H^3(M)$ ならば $4t=0$ とできる．
+\end{proposition}
+\begin{proof}
+$\ell$ を $\Tor H^3(M)$ と $\Tor H^4(M)$ の間の完全な絡み対とする．
+補題~\ref{variation} と Wu 公式より捩れの $t$ に対し
+\[
+ \frac12\langle (L+t)^*u-L^*u,[M]_2\rangle
+   =\frac12\langle (x+w_2(TM))\smile\rho_2 t,[M]_2\rangle
+   =\ell(\beta_2 x+W_3(M),t)\quad\text{in }\Q/\Z .
+\]
+ここで $1/2$ は $\F\hookrightarrow\Q/\Z$ を表す．最後の等号では
+この埋め込みで得た二次類が，絡み対を計算するための
+$\Q/\Z$ 係数の持ち上げになることを使った．左側の障害を変えたいとき，
+第一変数が非零の位数二の元なので右辺を $1/2$ にできる．
+$H^6(M,\F)=\F$ よりこれで十分である．さらに $4$ で消える元の
+零化部分群は完全性により反対側の群の $4$ 倍なので，最後の主張も従う．
+\end{proof}
+
+\begin{lemma}\label{rank}
+閉滑らか多様体上の位相的 Brauer 類の指数を $m$ とする．
+$m$ は次元 $2m+1$ 以下の骨格上で実現できる．
+\end{lemma}
+\begin{proof}
+有限三角形分割をとる．$\alpha$ を表す円周群値の二コサイクルを
+良い開被覆上に固定する．各実現次数の束の遷移関数をユニタリ行列に
+持ち上げ，三重の重なりでの積をこのコサイクルにそろえる．
+これは細分とスカラーの一次コチェインによる補正でできる．
+滑らかな表示をとってよい．実際，Lie 群の主束は滑らかにでき，
+滑らかな円周群値関数の層の二次コホモロジーも指数列で $H^3(M)$ となる．
+
+Bézout の等式の正負に分けて直和をとると，同じ捩れをもつ
+階数差 $m$ の二つの束 $E,F$ が得られる．$\operatorname{rank} E
+=\operatorname{rank} F+m$ とする．$\operatorname{Hom}(F,E)$ は通常の束で，
+非単射写像の各階数層の実余次元は少なくとも $2(m+1)$ である．
+各単体の内部でこれらに横断的な切断をとれば，$2m+1$ 次以下の骨格上では
+単射である．余核の局所表示が元の二コサイクルで貼り合うので，
+その射影化が求める束である．
+\end{proof}
+
+\begin{proof}[定理~\ref{minimum} の証明]
+$m=\ind(\alpha)$ とする．実現次数の正の倍数は直和で実現できるので
+$m$ の実現だけを示せばよい．$m=1$ なら $\alpha=0$ であり，
+$m\ge3$ なら補題~\ref{rank} により全体で実現できる．
+
+$m=2$ とする．五次骨格上の $\PU(2)$ 束を補題~\ref{rank} でとる．
+その第四段階への写像は $\pi_5(P)=0$ により $L:M\to P$ に延びる．
+二次と三次のコホモロジーは五次骨格で決まるので
+$\beta_2(L^*w)=\alpha$ である．$\alpha\ne W_3(M)$ なら
+命題~\ref{remove} により実現できる．
+
+残る $\alpha=W_3(M)$ の場合には
+\cite[Proposition~3.2, Theorem~3.10(2)]{biAM}（訂正 \cite{biAMc} も参照）
+により $w_2(E)=w_2(TM)$ となる向き付き実三平面束 $E$ がある．
+その向き付き正規直交枠束が $\alpha$ を表す．この場合には
+初めに選んだ $L^*w$ を保存する必要はない．
+\end{proof}
+
+\begin{corollary}\label{gerbe}
+$M$ を定理~\ref{minimum} のようにとる．$M$ 上のバンドを固定した
+$\mu_e$-ジェルブ（$e\ge2$）の類を $\xi\in H^2(M,\Z/e)$，
+$\alpha=\beta_e\xi$ とする．各点での表現が正則表現の正の整数倍となる
+複素ベクトル束の最小階数は $e\ind(\alpha)$ である．
+\end{corollary}
+\begin{proof}
+\cite[\S7.2, Proposition~7.3]{biBL} の重み分解により，正則表現の重複度を
+$k$ とすれば，問題は各 $j\alpha$（$0\le j<e$）で同じ階数 $k$ の
+捩れ束を作ることと同値である．従って $\ind(\alpha)\mid k$ が必要である．
+
+一般に $\ind(j\alpha)\mid\ind(\alpha)$ である．実際，$j>0$ とし，
+任意の $\alpha$ 捩れ束の局所表示に第 $j$ Adams 作用を施す．すなわち
+固有値の $j$ 乗和を基本対称式で表す Newton 多項式で，基本対称式を
+外冪に置き換える．各単項式の重みは $j$ なので，これは元の束と
+同じ仮想階数をもつ $j\alpha$ 捩れ束の形式差になる．階数の等式は
+全固有値を一とすれば分かる．よって $\ind(j\alpha)$ は元の束の階数を割る．
+$j=0$ では自明である．これで \cite[(7.5)]{biBL} の最小公倍数は
+$\ind(\alpha)$ に等しい．定理~\ref{minimum} により，各重みで実際に
+$k=\ind(\alpha)$ をとれる．
+\end{proof}
+
+\section{周期で実現できる条件}
+
+\begin{proposition}\label{fib}
+$M$ を定理~\ref{minimum} のようにとる．$\Tor H^2(M)$ は，
+閉向き付き滑らかな四次元部分多様体 $F_i$ の Poincaré 双対で生成され，
+各 $F_i$ で $H_1(F_i)$ が自由，$H_2(F_i)\to H_2(M)$ が零とする．
+このとき全ての位相的 Brauer 類の最小実現次数は周期に等しい．
+\end{proposition}
+\begin{proof}
+$\alpha$ の周期を $s>1$ とし，$\beta_s\xi=\alpha$ となる
+$\xi\in H^2(M,\Z/s)$ をとる．普遍係数定理と仮定で $\xi|_{F_i}=0$ である．
+$s$ が奇数なら $v=\xi^2,\ j=s$ とし，偶数なら
+$v=\mathfrak P(\xi)$ を法 $2s$ の Pontryagin 平方，$j=2s$ とする．
+いずれの場合も自然性から $v|_{F_i}=0$．従って
+\[
+ \ell(\beta_j v,\operatorname{PD}[F_i])=
+ \frac1j\langle v|_{F_i},[F_i]\rangle=0\quad\text{in }\Q/\Z
+\]
+となる（絡み対の符号はこの式に合わせた）．$\Tor H^5(M)$ と
+$\Tor H^2(M)$ の絡み対は完全だから $\beta_jv=0$ である．
+Antieau--Williams \cite[Theorem~A]{biPI} により，指数は周期に
+$\beta_jv$ の $H^5(M)/(\alpha\smile H^2(M))$ での位数を掛けたものである．
+よって指数は $s$ で，定理~\ref{minimum} を適用すればよい．
+\end{proof}
+
+特に $H_1(M)=0$ なら空の生成系でよい．非自明な基本群をもつ場合にも，
+底が球面で滑らかなファイバーが上記の条件を満たす例については，
+同じ研究の \texttt{volume-sphere.tex} 第11節を参照されたい．
+この応用では複素構造は向きとファイバーを与えるが，正則な行列代数束の
+存在は位相的な議論からは従わない．
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
