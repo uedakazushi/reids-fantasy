@@ -37,7 +37,7 @@
 \newcommand{\ddc}{i\partial\bar\partial}
 \title{\texorpdfstring{$S^3\times S^3$}{S3 × S3} 上の正則体積形式と極大楕円 K3 曲面}
 \author{}
-\date{2026年12月26日\quad v0.52\quad 研究草稿}
+\date{2026年12月26日\quad v0.53\quad 研究草稿}
 \begin{document}
 \maketitle
 
@@ -54,7 +54,7 @@ $\partial\bar\partial$ 補題を満たさず，それぞれの倉西空間は長
 同時に実現する．その自由巡回商も含めて，正規な同次元の空間で標準因子が
 捩れのものからの支配的有理型写像は全て有限エタールである．これらの
 写像を整数三次コホモロジーへの作用で区別する．
-また各例は大域的に剛であり，特異な正規空間への特殊化も存在しない．
+また各例は大域的に剛であり，特異な既約被約空間への特殊化も存在しない．
 \end{abstract}
 
 \section{主結果と構成の方針}
@@ -272,6 +272,10 @@ Rao--Wang \cite[Question~1.1, Theorems~1.4--1.7]{vsRW} は，
 であり，クラス $\mathcal C$ に属さない．定理~\ref{closed} はこれらの例で
 正規な特異ファイバーまで許した結論を与える．異なる二例を別々の族で
 共通の正規な中心に特殊化させることもできない．
+定理~\ref{integrallimit} でさらに，非正規でも既約被約な中心を許す．
+ここでは命題~\ref{kumline} で任意の中心について改変上で有効直線束を延ばし，
+次に曲面を支配する例外成分を交叉数とトーラスの周期の非定常性から排除する．
+この二段階のうち，既約被約性を要するのは後者とその後の導分の議論である．
 系~\ref{global} の用語は \cite[Definition~2.1(5),(8),(9)]{vsBC} に従い，
 強剛性は同じホモトピー型の同型類が有限個で全て大域的に剛であることをいう．
 
@@ -1413,6 +1417,7 @@ $s\mid r/k$ であり，この場合商の上でも位数 $s$ の類を次数 $s
 \end{proof}
 
 \input{sections/normal-limits}
+\input{sections/integral-limits}
 
 \bibliographystyle{alpha}
 \bibliography{references}
