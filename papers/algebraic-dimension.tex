@@ -37,7 +37,7 @@
 \newcommand{\ddc}{i\partial\bar\partial}
 \title{代数次元の特殊化と正規な中心}
 \author{}
-\date{2026年12月26日\quad v0.51\quad 研究草稿}
+\date{2026年12月26日\quad v0.52\quad 研究草稿}
 \begin{document}
 \maketitle
 
@@ -4303,7 +4303,7 @@ $m\lambda_x=a+\operatorname{lct}_X(D)$ であり，最後の項は零より大�
 \section{正規交叉族の剛性と局所系の整数構造}\label{ncsec}
 
 本節では正規交叉に同一既約成分の異なる枝の交叉を許す．
-別稿 \texttt{volume-sphere.tex}（v0.51）で構成した例の剛性が，
+別稿 \texttt{volume-sphere.tex}（v0.52）で構成した例の剛性が，
 極大楕円 K3 曲面の型や局所系の整数分裂によらずに成り立つことを示す．
 
 \begin{theorem}\label{ncrigid}
@@ -4580,7 +4580,7 @@ $K_C=\OO_C(-2)$ より主張が従う．
 \subsection{接空間と二次障害}
 
 \begin{proof}[定理~\ref{ncrigid} の証明の完結]
-ここからは別稿 \texttt{volume-sphere.tex}（v0.51）の命題7.2と定理1.2の
+ここからは別稿 \texttt{volume-sphere.tex}（v0.52）の命題7.2と定理1.2の
 証明を用いる．その計算が必要とする条件と，整数係数の変更点を記す．
 $Z$ を七本の二重曲線の非交和，$D=f^*T_C$，
 $\mathcal R=R^1f_*\OO_X$ とする．局所方程式 $uv=t$ から
@@ -4672,7 +4672,7 @@ $X$ の局所座標ベクトル場の持ち上げにより $Y$ の特異集合�
  \quad\Longleftrightarrow\quad \mathcal P\simeq\OO_C(-1)^{\oplus2}.
 \]
 これらが成立すれば倉西局所環は $\C\{t\}/(t^2)$ であり，
-成立しなければ $\mathcal P\simeq\OO_C\oplus\OO_C(-2)$ である．
+さらに定理~\ref{ncglobal} の大域剛性をもつ．成立しなければ $\mathcal P\simeq\OO_C\oplus\OO_C(-2)$ である．
 後者では射と相対体積形式を保つ変形により倉西空間の被約化が滑らかな
 二次元部分芽を含む．後者が実現するかは未決定である．
 \end{theorem}
@@ -5029,6 +5029,28 @@ $L^\#/L$ の三つの位数二の元の長さは $1,3/2,5/2$ で矛盾する．
 $M/L$ は $A_{15}$ の判別群の位数四の部分群と等長になる．
 しかしこの部分群の生成元の長さは整数であり，$L^\#/L$ の位数四の元の
 長さは $i^2/2+j^2/4$（$j$ は奇数）で整数にならない．
+\end{proof}
+
+\subsection{正規な中心を許す大域剛性}
+
+\begin{theorem}\label{ncglobal}
+定理~\ref{ncrigid} の設定で，可約ファイバーの存在を仮定しない．
+$X$ が局所的に剛なら $\operatorname{Aut}(X)$ は有限である．
+連結被約な複素空間上の固有平坦族で各ファイバーが正規で，
+一つでも $X$ と同型なら，その族は局所的に積で，有限エタールな
+基底変換により積となる．特に局所剛性と大域剛性は同値である．
+\end{theorem}
+\begin{proof}
+別稿 \texttt{volume-sphere.tex}（v0.52）の定理12.6を適用する．
+定理~\ref{pgone} より $b_1=0$ で，$C=\mathbf P^1$ への射は代数的簡約，
+正則値でのファイバーはトーラスである．補題~\ref{ncshape} と
+定理~\ref{nccriterion} の証明から特異値は六つまたは七つで，
+各点でモノドロミー差は階数一，三つの不変閉路と行列式一から
+モノドロミーは冪単である．補題~\ref{nclog} と定理~\ref{nccriterion} より
+$\mathcal P=\OO_C(-1)^{\oplus2}$ で，評価は相対接層を生成する．
+局所不変周期が正則に延び，端でも複素線形包の次元が二であることは
+補題~\ref{ncperiod} および補題~\ref{ncconnection} の最初の三閉路の計算である．
+従って同定理の全ての仮定が成り立つ．
 \end{proof}
 
 \bibliographystyle{alpha}
