@@ -1,6 +1,6 @@
 # 研究ノート　Reid の構想と三つの検証問題
 
-2026-12-26 / v0.53.1　[研究方針](PLAN.md)・[主稿](../papers/reids-fantasy.tex)・[文献](../papers/references.bib)
+2026-12-26 / v0.53.2　[研究方針](PLAN.md)・[主稿](../papers/reids-fantasy.tex)・[文献](../papers/references.bib)
 
 ## 1　原文の射程
 
@@ -379,7 +379,7 @@ $$
 
 検査対象は上記のほか、arXiv の本文、公開論文・著者版、MathOverflow、Hexagon の六次元球面系列と関連する公開プロジェクト。検索語は球面の積の種々の表記、Clemens threefold、minimal Betti numbers、trivial canonical bundle、holomorphic volume/contact form、non-Kähler Calabi–Yau、CYT、torus fibration などを組み合わせた。表中の数値は比較に必要な結論であり、各先行稿の全証明の再検証ではない。検索に含まれない未公表・未索引の研究や同時進行の発表は除外できない。
 
-[Lean 形式化計画](LEAN.md) では別稿の $r=1$ に限った別証案を扱う。二回目の原始関数の周回が周期比の二次方程式を与えることと、六つの端で不変閉路を除いた後の整数境界の分裂を使う。有限計算は幾何的な標識付けが入力として必要で、別稿 §§2–6 の無条件の形式証明ではない。
+[s3xs3-lean の研究ノート](https://github.com/uedakazushi/s3xs3-lean/blob/main/research/NOTES.md) に $r=1$ の別証案と [十角形の検算](https://github.com/uedakazushi/s3xs3-lean/blob/main/scripts/volume_decagon.py) を置く。二回目の原始関数の周回が与える二次式、整数境界の分裂、外積の関係を Lean で検証済み。幾何的な標識付けと充填の証明が必要で、別稿の存在定理の形式化は未完成。
 
 **剛性を与える二つの微分**
 
