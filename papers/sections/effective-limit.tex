@@ -1,0 +1,257 @@
+% !TeX root = ../reids-fantasy.tex
+\subsection{平滑化上の擬有効類と中心の構造層}\label{subsec:effective-limit}
+
+定理~\ref{thm:maximal-boundary} の設定で三次の偏極を仮定せず，
+$e(Z)$ にも初めは条件を置かない．与えた円板族を
+$\pi:\mathcal X\to\Delta$ と書く．節点の Milnor ファイバーの
+一次と二次のコホモロジーは零なので，共通外部と切除により
+\[
+  H^2(Z,\mathbb Z)\xrightarrow{\ \sim\ } H^2(X_t,\mathbb Z)
+\]
+を得る．実際，左辺と右辺は，それぞれ特異点集合と Milnor ファイバーの
+非交和に関する相対二次コホモロジーに等しい．この同一視は穿孔円板上の
+平行移動と両立する．実係数にも同じ記法を用い，$c$ に対応する類を $c_t$ とする．
+ここでは実二次類が閉正 $(1,1)$ カレントで表されるとき，擬有効と呼ぶ．
+
+\begin{theorem}\label{thm:effective-limit}
+$c\in H^2(Z,\mathbb R)$ に対し，十分小さい全ての $t\ne0$ で $c_t$ が擬有効ならば，
+$c$ の $H^2(Z,\mathcal O_Z)$ における像は零である．より強く，
+$c$ を全空間へ延ばした類の $R^2\pi_*\mathcal O_{\mathcal X}$ における芽は零である．
+十分小さい全ての $t\ne0$ で $c_t$ が擬有効となる $c$ の張る実部分空間の
+次元を $d$ とし，$\rho$ を $H^2(Z,\mathbb C)\to H^2(Z,\mathcal O_Z)$ の
+階数とする．このとき
+\[
+  0\le h^1(Z,\mathcal O_Z)-\rho\le e(Z)-(b-1),
+       \qquad \rho\le m-d .
+\]
+特に $e(Z)=b-1$ ならば $h^1(Z,\mathcal O_Z)\le m-d$ である．
+\end{theorem}
+
+Rao \cite[\S 3.3]{rf-Rao} は固有正則沈め込みで，中心以外のファイバーが
+$\partial\bar\partial$ 補題を満たす場合に，整数類の構造層への像が捩れでも，
+底座標の偏角を変えて有効因子の質量を評価した．
+ここでは節点の外でポテンシャルの極限をとり，反対の位相から得られる
+二つの正カレントを小解消上で比較して，捩れの類自体を消す．
+
+\begin{proof}
+\textbf{捩れから得る一形式．}
+中心を部分複体とする三角形分割をとれば，中心に変形収縮する近傍が
+いくらでも小さくとれる．固有性により円板を縮めて $c$ を
+$\widetilde c\in H^2(\mathcal X,\mathbb R)$ に延ばせる．延長は芽として一意で，
+共通外部で比較すれば $X_t$ への制限は $c_t$ である．実際，共通外部への
+二次の制限は各 Milnor ファイバー $F$ で
+$H^2(F,\partial F)\simeq H_4(F)=0$ より単射である．
+穿孔円板上では $h^1(X_t,\mathcal O_{X_t})=h^2(X_t,\mathcal O_{X_t})=0$ だから，
+$R^2\pi_*\mathcal O_{\mathcal X}$ は原点に台をもつ連接層である．
+底は Stein なので $\widetilde c$ の $H^2(\mathcal X,\mathcal O_{\mathcal X})$ への像を
+この層の切断とみなし，これを消す $t^N$ の指数 $N\ge0$ を最小にとる．
+
+$N>0$ と仮定する．$\widetilde c$ を実定数層の交代 \v{C}ech 二コサイクル
+$a$ で表し，細分の後，正則関数の一コチェイン $b'$ を
+$\delta b'=t^Na$ となるようにとる．$b'_0=b'|_Z$ の類は
+\[
+ 0\longrightarrow\mathcal O_{\mathcal X}
+ \xrightarrow{\,t\,}\mathcal O_{\mathcal X}\longrightarrow\mathcal O_Z
+ \longrightarrow0
+\]
+の接続写像で $[t^{N-1}a]\ne0$ に移るから，$[b'_0]\ne0$ である．
+分割統一を使って，実関数の一コチェイン $g$，実一形式と複素関数の
+零コチェイン $A,h$ を滑らかにとり，
+\[
+       \delta g=a,\qquad \delta A=-dg,\qquad \delta h=b'-t^N g
+\]
+とする．各節点の十分小さい近傍では被覆を一枚だけにできるので，
+分割統一による通常の縮約を使えばそこで $A=h=0$ となる．
+従って全空間が特異でも，次の形式はその近くで零として定義できる．
+\[
+ \alpha=dA,\qquad u=t^N A^{0,1}-\bar\partial h,\qquad
+ \bar\partial u=t^N\alpha^{0,2}.
+\]
+最初の二式の右辺はそれぞれ貼り合わさる．$X_t$ で $\alpha_t$ は $c_t$ を表す．
+実際，\v{C}ech 次数 $j$ に対し全微分を $\delta+(-1)^j d$ とすると，
+$g-A$ の全微分は $a-\alpha$ である．小解消 $p:W\to Z$ に引き戻した
+$u_0$ は $\bar\partial$ 閉で，その類は $\delta h_0=b'_0$ より
+$p^*[b'_0]$ に対応する．節点は有理特異点なので
+\begin{equation}\label{eq:effective-nonzero}
+                  [u_0]\ne0\quad\text{in } H^1(W,\mathcal O_W).
+\end{equation}
+
+\textbf{正則部分での極限．}
+$t\ne0$ に対し
+\[
+         \eta_t=\alpha_t-2\operatorname{Re}(t^{-N}d u_t)
+\]
+とおく．外微分はファイバー上でとる．$(0,2)$ 成分とその共役が消えるから，
+これは $c_t$ を表す実閉 $(1,1)$ 形式である．仮定より
+\[
+        |t|^N\eta_t+i\partial\bar\partial\varphi_t\ge0,\qquad
+        \sup_{X_t}\varphi_t=0
+\]
+となる準多重劣調和関数 $\varphi_t$ がある．実際，$|t|^N c_t$ の正代表と
+$|t|^N\eta_t$ の差を実カレント $S$ を用いて $dS$ と書くと，
+$\bar\partial S^{0,1}=0$ である．$H^1(X_t,\mathcal O_{X_t})=0$ から
+$S^{0,1}=\bar\partial f$ と書け，$dS=i\partial\bar\partial(2\operatorname{Im} f)$
+となる．局所的に定数倍の座標の絶対値二乗和を加えれば，多重劣調和な代表が
+とれる \cite[Chap.~I, (5.8)]{rf-Demailly}．
+
+$t$ を偏角 $\theta$ の動径に沿って零へ近づけると，$Z_{\mathrm{reg}}$ の
+コンパクト部分で局所積座標を用いて
+\[
+       |t|^N\eta_t\longrightarrow
+       \lambda_\theta=-2\operatorname{Re}(e^{-iN\theta}\partial u_0)
+\]
+と滑らかに収束する．各節点の固定した小球内では $\eta_t=0$ なので，
+最大値原理により $\varphi_t$ の最大点を小球の外またはその境界にとれる．
+従って部分列で最大点は正則部分の点に収束する．この点の積座標では
+$\varphi_t+C|z|^2$ を一定の $C$ で多重劣調和にできる．最大点を中心に
+平均値不等式を使うと，極限点の固定近傍で $\varphi_t\le0$ の
+$L^1$ ノルムは一様に有界である．同じ評価は重なる座標球をたどって
+任意のコンパクト部分に及ぶ．実際，重なりの中の固定した小球で
+$L^1$ 評価から値が一様に下から抑えられる点を各 $t$ について選び，
+その点を中心に再び平均値不等式を使えばよい．座標変換の Jacobian とその
+逆はコンパクト部分で一様に有界で，$Z_{\mathrm{reg}}$ は連結である．
+
+劣調和関数の $L^1_{\mathrm{loc}}$ 有界集合の相対コンパクト性
+\cite[Chap.~I, (4.21)]{rf-Demailly} と
+対角線論法により，さらに部分列で $L^1_{\mathrm{loc}}$ 極限
+$\varphi_\theta\le0$ を得る．座標変換は滑らかに収束するので分布としての
+極限は貼り合わさり，
+\[
+                   \lambda_\theta+i\partial\bar\partial\varphi_\theta\ge0
+\]
+である．例外曲線の近くでは $\lambda_\theta=0$ で，$\varphi_\theta$ は上に有界な
+多重劣調和関数だから，曲線を越えて $W$ に延長し
+\cite[Chap.~I, (5.24)]{rf-Demailly}，この不等式は $W$ 上で成り立つ．
+
+\textbf{反対の位相．}
+$\theta$ と $\theta+\pi/N$ の二つの不等式を加えると滑らかな項が消える．
+二つの極限関数の和はコンパクトな $W$ 上で多重劣調和なので定数である．
+ゆえに二つの正カレントはともに零となる．$\theta=0,\pi/(2N)$ に対しこれを用いると，
+$\partial u_0$ の実部も虚部も $\partial\bar\partial$ 完全なカレントである．
+そこで $\partial u_0=\partial\bar\partial F$ と書くと
+$u_0-\bar\partial F$ は閉じた $(0,1)$ カレントとなる．
+手術で $b_1(W)=b_1(X_t)=0$ だからこのカレントは $d$ 完全で，
+$(0,1)$ 成分をとれば $u_0$ は $\bar\partial$ 完全である．
+カレントと形式は同じ Dolbeault コホモロジーを与えるので
+\eqref{eq:effective-nonzero} に反する．
+
+ゆえに $N=0$ である．中心への制限により $c$ の構造層への像も零となる．
+このような類の複素線形包も核に含まれるので $\rho\le m-d$ を得る．
+
+\textbf{余核の次元．}
+$t_0=h^1(Z,\mathcal O_Z)=h^2(Z,\mathcal O_Z)$ とおく．
+$W$ 上の閉正則 $j$ 形式の層を $\mathcal Z^j$ と書く．
+正則 Poincar\'e 補題による完全列
+\[
+  0\longrightarrow\mathbb C\longrightarrow\mathcal O_W
+           \xrightarrow{d}\mathcal Z^1\longrightarrow0
+\]
+と $b_1(W)=0$ より，$H^1(W,\mathcal Z^1)\to H^2(W,\mathbb C)$ の核は
+次元 $t_0$ である．一方，$H^2(Z,\mathbb C)\to H^2(W,\mathbb C)$ は
+例外曲線の一次コホモロジーが零なので単射である．従って
+$H^2(Z,\mathbb C)\to H^2(Z,\mathcal O_Z)$ の核を引き戻し，さらに
+$H^1(W,\mathcal Z^1)$ でその逆像をとると，次元 $t_0+m-\rho$ の空間を得る．
+この空間は全例外曲線 $C_j$ への制限で零となる．実際，
+$H^1(C_j,\mathcal Z^1_{C_j})\to H^2(C_j,\mathbb C)$ は単射である．
+
+$h^{i,j}=h^j(W,\Omega_W^i)$ とおく．完全列
+\[
+  0\longrightarrow\mathcal Z^1\longrightarrow\Omega_W^1
+           \xrightarrow{d}\mathcal Z^2\longrightarrow0
+\]
+から $H^1(W,\mathcal Z^1)\to H^1(W,\Omega_W^1)$ の核は高々
+$h^{2,0}-h^{1,0}$ 次元である．ここで閉正則一形式は $b_1(W)=0$ と
+コンパクト性から零である．よって命題~\ref{prop:boundary-tangent} の
+曲線への制限 $\mathrm{ev}$ について
+\[
+   t_0+m-\rho-h^{2,0}+h^{1,0}\le\dim\ker\mathrm{ev}.
+\]
+他方，手術による $b_2(W)=m+r-v,\ b_3(W)=2(b-v)$ と Serre 双対性から
+\[
+  1+m+r-b=-\chi(W,\Omega_W^1)
+   =h^{1,1}-h^{1,0}-h^{2,1}+h^{2,0}.
+\]
+従って \eqref{eq:boundary-leray} より
+$\dim\ker\mathrm{ev}=h^{1,1}-h^{2,1}-r+e(Z)
+=m+e(Z)-(b-1)-h^{2,0}+h^{1,0}$ である．両式の比較で残りの不等式を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:effective-limit}
+定理~\ref{thm:effective-limit} の設定で次が成り立つ．
+\begin{enumerate}
+\item 穿孔円板の非可算個の点で有効因子の類が張る実部分空間の次元が
+$s$ 以上ならば $d\ge s$ である．従って $e(Z)=b-1$ なら
+$h^1(Z,\mathcal O_Z)\le m-s$ である．
+\item 穿孔円板の非可算個の点で代数次元が $k$ 以上なら，
+中心と全ての小解消の代数次元も $k$ 以上である．
+\item 穿孔円板上に K\"ahler ファイバーが一つでもあるか，
+Moishezon ファイバーが非可算個あれば，中心と全ての小解消は Moishezon となる．
+このとき $H^1(Z,\mathcal O_Z)=0$，$e(Z)=b-1$ であり，
+全ての小解消は $\partial\bar\partial$ 補題を満たし，三次は偏極される．
+\end{enumerate}
+\end{corollary}
+
+最後の主張は，既約で有理特異点をもつ中心についての
+Koll\'ar の予想 \cite[Conjecture~3]{rf-KollarMoishezon} を，
+この小節の節点境界で扱うものである．
+\begin{proof}
+\textbf{有効類．}
+二次整数類は可算なので，固定した独立な $s$ 個の類が非可算個の点で
+同時に有効となる．各類は穿孔円板上の全空間の整数類に延びる．
+実際，二次の局所系は自明で底は円周と同じホモトピー型をもつから，
+Leray スペクトル系列で切断への辺写像は全射である．
+この全空間の構造層の二次コホモロジーは Grauert の定理と底の Stein 性により零なので，
+指数完全列から各類を直線束の第一 Chern 類として実現できる．
+各ファイバー上では $H^1(\mathcal O)=0$ により同じ整数類をもつ直線束は同型である．
+従って各直線束についてファイバー上で $h^0\ge1$ となる解析集合は
+非可算個の点を含み，穿孔円板全体に等しい．有効因子の積分カレントは正だから，
+定理~\ref{thm:effective-limit} により (1) を得る．
+
+\textbf{代数次元．}
+代数次元が $k$ 以上の各 $X_t$ で代数的に独立な $k$ 個の有理型関数を選ぶ．
+それらの極因子の和に付随する直線束を $L_t$ とすると，全次数 $n$ 以下の
+単項式から
+\[
+                  h^0(X_t,L_t^n)\ \ge\ \binom{n+k}{k}\qquad(n\ge1)
+\]
+となる．(1) と同様に，非可算個の点で共通の第一 Chern 類を選び，
+各 $n$ についてこの不等式を穿孔円板全体に延ばす．特に $n=1$ より
+共通の類は全ての $t\ne0$ で擬有効である．
+この整数類を中心を含む全空間に延ばすと，定理~\ref{thm:effective-limit} により
+構造層への像は縮小後に零となる．従って指数完全列により全空間に直線束 $L$ があり，
+各 $X_t$ への制限は選んだ整数類の直線束に同型である．
+上半連続性により同じ不等式が $Z$ 上でも成り立つ．
+小解消 $W$ に制限直線束 $L|_Z$ を引き戻しても切断の次元は変わらない．
+
+ここでコンパクト連結複素多様体 $Y$ 上の直線束 $D$ の切断の次元は，
+$Y$ の代数次元を $q$ として $h^0(Y,D^n)=O(n^q)$ を満たす
+（Siegel の評価，\cite[\S 2.1]{rf-RaoTsai} 参照）．
+確認のため，$D$ が非零切断 $\sigma$ をもつ場合の証明を記す．
+有理型関数体の超越基底が全て正則で，それらによる写像が最大階数 $q'\le q$ をもち，
+かつ $\sigma\ne0$ となる点を固定する．
+局所的な定階数座標で全ての切断の比 $s/\sigma^n$ は最初の $q'$ 変数にしか
+よらない．実際，この比は超越基底上代数的なので，分母を払った方程式から
+一般の局所ファイバー上で有限個の値しかとらず，連結性と正則性より従う．
+またこの点での $0\ne s\in H^0(Y,D^n)$ の消滅次数は一様に $O(n)$ である．
+実際，固定した滑らかな Hermite 計量で $\sup_Y|s|=1$ とすれば，
+$n^{-1}\log|s|$ は前の証明の平均値不等式により一様に $L^1$ 有界である．
+局所枠での係数の絶対値は固定した座標球で $e^{Cn}$ 以下なので，
+消滅次数が $l$ なら球の半径を半分にしたとき Schwarz の補題で
+$e^{Cn}2^{-l}$ 以下となる．よって $l/n$ は有界である．
+以上から $O(n)$ 次までの $q'$ 変数の Taylor 係数で切断が決まり，評価が従う．
+これを $W$ に適用すれば，$W$ と双有理型な $Z$ の代数次元も含め (2) を得る．
+
+\textbf{Moishezon 性．}
+K\"ahler ファイバーが一つあれば，二次が全て $(1,1)$ 型なので，
+その K\"ahler 錐に整数類を選べる．上と同様，この類をもつ直線束を
+穿孔円板上の全空間にとる．当該ファイバー上で正となる計量を延ばせば，
+近くのファイバーでも正であり，小平の埋込み定理によって射影的である．
+よって (3) のいずれの条件でも (2) を $k=3$ に適用できる．
+Moishezon である $W$ は滑らかな射影多様体からの固有改変をもつので，
+$\partial\bar\partial$ 補題を満たす．また $b_1(W)=0$ だから
+$H^1(Z,\mathcal O_Z)=H^1(W,\mathcal O_W)=0$ で，改変上にも
+正則一形式はなく，三次は原始的である．命題~\ref{prop:uniform} の証明と
+同じく $W$ の三次はカップ積で偏極される．
+定理~\ref{thm:maximal-boundary} の証明の準備で示した逆向きの含意から
+$e(Z)=b-1$ を得る．
+\end{proof}

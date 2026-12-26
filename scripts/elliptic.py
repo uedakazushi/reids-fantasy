@@ -1,5 +1,5 @@
-"""Integral certificates for the elliptic pencil and the two series on M_2."""
-from itertools import combinations, permutations
+"""Integral certificates for the elliptic pencil, rigid spaces and smoothings."""
+from itertools import combinations, permutations, product
 from sympy import Matrix, factorint, ones, zeros
 from schoen import B, P, Q, degree, key, parity
 
@@ -55,6 +55,67 @@ def translation(vec, base):
     assert norm % 2 == 0
     return Matrix.hstack(exceptional[:, base], exceptional*Matrix(vec),
                          (norm//2)*(fibre-4*L1))
+
+
+def check_contractions(indices, v, n):
+    """Use the degree and the 24 quadric intersections as integral coordinates."""
+    from sympy import symbols
+    fixed = Matrix.vstack(Matrix([[1, 1]+[0]*24]),
+                          Matrix.hstack(L1[B, :], L2[B, :], Q[B, indices]))
+
+    def section(w, j=6):
+        assert j in (4, 6) and sum(w) == 0
+        assert all(sum(w[i] for i in range(8) if 'ABCDEFGH'[i] in plane) == 0
+                   for plane in planes)
+        t = (w.dot(w)/2+w[j]).expand()
+        assert all(c.is_Integer for c in t.as_coefficients_dict().values())
+        col = exceptional[:, j]+exceptional*w+t*fibre
+        return Matrix.vstack(Matrix([4*t]), col[B, :])
+
+    x, m = symbols('x m')
+    v1 = Matrix([1, -1, -1, 1, 0, 0, 0, 0])
+    v2 = Matrix([1, -1, 0, 0, -1, 1, 0, 0])
+    C = section(x*v1+m*v2)
+    q = x**2+x*m+m**2
+    keep = [i for i in range(26) if i not in (15, 22)]
+    basis = fixed[:, keep+[22]]
+    assert basis.det(method='domain-ge') == -1
+    inverse = basis.inv()
+    coeff = (inverse*C).applyfunc(lambda h: h.expand())
+    assert list(coeff[:3]) == [4*q, 4*q, -m-x-1] and coeff[-1] == -m
+
+    # Two disjoint sections with the same projection to the last coordinate.
+    # Coefficients are in the fixed 24 classes followed by signed row 22.
+    y, z, u = symbols('y z u')
+    v3 = Matrix([1, -1, 0, 0, 0, 0, -1, 1])
+    w = x*v1+y*v2+z*v3
+    pair = [section(w, j) for j in (4, 6)]
+    for i, j in product((0, 1), repeat=2):
+        intersection = (pair[i][0]+pair[j][0])/4-w.dot(w)-w[4+2*i]-w[4+2*j]-int(i == j)
+        assert intersection.expand() == -int(i == j)
+    E, G = [(inverse*col).applyfunc(lambda h: h.expand()) for col in pair]
+    assert E[-1] == G[-1] == -y-z
+    delta = (G-G.subs(x, 0)).applyfunc(lambda h: h.expand())
+    assert list(delta[:3]) == [(4*x*(x+y+z)).expand()]*2+[-x]
+    p = (G-E)[:-1, :].subs(y, u+z).applyfunc(lambda h: h.expand())
+    assert p == Matrix([
+        2*u, 2*u, -2, -2, 2*u+2, 2*u+1, 2-2*u, -2*u-3,
+        u+1, 3*u+1, u+2, -u-3, -3, u+2, -2*u-3, u-1,
+        u-3, 3, -4*u-4, -1, u, u-1, 3*u+3, 1-u])
+    assert all(h.subs(u, 4) != 0 and h.subs(u, 4)*h.coeff(u) >= 0 for h in p)
+    width = (2+p.dot(p)).expand()
+    assert width == 71*u**2+88*u+112
+    assert [width.subs(u, i) for i in (4, 5)] == [1600, 2327]
+    print('Cyclic H_2 of order y+z; 26-node smoothing width for u=y-z:', width)
+
+    keep = [i for i in range(26) if i not in (16, 23)]
+    C = section(n*Matrix(v))
+    basis = fixed[:, keep].row_join(C.subs(n, 0))
+    assert basis.det(method='domain-ge') == 1
+    coeff = (basis.inv()*C).applyfunc(lambda h: h.expand())
+    assert list(coeff[:3]) == [19418*n**2-87*n, 58254*n**2+87*n,
+                               -38836*n**2-154*n] and coeff[-1] == 1
+    print('Rigid 25-node spaces: last coordinates -m and 1, three moving coefficients')
 
 
 def check_width():
@@ -174,6 +235,7 @@ def check_fixed():
     # element has quintic hyperplane degree 77672*n**2.
     assert G[[16, 23], :].det().expand() == -1
     assert a[26] == 0 and b[26] == 1 and b[0]+b[1] == -77672*n**2
+    check_contractions(indices, v, n)
     print('Pairs generating the saturated plane:', unit_pairs)
     assert len(minors) == 351 and sum(h*h for h in minors).expand() == det
     assert min(W[i].subs(n, 60) for i in primitive) == 245
