@@ -7,6 +7,8 @@ Python 3.8 以上。外部データと追加パッケージは不要。
 番号順に 根格子の型:MWの位数:超越格子のGram行列の成分A,B,C。
 """
 
+from fractions import Fraction
+from functools import lru_cache
 from itertools import product
 from math import gcd, prod
 import re
@@ -112,7 +114,7 @@ def exponent(root, order):
 
 
 def allowed(roots, h, kappa_zero):
-    """M/L の位数、M/L の指数（群の冪指数）の倍数、L#/M の冪指数。"""
+    """M/L の位数、冪指数の倍数、L#/M の冪指数、局所部分群の型。"""
     factors = [component(root) for root in roots]
     # 唯一の可約値の根格子が空でもよい。
     for exceptional in range(-1, len(roots)):
@@ -131,7 +133,8 @@ def allowed(roots, h, kappa_zero):
                 continue
             e = lcm_of(exponent(r, k) for r, k in zip(roots, sizes))
             f = lcm_of(exponent(r, d // k) for r, d, k in zip(roots, factors, sizes))
-            yield prod(sizes) // h, e, f
+            group = tuple(sorted((r, k) for r, k in zip(roots, sizes) if k > 1))
+            yield prod(sizes) // h, e, f, group
 
 
 def strata():
@@ -172,7 +175,7 @@ def intermediate_forms(A, B, C):
                 index = det // (x * y)
                 u, v = B // y, C // y
                 s = gcd(gcd((A - z*u) // x, (B - z*v) // x), gcd(u, v))
-                yield a, b, c, index, index // s, x * y // gcd(gcd(x, z), y)
+                yield a, b, c, index, index // s, x * y // gcd(gcd(x, z), y), (x, y, z)
 
     # 独立な個数検査。判別群の Smith 不変因子は m, det/m。
     # 第1因子との交わりの指数 i と第2因子への射影の位数 j を
@@ -202,13 +205,95 @@ def local_tests(kappa_zero):
     return tests
 
 
-def candidates(grams, tests=None):
+def multiplicative_tests():
+    """K_X 自明で K3 の特異値が全て乗法型。可約な値では整数分裂。"""
+    tests = {g: set() for g in GRAM}
+    for roots, h, gram in strata():
+        if len(roots) > 6 or any(not r.startswith("A") for r in roots):
+            continue
+        widths = [component(r) for r in roots] + [1] * (6 - len(roots))
+        assert sum(widths) == 24
+        for n in set(widths):
+            if n % h:
+                continue
+            other = widths.copy()
+            other.remove(n)
+            group = (("A" + str(n-1), n),) if n > 1 else ()
+            tests[gram].add((n // h, n, lcm_of(other), group))
+    return tests
+
+
+def blocks(root, k):
+    """正定値 ADE 判別形式の位数 k の部分群。巡回直和の位数と分数値二次式。"""
+    family, rank = root[0], int(root[1:])
+    d = component(root)
+    if family == 'D' and rank % 2 == 0:
+        if k == 4:
+            # ベクトルとスピノル。和のノルムも rank/4（法 2）。
+            yield (2, 2), (Fraction(1), Fraction(-1), Fraction(rank, 4))
+        else:
+            assert k == 2
+            for length in {Fraction(1), Fraction(rank, 4)}:
+                yield (2,), (length,)
+        return
+    generator = {'A': rank, 'D': rank, 'E': 4 if rank == 6 else 3}[family]
+    yield (k,), (Fraction(generator, d)*(d//k)**2,)
+
+
+@lru_cache(None)
+def elements(group):
+    """各元を位数と自己対で索引。零群も含める。"""
+    answers = []
+    for parts in product(*(blocks(r, k) for r, k in group)):
+        moduli = tuple(m for dim, _ in parts for m in dim)
+        values = {}
+        by_type = {}
+        for u in product(*(range(d) for d in moduli)):
+            length = Fraction(0)
+            j = 0
+            for dim, q in parts:
+                length += q[0]*u[j]**2
+                if len(dim) == 2:
+                    length += q[1]*u[j]*u[j+1]+q[2]*u[j+1]**2
+                j += len(dim)
+            order = lcm_of(m // gcd(a, m) for m, a in zip(moduli, u))
+            values[u] = length % 2
+            by_type.setdefault((order, values[u]), []).append(u)
+        answers.append((moduli, values, by_type))
+    return answers
+
+
+def embedding(gram, quadratic, basis, index, group):
+    """M の二つの基底像の行先を列挙し、関係、生成位数、二次形式を調べる。"""
+    A, B, C = gram
+    det = A*C-B*B
+    x, y, z = basis
+    a, b, c = quadratic
+    # G^{-1}H の列の位数と H^{-1}G の列の関係。
+    left = (det // gcd(det, gcd(C*x, B*x)), Fraction(a, det) % 2)
+    right = (det // gcd(det, gcd(C*z-B*y, A*y-B*z)), Fraction(c, det) % 2)
+    both = Fraction(a+b+c, det) % 2
+    relations = (((A-z*(B//y))//x, B//y), ((B-z*(C//y))//x, C//y))
+    for moduli, values, by_type in elements(group):
+        for u, v in product(by_type.get(left, ()), by_type.get(right, ())):
+            def combine(i, j):
+                return tuple((i*s+j*t) % m for s, t, m in zip(u, v, moduli))
+            if values[combine(1, 1)] != both or any(any(combine(*r)) for r in relations):
+                continue
+            if len({combine(i, j) for i in range(left[0]) for j in range(right[0])}) == index:
+                return True
+    return False
+
+
+def candidates(grams, tests=None, refined=False):
     forms = set()
     for A, B, C in grams:
         det = A * C - B * B
-        for u, v, w, index, e, f in intermediate_forms(A, B, C):
-            if tests is not None and not any(index == i and m % e == 0 and f == n
-                                             for i, m, n in tests[A, B, C]):
+        for u, v, w, index, e, f, basis in intermediate_forms(A, B, C):
+            if tests is not None and not any(
+                    index == i and m % e == 0 and f == n and
+                    (not refined or embedding((A, B, C), (u, v, w), basis, index, group))
+                    for i, m, n, group in tests[A, B, C]):
                 continue
             # 等方直線の二つの選択を許す。複素共役を同一視しない。
             for sign in (1, -1):
@@ -241,6 +326,16 @@ if __name__ == "__main__":
         assert local <= forms
         case = "H²=0、κ=0" if kappa_zero else "H²=0"
         print(f"{case} で {len(local)} 類、整環判別式 {len(local_discs)} 種")
+
+    for name, tests, expected in (
+            ("H²=0", local_tests(False), (909, 157, -10080)),
+            ("H²=0、κ=0", local_tests(True), (608, 137, -6720)),
+            ("H²=0、K自明、K3乗法型", multiplicative_tests(), (403, 122, -6720))):
+        allowed_forms, discs = candidates(GRAM, tests, refined=True)
+        assert (len(allowed_forms), len(discs), min(discs)) == expected
+        assert (1, 1, 5) in allowed_forms
+        assert allowed_forms <= candidates(GRAM, tests)[0]
+        print(f"判別形式込み {name} で {len(allowed_forms)} 類、整環判別式 {len(discs)} 種")
 
     # 局所条件から d=3,4,11,19 の場合、d=h² det(G), det(G)≥3 より h=1。
     small, small_discs = candidates((A, B, C) for A, B, C in GRAM
