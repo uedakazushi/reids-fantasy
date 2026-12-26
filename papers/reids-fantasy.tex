@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月26日\quad v0.28\quad 研究草稿}
+\date{2026年12月26日\quad v0.29\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -60,10 +60,9 @@ Reid の有界族についての構想も具体的な射影族で検証する．
 微分同相型は $M_N$ である．五次と二次・四次完全交叉から互いに交わらない
 $(-1,-1)$ 曲線を収縮して直接同じ空間を得るには $N\ge142$ が必要である．
 等号では五次側は直線 $41$ 本，他方は直線 $52$ 本と滑らかな二次曲線一本に限られる．
-この最小値を実現する例では，$141$ 次元の半普遍底の中で二つの完全交叉の
-変形の軌跡が $49$ 次元の部分空間に沿って横断的に交わる．
-さらに二次超曲面が滑らかで完全交叉の特異点が孤立していれば，
-最小値を達成する二つの射影をスピノル束から再構成する．
+全ての最小例で二射影を交代行列から再構成し，$141$ 次元の半普遍底の中で
+二つの完全交叉の変形の軌跡が $49$ 次元の部分芽に沿って横断的に交わることを示す．
+階数四，五の二次超曲面でも最小例を構成する．
 
 また滑らかな五次，行列式五次の小解消，
 複数の平面を含む五次の小解消の計十八変形型に対し，各方程式空間の稠密開集合の
@@ -111,7 +110,9 @@ $56\,549\,620\,857\,443\,358\,284$ 通りは他のどの選択とも同型にな
 $M_2$ の正規な特異境界で双対化層が自明なものを解消し，
 $M_1$ 上の標準束自明な $\partial\bar\partial$ 構造を得るための必要十分条件を与える．
 特異点は節点一つ，消滅球面は原始的，大域一次変形空間は一次元という三条件である．
-この境界の存在は未解決である．一方，$M_1$ を平滑化で得る問題については，
+この境界の存在は未解決である．一般に $M_b$ の節点境界で平滑化の三次が
+偏極される場合，大域一次変形次元が $b-1$ であることと小解消が
+$\partial\bar\partial$ 補題を満たすことが同値である．一方，$M_1$ を平滑化で得る問題については，
 剛性から生じる水平持ち上げの極を調べ，特異曲線上の誘導作用と
 横断周期の初項を制約する．
 \end{abstract}
@@ -186,14 +187,15 @@ Wang \cite[Theorems~5.2, 5.6]{rf-Wang} は異なる完全交叉を転移の列�
 これらの下限は他のモデルを経由する場合を制約しない．
 
 定理~\ref{thm:reconstruct} はこの最小値から逆に幾何を復元する．
-$N=142$ の直接比較で二次超曲面が滑らかで完全交叉の特異点が孤立していれば，
-五次の座標の評価の核は，三つの直線束と一つのスピノル束の和に限られる．
-証明では二つの超平面で切った種数十三の曲線と，平面上の特異点数の上界から
-混合した捻りの中間コホモロジーを消し，拡大を経て
-Kn\"orrer の ACM 束の分類 \cite{rf-Knorrer,rf-Faenzi} に帰着する．
-このことから上の行列式模型がこの範囲の全例を尽くす．
-さらに他の特異点がなければ，すべての最小例で二つの部分芽は横断的に交わり，
-その交わりの全変形方向が切断の変化で得られる（系~\ref{cor:clean-minimal}）．
+$N=142$ の直接比較では，五次の座標の評価の核は三つの直線束と
+一つの階数二の層の和になる．滑らかな二次超曲面上の ACM 束については
+Kn\"orrer の分類 \cite{rf-Knorrer,rf-Faenzi} があり，特異二次超曲面上にも
+行列分解からスピノル層を作れる \cite[\S2]{rf-Addington}．
+ここでは特異集合が曲線を含む場合にも種数十三の切断曲線と平面上の
+孤立特異点数から評価の核のコホモロジーを求める．滑らかな曲面に制限し，
+二重射影の下での作用から，二射影のファイバーと両立する行列分解を決定する．
+得られた方程式の一つの関係が表示の一意性と変形の全射性を同時に与える
+（系~\ref{cor:clean-minimal}）．階数五と四の実例は命題~\ref{prop:rank-five}，\ref{prop:rank-four} で構成する．
 
 \subsection{三つの問題}
 以下で滑らかな変形同値とは，連結な複素多様体を底とする固有正則沈め込みの
@@ -653,6 +655,15 @@ $\partial\bar\partial$ 解消を許すときに一変数平滑化の Hodge 構�
 分岐を除いた幅一と同値であり，偏極付きの無標識の周期からも検出できる
 （定理~\ref{thm:normalized-width}）．
 
+定理~\ref{thm:maximal-boundary} ではさらに $M_b$ の節点境界を扱う．
+平滑化から小解消へ向かう際，例外曲線に端をもつ三鎖の周期の微分が，
+小解消の Fr\"olicher スペクトル系列の第一微分の像を検出する．
+Schmid の冪零軌道定理 \cite[Theorem~(4.9)]{rf-Schmid} を
+与えられた一本の偏極付き円板に適用し，大域一次変形次元が最小なら
+この像が消えることを示す．これにより節点を独立に動かせるかどうかを
+先に仮定せず，最大階数で $M_1$ に達するための格子条件を得る
+（系~\ref{cor:maximal-index}，\ref{cor:all-indices}）．
+
 一方，$M_1$ 自体を平滑化で得る問題では，定理~\ref{thm:exact-center} が
 Kebekus--Schnell \cite{rigid-ks} の反射的微分形式の引き戻しを用いて
 解消上の二形式の完全性を示し，平滑化の障害を強める．
@@ -689,8 +700,9 @@ $t$ に関する判別式の初項の係数が別の変数 $w$ についても�
 分裂ごとの正規化の寄与を含む種数公式 \eqref{eq:cluster-genus} を得る．
 系~\ref{cor:powers-singular} は留数を併用して通常二重点も扱う．
 命題~\ref{prop:residual-disc} は等分されない場合に使える十分条件を与える．
-さらに定理~\ref{thm:triple-contact} は，二方向の微分を含む行列式を使い，
-$xy=z^3(z-w^k)$ で $k=2$ の場合を排除し，$k=3$ で残る分裂指数の比を三つに絞る．
+さらに定理~\ref{thm:triple-contact} は，二方向の微分を含む行列式と
+四次式の初めて形の変わる重みを用い，$xy=z^3(z-w^k)$ の
+$2\le k\le4$ を分裂指数によらず排除する．
 最後に定理~\ref{thm:horizontal-pole} は，剛な近傍ファイバーの体積形式から作る
 絶対三形式の局所二乗可積分性と，族の自明性が同値であることを示す．
 補題~\ref{lem:ade-meromorphic} では横断周期の初項を特異曲線の有限被覆上で
@@ -782,6 +794,7 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/ci-lines}
 \input{sections/common-ci}
 \input{sections/ci-reconstruction}
+\input{sections/rank-five}
 \input{sections/period}
 \input{sections/examples}
 \input{sections/rankglobal}
@@ -826,8 +839,11 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/genuszero}
 \input{sections/powers}
 \input{sections/triple}
+\input{sections/triple-scale}
+\input{sections/triple-four}
 \input{sections/horizontal}
 \input{sections/primitive-boundary}
+\input{sections/maximal-boundary}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
