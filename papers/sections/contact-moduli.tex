@@ -1,0 +1,230 @@
+% !TeX root = ../algebraic-dimension.tex
+\section{一つの変形同値類の全体}\label{contactmoduli}
+
+定理~\ref{smoothchains} の一つの組 $(m,k)$ を固定する．
+以下では構成の周期の規格化を固定し，$v_0=2v,\ \ell=Q(v_0,-)$ とする．
+上側と下側の開半球を $C_+,C_-$ と書き，それぞれ三つの端も含める．
+その上で
+\[
+  R=\varphi+\frac{|\varphi_\tau|^2}{(\operatorname{Im}\tau)|a|^2},
+  \quad R(x)=\varphi(x)\quad(x\in\Sigma),\qquad
+  I=\left(\max_{C_-}R,\ \min_{C_+}R\right)
+\]
+とおく．$R$ は平坦枠によらない．実際，第二項は
+$-|\varphi_\tau|^2/\varphi_{\tau\bar\tau}$ である．端では分子と分母を端の
+局所座標で計算すると，分子は有界，分母の絶対値は無限大に発散する．
+$\Gamma$ に近づくと上側で $+\infty$，下側で $-\infty$ に発散する．
+従って極値は達成され，$\varphi$ の符号により $I$ は零を含む有界開区間である．
+
+この区間は上側の三つの端の値だけで決まる．実際，
+\[
+        I=(-c,c),\qquad c=\min_{x\in\Sigma\cap C_+}\varphi(x)>0 .
+\]
+これを見るため $u=\operatorname{Im}\tau$，$y=\operatorname{Im}z$，
+$H=y_1-\tau y_2$ とおくと
+\[
+   R=\varphi+|H|^2/u,\qquad H_\tau=-y_2,\qquad
+   (\bar H)_\tau=u a,\qquad R_\tau=i\bar H^2/(2u^2).
+\]
+端を除く停留点では $H=0$，従って $y=0$ である．
+そこを $\tau_0$ として $\zeta=\tau-\tau_0$ と書くと
+$\bar H=u(\tau_0)a(\tau_0)\zeta+O(|\zeta|^2)$ なので
+\[
+       R-R(\tau_0)=\operatorname{Re}
+                 \bigl(i a(\tau_0)^2\zeta^3/3\bigr)+O(|\zeta|^4).
+\]
+従って極値は端に限る．また鏡映を $\rho$ と書くと，
+$\varphi+\varphi\circ\rho$ は $\varphi_{\tau\bar\tau}=-u|a|^2$ と
+補題~\ref{mirrorperiod} により調和である．端で有界，境界で零なので
+恒等的に零であり，$R\circ\rho=-R$ が従う．
+
+\begin{theorem}\label{annulusclass}
+$\mathcal D=\{\sigma\in\C\mid\operatorname{Im}\sigma\in I\}$ とする．
+$\mathcal D\times\C$ 上に固有滑らかな族 $X_{\sigma,\lambda}$ があり，
+各点で倉西空間の被約化を与える．この族は定理~\ref{smoothchains} の
+指定した変形同値類を尽くし，
+\[
+ X_{\sigma,\lambda}\simeq X_{\sigma',\lambda'}
+ \quad\Longleftrightarrow\quad
+        \sigma'-\sigma\in4\Z,\quad\lambda'=\lambda .
+\]
+従って同型類は円環 $(\mathcal D/4\Z)$ と複素直線の積で記述される．
+正則接触形式があるのは $\lambda=0$ の点である．どの点でも
+$\operatorname{Aut}(X_{\sigma,\lambda})\simeq\C^*$ であり，
+この変形同値類内の双有理型同値も同型に限る．
+\end{theorem}
+
+ここでは同型類のパラメータと局所変形の主張をしている．族の同型や
+非被約な底まで含むモジュライ問題の表現可能性は主張しない．
+
+\subsection{端での一意性}
+
+\begin{lemma}\label{markedcompletion}
+定理~\ref{smoothchains} の証明で得た~\eqref{movingplanes} の表示では
+$\sigma\in\mathcal D$ である．逆にこの範囲で定理~\ref{spherecontact} の
+六点の充填ができる．同じ周期平面と格子をもつこの変形同値類の射は，
+底上局所的にこの充填と同型である．同型は格子の指定した同定を誘導するようにとれる．
+\end{lemma}
+\begin{proof}
+式~\eqref{perioddensity} の正値性は上側で
+$\operatorname{Im}\sigma<R$，下側で $\operatorname{Im}\sigma>R$ と同値で，
+$\Gamma$ では自動的に満たされる．端で等号も起こらない．実際，
+首の円周を消す $b_\sigma(0)$ は $\ell(b_\sigma)=2$ より非零である．
+補題~\ref{ncconnection} で使った補題~\ref{ncperiod} の最初の三閉路の計算から，
+この留数零の形式は二重曲線の一方の持ち上げで非零正則一形式に制限される．
+残る二閉路での積分は従って楕円曲線の二周期で，実一次独立である．
+これは $n^\perp/\R n$ での直線が非実，すなわち
+$\varphi(0)-\operatorname{Im}\sigma\ne0$ を意味する．
+逆に以上の条件で $b$ を $b_\sigma$ に替えると正則値での横断性と
+端の二周期の実一次独立性が成り立ち，従来の充填を使える．
+
+\textbf{滑らかな軌道．}
+端の小円板で $\mathcal P=F_\sigma^\vee$ を用いる．
+変形同値類に属する側では補題~\ref{ncconnection} により相対場の束は
+この束で同定される．零切断つきの充填では定理~\ref{spherecontact} の
+明示的な二つの場により同じ同定と相対接層の生成が成り立つ．
+相対場は可換で完備であり，補題~\ref{nclog} よりファイバーの滑らかな部分で
+軌道は開である．この部分は連結なので一軌道となる．
+滑らかな点を通る局所切断を原点としたとき，中心での安定化群は
+不変閉路の周期に等しい．一方の包含は連続性による．逆に中心の安定化群の
+任意の元は，軌道写像がそこで局所同型なので，原点切断の逆像として
+局所正則切断に延びる．穿孔部では一価な周期だから逆の包含も従う．
+従って二つの射の滑らかな部分の間には，選んだ原点を合わせる
+$\mathcal P$ 同変な同型がある．これは軌道写像の局所逆で正則である．
+
+\textbf{二重曲線．}
+一次ホモロジー上の周回を $M$ とし，$(M-1)\Lambda$ の原始生成元を $m_0$ とする．
+$p(m_0)$ は二重曲線で消える（補題~\ref{ncconnection} の首の円周の計算）．
+実時間一の作用は恒等なので円作用があり，二重曲線の各点で正則に線形化できる．
+実際，座標を接表現の逆で補正して円上で平均すればよい．
+局所方程式 $xy=t$ の二枝は円で保たれるので，枝の方程式をそれぞれの
+指標で平均すれば，枝も保つ固有座標を選べる．積との比の不変単元を吸収して
+再び $xy=t$ にできる．二つの法方向の重みは反対で，絶対値は一である．
+そうでないと非自明な円の元が局所的に恒等となり，正則値での原始性に反する．
+
+両側で共通の補枠 $r$ をとる．対応する場は二重曲線に沿って消えず，
+円と可換である．円不変な横断面からこの場で流せば両側で
+\[
+       f=xy,\qquad p(m_0)=2\pi i(x\partial_x-y\partial_y),
+                     \qquad r=\partial_z
+\]
+という座標を得る．両チャートで同じ小さい $x_0\ne0$ を用いて
+$(x_0,t/x_0,0)$ を原点切断とする．先の同型はこの切断の近くでは
+二つの流れによって座標の恒等写像である．従って小多重円板内の
+$x y\ne0$ の部分で恒等定理が使え，二重曲線の一点を越えて同型が延びる．
+二重曲線は一本で $r$ の流れの一軌道だから，同変性で全体に延びる．
+逆写像にも同様に適用でき，滑らかな部分での同型を固定すれば
+延長は稠密開で一致するので一意である．
+原点を取り替える平行移動も，中心でまず時間を選び，軌道写像の
+局所逆を用いて時間を正則に延ばせば，充填全体に作用する．
+\end{proof}
+
+\subsection{平行移動の分類}
+
+\begin{proof}[定理~\ref{annulusclass} の証明]
+\textbf{底と格子を固定した分類．}
+$\sigma\in\mathcal D$ とし，零切断つきの充填から出発する．
+格子への作用が恒等の底上の局所自己同型の層を $\mathcal J_\sigma$ とすると
+\[
+      0\longrightarrow j_*\Lambda\longrightarrow\mathcal P
+        \longrightarrow\mathcal J_\sigma\longrightarrow0
+\]
+が完全である．正則値では格子に自明に作用する同型は平行移動であり，
+端では補題~\ref{markedcompletion} の原点の変更と安定化群の計算による．
+従って局所同型を選んだときの差をとることで，底と格子の同定を保つ
+同型類を $H^1(C,\mathcal J_\sigma)$ で記述できる．逆にコサイクルによる
+貼り合わせは局所的に指定した充填なのでやはり固有な射になる．
+
+整数係数で
+\[
+              H^1(C,j_*\Lambda)=0,\qquad H^2(C,j_*\Lambda)=\Z
+\]
+である．後者はコンパクト台付き二次，すなわち余不変格子であり，
+$v_0$ への評価が同型を与える．前者は式~\eqref{pareuler} で階数零である．
+各周回は幅一だから任意の素数 $p$ について
+$(j_*\Lambda)/p=j_*(\Lambda/p)$ であり，定理~\ref{spherecontact} の
+全標数の計算で大域不変元は $\ell$ の還元で生成される．従って前者には
+$p$ 捩れもない．ゆえに
+\[
+ 0\longrightarrow H^1(C,\mathcal P)\longrightarrow H^1(C,\mathcal J_\sigma)
+             \xrightarrow{\partial}\Z\longrightarrow0,\qquad
+ H^0(C,\mathcal J_\sigma)=\C/p(\Z\ell).
+\]
+右辺では $p$ は周期写像である．
+
+$\partial$ の整数は正則値 $o$ 一点の巻き数で実現できる．実際，
+小円板との貼り合わせで平行移動の対数の増分を $p(d)$ とすると，
+境界類は $d\in\Lambda_o$ の余不変格子での像である．これは小円板の
+コンパクト台付き二次から $U$ のコンパクト台付き二次への写像が
+余不変元への射影であることによる（円周の向きで符号を固定する）．
+整数 $n$ のとき基本群は $\Z/n\Z$ となる．実際，
+定理~\ref{spherecontact} の基本群の計算でこの群の商となる．
+逆に零切断つきの充填で，ファイバー上の $v_0$ と切断上の零は
+大域的な整数一次類を定める．局所不変サイクルの同型と，切断により
+底の二次への推移写像が零となることを使えばよい．$o$ での貼り替えで
+その差は底の円周の双対の $n$ 倍だから，$\Z/n\Z$ 係数では貼り合わさり，
+原始性より基本群からこの群への全射を得る．
+同じ整数を保つ $H^1(C,\mathcal P)$ による変化は滑らかな族で行える．
+
+従って単連結性より $n=\pm1$ である．格子全体の符号を替えて $n=1$
+とする．この整数の範囲で $H^1(C,\mathcal P)$ は単純推移的に作用し，
+\[
+                A^\vee\simeq\ker b_\sigma\ \subset\ \mathcal P
+\]
+からの写像によりこの群は $H^1(C,A^\vee)\simeq\C$ と同定される．
+$\sigma$ によらず一つの生成元を固定する．
+定理~\ref{spherecontact} の一点での接触形式を保つ貼り替えを
+$b_\sigma$ で行った点を原点とし，この生成元の $\lambda$ 倍で貼り替える．
+巻き数が一なので，各 $\sigma$ で定理~\ref{spherecontact} の全標数での
+位相計算が適用できる．接触点の一意性は定理~\ref{contactline} による．
+全ての式は $\sigma,\lambda$ に正則に依存する．端の枠と充填の半径は
+パラメータの近傍で一様に選べ，異なる選択は穿孔上の原点を保つ同型で貼れる．
+実際，補題~\ref{markedcompletion} の座標は両側で周期 $p(m_0)$ と補枠を
+正則に選び，パラメータを固定する円の平均と局所逆をとれば
+パラメータに関しても正則に選べる．従って所望の固有滑らかな族を得る．
+底が連結なので全て同じ変形同値類にある．
+
+\textbf{底の自己同型の排除．}
+同型は代数的簡約を保ち，六点を置換する．定理~\ref{contactseparation} の
+六点間の最小値から，零を与える三対はそれぞれ保たれる．実際，三対の間の
+三辺の値は全て異なる．$W_\Z$ 上の同定を，基点を結ぶ道を選んで
+$B\in\mathrm{GL}_2(\Z)$ と書く．正の小周回は正の小周回に移り，
+$BT_uB^{-1}=T_{Bu}^{\det B}$ だから，$\det B=1$ なら上下は保たれる．
+従って六点を個々に固定し，底の写像は恒等である．
+
+$\det B=-1$ と仮定する．この場合も $Bu_i$ は符号を除き
+$\langle T_1,T_2,T_3\rangle$ による $u_i$ の軌道に属する．
+道を変更して $Bu_1=\pm u_1$ とできるから，射影座標で $B$ は
+$x\mapsto -x+b_0$，$b_0\in\Z$ である．ところが $Bu_2$ の第二成分の
+絶対値は $m$ で，定理~\ref{contactseparation} の分母の増大の証明から，
+$u_2$ の軌道でこれを達成するのは $T_1^a u_2$ に限る．
+従って $1/m+b_0=-1/m+a$ となり $m\ge5$ に反する．
+
+\textbf{格子の同定を忘れる．}
+底が恒等なら，格子の同型は全ての周回と可換である．
+定理~\ref{smoothchains} の周回の計算と $v_0,\ell$ の原始性により，
+一次コホモロジーでのそのような同型はちょうど
+\[
+                    \pm(1+a v_0\otimes\ell),\qquad a\in\Z
+\]
+である．負号は $\partial$ の整数の符号を反転するので規格化後は許されない．
+正号では $A$ 上恒等で $b_\sigma$ を $b_{\sigma+4a}$ に移す．逆にこの格子の
+同定は周期平面を保つので，零切断つき充填に同型を誘導する．端での延長には
+補題~\ref{markedcompletion} を使う．この同型による貼り合わせ類の対応は
+接触点を接触点に移し，$H^1(C,A^\vee)$ 上恒等なので $\lambda$ を保つ．
+よって主張の同値が従う．同一点の自己同型では $a=0$ となるから，
+自己同型群は上記の平行移動群 $\C/p(\Z\ell)\simeq\C^*$ である．
+双有理型同値については系~\ref{ncmodel} を使う．
+
+\textbf{局所変形との照合．}
+$\lambda$ の方向は $H^1(C,\mathcal P)$ の生成元であり，
+$H^1(X,f^*\mathcal P)\to H^1(X,T_X)$ で消えない．実際，Leray の辺は単射，
+また $df$ の像層 $\mathcal I_Z f^*T_C$ に大域切断はない．
+他方，一次変形が多様体として自明なら，その自明化での射の変化は
+$H^0(X,f^*T_C)=H^0(C,T_C)$ の元である．臨界曲線は固定した六点上で
+動くので，その曲線上の点を持ち上げて微分するとこの元は六点で消え，従って零である．
+ゆえに固定した正則値のトーラスの一次変形も自明であり，周期平面の変化は零である．
+ところが~\eqref{movingplanes} の $\sigma$ 微分は $v\notin F_\sigma$ から
+非零である．これで Kodaira--Spencer 写像の単射が従い，
+定理~\ref{smoothchains} 第二項から被約な倉西芽との局所同型が従う．
+\end{proof}

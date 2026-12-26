@@ -1045,3 +1045,57 @@ $B_0\ne0$ なら接続付きの環では $z=0$ である．
 $t=z=0$ である．逆にこのとき $b=1$ が延長を与え，
 接触条件は中心で成立するので $X_A$ 上でも成立する．
 \end{proof}
+
+\begin{proposition}\label{formalunipotent}
+定理~\ref{formalcontactbundles} 第一項は中心を任意の冪単束に広げても成り立つ．
+このとき $N\in\operatorname{Mat}_r(A)$ に課す条件は還元 $N_0$ が冪零で
+$zN=0$ となることである．特に非自明な冪単束が一つでも延びるための
+必要十分条件は $z=0$ である．
+\end{proposition}
+
+\begin{proof}
+還元が冪零なら $N$ 自身も冪零である．被覆とコチェインを前定理と共通にとる．
+まず $X$ 上で $E=E_{N_0}$ とし，一般の複素行列 $M$ に対して
+\[
+ D_M=\left.\frac{d}{d\epsilon}\right|_0
+ \exp(a_{ij}(N_0+\epsilon M))\exp(-a_{ij}N_0)
+\]
+で表される $\operatorname{End}E$ の一次類を考える．
+$G$ が $N_0$ と可換なら $\operatorname{tr}(G D_M)=\xi\operatorname{tr}(GM)$
+である．実際，指数の各項を微分しトレースの巡回性を使えばよい．
+従って $[D_M]$ は $M$ を交換子の像で割った空間から
+$H^1(\operatorname{End}E)$ への同型を与える．交換子は枠の変更で消え，
+交換子の像のトレース直交補は可換な行列の空間であり，
+定理~\ref{connectionjump} の各 Jordan ブロックの計算から
+$h^1(\operatorname{End}E)=h^0(\operatorname{End}E)$ はその次元に等しい．
+
+小拡大 $A\to A/I$ に関する帰納法を使う．$N_0\ne0$ なら前段での
+$zN=0$ より $z\in I$ である．持ち上げた $N$ に対し
+$\exp(\widehat a_{ij}N)$ の三重積のずれは $z\nu N_0$ であり，
+束が延びていればその $I\otimes H^2(\operatorname{End}E)$ での類は零である．
+与えられた遷移との差は $I$ 値の内部自己準同型のコチェインで，
+その捩れた \v{C}ech 微分がこのずれを打ち消す．
+$[D_M]$ とカップ積をとりトレースをとると
+\[
+              z\,[\nu]\smile\xi\,\operatorname{tr}(N_0M)=0 .
+\]
+$K_X$ が自明で $h^1(\OO_X)=1$ だから Serre 双対性により
+$[\nu]\smile\xi\ne0$ である．従って $z=0$ となる．$N_0=0$ の場合は
+前定理の計算で $zN=0$ を得る．いずれも残る一次類は
+$I$ 値の $M$ によって $N$ を変更すれば吸収できる．逆に $z=0$ なら
+定数行列 $N=N_0$ で全ての冪単束が延びる．
+
+射について前段の定数行列を $F$ に持ち上げ，$\Delta=FN-N'F$ とおく．
+これは $I$ 値である．第 $i$ 枠における貼り合わせのずれは
+\[
+ (F g_{ij}(N)-g_{ij}(N')F)g_{ij}(N)^{-1}
+   =\int_0^{a_{ij}} \exp(xN'_0)\Delta\exp(-xN_0)\,dx .
+\]
+右辺は多項式の積分である．射が延びているのでこれは内部 Hom の
+コバウンダリであり，逆向きの任意の絡み行列 $G$ と合成して
+トレースをとれば $\xi\operatorname{tr}(G\Delta)=0$ を得る．
+従って $\Delta$ は $L\mapsto LN_0-N'_0 L$ の像である．
+$F$ を $I$ 値だけ修正して $\Delta=0$ とすれば，実際の射との差は
+中心での大域射に $I$ を掛けたものであり，再び定数行列である．
+これで射の記述も従う．
+\end{proof}
