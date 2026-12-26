@@ -2,66 +2,106 @@
 \subsection{偏極付きの平滑化から小解消への逆定理}\label{subsec:maximal-boundary}
 
 節点が二つの場合の接写像の階数条件を，平滑な側の偏極を使って外す．
-この議論は消滅球面が最大階数をもつ場合に限られない．偏極は与えられた
-一本の円板の穿孔部分だけで仮定する．
+さらに平滑な側の第二 Betti 数を任意にする．ここでは次の仮定を置く．
+円板上の固有平坦な正則族の中心 $Z$ は連結な正規三次元空間で，
+$\omega_Z\simeq\mathcal O_Z$，特異点は $r\ge1$ 個の節点のみとする．
+穿孔円板上のファイバー $X_t$ は連結，滑らかで，標準束自明，
+$\partial\bar\partial$ 補題を満たし，
+\[
+                 b_1(X_t)=0,\quad b_2(X_t)=m,\quad b_3(X_t)=2b
+\]
+とする．消滅球面の有理階数を $v$ とすれば，補題~\ref{lem:rigid-period} と
+補題~\ref{lem:rigid-core} により $1\le v\le b-1$ である．
 
 \begin{theorem}\label{thm:maximal-boundary}
-$\mathcal M_b$ の境界 $Z$ の特異点は $r\ge1$ 個の節点のみとし，
-与えられた平滑化の近傍ファイバーの三次はカップ積で偏極されるとする．
-消滅球面の有理階数を $v$ とする．補題~\ref{lem:rigid-period} と
-補題~\ref{lem:rigid-core} により $1\le v\le b-1$ である．このとき
+上の設定で，穿孔円板上の三次がカップ積で偏極されるとする．
+$e(Z)\ge b-1$ であり，等号なら次が成り立つ．
+\begin{enumerate}
+\item 半普遍底は滑らかで，消滅周期は例外曲線の関係空間への沈め込みである．
+任意の小解消 $W$ で $h^1(T_W)=b-v-1$ となり，三次コホモロジーは
+Hodge 濾過とその共役で純 Hodge 構造をもち，カップ積で偏極される．
+\item $H^2(Z,\mathbb C)\to H^2(Z,\mathcal O_Z)$ は全射である．
+ある小解消が $\partial\bar\partial$ 補題を満たすこと，すべての小解消が
+同補題を満たすこと，$H^1(Z,\mathcal O_Z)=0$ は同値である．
+\end{enumerate}
+逆にある小解消が同補題を満たせば $e(Z)=b-1$ である．
+従って $m=0$，特に $\mathcal M_b$ の境界では
 \[
  e(Z)=b-1\quad\Longleftrightarrow\quad
  \text{ある小解消が $\partial\bar\partial$ 補題を満たす．}
 \]
-成立すれば，すべての小解消 $W$ が同補題を満たし，その三次は
-カップ積で偏極され，$h^1(T_W)=b-v-1$ である．
-半普遍底は滑らかで，消滅周期は例外曲線の関係空間への沈め込みとなる．
-特に $v=b-1$ なら各小解消は剛で，消滅周期は局所同型となる．
+この場合も一般の場合も，等号かつ $v=b-1$ なら各小解消は剛で，
+消滅周期は局所同型となる．
 \end{theorem}
 
 \begin{proof}[証明の準備]
-$a=b-v$ とおく．小解消 $p:W\to Z$ と例外曲線 $C_j$ をとる．
-補題~\ref{lem:boundary-surgery} と同じ手術により，$W$ は単連結，標準束自明で
+$a=b-v,\ k=r-v$ とおく．小解消 $p:W\to Z$ と例外曲線 $C_j$ をとる．
+補題~\ref{lem:boundary-surgery} と同じ手術により $W$ は標準束自明で
 \[
- b_2(W)=r-v,\qquad b_3(W)=2a,\qquad
+ b_1(W)=0,\quad b_2(W)=m+k,\quad b_3(W)=2a .
+\]
+また
+\[
  R=\ker\bigl(\mathbb C^r\longrightarrow H_2(W,\mathbb C),\
                 (c_j)\longmapsto \textstyle\sum_j c_j[C_j]\bigr)
 \]
-に対し $\dim R=v$ となる．命題~\ref{prop:boundary-tangent} の記号を使う．
-局所計算 \eqref{eq:boundary-leray} はそのまま成り立つので
-$e(Z)=h^{2,1}+r-\ell$ である．$\partial\bar\partial$ 補題が成り立てば
-$h^{2,1}=a-1$ で，二次はすべて $(1,1)$ 型，$\ell=r-v$ だから $e(Z)=b-1$ を得る．
+に対し $\dim R=v$ となる．実際，例外曲線を潰した空間では
+$H_2(Z,\mathbb C)=H_2(X_t,\mathbb C)$ であり，例外曲線の関係空間は
+消滅球面との交叉数写像の像である．命題~\ref{prop:boundary-tangent} の
+曲線への制限を $\mathrm{ev}$，その階数を $\ell$ とする．
+\eqref{eq:boundary-leray} は局所計算なので $e(Z)=h^{2,1}+r-\ell$ である．
+$W$ が $\partial\bar\partial$ 補題を満たせば
+$h^{2,1}=a-1$ で，二次はすべて $(1,1)$ 型，$\ell=k$ だから $e(Z)=b-1$ となる．
 
-以下 $e(Z)=b-1$ とする．命題~\ref{prop:boundary-tangent} の基底変換の完全列で
-$A^1$ の階数を $b-1$ とすれば，やはり $H^0(T_Z)=H^0(T_W)=0$ である．
-よって $h^{2,0}=h^{1,0}=0$．$u=h^{2,1}-(a-1)$ とおくと Euler 数から
-\[
-               h^{1,1}=r-v+u=\ell .
-\]
-従って例外曲線への制限は単射であり，$h^{0,1}=h^{0,2}=0$ も同命題と同様に従う．
-さらに Leray 完全列の左端から $H^1(Z,\Omega_Z^1)=0$ で，Serre 双対により
-$\Ext^2_Z(\Omega_Z^1,\mathcal O_Z)=0$ となる．節点では余接複体が余接層と
-擬同型だから障害は消え，半普遍底 $B$ は滑らかな $b-1$ 次元の芽である．
+平滑な側では $h^0(T_{X_t})=0,\ h^1(T_{X_t})=b-1$ である．
+実際 $b_1=0$ と Hodge 分解，Serre 双対性から正則二形式は零である．
+命題~\ref{prop:boundary-tangent} の基底変換完全列で $A^1$ の階数が
+$b-1$ だから $e(Z)\ge b-1$ で，等号なら $H^0(T_Z)=H^0(T_W)=0$ を得る．
 
-Fr\"olicher スペクトル系列の $E_2^{1,1}$ は $E_\infty^{1,1}$ に等しい．
-実際，標的となり得る $(3,0)$ の体積形式は共役との積分が非零である．
-従って
+以下等号を仮定する．まず半普遍底 $B$ を $\mathbb C^{b-1}$ の閉部分芽に
+埋め込む．Douady \cite[\S VIII.1--2]{rf-Douady} により
+各点で versal な代表をとれる．与えた円板の滑らかなファイバーの倉西底は
+\cite[Theorem~1.2]{Pop} により滑らかで $b-1$ 次元である．
+その族を $B$ への写像で誘導すると，Kodaira--Spencer 写像の自然性から
+$\mathbb C^{b-1}$ への合成の微分は同型となる．従って $B$ の定義方程式は
+開集合で消え，恒等定理より零である．特に非被約構造もなく $B$ は滑らかである．
+相対双対化層は節点の局所表示により可逆で，切断の次元は中心で一である．
+上の滑らかなファイバーの近くでは，三次の Hodge 数の和が Betti 数に
+一致する点からの上半連続性により $h^{3,0}=1$ が保たれる．
+従って相対双対化層の切断の次元が一以上となる閉解析集合は $B$ 全体である．
+Grauert の定理と固有性により，縮小して相対体積形式を選べる．
+
+\textbf{二次の濾過．}
+$h^{2,0}=0$ だから正則一形式は閉で $h^{1,0}=0$．
+$u=h^{2,1}-(a-1),\ t_0=h^{0,1}=h^{0,2}$ とおく．Euler 数と Leray から
 \[
- d_1:H^1(W,\Omega_W^1)\longrightarrow H^1(W,\Omega_W^2)
+       h^{1,1}=m+k+u,\qquad \ell=k+u,\qquad \dim\ker\mathrm{ev}=m .
 \]
-の階数は $h^{1,1}-b_2=u$ である．
-また $\ker d_1$ の類はすべて閉じた二形式で代表できる．具体的には，
-$\bar\partial$ 閉な $(1,1)$ 形式 $\alpha$ で
-$\partial\alpha=\bar\partial\beta$ と書ければ，
+ここで $W$ の Fr\"olicher スペクトル系列で $x=\dim E_\infty^{0,2}\le t_0$ とする．
+$d_1^{0,1}$ は単射である．実際，$d_2^{0,1}$ の標的は零で $b_1=0$ である．
+また $d_2^{1,1}$ の標的の体積形式は共役との積分が非零で最後まで残る．
+従って $d_1=d_1^{1,1}:H^1(\Omega_W^1)\to H^1(\Omega_W^2)$ に対し
+\[
+     \dim\ker d_1=\dim E_\infty^{1,1}+t_0=m+k+t_0-x .
+\]
+$\ker d_1$ の類には閉じた持ち上げがある．実際，
+$\bar\partial\alpha=0,\ \partial\alpha=\bar\partial\beta$ と書けば，
 $\partial\beta$ は正則三形式で，共役体積形式との積分が零なので消え，
-$\alpha-\beta$ が閉じる．従って $\ker d_1$ の類は $R$ の各関係上で積分が零になる．
-逆も成り立つ．曲線への制限は単射で，$R$ の零化空間は
-$\dim\ker d_1=r-v$ と同次元だからである．
+$\alpha-\beta$ が閉じる．従って $\mathrm{ev}(\ker d_1)\subset R^\perp$．
+右辺の次元は $k$ なので $\dim\ker d_1\le m+k$．以上より
+\begin{equation}\label{eq:defect-rank}
+ x=t_0,\qquad
+ \ker d_1=\mathrm{ev}^{-1}(R^\perp),\qquad \rk d_1=u .
+\end{equation}
+とくに $H^2(W,\mathbb C)\to H^2(W,\mathcal O_W)$ は全射である．
+任意の二次類の曲線上での値は $R^\perp$ に属し，この空間は
+$\mathrm{ev}(\ker d_1)$ に等しい．上で作った閉形式を引けば，$(0,2)$ 成分を変えずに
+全曲線上で零にできる．対の完全列からその類は $H^2(Z,\mathbb C)$ から来る．
+節点の有理性より $H^i(Z,\mathcal O_Z)\simeq H^i(W,\mathcal O_W)$ なので
+定理の全射を得る．特に $m=0$ なら $t_0=0$ である．
+ここまでは偏極を用いていない．
 \end{proof}
 
-$H^1(Z,\mathcal O_Z)=H^1(W,\mathcal O_W)=0$ なので定理~\ref{thm:arrange}
-の証明と同様に半普遍族に相対体積形式をとる．
 $W$ の三次の実シンプレクティック基底を曲線を避けて外部にとり，
 第一周期が原点で零でないように選んで一に規格化する．外部の周期ベクトルを
 $U$ とする．これは $B$ 上正則で，原点での値は $W$ の体積形式 $\Omega$ の
@@ -105,6 +145,14 @@ $p_*T_W=T_Z$ により持ち上げればよい．
        x=(\sqrt{|\nu|^2+s},i\nu),\qquad \nu\in\mathbb R^3,\quad |\nu|\le\epsilon
 \]
 を使う．$s>0$ で実の消滅球面と一度交わり，境界は節点から離れた環状部にある．
+符号を確認すると，外向きの実球面と $\nu$ の向きの円板との交点数は
+$(-1)^3=-1$ である．標準留数で前者の周期は $\pi^2s$，
+円板の向きを逆にした双対の局所積分は
+\[
+  2\pi i\int_0^\epsilon\frac{\rho^2\,d\rho}{\sqrt{\rho^2+s}}
+   =\text{正則項}+\frac{\pi i}{2}s\log s .
+\]
+この対数係数は $-\pi^2s/(2\pi i)$ であり \eqref{eq:maximal-periods} と合う．
 $s=0$ では極座標 $\nu=\rho\theta$ により $[0,\epsilon]\times S^2$ から
 小解消への滑らかな持ち上げを得る．実際，錐の射影方向は $[1:i\theta]$ で，
 小解消に必要な ruling の座標は $\rho$ によらない．内端は符号を除き
@@ -130,7 +178,16 @@ $W$ の一次変形上での規格化した体積形式の変分 $\eta$ を用�
 \]
 となる．実際，外部の自明化の一次部分と節点近くの直積は小解消上で
 滑らかな一次自明化を定め，局所の留数の一次部分は小解消上の体積形式の
-一次部分に一致する．ここで弧の偏角による定数は微分の両辺で除いた．
+一次部分に一致する．もう少し詳しく，外端近くでは
+$x_2,x_3,x_4$ を固定して $\partial_t$ を持ち上げ，外部へ分割統一で
+滑らかな $(1,0)$ 型の持ち上げ $V$ を延ばす．動径 $t=e^{i\theta}\tau$ に沿う
+実持ち上げは $e^{i\theta}V+e^{-i\theta}\bar V$ である．
+相対体積形式の局所正則な持ち上げは $\bar V$ との縮約も外微分の
+$\bar V$ との縮約も零で，$\bar V$ の Lie 微分は消える．
+従って動径での微分に $e^{-i\theta}$ を掛けたものが複素方向の微分になる．
+一次自明化の変更による差は垂直ベクトル場 $V'$ で $d(\iota_{V'}\Omega)$ と書け，
+括弧内は曲線に制限すると零なので相対積分は変わらない．
+対数の枝の変更も $dP_j(\xi)=0$ により寄与しない．
 
 $\eta$ は閉じており，その $(2,1)$ 部分の Dolbeault 類は，符号の規約を
 合わせれば $\xi$ と体積形式 $\Omega$ の縮約である．これは局所の正則座標の
@@ -149,7 +206,7 @@ $[\eta^{2,1}]=0$，従って $\xi=0$ である．
 
 \begin{proof}[定理~\ref{thm:maximal-boundary} の証明の結び]
 与えられた平滑化の半普遍底への分類写像を $\gamma(t)$ とする．
-穿孔円板上の三次コホモロジーは偏極付き整 Hodge 構造の変動である．
+穿孔円板上の三次コホモロジーは捩れを除いて偏極付き整 Hodge 構造の変動である．
 実際，$\partial\bar\partial$ 補題と位相から Hodge 数は一定であり，
 相対正則 de Rham 複体の濾過は部分束を与える．底方向の微分で型の第一次数は
 高々一しか下がらないので横断性が成り立つ．周期ベクトルの解析接続に作用する
@@ -184,8 +241,8 @@ $q_\xi$ は双対周期の成分だけをもつ非零ベクトルである．
 しかし $F_*^2$ での $p$ の直交補空間は負定値である．従って $K_0=0$，
 すなわち $u=0$ である．
 
-これで $W$ の各次数の Hodge 数の和は Betti 数に一致し，
-Fr\"olicher スペクトル系列は $E_1$ で退化する．さらに
+これで $W$ の三次の Hodge 数の和が $2a=b_3(W)$ に一致し，
+Fr\"olicher スペクトル系列で三次に出入りする微分は全て零になる．さらに
 $U(0),dU_0(K)$ は外部の周期表示で $F^2H^3(W,\mathbb C)$ を張る．
 実際，補題~\ref{lem:maximal-cap} の $\eta$ の
 $\operatorname{Gr}_F^2$ における類は $\xi$ と $\Omega$ の縮約であり，
@@ -193,13 +250,18 @@ $K$ は $H^1(W,\Omega_W^2)$ に同型に写る．この $a$ 次元空間での
 $h$ の行列は，$p,q_\xi$ の張る空間での行列と等しい．
 消滅周期の成分が零だからである．従って符号は $(1,a-1)$ で非退化である．
 $F^2$ は交代形式について等方的なので，共役との交叉は零となり，
-$\partial\bar\partial$ 補題が従う \cite[Corollary~1.6]{Friedman}．
-体積形式の直交補空間の負定値性は三次の偏極を与える．
-最後に $\dim K=a-1$ より $dz_0$ の階数は $v$ である．
+三次で濾過は対向する．体積形式の直交補空間の負定値性から偏極も従う．
+また $\dim K=a-1$ より $dz_0$ の階数は $v$ である．
+
+$t_0=0$ なら残りの次数でも Hodge 数の和が Betti 数に一致し，
+一次と五次は零，二次と四次はそれぞれ一つの型しかない．従って
+\cite[Corollary~1.6]{Friedman} より $\partial\bar\partial$ 補題が成り立つ．
+逆に同補題が成り立てば $b_1(W)=0$ から $t_0=0$ となる．
 \end{proof}
 
 \begin{corollary}\label{cor:maximal-uniform}
-定理~\ref{thm:maximal-boundary} で $e(Z)=b-1$ なら，半普遍底を十分縮めると，
+定理~\ref{thm:maximal-boundary} で $e(Z)=b-1$ かつ
+$H^1(Z,\mathcal O_Z)=0$（$m=0$ なら自動的）なら，半普遍底を十分縮めると，
 すべての滑らかなファイバーは $\partial\bar\partial$ 補題を満たし，
 三次はカップ積で偏極される．
 \end{corollary}
@@ -208,7 +270,8 @@ $\partial\bar\partial$ 補題が従う \cite[Corollary~1.6]{Friedman}．
 各 $P_j$ は $R$ 上の非零の座標制限だから全空間は滑らかである．
 原点で $H^0(T_Z)=0$ かつ Kodaira--Spencer 写像が同型なので，
 定理~\ref{thm:arrange} の証明の余接完全列により縮小後の各点で
-半普遍性を得る．よって同命題の $E_1$ 退化の議論が適用できる．
+半普遍性を得る．よって同命題の $E_1$ 退化の議論が適用できる．そこで正則一形式の消滅に使うのは
+$b_1=0$ で足りる．
 外部周期と $P=0$ の方向の微分が与える符号 $(1,a-1)$ は
 定理~\ref{thm:maximal-boundary} の証明で得た．残る方向には
 \eqref{eq:many-log} と同じ対数項の一様評価を使えばよい．
@@ -238,7 +301,8 @@ $R=\mathbb C^v$ である．
 \end{proof}
 
 \begin{corollary}\label{cor:all-indices}
-定理~\ref{thm:maximal-boundary} の仮定の下で，$e(Z)=b-1$ とする．
+定理~\ref{thm:maximal-boundary} の仮定に加え，$X_t$ が $M_b$ と微分同相で
+$e(Z)=b-1$ とする．
 $L$ を消滅球面の張る整格子とすると
 \[
  H_2(W,\mathbb Z)\simeq
@@ -262,4 +326,176 @@ $H_2=0$ なら単連結性と $b_3=2(b-r)$ より Wall の分類を使える．
 命題~\ref{prop:free-smoothing} を $W$ に適用すると任意の部分集合で結論を得る．
 逆方向にも同命題を適用し，全節点を平滑化する円板に制限する．
 再び手術の式により $r=v$ で $L$ は原始的である．
+\end{proof}
+
+\subsection{部分小解消が平滑化できる条件}
+
+\begin{theorem}\label{thm:partial-flat}
+定理~\ref{thm:maximal-boundary} の設定で $e(Z)=b-1$，
+$H^1(Z,\mathcal O_Z)=0$ とする．$S$ を節点集合，$\delta_i$ を各消滅球面とし，
+$A\subset S$ の節点だけを好きな側で小解消した空間を $Z_A'$ とする．
+\[
+ V_A=\langle\delta_i:i\in A\rangle_{\mathbb Q},\quad
+ v_A=\dim V_A,\quad
+ \operatorname{cl}(A)=\{j\in S:\delta_j\in V_A\}
+\]
+とおく．このとき $\Def(Z_A')$ は滑らかな $b-1-v_A$ 次元の芽で，
+一般点で残る節点はちょうど $\operatorname{cl}(A)\setminus A$ である．
+従って平滑化可能性（初めから滑らかな場合も含める）は
+$\operatorname{cl}(A)=A$ と同値である．
+
+この等式が成り立てば，近くの滑らかなファイバー $Y$ は
+標準束自明で $\partial\bar\partial$ 補題を満たし，三次は偏極され，
+\[
+        b_2(Y)=m+|A|-v_A,\qquad b_3(Y)=2(b-v_A)
+\]
+である．さらに $X_t$ が $M_b$ と微分同相ならば
+$L_A=\sum_{i\in A}\mathbb Z\delta_i$ に対して
+\[
+        H_2(Y,\mathbb Z)\simeq
+        \mathbb Z^{|A|-v_A}\oplus(\operatorname{Sat}L_A/L_A).
+\]
+特にこの方法で $M_{b-|A|}$ を得る条件は，$A$ が閉じており，
+その列が独立で原始部分格子を張ることである．
+\end{theorem}
+\begin{proof}
+$B_A=\{P_i=0:i\in A\}\subset B$ とする．
+$P$ は関係空間 $R$ への沈め込みで，$R$ は消滅球面との交叉数ベクトルの像である．
+従って $B_A$ は滑らかで余次元 $v_A$，その上で $P_j$ が恒等的に零であることは
+$j\in\operatorname{cl}(A)$ と同値である．
+
+$B_A$ 上で $A$ を同時小解消する．この底が半普遍底全体を与えることが要点である．
+選択を延長して全小解消 $W$ をとる．$S\setminus A$ の曲線の関係空間は
+$R$ のうち $A$ で零の部分だから次元は $v-v_A$ である．
+$W$ の二次は全て $(1,1)$ 型だから，残る節点について
+\eqref{eq:boundary-leray} を使うと
+\[
+ \dim T^1(Z_A')=h^{2,1}(W)+v-v_A=b-1-v_A.
+\]
+元の一次変形は $Z$ の正則部分への制限で検出できる
+（定理~\ref{thm:arrange} の部分小解消の証明）．そこで両変形は同じなので
+$B_A$ からの Kodaira--Spencer 写像は単射，従って同型である．
+接空間と同次元の滑らかな芽への埋込みと逆関数定理から半普遍性が従う．
+特に閉じていない場合，余分な節点は任意の小変形に残る．
+
+閉じているときは，各残存節点 $j\notin A$ で $P_j|_{B_A}$ の微分が非零だから
+同時小解消後の族の全空間は滑らかである．中心の $H^0(T)$ と $H^1(\mathcal O)$ は
+全小解消での消滅と局所計算から零である．従って系~\ref{cor:maximal-uniform} の証明を
+$B_A$ 上で適用できる．具体的には $W$ を外部周期の計算に使い，
+対数項には $A$ 上で零である関係空間の正規直交基底を使う．
+$A=S$ なら直接 $W$ の滑らかな変形に同じ議論を使う．
+位相については，$B_A$ の一般点の元のファイバーは $A$ だけを節点にもち，
+$Y$ はその全小解消である．この点の近くから $B$ の判別式を外れた点へ動かし，
+共通外部でサイクルを運べば，局所手術の交叉数写像はちょうど
+$(\delta_i)_{i\in A}$ によるものになる．各節点近傍の Milnor 球を
+あらかじめ固定でき，局所モノドロミーはこれらの球面を固定する．
+従って手術の完全列と系~\ref{cor:all-indices} の Smith 標準形の計算から
+主張を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:rigid-twenty-five}
+定理~\ref{thm:elliptic-star} の $Z_n$ の任意の二節点だけを小解消すると，
+残る二十五節点をもつ空間は剛である．
+Picard 群は全て零であり，二次整数ホモロジーが零になる組は
+命題~\ref{prop:nine-pairs} の九組に限る．特に二節点の側をどう選んでも，
+この部分小解消を平滑化して $M_1$ を得ることはできない．
+\end{corollary}
+\begin{proof}
+$b=3$ でどの二行も独立だから $v_A=2$ であり，半普遍底は一点である．
+ここで $Z_n$ の $H^1(\mathcal O)$ は射影的小解消から零，
+$e(Z_n)=2$ と近くの偏極は定理~\ref{thm:arrange} と命題~\ref{prop:uniform} による．
+二次ホモロジーについては $W$ から残りの曲線を潰せばよい．
+$H_2(W,\mathbb Z)$ の手術による表示をその曲線類で割ると，
+$\mathbb Z^A$ を $A$ の消滅球面との交叉数写像の像で割ったものになる．
+これは指定の二行の行列式の絶対値を位数とする有限群である．
+部分小解消も単連結で $H^1(\mathcal O)=0$ で，二次ホモロジーは有限だから
+普遍係数定理と指数完全列より Picard 群は零である．
+\end{proof}
+
+この結論は別の中心で二節点だけが現れる可能性を制限しない．
+一般にも $X_t$ が $M_b$ であるとき，定理~\ref{thm:partial-flat} の方法で
+$M_1$ に達するなら，$|A|=v_A=b-1$ であり $v\le b-1$ だから
+$\operatorname{cl}(A)=S$，従って $A=S$ である．
+すなわち元の全小解消が既に解を与える場合に限る．
+特に射影的な全小解消をもつ中心では，部分小解消の半普遍変形全体を使っても
+この方法は成功しない．
+
+\begin{theorem}\label{thm:rigid-infinite}
+一つの剛な射影的 Calabi--Yau 三次元多様体から，互いに交わらない
+二十五本の $(-1,-1)$ 曲線の収縮によって，次の性質を満たす
+双正則同型でない空間 $P_n$ が無限個得られる．
+\[
+ \begin{gathered}
+ \#\operatorname{Sing}(P_n)=25,\qquad \omega_{P_n}\simeq\mathcal O_{P_n},
+ \qquad \Ext^1_{P_n}(\Omega^1_{P_n},\mathcal O_{P_n})=0,\\
+ \pi_1(P_n)=0,\quad H_2(P_n,\mathbb Z)=0,\qquad
+ b_3(P_n)=2,\qquad \Pic P_n=0 .
+ \end{gathered}
+\]
+これらは全て Moishezon で，特異点は節点だけである．
+\end{theorem}
+\begin{proof}
+補題~\ref{lem:elliptic-pencil} の固定した射影的小解消 $Y$ 上で，
+定理~\ref{thm:elliptic-star} の二十七本のうち番号 $16,23$ の二本を
+残して他を収縮する．すなわち $Z_n$ のこの二節点を $Y$ の側に解消する．
+系~\ref{cor:rigid-twenty-five} が適用でき，収縮した曲線は
+$H_2(Y,\mathbb Z)$ の整数基底である．実際，生成元二十七個の関係の二列が
+指定した二行で行列式 $-1$ をもつ．従って対の完全列から
+$H_3(Y,\mathbb Z)\to H_3(P_n,\mathbb Z)$ は同型である．
+双対化層は節点で可逆で，体積形式が延びるので自明となる．
+
+\textbf{局所選択に依存しない数値．}
+一般に，節点の小解消で例外曲線が二次整数ホモロジーの基底をなすとき，
+その双対基底を $D_i$ とし $T_{ijk}=D_iD_jD_k$ と書く．次の数は収縮先だけで決まる．
+\[
+ \mathcal I=\sum_i(2T_{iii}-1)^2+
+        \sum_{\substack{i,j,k\\|\{i,j,k\}|\ge2}} T_{ijk}^2 .
+\]
+実際，一本のフロップでは狭義変換による同一視で三乗から対応する座標の
+三乗を引き，双対基底では該当する一元の符号を変える．従って対角成分は
+$T_{iii}\mapsto 1-T_{iii}$，混合成分は符号が変わり得るだけである．
+順序にもよらず，収縮先の同型は小解消を他の小解消に移すから主張が従う．
+
+\textbf{基底の変化．}
+ここで二十四本は固定され，最後の一本は $C_n$ である．固定した番号 $n_0=60$
+の基底と比較すると
+\[
+ [C_n]=[C_{n_0}]+\sum_{i=1}^{24} r_i(n)[C_i^{\mathrm{fix}}]
+\]
+で，$r_i$ は高々二次の多項式である．実際，\eqref{eq:pencil-sections} より
+類は高々二次で，固定した二十四本を法とする係数は無限個の $n$ で
+$\pm1$ なので恒等的に一である．しかも五次への超平面次数は
+$77672 n^2$ だから $r_i$ は全てが定数ではない．
+従って双対基底は最後の $D$ が固定され，残りは
+$D_i\mapsto D_i-r_i(n)D$ と変わる．
+
+三重積の全成分が定数なら，ある非零一次式 $l$ で $l(D)=0$ となる
+変換 $X\mapsto X+l(X)D$ が $Y$ の三次式を保つ．その整数冪も保つので
+$T(X+s l(X)D,X+s l(X)D,X+s l(X)D)$ の $s$ の一次係数が零である．
+よって $T(D,X,X)=0$ が恒等的に成立し，偏極すれば
+$T(D,H,-)=0$ が任意の豊富な $H$ に対して成立する．これは射影的な $Y$ の
+強 Lefschetz 定理と $D\ne0$ に反する．従って少なくとも一成分が非定数で，
+$\mathcal I$ は非定数多項式の平方を含む平方和だから $n\to+\infty$ で発散する．
+特に $n=60\cdot4^k$ で十分大きい $k$ から値は狭義増加する．
+\end{proof}
+
+これらは問題~\ref{prob:C} の解に必要な低次の数値の一部を共有するが，
+$H_4(P_n,\mathbb Z)\simeq H_4(Y,\mathbb Z)$ は階数二十五である．
+剛性のため，これらの空間の小変形では特異点を除けない．
+
+\begin{proposition}\label{prop:unpolarized-defect}
+定理~\ref{thm:maximal-boundary} の設定から三次の偏極だけを外し，
+$e(Z)=b-1$ とする．このとき
+\[
+ v-\rk dP_0=\rk(d_1^{1,1})\in 2\mathbb Z_{\ge0}.
+\]
+特に $v=b-1,\ \rk dP_0\ge v-1$ かつ $H^1(Z,\mathcal O_Z)=0$ なら，
+すべての小解消で $\partial\bar\partial$ 補題と三次の偏極が成り立つ．
+\end{proposition}
+\begin{proof}
+\eqref{eq:defect-rank} と $\ker dP_0=H^1(W,T_W)$ より両辺は $u$ に等しい．
+Serre 双対でこの微分を表す形式は命題~\ref{prop:boundary-tangent} の
+Stokes の計算により交代的である．後半の仮定では $u=0$ となり
+$E_1$ 退化を得る．$b_3(W)=2$ なので三次は体積形式と共役で張られ，
+対向性と偏極も従う．
 \end{proof}

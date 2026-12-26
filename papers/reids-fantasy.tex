@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月26日\quad v0.31\quad 研究草稿}
+\date{2026年12月26日\quad v0.32\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -116,7 +116,11 @@ $M_1$ 上の標準束自明な $\partial\bar\partial$ 構造を得るための�
 特異点は節点一つ，消滅球面は原始的，大域一次変形空間は一次元という三条件である．
 この境界の存在は未解決である．一般に $M_b$ の節点境界で平滑化の三次が
 偏極される場合，大域一次変形次元が $b-1$ であることと小解消が
-$\partial\bar\partial$ 補題を満たすことが同値である．一方，$M_1$ を平滑化で得る問題については，
+$\partial\bar\partial$ 補題を満たすことが同値である．
+さらに第二 Betti 数が正の場合を含む逆定理と，部分小解消の平滑化可能性の判定を得る．
+一つの剛な射影的三次元多様体から，二次整数ホモロジーが零，第三 Betti 数が二で，
+二十五節点をもつ剛な空間を同型を除き無限個構成する．
+一方，$M_1$ を平滑化で得る問題については，
 剛性から生じる水平持ち上げの極を調べ，特異曲線上の誘導作用と
 横断周期の初項を制約する．
 \end{abstract}
@@ -675,7 +679,11 @@ $\partial\bar\partial$ 解消を許すときに一変数平滑化の Hodge 構�
 分岐を除いた幅一と同値であり，偏極付きの無標識の周期からも検出できる
 （定理~\ref{thm:normalized-width}）．
 
-定理~\ref{thm:maximal-boundary} ではさらに $M_b$ の節点境界を扱う．
+定理~\ref{thm:maximal-boundary} では $M_b$ と，さらに一般に
+第一 Betti 数が零，第三 Betti 数が $2b$ の平滑化を扱う．
+Douady \cite[\S VIII]{rf-Douady} による versality の開性と
+Popovici \cite[Theorem~1.2]{Pop} の非障害性を併用し，第二 Betti 数が正で
+障害空間が消えない場合も半普遍底の滑らかさを得る．
 平滑化から小解消へ向かう際，例外曲線に端をもつ三鎖の周期の微分が，
 小解消の Fr\"olicher スペクトル系列の第一微分の像を検出する．
 Schmid の冪零軌道定理 \cite[Theorem~(4.9)]{rf-Schmid} を
@@ -683,6 +691,18 @@ Schmid の冪零軌道定理 \cite[Theorem~(4.9)]{rf-Schmid} を
 この像が消えることを示す．これにより節点を独立に動かせるかどうかを
 先に仮定せず，最大階数で $M_1$ に達するための格子条件を得る
 （系~\ref{cor:maximal-index}，\ref{cor:all-indices}）．
+一般の第二 Betti 数では，三次の偏極を復元した上で，
+全次数の $\partial\bar\partial$ 補題のために必要十分な残りの条件を
+$H^1(Z,\mathcal O_Z)=0$ と特定する．
+
+定理~\ref{thm:partial-flat} では消滅球面から各部分小解消の半普遍底全体を復元する．
+特に定理~\ref{thm:elliptic-star} の二十七節点のうち任意の二つを小解消すると，
+残り二十五節点をもつ空間は剛である．これは関係をもたない曲線を収縮する場合の
+Friedman \cite[\S2.1]{Friedman} の変形理論とも整合する．
+定理~\ref{thm:rigid-infinite} ではさらに一つの射影的小解消を固定して，
+二次整数ホモロジーが零となるそのような収縮先を同型を除き無限個得る．
+例外曲線の基底に双対な三重積から局所小解消の選択に依存しない数を作り，
+強 Lefschetz 定理でその非有界性を示す．
 
 一方，$M_1$ 自体を平滑化で得る問題では，定理~\ref{thm:exact-center} が
 Kebekus--Schnell \cite{rigid-ks} の反射的微分形式の引き戻しを用いて

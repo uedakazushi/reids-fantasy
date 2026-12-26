@@ -170,6 +170,10 @@ def check_fixed():
     assert set(unit_pairs) == {(16, 23)} | {
         (i, 26) for i in (0, 1, 15, 16, 21, 22, 23, 25)}
     assert all(i in primitive and j in primitive for i, j in unit_pairs)
+    # Contraction of the other 25 curves. The last changing basis
+    # element has quintic hyperplane degree 77672*n**2.
+    assert G[[16, 23], :].det().expand() == -1
+    assert a[26] == 0 and b[26] == 1 and b[0]+b[1] == -77672*n**2
     print('Pairs generating the saturated plane:', unit_pairs)
     assert len(minors) == 351 and sum(h*h for h in minors).expand() == det
     assert min(W[i].subs(n, 60) for i in primitive) == 245
