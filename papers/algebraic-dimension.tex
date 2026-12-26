@@ -37,7 +37,7 @@
 \newcommand{\ddc}{i\partial\bar\partial}
 \title{代数次元の特殊化と正規な中心}
 \author{}
-\date{2026年12月26日\quad v0.57\quad 研究草稿}
+\date{2026年12月27日\quad v0.58\quad 研究草稿}
 \begin{document}
 \maketitle
 
@@ -88,8 +88,10 @@ $\C\{s,t,z\}/(z^2,tz)$ となる．楕円曲線となる Reeb 葉は稠密であ
 底の正規化に正則に延びる．特にコンパクトな既約被約の底では
 滑らかなファイバーは互いに同型である．既約被約な中心への退化では
 元の族自身が滑らかである．正規な全空間と既約な台をもつ多重ファイバーも
-巡回商で分類する．接触形式から得る実五次元の円商で，
+巡回商で分類する．さらに $d$-半安定な単純正規交叉中心の抽象同型類から
+二つの極限座標を復元する．接触形式から得る実五次元の円商で，
 周期トーラスの個数の漸近係数が，各整数対の中で実接触形式を分類する．
+一つの端で周回により選んだ周期の集合からは整数対まで決定できる．
 証明では，横断曲面のリンクの充填を用いて二次のモノドロミーを調べ，
 正則部分の上で逆位相の極限を比較し，反射的層を使って切断の増大度を移す．
 \end{abstract}
@@ -450,6 +452,16 @@ Davison--Dullin--Bolsinov \cite[Theorems~5.2, 6.2]{adDDB} は
 この三次の係数は，接触体積が一定であるにもかかわらず，
 接触形式を保つ微分同相を除いた完全不変量となる（定理~\ref{strictreeb}）．
 
+定理~\ref{sparseperiods} では一つの端の周回条件で選んだ周期を用い，
+尺度も整数対も未知のまま正則な芽を鏡映を除いて復元し，その減衰する
+有理方向から群を求める．標識付き長さからの指数的な補正項の抽出には，
+平面の分散型ビリヤードで B\'alint ら
+\cite[Theorem~D, Corollary~E]{adBDKL} による Lyapunov 指数の決定や，
+Osterman \cite{adOsterman} によるホモクリニック軌道の近傍の解析的共役の
+復元がある．本稿では原始条件で抽出後の個々の周期の標識を使わない．
+定理~\ref{resonantperiods} と定理~\ref{uniformperiods} はそれぞれ
+固定上限での対数項と，同時極限における端での分布を与える．
+
 Fine--Panov \cite[Theorem~2, \S6.4]{vsFP} は異なる位相型
 $(b_2,b_3)=(1,4)$ 上に標準束自明な複素構造を無限個作り，
 変形成分の問題を提起した．定理~\ref{contactseparation} は，
@@ -509,6 +521,16 @@ $b_1=0$ を使って相対対数接続の平坦極限を排除する一般的な
 流れで割り，中心を保って円環座標を一定にする．この操作と平行移動による
 貼り替えで定理~\ref{isochain} の同型類一定の場合に帰着できる．
 従って既約被約なファイバーをもつ固有平坦族の中でも同じ連結成分が得られる．
+
+中心だけを指定して異なる平滑化の極限を比べる問題には，
+定理~\ref{recoverperiod} と定理~\ref{recoverlambda} で答える．
+各成分の一般点で被約なら，幾何種数が正の成分の双有理型が円環座標を決める．
+$d$-半安定な単純正規交叉中心では，さらに直線座標も復元できる．
+正規交叉代数多様体での $d$-半安定性と半安定型対数構造の存在の同値は
+Kawamata--Namikawa の定理である（加藤 \cite[Theorem~5.4]{adFKato}）．
+ここでは解析的平滑化から直接得られる局所方程式を用い，特異集合の
+連結成分ごとに異なる位数も許す．二つの接続の差の留数を
+中心の因子の係数に変換し，第一 Betti 数の消滅を用いて全周期を消す．
 
 楕円曲面の対数変換では，巡回基底変換と捩れ点による平行移動で多重
 ファイバーを作ることができる（藤本 \cite[\S1, pp.~92--93]{rfFujimotoLog}）．
@@ -4501,7 +4523,7 @@ $m\lambda_x=a+\operatorname{lct}_X(D)$ であり，最後の項は零より大�
 \section{正規交叉族の剛性と局所系の整数構造}\label{ncsec}
 
 本節では正規交叉に同一既約成分の異なる枝の交叉を許す．
-別稿 \texttt{volume-sphere.tex}（v0.57）で構成した例の剛性が，
+別稿 \texttt{volume-sphere.tex}（v0.58）で構成した例の剛性が，
 極大楕円 K3 曲面の型や局所系の整数分裂によらずに成り立つことを示す．
 
 \begin{theorem}\label{ncrigid}
@@ -4778,7 +4800,7 @@ $K_C=\OO_C(-2)$ より主張が従う．
 \subsection{接空間と二次障害}
 
 \begin{proof}[定理~\ref{ncrigid} の証明の完結]
-ここからは別稿 \texttt{volume-sphere.tex}（v0.57）の命題7.2と定理1.2の
+ここからは別稿 \texttt{volume-sphere.tex}（v0.58）の命題7.2と定理1.2の
 証明を用いる．その計算が必要とする条件と，整数係数の変更点を記す．
 $Z$ を七本の二重曲線の非交和，$D=f^*T_C$，
 $\mathcal R=R^1f_*\OO_X$ とする．局所方程式 $uv=t$ から
@@ -5239,7 +5261,7 @@ $X$ が局所的に剛なら $\operatorname{Aut}(X)$ は有限である．
 基底変換により積となる．特に局所剛性と大域剛性は同値である．
 \end{theorem}
 \begin{proof}
-別稿 \texttt{volume-sphere.tex}（v0.57）の定理12.6とその拡張である定理13.1を適用する．
+別稿 \texttt{volume-sphere.tex}（v0.58）の定理12.6とその拡張である定理13.1を適用する．
 定理~\ref{pgone} より $b_1=0$ で，$C=\mathbf P^1$ への射は代数的簡約，
 正則値でのファイバーはトーラスである．補題~\ref{ncshape} と
 定理~\ref{nccriterion} の証明から特異値は六つまたは七つで，
@@ -5256,8 +5278,10 @@ $\mathcal P=\OO_C(-1)^{\oplus2}$ で，評価は相対接層を生成する．
 \input{sections/contact-specialization}
 \input{sections/contact-moduli}
 \input{sections/contact-limits}
+\input{sections/common-center}
 \input{sections/reeb-count}
 \input{sections/reeb-equivalence}
+\input{sections/reeb-refinement}
 
 \bibliographystyle{alpha}
 \bibliography{references}
