@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月26日\quad v0.30\quad 研究草稿}
+\date{2026年12月26日\quad v0.31\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -65,7 +65,8 @@ $(-1,-1)$ 曲線を収縮して直接同じ空間を得るには $N\ge142$ が�
 階数四，五の二次超曲面でも最小例を構成する．階数四の一般のグラフには
 三節点が残る．共通収縮先の $97$ 節点の小解消 $2^{97}$ 通りのうち，射影的なものは
 ちょうど十三通りである．この十三個は Hodge 数が一致し，整数係数の次数付きコホモロジー環は
-二つずつ同型でない．
+二つずつ同型でない．一般の係数を固定すると，全小解消は双正則同型を除いても
+$2^{97}$ 個あり，微分同相型と滑らかな変形型はいずれも $349\,648$ 個である．
 
 また滑らかな五次，行列式五次の小解消，
 複数の平面を含む五次の小解消の計十八変形型に対し，各方程式空間の稠密開集合の
@@ -210,6 +211,11 @@ Werner \cite[Theorem~3.1]{rf-Werner} の節点をもつ $\mathbb P^4$ 内の超�
 実係数で張るので，数値的に自明となる．例外曲線上の正値性で残る二十四通りのうち，
 平面と動く因子を使って十一通りを排除し，残りを射影的に実現する．
 系~\ref{cor:thirteen-rings} ではこの十三個を三重交叉形式の整数同値類で区別する．
+定理~\ref{thm:resolution-types} では全ての小解消に対し，
+Wall \cite{Wall} の六次元多様体の分類に現れる三重積と第一 Pontryagin 類を
+必要条件に用いる．逆方向には四つの行列の階数条件に対する置換群が
+全対称群の直積となることを示して，複素構造の滑らかな変形を直接作る．
+さらに一般の係数では異なる局所選択を同型で移し合えないことを示す．
 
 \subsection{三つの問題}
 以下で滑らかな変形同値とは，連結な複素多様体を底とする固有正則沈め込みの
@@ -809,6 +815,7 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/common-ci}
 \input{sections/ci-reconstruction}
 \input{sections/rank-five}
+\input{sections/resolution-types}
 \input{sections/period}
 \input{sections/examples}
 \input{sections/rankglobal}
