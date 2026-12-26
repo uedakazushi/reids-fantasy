@@ -40,11 +40,15 @@ $c$ を全空間へ延ばした類の $R^2\pi_*\mathcal O_{\mathcal X}$ にお�
 さらに定理~\ref{thm:maximal-boundary} の節点境界の設定に戻り，
 三次の偏極は仮定しないとする．上のような $c$ の張る実部分空間の
 次元を $d$ とし，$\rho$ を $H^2(Z,\mathbb C)\to H^2(Z,\mathcal O_Z)$ の
-階数とする．このとき
-\[
-  0\le h^1(Z,\mathcal O_Z)-\rho\le e(Z)-(b-1),
-       \qquad \rho\le m-d .
-\]
+階数とする．$W$ は任意の小解消とし，$\mathrm{ev}$ は
+$H^1(W,\Omega^1_W)$ から例外曲線への制限，$d_1^{1,1}$ は
+Fr\"olicher スペクトル系列の第一微分とする．このとき
+\begin{align*}
+ e(Z)-(b-1)&=h^1(Z,\mathcal O_Z)-\rho+
+             \rk\bigl(d_1^{1,1}|_{\ker\mathrm{ev}}\bigr),\\
+ 0&\le h^1(Z,\mathcal O_Z)-\rho,\qquad \rho\le m-d .
+\end{align*}
+従って右辺の微分の階数も小解消の選択によらない．
 特に $e(Z)=b-1$ ならば $h^1(Z,\mathcal O_Z)\le m-d$ である．
 \end{theorem}
 
@@ -143,7 +147,7 @@ $L^1$ 評価から値が一様に下から抑えられる点を各 $t$ につい
 劣調和関数の $L^1_{\mathrm{loc}}$ 有界集合の相対コンパクト性
 \cite[Chap.~I, (4.21)]{rf-Demailly} と
 対角線論法により，さらに部分列で $L^1_{\mathrm{loc}}$ 極限
-$\varphi_\theta\le0$ を得る．座標変換は滑らかに収束するので分布としての
+$\varphi_\theta\le0$ を得る．座標変換で試験関数と密度を移すと共通のコンパクト台上で滑らかに収束するので，分布としての
 極限は貼り合わさり，
 \[
                    \lambda_\theta+i\partial\bar\partial\varphi_\theta\ge0
@@ -157,7 +161,8 @@ $\theta$ と $\theta+\pi/N$ の二つの不等式を加えると滑らかな項�
 二つの極限関数の和はコンパクトな $W$ 上で多重劣調和なので定数である．
 ゆえに二つの正カレントはともに零となる．$\theta=0,\pi/(2N)$ に対しこれを用いると，
 $\partial u_0$ の実部も虚部も $\partial\bar\partial$ 完全なカレントである．
-そこで $\partial u_0=\partial\bar\partial g_0$ と書くと
+実際 $g_0=\tfrac i2(\varphi_0+i\varphi_{\pi/(2N)})$ として
+$\partial u_0=\partial\bar\partial g_0$ となる．従って
 $u_0-\bar\partial g_0$ は閉じた $(0,1)$ カレントとなる．
 このカレントの de Rham 類は $H^1(Z,\mathbb C)$ から来る．実際，
 特異点がなければ $W=Z$ とすればよく，そうでなければリンク $\partial F$ について $H^1(\partial F,\mathbb C)=0$ である．
@@ -192,20 +197,29 @@ $W$ 上の閉正則 $j$ 形式の層を $\mathcal Z^j$ と書く．
 例外曲線の一次コホモロジーが零なので単射である．従って
 $H^2(Z,\mathbb C)\to H^2(Z,\mathcal O_Z)$ の核を引き戻し，さらに
 $H^1(W,\mathcal Z^1)$ でその逆像をとると，次元 $t_0+m-\rho$ の空間を得る．
-この空間は全例外曲線 $C_j$ への制限で零となる．実際，
-$H^1(C_j,\mathcal Z^1_{C_j})\to H^2(C_j,\mathbb C)$ は単射である．
+この空間は自然な写像 $\iota:H^1(W,\mathcal Z^1)\to H^1(W,\Omega_W^1)$
+での $\ker\mathrm{ev}$ の逆像に等しい．実際，各例外曲線では
+$\mathcal Z^1_{C_j}=\Omega^1_{C_j}$ で，その一次は接続写像で
+$H^2(C_j,\mathbb C)$ に同型に移る．曲線を点に潰す対の完全列と
+$H^2(Z,\mathcal O_Z)\simeq H^2(W,\mathcal O_W)$ を合わせればよい．
 
-$h^{i,j}=h^j(W,\Omega_W^i)$ とおく．完全列
+$h^{i,j}=h^j(W,\Omega_W^i)$ とおく．全ての正則二形式は閉である．実際，
+その微分は体積形式の定数倍で，共役体積形式を掛けて積分すれば Stokes の
+定理で定数は零となる．また閉正則一形式は $b_1(W)=0$ とコンパクト性から零である．
+従って
 \[
-  0\longrightarrow\mathcal Z^1\longrightarrow\Omega_W^1
+ 0\longrightarrow\mathcal Z^1\longrightarrow\Omega_W^1
            \xrightarrow{d}\mathcal Z^2\longrightarrow0
 \]
-から $H^1(W,\mathcal Z^1)\to H^1(W,\Omega_W^1)$ の核は高々
-$h^{2,0}-h^{1,0}$ 次元である．ここで閉正則一形式は $b_1(W)=0$ と
-コンパクト性から零である．よって命題~\ref{prop:boundary-tangent} の
-曲線への制限 $\mathrm{ev}$ について
+から $\dim\ker\iota=h^{2,0}-h^{1,0}$ となる．さらに
+$\operatorname{im}\iota=\ker d_1^{1,1}$ である．実際，右辺の元を正則一形式の
+一コサイクル $\xi$ で書けば，細分後 $d\xi=\delta\beta$ となる正則二形式の
+零コチェイン $\beta$ がある．$d\beta$ は大域正則三形式で，全複体で
+$\xi+\beta$ の微分だから de Rham 完全であり，上と同じ積分で零になる．
+よって $\beta$ は閉二形式に値をとり，完全列で左辺に属する．逆の包含は明らかである．
+以上より
 \[
-   t_0+m-\rho-h^{2,0}+h^{1,0}\le\dim\ker\mathrm{ev}.
+   t_0+m-\rho-h^{2,0}+h^{1,0}=\dim(\ker\mathrm{ev}\cap\ker d_1^{1,1}).
 \]
 他方，手術による $b_2(W)=m+r-v,\ b_3(W)=2(b-v)$ と Serre 双対性から
 \[
@@ -214,7 +228,7 @@ $h^{2,0}-h^{1,0}$ 次元である．ここで閉正則一形式は $b_1(W)=0$ �
 \]
 従って \eqref{eq:boundary-leray} より
 $\dim\ker\mathrm{ev}=h^{1,1}-h^{2,1}-r+e(Z)
-=m+e(Z)-(b-1)-h^{2,0}+h^{1,0}$ である．両式の比較で残りの不等式を得る．
+=m+e(Z)-(b-1)-h^{2,0}+h^{1,0}$ である．差をとれば所望の等式を得る．$\rho\le t_0$ は標的の次元から従う．
 \end{proof}
 
 \begin{corollary}\label{cor:effective-limit}
@@ -283,7 +297,7 @@ $c$ を中心を含む全空間へ延ばすと，定理~\ref{thm:effective-limit
 $t_\nu\to0$，$t_\nu\ne0$ とし，$N'=\nu$ に対して上の条件を満たす
 $L_{t_\nu}\otimes P_\nu$ をとる．$P_\nu$ は $H^1(Z,\mathbb R)$ の
 有界な元で表せる．実際，$H^1(Z,\mathbb Z)$ の像は格子であり，
-その基本平行体で十分である．部分列でその元を収束させる．
+有限指数の部分格子でもその基本平行体で十分である．ここで指数写像は $z\mapsto\exp(2\pi i z)$ とする．部分列でその元を収束させる．
 $H^1(Z,\mathbb C)$ の基底を全空間の一次の定数層コホモロジーに延ばし，
 線形結合の指数をとると，これらの捩りを極限も含めて実現する正則な族が得られる．
 このパラメータと $t$ の積の上で上半連続性を使えば，各固定 $a$ に対して
@@ -318,7 +332,8 @@ K\"ahler ファイバーが一つあれば，二次が全て $(1,1)$ 型なの�
 Moishezon である $W$ は滑らかな射影多様体からの固有改変をもつので，
 $\partial\bar\partial$ 補題を満たす．また $b_1(W)=0$ だから
 $H^1(Z,\mathcal O_Z)=H^1(W,\mathcal O_W)=0$ で，改変上にも
-正則一形式はなく，三次は原始的である．命題~\ref{prop:uniform} の証明と
+正則一形式はなく，三次は原始的である．実際，改変上の正則一形式は
+例外像の外で降り，余次元二以上を越えて $W$ に正則に延びる．命題~\ref{prop:uniform} の証明と
 同じく $W$ の三次はカップ積で偏極される．
 定理~\ref{thm:maximal-boundary} の証明の準備で示した逆向きの含意から
 $e(Z)=b-1$ を得る．
