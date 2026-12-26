@@ -1,0 +1,310 @@
+% !TeX root = ../algebraic-dimension.tex
+\subsection{非剛な場合の正則接触形式と倉西接空間}\label{contactsec}
+
+以下は定理~\ref{nccriterion} の非剛な場合を仮定した結果である．
+そのような $X$ の存在は未決定である．全ファイバーは既約であり，
+定理~\ref{nccriterion} の記号で
+\[
+ F=\mathcal P^\vee,\qquad A=\OO_C(2)\subset F,\qquad
+ Z=\Sing(f),\qquad D=f^*T_C,\qquad \mathcal N=f^*\mathcal P
+\]
+とする．$Z$ は $7-c$ 本の楕円曲線の非交和，$c=i(V^\vee)\in\{0,1\}$ である．
+正則接触形式とは $\eta\wedge d\eta$ が至る所消えない正則一形式 $\eta$ をいう．
+
+\begin{theorem}\label{contactline}
+この非剛性の仮定の下，$H^1(C,\mathcal P)\simeq\C$ による平行移動で貼り替えた
+固有滑らかな族 $X_\lambda$ $(\lambda\in\C,\ X_0=X)$ は次を満たす．
+\begin{enumerate}
+\item 各 $X_\lambda$ で大域ベクトル場は一次元で，その生成元 $w$ は
+零点をもたない．正則二形式は $\iota_w\Omega$ で生成される．
+\item ただ一つの $\lambda$ で正則一形式の空間は一次元となり，
+その非零元は全て接触形式である．この点では Fr\"olicher スペクトル系列の
+$d_1^{0,1}$ は単射である．
+\item 他の全ての $\lambda$ では正則一形式は零だけで，
+$d_1^{0,1}=0$ で，$d_2^{0,1}:E_2^{0,1}\to E_2^{2,0}$ は
+一次元空間の間の同型である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\textbf{相対一形式の決定．}
+定理~\ref{nccriterion} の証明で
+$K_C\otimes A\simeq\OO_C$ の生成元 $\alpha$ に対し
+$\nabla b=\alpha$ となる $b\in H^0(C,F)$ が得られる．実際，
+$\mathcal E_V$ の原始切断から平坦な $v$ の定数倍を引けばよい．
+$b$ が $A$ に入ると $A$ は平坦になり，冪単性から自明表現になる．
+これは $\mathcal E_L$ への単射と $i(L)=0$ に反する．従って
+\[
+                       F=A\oplus\OO_C b .
+\]
+$w$ を $A$ を消し $b(w)=1$ となる双対切断とし，対応する相対場も
+同じ文字で書く．各二重曲線で補題~\ref{ncconnection} の円周の周期
+$p(m)_x$ は非零で，$\nabla b$ が留数をもたないから $b(p(m)_x)=0$ である．
+従って $A_x$ の非零元はこの周期で消えない．
+$T_X$ への評価の核は二重曲線上でこの周期の張る直線なので，
+$w$ はそこでも消えない．
+
+$\mathcal J$ を $\Omega_X^1\to\mathcal N^\vee$ の像とする．
+$xy=t$ では $dx,dy$ は対数方向にそれぞれ $x,-y$ を与える．従って
+\[
+ 0\longrightarrow D^{-1}\longrightarrow\Omega_X^1
+                  \longrightarrow\mathcal J\longrightarrow0
+\]
+が完全で，$\mathcal J$ は二重曲線で上の方向への評価が零となる層である．
+$A$ の切断が全ての特異値で消えれば零なので $H^0(\mathcal J)=\C b$ である．
+
+\textbf{局所的な持ち上げ．}
+$b$ の持ち上げの障害は $H^1(X,D^{-1})$ にある．
+$\mathcal R=R^1 f_*\OO_X=\OO_C\oplus K_C$ より引き戻しで
+$H^1(C,K_C)\simeq H^1(X,D^{-1})$ である．従って底の小円板の逆像では
+正則一形式 $\eta_i$ に持ち上がり，差は底の一形式である．
+各 $d\eta_i$ は滑らかなトーラスに制限して零なので，$dt$ で割って
+ファイバー上の正則一形式を得る．閉路で積分すればその周期は
+$\nabla b$ の係数である．従って $d\eta_i$ は $K_C\otimes A$ の
+生成元に対応し，$\iota_w\Omega$ の非零定数倍である．
+これは $\det\mathcal P=K_C$ による同定であり，定数倍は
+$\Omega$ の規格化に吸収する．
+
+\textbf{貼り替えの効果．}
+$\ker(b:\mathcal P\to\OO_C)=A^\vee$ である．
+この直線束の局所切断 $r$ に対し
+\[
+              \mathcal L_r\eta_i=\iota_r\iota_w\Omega=f^*\chi(r)
+\]
+となり，$\chi:A^\vee\to K_C$ は同型である．実際，$\eta_i(r)=0$ で，
+右辺は行列式の同型で与えられる．さらにこの右辺の $r$ による
+Lie 微分は零である．従って $H^1(C,A^\vee)\simeq H^1(C,\mathcal P)$ の
+生成元を表す $r_{ij}$ の時間 $\lambda$ の流れで貼れば，
+持ち上げの障害は符号の選び方を除き
+\[
+              [\eta_i-\eta_j]+\lambda[\chi(r_{ij})]\in H^1(C,K_C)
+\]
+となる．相対場は可換で各ファイバー上完備なので全ての $\lambda$ で
+貼り合わせられ，固有性は $C\times\C$ 上局所的に従う．
+体積形式も相対場も保たれる．この族では微分同相型は変わらず，
+局所的な射は同じであり，周期と $b,\alpha$ も同じである．特に
+平行移動は一次コホモロジーに自明に作用するので $c$ は一定である．
+これまでの計算を全ての点に適用でき，ただ一点で持ち上げが存在し，
+そのとき $\eta\wedge d\eta=\eta(w)\Omega=\Omega$ である．
+
+\textbf{一次類の微分．}
+$f^*\OO_C(m)$ の整数第一 Chern 類が零となる $m>0$ をとる．その対数が
+与える $H^1(\OO_X)$ の生成元 $\xi$ に対し，$\partial\xi$ は
+$H^1(C,K_C)$ の生成元の引き戻しである．上の完全列で
+$\C b\to H^1(D^{-1})$ が零ならこの引き戻しは非零，そうでなければ
+零である．後者では $E_2^{0,1}$ から出る $d_2$ は $b_1=0$ により単射で，
+$E_2^{2,0}=H^0(\Omega_X^2)$ は一次元なので同型である．
+\end{proof}
+
+\begin{theorem}\label{contactdim}
+定理~\ref{contactline} の各点を改めて $X$ と書く．
+\[
+ W_0=\ker\bigl(H^1(X,D)\longrightarrow H^1(Z,D|_Z)\bigr),
+ \qquad q=\dim W_0,\qquad \epsilon=h^0(X,\Omega_X^1)
+\]
+とおくと
+\[
+ c\le q\le1,\qquad
+ h^1(T_X)=2+q-c+\epsilon q,\qquad
+ \operatorname{rank}\bigl(H^1(T_X)\xrightarrow{df}H^1(D)\bigr)=\epsilon q .
+\]
+$df(\mu)\ne0$ なら一次変形 $\mu$ は二次まで延びない．
+特に $q=c$ で $\epsilon q=0$ なら倉西空間は滑らかな二次元芽である．
+\end{theorem}
+\begin{proof}
+\textbf{二重曲線での評価．}
+定理~\ref{nccriterion} の証明と同じく $\xi$ が消える二重曲線の本数
+$h$ は，$L=V/\R v$ に対し
+\[
+             0\le\dim P(L)=1-c-h+i(L^\vee)\le1-h
+\]
+を満たす．実際，$i(L)=0$，$i(L^\vee)\le c$ で，$L$ 上で
+モノドロミー差の階数が零になるのは像が $\R v$ となる $h$ 点である．
+従って $H^0(D)\smile\xi$ から $H^1(Z,D|_Z)$ への制限は単射であり，
+$H^1(D)=H^0(C,T_C\otimes\mathcal R)$ の次元は四なので $q\le1$ である．
+
+$J=\mathcal I_ZD$ として完全列
+\[
+ 0\to\mathcal N\to T_X\to J\to0,\qquad
+ 0\to J\to D\to D|_Z\to0
+\]
+を使う．$H^0(J)=0$ であり，$H^1(J)\to H^1(D)$ の像は $W_0$，
+核 $U_0=H^0(D|_Z)/H^0(D)$ の次元は $4-c$ である．
+$\mathcal N=\OO_X w\oplus D^{-1}$ より $h^1(\mathcal N)=2$．
+連結写像 $\delta:H^1(J)\to H^2(\mathcal N)$ を $U_0$ に制限した階数は
+$4-q$ であり，
+\[
+        \delta(U_0)=0\oplus W_0^\perp\subset
+                     H^2(\OO_X)\oplus H^2(D^{-1})
+\]
+となる．実際，定理~\ref{ncrigid} の証明の双対 Koszul 計算で
+$\OO_X b$ からの項は二重曲線で評価が零，$f^*A=D$ からの項は
+各成分上で単元倍の同型を合成した制限写像である．ここで
+$K_X$ は $\Omega$ で自明化した．これで $4-q\le4-c$ を得る．
+
+\textbf{持ち上げのない点．}
+$\epsilon=0$ なら $\partial\xi=0$ である．従って任意の
+$\mu\in H^1(T_X)$ に対し $\mu\lrcorner\partial\xi=0$ である．
+定理~\ref{ncrigid} の証明で用いた Leray の積から，$df(\mu)$ の
+$H^0(C,T_C\otimes(\mathcal R/\OO_C))$ への像は零である．
+従って $df(\mu)\in W_0\cap(H^0(D)\smile\xi)=0$ である．
+ゆえに $\ker\delta\subset U_0$ で，次元は $q-c$ となる．
+
+\textbf{接触形式をもつ点．}
+$\eta(w)=1$ なので $T_X=\OO_X w\oplus H$，$H=\ker\eta$ であり，
+$\delta$ は
+\[
+              0\to D^{-1}\xrightarrow{\ i\ } H
+                         \xrightarrow{\ p\ } J\to0
+\]
+から来る．$\det H\simeq\OO_X$ で，局所切断に対し
+$\det(i(s),a)=s\,p(a)$ とできる．実際，$Z$ の外での行列式の同定は
+余次元二を越えて延びる．
+
+$x\in H^1(J)$ の $H^1(D)$ での像を $\bar x$ とする．このとき
+$\delta x\smile\bar x=0$ である．Stein 被覆で $x$ のコサイクルを
+$H$ 値の一次コチェイン $a$ に持ち上げ，$\check d a=i(h')$ と書く．
+ここで $\check d$ は \v{C}ech 微分である．
+$\check d\det(a\smile a)$ は
+$h'\smile p(a)+p(a)\smile h'$ であり，コホモロジーでは
+$2\delta x\smile\bar x$ を与える．
+$q\le1$ だから $\delta x$ は $W_0$ を消す（$\bar x=0$ なら
+$U_0$ での計算を使う）．従って $\delta$ の全像は既に
+$\delta(U_0)$ に等しく，$\ker\delta$ は $W_0$ に全射する．
+これで二つの次元式が従う．
+
+$df(\mu)\ne0$ ならその $\mathcal R/\OO_C$ 成分も非零であり，
+定理~\ref{ncrigid} の最後の三形式の制限と Leray の積の議論により
+$\partial[\mu\lrcorner\Omega]\ne0$，$\mu\lrcorner\partial\xi\ne0$
+となる．従って二次で障害を受ける．接次元が二なら
+定理~\ref{nccriterion} の滑らかな二次元部分芽が倉西空間全体となる．
+\end{proof}
+
+\begin{corollary}\label{contactring}
+$c=1$ の非剛な場合，倉西局所環は正則接触形式のない点で
+$\C\{s,t\}$，もつ点で
+\[
+                         \C\{s,t,z\}/(z^2,tz)
+\]
+である．後者では被約化の中の接触形式をもつ曲線に沿ってだけ
+冪零元が残る．
+\end{corollary}
+\begin{proof}
+$q=1$ であり，接触形式のない場合は定理~\ref{contactdim} に含まれる．
+以下 $\eta$ があるとする．
+
+\textbf{接触形式を保つ曲線．}
+定理~\ref{nccriterion} の二変数族の第一方向を少し修正する．
+加法群の主束上の座標を $\lambda_i$，遷移の差を $a_{ij}$ とする．
+$s$ に関する相対一形式 $\eta-s\,d\lambda_i$ は $\partial_\lambda+s\widetilde w$ を消し，
+その流れで不変である．実際，$\eta(w)=1$，$\iota_w d\eta=0$ である．
+各底座標近傍で $\OO_C(m)$ の枠を固定すれば，その逆像内の
+$\lambda_i$ の差は局所定数なので，これらの形式は底座標近傍の逆像で
+商上の一形式を与える．この表示は各 $\lambda_i$ のチャートから局所的に
+商に降ろしても得られる．同じ底座標近傍では $d\lambda_i$ が大域的なので
+軌道に沿う任意の時間について不変である．
+底の近傍同士の重なりでの差は符号を除き $s\,d a_{ij}$ となり，
+これは底上の遷移関数の対数微分の引き戻しである．
+$\ker b$ の場も $\lambda_i$ を固定して持ち上がり，商に降りる．
+その Lie 微分は前と同じ $\chi$ で計算されるので，
+底上で $\chi^{-1}$ をこの差に適用した場による平行移動で差を消せる．
+こうして接触形式をもつ曲線ができる．接触条件は中心で成立し開である．
+さらに $\ker b$ のコサイクルの時間 $t$ の流れで貼り替え，
+$(s,t)$ の二変数族を得る．第一方向の変更は第二方向を加えただけなので
+一次独立性は変わらない．各 $s$ で上の計算により持ち上げの障害は
+$t$ とともに非零の傾きで変化する．
+これらの操作は射の局所方程式を保ち，滑らかなトーラスの一次局所系も
+変えない（任意の固定した閉路に沿う整数モノドロミーは変形で一定）．
+$w$ も降りるのでこの二変数族は全て非剛である．
+
+\textbf{倉西方程式の上からの制限．}
+接次元は三だから倉西芽の局所環を $R=\C\{s,t,z\}/I$，
+$I\subset(s,t,z)^2$ と書き，上の二変数族の分類写像を $z=0$ にできる．
+従って $I\subset(z)$ である．さらに
+\[
+                              I\subset z(t,z).
+\]
+実際，$s$ 軸上で $h^1(T)=3$ は一定なので，Grauert の定理により
+中心で二変数族に横断的な一次類をこの曲線に沿う相対一次類に延ばせる．
+曲線を縮めて Stein とすれば，これは相対接層の一次コサイクルであり，
+二乗零のパラメータ $e$ を掛けて貼れば，底 $\C\{s,e\}/(e^2)$ 上の
+変形を与える．その分類写像が $e=0$ で指定した $s$ 軸になるよう
+半普遍性の持ち上げ性を使う．ここは形式的な持ち上げで十分である．
+
+詳しくは $A_n=\C[s,e]/(s^{n+1},e^2)$，$B_n=A_n/(e)$ とし，
+$A_0$ では指定した一次類をとる．$A_{n-1}$ 上の分類写像と
+$B_n$ 上の指定した写像の引き戻しを与えられた変形と同一視するとき，
+二つの同一視を $B_{n-1}$ 上で一致させられる．実際，差は中心上恒等な
+自己同型で，曲線上に延びた相対場 $w(s)$ を用いて $B_n$ まで延びる．
+$s^k$ を法として恒等なら第 $k$ 係数は $H^0(T_X)=\C w$ に入るので，
+$\exp(c_k s^k w(s))$ を順に使えばよい．従って同一視を調整して
+$A_{n-1}\times_{B_{n-1}} B_n$ 上で貼り，核 $(es^n)$ の小拡大に
+半普遍性を適用できる．極限で $z$ の像は $e$ の単元倍だから，
+$I$ を $z$ で割った任意の元は $s$ 軸で消える．
+
+\textbf{二次の二つの関係．}
+$\mathfrak m$ を $R$ の極大イデアルとする．まず
+$z^2=0$ が $\mathfrak m^2/\mathfrak m^3$ で成り立つ．
+実際，$R/\mathfrak m^3$ 上の相対標準束の遷移関数を中心上で一に
+規格化し，対数をとる．この一次類の一次部分は $\xi$ と $z$ の積の
+非零定数倍である．二変数族では体積形式を保ち，横断方向では
+定理~\ref{contactdim} の証明により標準束が一次で非自明だからである．
+これが二次まで持ち上がるので，イデアル層
+$\mathfrak m^2\OO\subset\mathfrak m\OO$ の列による連結写像で零になる．
+別稿 \texttt{volume-sphere.tex} 補題8.1のコサイクル計算を各変数に
+使えば，この像は $H^2(\OO_X)\otimes(\mathfrak m^2/\mathfrak m^3)$ で
+\[
+               \sum_{a=s,t,z}(\mu_a\lrcorner\partial\xi)\otimes az
+\]
+の非零定数倍である．$\mu_a$ は各方向の一次類である．
+$df(\mu_s)=df(\mu_t)=0$ で，$\mu_z$ の係数は零でないから主張が従う．
+
+次に $tz$ の係数が非零な二次関係がある．さもないと $s=0$，
+$t^2=z^2=0$ と置けて，純粋な貼り替えの一次族 $X_t$ 上に
+$\mu_z$ が相対一次変形として持ち上がる．従って
+$B=\operatorname{Specan}(\C[t]/(t^2))$ として
+$\widetilde\mu\in H^1(T_{X_t/B})$ が存在する．一方，
+この一次族では $b$ の持ち上げの障害が $t$ と $H^1(C,K_C)$ の
+生成元 $\kappa$ の積の非零定数倍である．ゆえに $t f^*\kappa$ は
+相対余接束の一次で零である．$\widetilde\mu$ と縮約すれば
+構造層の二次で零となるはずだが，これは
+$\mu_z\lrcorner\partial\xi\ne0$ の非零定数倍を $t$ 倍の包含で送ったもの
+である．この包含は二次で単射である．実際，$\xi$ は
+$f^*\OO_C(m)$ の対数で一次族まで延びるので，直前の連結写像が零となる．
+これが矛盾である．
+
+以上で $I$ は $z(t,z)$ の極大イデアル倍を法としてその生成元を含む．
+中山の補題で $I=z(t,z)$ を得る．
+\end{proof}
+
+\begin{proposition}\label{contactorbits}
+定理~\ref{contactline} の仮定の下で接触形式をもつ点を原点に移す．
+ある $1\le m\le7-c$ があり，$X_\lambda$ と $X_\mu$ が双有理型同値と
+なる条件は $\lambda^m=\mu^m$ である．
+\end{proposition}
+\begin{proof}
+系~\ref{ncmodel} より同型を調べればよい．各同型は代数的簡約の底に
+特異値集合を保つ自己同型を誘導する．また相対場を移す操作は
+$\mathcal P$ の束同型を与え，従って貼り替えのパラメータ空間
+$H^1(C,\mathcal P)$ に線形同型を誘導する．
+実際，局所同型で流れを共役すれば，移した場の流れとなる．
+コサイクルが境界だけ異なるときの同型は，各開集合でその境界を与える
+場の流れで得られる．この同型は相対場に自明に作用する．
+従って $X_\lambda\to X_\mu$ から，ある $a\ne0$ について全ての $z$ で
+$X_{\lambda+z}\to X_{\mu+az}$ を得る．$z=-\lambda$ とおけば
+接触形式をもつ点の一意性から $\mu=a\lambda$ であり，$a$ は
+$X_0$ の自己同型による作用である．逆も同じ共役で従う．
+
+底で恒等な $X_0$ の自己同型はこの直線に自明に作用する．実際，
+一意な接触形式を定数倍するから，相対周期 $b$ とその共変微分
+$\alpha$ を同じ定数倍に移す．これらは各正則値で $F$ を張るので，
+トーラス上の正則一形式への作用はスカラーである．
+一方，一次の実不変直線への作用は恒等である．これは補題~\ref{vpar} の
+$d_2:H^0(C,R^1f_*\R)\to H^2(C,\R)$ がこの直線と底の二次の同型で
+あることから従う．実一次コホモロジーの非零元は $(1,0)$ 成分を
+もつのでスカラーは一でなければならない．従って $\mathcal P$ でも恒等である．
+
+よってパラメータへの作用は底に誘導された有限群を経由し，像は巡回群
+$\boldsymbol\mu_m$ である．生成元を与える底の自己同型が非自明なら，
+その二つの固定点の外に特異値があり，その軌道の大きさはこの自己同型の
+位数に等しい．これで上界を得る．
+\end{proof}

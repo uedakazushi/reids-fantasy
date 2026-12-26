@@ -350,6 +350,22 @@ $b_2(X)=0$，$K_X\simeq\OO_X$ の下で，全ファイバーが被約正規交�
 剛性は大域ベクトル場の消滅で判定できる．大域ベクトル場があれば，射と体積形式を
 保つ二変数の変形が得られる（定理~\ref{nccriterion}）．別稿からは接層と
 二次障害の計算および局所流による議論を用いる．
+定理~\ref{ncglobal} ではさらに，局所剛性が正規なファイバーを許す
+大域剛性を導く．ここには別稿定理12.6の周期による判定を使う．
+
+非剛な場合の実在は未決定だが，定理~\ref{contactline} でその存在問題を
+正則接触形式をもつ場合に帰着する．底上で平行移動の貼り合わせを
+一変数で変えると，ただ一つの点で正則接触形式が現れる．
+Brunella \cite[pp.~642--644]{adBrunella} が代数次元一の場合に調べた
+可積分な一形式とは，$\eta\wedge d\eta$ が消えない点で異なる．
+Kasuya--Popovici--Ugarte \cite[Definition~1.1, Proposition~3.2]{adKPU}
+は大域的な形式による接触構造を考え，実六次元の冪零群の格子商で
+左不変複素構造をもつ場合を分類する．ここでは $b_1=b_2=0$ の
+トーラス族で，接触形式の有無が倉西接空間に及ぼす効果を計算する
+（定理~\ref{contactdim}）．一次ホモロジーの大域不変部分が一次元なら，
+接触形式のある点では被約化の曲線に沿って二乗零の構造をもつことまで
+決まる（系~\ref{contactring}）．さらに，この一変数族で双有理型同値を与えるのは
+位数七以下の巡回群の作用だけである（命題~\ref{contactorbits}）．
 
 Euler 数が三重点の個数に等しいことは \cite[Propositions~8.7--8.9]{adHexagon}
 により，より一般に重複度を許しても知られている．本稿では相対接層の
@@ -5052,6 +5068,8 @@ $\mathcal P=\OO_C(-1)^{\oplus2}$ で，評価は相対接層を生成する．
 補題~\ref{ncperiod} および補題~\ref{ncconnection} の最初の三閉路の計算である．
 従って同定理の全ての仮定が成り立つ．
 \end{proof}
+
+\input{sections/contact-pencils}
 
 \bibliographystyle{alpha}
 \bibliography{references}
