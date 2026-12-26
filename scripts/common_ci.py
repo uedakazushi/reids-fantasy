@@ -1,6 +1,6 @@
 """Exact localization for graphs and conics in §5. Python 3.8+, stdlib."""
 from fractions import Fraction
-from itertools import combinations, combinations_with_replacement, permutations
+from itertools import combinations, combinations_with_replacement, permutations, product
 from math import prod, isqrt
 
 
@@ -67,8 +67,75 @@ def bounds():
         print(degrees, "lower bound", h+t, "lines V,W", D2, 2*t-D1, "conics W", D1-t)
 
 
+def resolution_rings():
+    """Check the chamber count and integral cubic comparisons in §5."""
+    mult = (40, 12, 1, 40, 1, 3)
+
+    def degrees(x, y, z):
+        return (y, y-z, 2*y-z, x+z, x, -z)
+
+    def intervals(walls):
+        lo, *rest = sorted(walls)
+        ends = [lo] + rest
+        return [lo-1] + [Fraction(a+b, 2) for a, b in zip(ends, rest)] + [rest[-1]+1]
+
+    chambers = {}
+    for c in (2, -2):
+        for a in intervals([0, -c]):
+            for b in intervals([0, c//2, c]):
+                signs = ''.join('1' if d < 0 else '0' for d in degrees(a, b, c))
+                assert signs not in chambers
+                if a > max(0, -c) or b > max(0, c):
+                    chambers[signs] = "projection"
+                elif c > 0 and -c < a < 0 and c//2 < b < c:
+                    chambers[signs] = "L+D"
+                else:
+                    chambers[signs] = None
+    assert len(chambers) == 24
+    assert sum(v == "projection" for v in chambers.values()) == 12
+    assert [s for s, v in chambers.items() if v == "L+D"] == ["010011"]
+    models = sorted(s for s, v in chambers.items() if v)
+    signatures = {s: [] for s in models}
+    for p in (17, 19):
+        counts = dict.fromkeys(models, 0)
+        for x, y, z in product(range(p), repeat=3):
+            C = (5*x**3 + 33*x*x*y + 39*x*y*y + 8*y**3
+                 + 3*z*(x*x+10*x*y+9*y*y) - 3*z*z*(3*x+y) - 7*z**3)
+            delta = [n*d**3 for n, d in zip(mult, degrees(x, y, z))]
+            for s in models:
+                counts[s] += (C-sum(d for d, bit in zip(delta, s) if bit == '1')) % p == 0
+        for s in models:
+            signatures[s].append(counts[s])
+    print("Signs and numbers of affine zeros mod 17 and 19:", signatures)
+    exceptional = ["000000", "000100", "100000"]
+    assert [s for s in models if signatures[s] == [305, 343]] == exceptional
+    assert len({tuple(v) for v in signatures.values()}) == 11
+
+    def Q(x, y):
+        return x*x+3*x*y+y*y
+
+    def f(i, x, y):
+        return (5-40*(i == 1))*x**3+33*x*x*y+39*x*y*y+(8-40*(i == 2))*y**3
+
+    # Columns of B, then 4s, 4t. Opposite determinants exchange the two rays.
+    for i, j, rows in [
+        (0, 1, [(-1, 3, 0, 1, 2, 0), (0, 1, -1, 3, -1, 3)]),
+        (0, 2, [(1, 0, 3, -1, 0, 7), (3, -1, 1, 0, 6, 1)]),
+        (1, 2, [(0, 1, 1, 0, -1, 1), (8, -3, 3, -1, 23, 7)]),
+    ]:
+        assert {a*d-b*c for a,b,c,d,s,t in rows} == {-1, 1}
+        for a, b, c, d, s, t in rows:
+            assert s % 4 or t % 4
+            for x, y in ((1, 0), (0, 1), (1, 1), (1, -1)):
+                u, v = a*x+c*y, b*x+d*y
+                assert Q(u, v) == Q(x, y)
+                assert f(i, x, y)-f(j, u, v) == 3*(s*x+t*y)*Q(x, y)
+    print("97 nodes: 24 chambers, 13 projective choices, 13 inequivalent integral cubics")
+
+
 def main():
     bounds()
+    resolution_rings()
     assert all(1279 % j for j in range(2, isqrt(1279)+1))
     assert 92288 == 2**7 * 7 * 103
     assert all(92288 % j for j in (1279, 1280, 3))
