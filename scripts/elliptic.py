@@ -156,9 +156,24 @@ def check_fixed():
         return abs(p.LC()) * 60**p.degree() > sum(
             abs(p.nth(i)) * 60**i for i in range(p.degree()))
 
+    # Index of the rank-two Picard-Lefschetz image (all orders one).
+    minors, unit_pairs = [], []
     for i, j in combinations(range(27), 2):
-        assert separated(a[i]*b[j]-a[j]*b[i]), (i, j, 'minor')
+        h = (a[i]*b[j]-a[j]*b[i]).expand()
+        assert separated(h), (i, j, 'minor')
+        minors.append(h)
+        if h in (-1, 1):
+            unit_pairs.append((i, j))
+        else:
+            assert separated(h-1) and separated(h+1), (i, j, 'unit test')
         assert separated(W[i]-W[j]), (i, j, 'width')
+    assert set(unit_pairs) == {(16, 23)} | {
+        (i, 26) for i in (0, 1, 15, 16, 21, 22, 23, 25)}
+    assert all(i in primitive and j in primitive for i, j in unit_pairs)
+    print('Pairs generating the saturated plane:', unit_pairs)
+    assert len(minors) == 351 and sum(h*h for h in minors).expand() == det
+    assert min(W[i].subs(n, 60) for i in primitive) == 245
+    print('Rank-two index at n=60:', det.subs(n, 60), '(351 nonzero minors)')
     for h in W[:-1]:
         p = Poly(h, n)
         error = sum(abs(p.nth(i))*60**i for i in range(4))

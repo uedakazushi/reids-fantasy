@@ -1,0 +1,373 @@
+% !TeX root = ../reids-fantasy.tex
+\section{二つの三次元球面の積を小解消として得る条件}\label{sec:primitive-boundary}
+
+前節では平滑な側の第三 Betti 数を二とした．ここでは平滑な側を $M_2$ とし，
+特異ファイバーを解消して $M_1$ を得る可能性を調べる．
+本節で $\mathcal M_b$ の境界というとき，固有平坦な正則族
+$\pi:\mathcal X\to\Delta$ で，$t\ne0$ のファイバー $X_t$ は
+$M_b$ 上の標準束自明な $\partial\bar\partial$ 構造，中心 $Z$ は
+特異な正規三次元空間で $\omega_Z\simeq\mathcal O_Z$ とする．
+モジュライのコンパクト化は仮定しない．節点のみの場合
+\[
+ e(Z)=\dim_\mathbb C\Ext^1_Z(\Omega_Z^1,\mathcal O_Z)
+\]
+は大域的な半普遍変形の接空間の次元であり，与えた底の次元や被約化の次元とは区別する．
+
+\begin{theorem}\label{thm:primitive-boundary}
+$\mathcal M_2$ の境界 $Z$ について，次は同値である．
+\begin{enumerate}
+\item $Z$ のある解消が $M_1$ と微分同相で，標準束が自明であり，
+$\partial\bar\partial$ 補題を満たす．
+\item $Z$ の特異点は通常二重点一つで，消滅球面が $H_3(X_t,\mathbb Z)$ の
+原始元であり，$e(Z)=1$ である．
+\end{enumerate}
+このとき二つの小解消がともに条件を満たす．半普遍変形の底は滑らかな円板で，
+節点の平滑化パラメータがその座標になる．
+\end{theorem}
+
+\subsection{手術と節点の個数}
+
+まず (1) を仮定し，解消を $p:W\to Z$ とする．$\Pic W=0$ より
+$W$ に有効因子はないので $p$ は小さい．従って $K_W=p^*K_Z$ で，
+$Z$ 上例外的な因子は $W$ 上でも例外的だから $Z$ は terminal である．
+系~\ref{cor:rigid-terminal} と同じく，各特異点は孤立超曲面特異点である．
+$P=\operatorname{Sing}Z$，$E=p^{-1}P$ とし，この段落は有理係数を用いる．
+対 $(W,E)$ と $(Z,P)$ の相対ホモロジーは，それぞれ第二成分を一点に
+潰した空間が同相なので一致する．$E$ は複素一次元以下であるから
+\[
+ H_4(Z)=0,\qquad
+ 0\longrightarrow H_3(W)\longrightarrow H_3(Z)
+     \longrightarrow H_2(E)\longrightarrow0 .
+\]
+一方，各点の Milnor ファイバーの非交和を $F$ とすれば，
+境界付き外部の自明化と切除により $H_*(X_t,F)=H_*(Z,P)$．従って
+\[
+ 0\longrightarrow H_3(F)\longrightarrow H_3(X_t)
+    \longrightarrow H_3(Z)\longrightarrow0,\qquad
+ 2=b_2(E)+\sum_{x\in P}\mu_x .
+\]
+ここで孤立超曲面の Milnor ファイバーが $\mu_x$ 個の三次元球面の
+一点和と同じホモトピー型をもつことを用いた \cite{Milnor}．正規性と有限双有理写像の
+性質から各特異点の上には曲線がある．よって特異点は一つで Milnor 数は一，
+すなわち節点である．
+
+\begin{lemma}\label{lem:boundary-surgery}
+$\mathcal M_2$ の境界の特異点が $r\ge1$ 個の節点だけなら，
+全消滅球面は一つの原始元 $\delta$ の非零整数倍 $m_j\delta$ である．
+任意の解析的小解消 $W$ は単連結，標準束自明で
+\[
+ H_2(W,\mathbb Z)=\mathbb Z^r/\mathbb Z(m_1,\ldots,m_r),\qquad b_3(W)=2
+\]
+となる（向きによる符号を許す）．特に $W$ が $M_1$ と微分同相であることは
+$r=1,\ |m_1|=1$ と同値である．
+\end{lemma}
+\begin{proof}
+補題~\ref{lem:rigid-period} により各消滅球面は非零で，互いに交わらない．
+補題~\ref{lem:rigid-core} によりその張る等方空間は次元一である．
+局所小解消は節点の外で恒等的に貼り合わさり，余次元二での延長から
+標準束が自明になる．共通外部をとると，消滅球面と例外曲線は実余次元が
+それぞれ三と四なので基本群は変わらない．命題~\ref{prop:width} の
+手術の完全列で $H_3(X_t,\mathbb Z)\to\mathbb Z^r$ は各消滅球面との交叉であり，
+$\delta$ に整数の双対がある．従って表示を得る．節点ごとに Euler 数が二増え，
+$b_3(W)=2$ となる．$H_2(W,\mathbb Z)=0$ なら二連結で，Poincaré 双対性と
+普遍係数定理よりホモロジーに捩れはない．Wall の分類 \cite{Wall} を適用する．
+\end{proof}
+
+\subsection{一次変形の次元から小解消の Hodge 分解を復元する}
+
+\begin{proposition}\label{prop:boundary-tangent}
+補題~\ref{lem:boundary-surgery} の設定で $r$ を任意とする．
+$e(Z)=1$ であることは，ある小解消が $\partial\bar\partial$ 補題を満たすことと同値で，
+このときすべての小解消が同補題を満たし，$H^1(Z,T_Z)=0$ である．
+\end{proposition}
+\begin{proof}
+小解消 $p:W\to Z$ を一つ選び，例外曲線を $C_j$ とする．
+$h^{a,b}=\dim H^b(W,\Omega_W^a)$ とおき，
+\[
+ \ell=\rk\left(H^1(W,\Omega_W^1)\longrightarrow
+                    \bigoplus_j H^1(C_j,\Omega^1_{C_j})\right)
+\]
+とする．まず
+\begin{equation}\label{eq:boundary-leray}
+ e(Z)=h^{2,1}+r-\ell,\qquad h^1(Z,T_Z)=h^{2,1}
+\end{equation}
+を示す．節点では $\Omega_Z^1$ が長さ一の自由分解をもち，深さ二以上で
+正則部分で局所自由だから反射的である．Hartogs 延長から
+$p_*\Omega_W^1=\Omega_Z^1$ となる．また $R^1p_*\Omega_W^1$ は
+各節点に $H^1(C_j,\Omega^1_{C_j})$ を置いた摩天楼層の直和である．
+実際，極大イデアルの引き戻しは局所小解消で零切断のイデアルであり，
+余接束の制限の完全列の両端は $\mathcal O(1)^{\oplus2},\mathcal O(-2)$
+である．従って制限の一次コホモロジーは曲線のものに同型に写り，
+正の冪の各段で $\operatorname{Sym}^n(\mathcal O(1)^{\oplus2})$ を
+掛けると一次コホモロジーは消える．形式関数定理と Leray 完全列から
+\[
+ H^1(W,\Omega_W^1)\longrightarrow\mathbb C^r
+ \longrightarrow H^2(Z,\Omega_Z^1)\longrightarrow H^2(W,\Omega_W^1)
+ \longrightarrow0 .
+\]
+Gorenstein 空間 $Z$ と $W$ の Serre 双対性が第一式を与える．
+第二式には定理~\ref{thm:arrange} の証明の局所計算
+$p_*T_W=T_Z,\ R^1p_*T_W=0$ と体積形式による縮約を使う．
+
+$W$ が $\partial\bar\partial$ 補題を満たせば $b_3=2$ より $h^{2,1}=0$．
+二次は $(1,1)$ 型で，例外曲線が有理二次ホモロジーを生成するから
+$\ell=r-1$ となり $e(Z)=1$ である．
+
+逆に $e(Z)=1$ とする．まず $H^0(Z,T_Z)=0$ を示す．
+$\mathcal D=R\mathcal Hom_{\mathcal X}
+(\Omega^1_{\mathcal X/\Delta},\mathcal O_{\mathcal X})$ とおく．
+節点近くの方程式 $\sum x_i^2=s(t)$ の相対余接層の二項分解は
+各ファイバーに制限しても左端で単射である．従って $\mathcal D$ は
+完全複体で，ファイバー上の導来制限はその余接層の導来双対である．
+$A^i=\mathcal H^i(R\pi_*\mathcal D)_0$ は固有順像の連接性から
+$\mathbb C\{t\}$ 上有限生成で，$t$ 倍の三角から
+\[
+ 0\longrightarrow A^i/tA^i\longrightarrow
+ \Ext^i_Z(\Omega_Z^1,\mathcal O_Z)\longrightarrow A^{i+1}[t]\longrightarrow0
+\]
+を得る．右端は $t$ 倍の核である．穿孔円板上で $h^0(T_{X_t})=0$，
+$h^1(T_{X_t})=1$ だから $A^0,A^1$ の階数は零，一である．
+$A^0$ は $i=-1$ の列から捩れがなく，$A^1$ も $i=1$ と $e(Z)=1$
+から自由である．従って $i=0$ の列で所要の消滅を得る．
+
+ゆえに $h^{2,0}=0$ であり，正則一形式は閉で $b_1=0$ より $h^{1,0}=0$．
+$u=h^{2,1}$ とおく．Serre 双対性と Fr\"olicher スペクトル系列の Euler 数から
+\[
+ 2(r-1)=\chi_{\mathrm{top}}(W)=-2\chi(\Omega_W^1)=2(h^{1,1}-u).
+\]
+従って \eqref{eq:boundary-leray} より $h^{1,1}=\ell=r-1+u$，
+特に制限は単射で $u\le1$ である．$d_1^{0,1}$ の像は全曲線上で零だから
+単射性より零．$d_2^{0,1}$ の標的も零なので $b_1=0$ より $h^{0,1}=0$，
+Serre 双対で $h^{0,2}=0$ を得る．
+
+残る $d_1^{1,1}:H^1(\Omega_W^1)\to H^1(\Omega_W^2)$ の階数は偶数である．
+Serre 双対でこれを表す双線形形式
+$(a,b)\mapsto\int_W\partial a\wedge b$ は Stokes の公式から交代的である．
+標的の次元 $u$ は高々一なのでこの微分は零である．
+$d_2^{1,1}$ の標的の体積形式は共役との積分が非零で，最後まで生き残る．
+よって $h^{1,1}=b_2=r-1$，すなわち $u=0$ である．
+これで各次数の Hodge 数の和は Betti 数に等しい．二次と四次の型は一つずつで，
+三次は体積形式とその共役で張られるから濾過は対向し，
+$\partial\bar\partial$ 補題が従う（\cite[Corollary~1.6]{Friedman}）．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:primitive-boundary} の証明の結び]
+上の手術計算と命題~\ref{prop:boundary-tangent} から同値性を得る．
+$H^1(Z,T_Z)=0$ なので，局所大域完全列で一次変形は局所の一方向に同型に写る．
+平滑化が存在し，接空間が一次元だから半普遍底は滑らかな円板である．
+逆関数定理により節点のパラメータを座標にとれる．
+特に一節点の場合，$e(Z)=1$ を $H^1(Z,T_Z)=0$ に置き換えてもよい．
+実際，この消滅から $e(Z)\le1$ であり，平滑化の存在から等号が成り立つ．
+\end{proof}
+
+\subsection{分岐を除いた幅と無標識の周期}
+
+\begin{theorem}\label{thm:normalized-width}
+補題~\ref{lem:boundary-surgery} の状況で，各節点の平滑化関数の原点での
+零の位数は同じ $d$ である．正の周回のモノドロミーを $T$ とすると
+\[
+ \kappa_*=\frac{[\operatorname{Sat}\operatorname{im}(T-1):
+                          \operatorname{im}(T-1)]}{d}
+             =\sum_{j=1}^r m_j^2 .
+\]
+従って $\kappa_*=1$ と $e(Z)=1$ が定理~\ref{thm:primitive-boundary} の
+解消を得るための必要十分条件である．
+近傍ファイバーの三次がカップ積で偏極される場合，最短の非零整数三次サイクルは
+十分小さい $t\ne0$ で $\pm\delta$ に限り，その長さ $\lambda$ と
+正規化した絶対周期 $\rho$（定理~\ref{thm:rank-four-separation} の記法）から
+\begin{equation}\label{eq:boundary-slope}
+                 \lim_{t\to0}\frac{2\pi\lambda^{-2}}{\log(1/\rho)}=\kappa_*
+\end{equation}
+を得る．特に両端に近づく点列で無標識の偏極付き整 Hodge 構造が一致すれば
+$\kappa_*$ は一致する．
+\end{theorem}
+
+\begin{proof}
+補題~\ref{lem:rigid-period} の留数積分によれば，$j$ 番目の平滑化関数の
+単元倍が $m_j\int_\delta\Omega_t$ である．従って位数は共通で，
+Picard--Lefschetz 公式の各項には $d$ が掛かる．消滅球面は互いに直交し，
+$\delta$ は原始的だから指数の式が従う．
+
+偏極を仮定する．定理~\ref{thm:period} の証明と同じく，
+$W$ の整数三次ホモロジーの自由部分の交叉数一の対を共通外部にとり，
+$(a_0,\delta,b_0,b_1)$ をシンプレクティック基底とする．
+$W$ 上の体積形式と共役の積分は非零で $b_3(W)=2$ だから，
+外部の二周期の極限の比 $\tau$ は $\operatorname{Im}\tau>0$ を満たす．
+ここには $W$ の $\partial\bar\partial$ 補題を要しない．
+外部の周期は原点に正則に延び，$X^0(0)\ne0$ なので，底座標を取り直して
+$z=X^1/X^0=t^d$ と書ける．正規化した周期を
+\[
+ \Pi=(1,z,f,u),\qquad u=g(t)+cz\log z,\quad
+ c=\pm\kappa_* /(2\pi i)
+\]
+とする．$f$ は円板上正則で $f(0)=\tau$，$g$ は穿孔円板上で一価である．
+横断性 $Q(\Pi,\Pi_t)=0$ から
+\[
+              f_t=d t^{d-1}g-t^d g_t-cd t^{2d-1}.
+\]
+従って $g$ の Laurent 係数のうち次数 $a\le-d$ のものは消える．
+
+さらに $-d<a<d,\ a\ne0$ の係数も消えることを示す．
+反対にその中で最小の非零項を $g_a t^a$ とする．
+穿孔円板で局所的に $z$ で微分すると
+\[
+ u_z\sim(a/d)g_a t^{a-d},\qquad f_z=u-zu_z,\qquad
+ H=iQ(\Pi,\bar\Pi)\longrightarrow2\operatorname{Im}\tau .
+\]
+対数の偏角は有界にとる．$h(v,w)=iQ(v,\bar w)$ とすれば
+$h(\Pi_z,\Pi)=O(1+|t|^a)$ である．従って
+\[
+ h(\Pi_z,\Pi_z)-|h(\Pi_z,\Pi)|^2/H
+       =2\operatorname{Im}u_z+o(|t|^{a-d})
+\]
+となる．実際 $a-d<\min(0,2a)$ である．右辺の主要項は動径を替えると
+符号を変えるが，左辺は $\Pi_z$ の $(2,1)$ 成分の Hermite 平方で常に負であり，
+矛盾する．
+
+従って $g=\alpha+\beta t^d+O(t^{d+1})$ である．同じ負性から
+$c=-\kappa_* /(2\pi i)$ となり，$L=\log(1/|z|)$ とおくと
+\[
+ \Psi=\Pi_z-h(\Pi_z,\Pi)\Pi/H,\qquad
+ G=-h(\Psi,\Psi)=\kappa_* L/\pi+O(1).
+\]
+式~\eqref{eq:dual-norm} が使える．実際に $v=x a_0+y b_0+r'\delta+s b_1$
+で $r'=\sqrt L R,\ s=S/\sqrt L$ とすると
+$(v\Pi,v\Psi/\sqrt L)$ は実線形写像として
+$(x+\tau y,R-i\kappa_*S/(2\pi))$ に収束する．極限の可逆性から
+\eqref{eq:rank-four-short} と同じ最短性を得る．
+$\delta\Psi=1+O(z)$ より $\lambda^{-2}=G/2+o(1)$，
+$\rho\sim |z|/\sqrt{\operatorname{Im}\tau}$ なので結論が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:boundary-exclusion}
+節点境界の小解消の一つが射影的なら $\kappa_*\ge2$ である．
+特に定理~\ref{thm:elliptic-star} の各二次元族で，原点に向かう
+二十二本の $M_2$ の端はすべて $\kappa_*\ge26$ である．
+これらの端と定理~\ref{thm:primitive-boundary} の条件を満たす任意の一つの端は，
+各々を十分縮めれば無標識の周期像が交わらない．平滑な側のフロップや
+有限底変換を許しても同じである．
+\end{corollary}
+\begin{proof}
+補題~\ref{lem:boundary-surgery} より $\kappa_*\ge r=1+b_2(W)$ である．
+二十二本では直線上で残る一節点を同時小解消すると，原点には
+$27-1=26$ 個の節点が残る．フロップは三次の偏極付き整 Hodge 構造を保ち，
+底変換の次数は指数と $d$ の両方に掛かる．幅一で $e(Z)=1$ の側は
+次の系によって偏極されるので，\eqref{eq:boundary-slope} を適用できる．
+これは一対ずつの分離であり，解析接続先での別の端を排除しない．
+\end{proof}
+
+\subsection{逆向きの構成と二節点の交叉}
+
+\begin{corollary}\label{cor:primitive-converse}
+定理~\ref{thm:primitive-boundary} の条件を満たす境界が存在することは，
+問題~\ref{prob:C} の構造で $(-1,-1)$ 曲線を少なくとも一本含むものが存在することと同値である．
+そのような境界の平滑化は原点の十分近くで三次が偏極される．
+\end{corollary}
+\begin{proof}
+小解消には例外曲線がある．逆に $W$ 上の一本の曲線を収縮する．
+$H_2(W,\mathbb Z)=0$ なので命題~\ref{prop:free-smoothing} の $b=l=1$
+の場合により半普遍変形は横断的で，平滑な側は $\mathcal M_2^{\mathrm{pol}}$ に入る．
+任意の平滑化はこの芽からの引き戻しである．
+ここでは Friedman \cite[\S\S2.1--2.2, Theorem~2.1]{Friedman} と
+Chen \cite[Theorem~5.6]{rf-Chen} からも同じ結論を得る．
+実際，節点のブローアップは $W$ の例外曲線に沿うブローアップで，
+$\partial\bar\partial$ 補題を保ち，三次には $\mathbb P^1$ の一次からの寄与がなく，
+$(3,0),(0,3)$ の二直線だけなので偏極される．
+\end{proof}
+
+\begin{proposition}\label{prop:two-node-test}
+$\mathcal M_3$ の境界 $Z$ がちょうど二節点をもち，他に特異点をもたないとする．
+$e(Z)=2$ とし，局所変形への接写像の階数が少なくとも一とする．
+このとき接写像の階数は二つの消滅球面 $\delta_1,\delta_2$ の有理階数 $v$ に等しい．
+$v=2$ の場合，二つの消滅球面が張る格子の
+飽和内の指数を $D$ として，任意の小解消 $W$ について
+\[
+                |H_2(W,\mathbb Z)|=D .
+\]
+$D=1$ なら $W$ は問題~\ref{prob:C} の解である．このとき半普遍底で二つの
+節点パラメータが座標となり，一方を零としてその節点を同時小解消すると，
+他方の軸方向で $\mathcal M_2$ の幅一の境界を得る．
+\end{proposition}
+\begin{proof}
+$v$ を消滅球面の有理階数とすると手術より $b_2(W)=2-v$，
+$b_3(W)=6-2v$ である．命題~\ref{prop:boundary-tangent} の
+基底変換の議論を $A^1$ の階数二で用いると $H^0(T_W)=0$．
+また \eqref{eq:boundary-leray} の局所計算と局所大域完全列より
+$u=h^{2,1}=\ell\le1$ である．実際 $u$ は接写像の核の次元である．
+$\chi_{\mathrm{top}}(W)=0$ だから $h^{1,1}=u$ で制限は単射となる．
+同じスペクトル系列の議論で $h^{0,1}=h^{0,2}=0$ かつ
+$d_1^{1,1}=0$ となる．特に $b_2(W)=u$ である．
+
+従って接写像の階数は $2-u=v$ である．$v=2$ なら $u=0$ で，
+$W$ は命題~\ref{prop:boundary-tangent} と同様に $\partial\bar\partial$ 補題を満たす．
+交叉形式がユニモジュラーだから，手術で現れる交叉数の写像の余核の位数は
+二つの列 $\delta_i$ の最大小行列式の最大公約数 $D$ に等しい．
+$D=1$ なら補題~\ref{lem:boundary-surgery} と同じく $W$ は $M_1$ と微分同相である．
+命題~\ref{prop:free-smoothing} を $b=1,l=2$ で用いれば両軸の主張が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:unimodular-crossing}
+$\mathcal M_3$ の境界で全特異点が節点，$e(Z)=2$ とする．
+節点の個数と局所パラメータの位数を指定しなくても，
+\[
+ \rk(T-1)=2,\qquad
+   [\operatorname{Sat}\operatorname{im}(T-1):\operatorname{im}(T-1)]=1
+\]
+ならば，節点は二つ，半普遍底は二つの局所平滑化パラメータを座標とする
+滑らかな面で，両軸から問題~\ref{prob:C} の解を得る．
+定理~\ref{thm:elliptic-star} の原点を通り一般点が判別式の外にある
+どの円板でも，上の指数は少なくとも $351$ である．
+\end{corollary}
+\begin{proof}
+消滅球面の張る格子の飽和の基底をとり，各消滅球面を列 $v_j$ として並べた
+行列を $B$ とする．局所パラメータの位数を $d_j$ とすれば，
+$T-1$ は交叉形式で飽和の双対格子に全射した後，符号を除き
+$B\operatorname{diag}(d_j)B^{\mathsf t}$ を施して飽和を元の格子に含める写像である．
+正定値性から $B$ の階数は二で，Cauchy--Binet 公式により指数は
+\[
+             \sum_{i<j}d_i d_j\det(v_i,v_j)^2 .
+\]
+すべての列は補題~\ref{lem:rigid-period} により非零である．
+和が一なら，唯一の非零小行列式は単元で両方の位数が一となり，
+第三の列は両列に平行になれないため存在しない．
+与えた円板の接ベクトルの局所像は非零なので命題~\ref{prop:two-node-test} が使える．
+
+二十七節点の場合は手術の完全列で交叉数の写像の像が
+定理~\ref{thm:elliptic-star} の関係格子である．その基底を用いると
+$B$ の列は同定理の行 $(a_j,b_j)$ の転置となる．よって
+$\binom{27}2=351$ 個の小行列式が全て非零であり，下界が従う．
+\end{proof}
+
+個々の列の原始性だけではこの判定を代用できない．例えば原始等方平面の
+基底 $a_1,a_2$ に対して $a_1,a_1+k a_2$ は両方原始的だが
+$d_1=d_2=1$ のとき指数は $k^2$ である（$k\ne0$）．
+これは格子の例であり，幾何的実現は主張しない．
+
+\begin{proposition}\label{prop:nine-pairs}
+定理~\ref{thm:elliptic-star} の滑らかな $M_3$ のファイバーに
+二十七本の判別直線の消滅球面をとる．そのうち二つで飽和した平面を生成する組は
+すべての $n=60\cdot4^k$ で次の九組である．
+\[
+ (16,23),\qquad (i,26)\quad
+       (i=0,1,15,16,21,22,23,25).
+\]
+\end{proposition}
+\begin{proof}
+局所の周回は互いに直交する消滅球面を固定するので，局所での道の選択に
+よらない．系~\ref{cor:unimodular-crossing} の行列の小行列式
+$h=a_i b_j-a_j b_i$ が単元であることが条件である．
+$j=26$ では $h=a_i$ である．残る組では $h_{16,23}$ が定数 $-1$，
+それ以外では $h\pm1$ のそれぞれについて最高次項の絶対値が
+$n=60$ で他の全項の絶対値の和を越える．この整数比較は
+\texttt{scripts/elliptic.py} で再現でき，同じ不等式が $n\ge60$ で成り立つ．
+\end{proof}
+
+従って二つの消滅球面を\emph{同じ道}で平行移動し，それらだけが消える
+$e(Z)=2$ の二節点の横断交叉を実現する方法では，この九組だけが候補に残る．
+特に $(1,26)$ は $L_2,C_n$ に対応し，行ベクトルが $(1,0),(0,1)$ である．
+現在の原点では残り二十五個の節点も同時に現れる．局所で二直線だけを
+選んでも新しい交叉は得られず，二つを別々の道で運ぶ場合には
+相対的なモノドロミーを考慮する必要がある．
+
+以上は問題~\ref{prob:C} に対し，曲線を含む解の探索条件を与える．
+条件を満たす中心の構成と，任意の解に $(-1,-1)$ 曲線が存在するかは未解決である．

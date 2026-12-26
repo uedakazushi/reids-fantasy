@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月26日\quad v0.27\quad 研究草稿}
+\date{2026年12月26日\quad v0.28\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -108,7 +108,10 @@ $56\,549\,620\,857\,443\,358\,284$ 通りは他のどの選択とも同型にな
 一次まで一致する精密類を二次で区別する例を，
 平滑化の台を避ける十二項の関係，台と重なる二十七項の関係，
 二直線にかかる三十一項の関係から得る．
-さらに $M_1$ の存在問題について，
+$M_2$ の正規な特異境界で双対化層が自明なものを解消し，
+$M_1$ 上の標準束自明な $\partial\bar\partial$ 構造を得るための必要十分条件を与える．
+特異点は節点一つ，消滅球面は原始的，大域一次変形空間は一次元という三条件である．
+この境界の存在は未解決である．一方，$M_1$ を平滑化で得る問題については，
 剛性から生じる水平持ち上げの極を調べ，特異曲線上の誘導作用と
 横断周期の初項を制約する．
 \end{abstract}
@@ -228,7 +231,7 @@ $F^2$ を張る．従って像は交代形式から入る $\mathbb P^{2N-1}$ の
 
 Clemens 型の構成とその局所変形理論については
 Friedman \cite[Theorem~2.1, Corollary~2.11]{Friedman} を用いる．
-Li \cite[Theorem~1.1]{Li} はその小平滑化での
+Li \cite[Theorem~1.1]{Li} は射影的な小解消から出発した場合の小平滑化での
 $\partial\bar\partial$ 補題と第三コホモロジーの偏極を証明した．
 このときの局所理論と，収縮する曲線を変えたときの大域的な比較には距離がある．
 定理~\ref{thm:chain} はその比較のための退化を構成する．
@@ -637,7 +640,20 @@ MacWilliams の恒等式 \cite[Theorem~2.8]{rf-MacWilliams} から従属関係�
 （定理~\ref{thm:infinite-ends}，系~\ref{cor:finite-base}）．
 局所族の網羅性，この精密化の単射性，異なる端の間の解析接続は未解決である．
 
-$M_1$ の問題では，定理~\ref{thm:exact-center} が
+\paragraph{問題 B と C を結ぶ境界}
+Friedman \cite[\S2.1]{Friedman} は非射影的な場合を含め，
+ホモロジー的に零な一本の $(-1,-1)$ 曲線を許している．
+Chen \cite[Theorem~5.6]{rf-Chen} は節点をもつ中心が
+$\partial\bar\partial$ 解消を許すときに一変数平滑化の Hodge 構造を記述した．
+本稿では逆に，平滑な側が $\mathcal M_2$ に属するとき，
+小解消での $\partial\bar\partial$ 補題を中心の一次変形の次元で判定する
+（命題~\ref{prop:boundary-tangent}）．さらに解消で問題~\ref{prob:C} の構造が
+得られるなら特異点は必ず一節点で，消滅球面は原始的である
+（定理~\ref{thm:primitive-boundary}）．この二つの条件は節点境界では
+分岐を除いた幅一と同値であり，偏極付きの無標識の周期からも検出できる
+（定理~\ref{thm:normalized-width}）．
+
+一方，$M_1$ 自体を平滑化で得る問題では，定理~\ref{thm:exact-center} が
 Kebekus--Schnell \cite{rigid-ks} の反射的微分形式の引き戻しを用いて
 解消上の二形式の完全性を示し，平滑化の障害を強める．
 定理~\ref{thm:ade-curve} は有理二重点の同時解消 \cite{rigid-wahl} を使い，
@@ -811,6 +827,7 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/powers}
 \input{sections/triple}
 \input{sections/horizontal}
+\input{sections/primitive-boundary}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
