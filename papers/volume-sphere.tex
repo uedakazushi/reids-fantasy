@@ -1,0 +1,525 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+% 標準の TeX Live / MacTeX の LuaTeX-ja と和文フォントを使う。
+% 個人のホームディレクトリやOS固有のフォントパスは指定しない。
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
+
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Sing}{Sing}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\ddc}{i\partial\bar\partial}
+\title{\texorpdfstring{$S^3\times S^3$}{S3 × S3} 上の正則体積形式と極大楕円 K3 曲面}
+\author{}
+\date{2026年12月26日\quad v0.46\quad 研究草稿}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+$S^3\times S^3$ 上に，至る所消えない正則三形式をもち，
+代数次元一で互いに双有理型同値でない複素構造を無限個構成する．
+出発点は $I_{19}+5I_1$ 型の楕円 K3 曲面である．その放物コホモロジーの
+整数基底でトーラスの族を作り，幅19のところで二枚の Hopf 曲面を貼る．
+格子の判別式19にもかかわらず第二ホモロジーに捩れが残らないことを，
+境界への制限と相対カップ積から示す．これらの多様体は
+$\partial\bar\partial$ 補題を満たさない．
+\end{abstract}
+
+\section{主結果と構成の方針}
+
+\begin{theorem}\label{main}
+$S^3\times S^3$ には，互いに双有理型同値でない複素構造が無限個あり，
+それぞれに対して得られる複素三次元多様体 $X$ は次を満たす．
+\begin{enumerate}
+\item $K_X\simeq\OO_X$，$a(X)=1$ であり，代数的簡約は
+連結ファイバーをもつ正則全射 $f:X\to\mathbf P^1$ で与えられる．
+\item 正則値のファイバーは二次元複素トーラスで，固定した楕円曲線 $E$ への
+連結核をもつ商をもつ．$\operatorname{End}(E)$ の判別式は $-19$ である．
+\item 特異ファイバーは六つで全て被約である．そのうち一つは
+二枚の二次 Hopf 曲面が互いに素な二本の楕円曲線に沿って横断的に交わり，
+他の五つは既約である．
+\end{enumerate}
+\end{theorem}
+
+単連結，標準束自明のコンパクト複素三次元多様体では，正則体積形式と
+その共役が三次の独立な類を与える．そこで $b_2=0$ と $b_3=2$ を同時に
+実現できるかという問いがある \cite{vsQuestion}．定理~\ref{main} は
+整数係数の位相型と代数的簡約を指定してこの問いに答える．
+二個以上の $S^3\times S^3$ の連結和に対する既知の構成については
+\cite{LT} および \cite[\S1.4]{V} を参照されたい．
+Viaclovsky \cite[Theorem~1.1(i)]{V} は一個の場合も含め K3 曲面を使って
+代数次元零で標準束が無限位数の例を報告している．
+一方，\cite[Theorems~G, 20.3]{adHexIII} は $S^3\times S^3$ 上に
+代数次元一の平滑化を与えるが，その第十二標準束は底の $\OO(-6)$ の
+引き戻しである．本稿の例では正則体積形式がある一方，
+$\partial\bar\partial$ 補題を仮定すれば $b_2=0$ から有効因子は存在できない．
+実際，第一 Chern 類が零の因子の曲率をポテンシャルで消せば，平坦な
+Hermite 計量に関する正則切断のノルムに最大値原理を適用できる．
+従ってこの補題を要求する本研究の存在問題は残る．また本稿の例に
+balanced 計量があれば，その基本形式の二乗は $H^4(X,\R)=0$ より完全で，
+滑らかなファイバー上の積分の正値性に反する．
+
+\paragraph{既知の構成との関係}
+楕円 K3 曲面とその超越格子には \cite[Proposition~1.1]{vsST}，
+\cite[Table~2, No.~112]{adSZ} を用いる．放物コホモロジーによる記述は
+\cite[\S4.2, Proposition~2]{adDK} を参照されたい．
+局所的に二枚の対角 Hopf 曲面を二本の軸で接合してトーラスで平滑化する
+手法は \cite[Lemma~24.10, Proposition~31.7, (31.88)--(31.90), Propositions~32.2, 36.5]{adHexagon}
+にある．特に動く収縮係数と巡回商を許す点も先行する．以下では
+同稿の大域的分類や存在定理は用いず，必要な局所モデルを座標で構成する．
+本稿の要点は，K3 の二つの整数類によって正則な貼り合わせの障害を消し，
+同じ二つの類で整数係数の境界写像を制御することである．
+最後に滑らかな点で平行移動により貼り合わせを変える．
+この操作を省くと零切断が残り，所望の位相型を得られない．
+
+\section{周期と整数格子}
+
+$C=\mathbf P^1$ とし，切断つきの極小楕円 K3 曲面 $g:S\to C$ で
+特異ファイバーが $I_{19}$ 一つ，$I_1$ 五つのものを固定する
+\cite[Proposition~1.1]{vsST}．これら六点と滑らかな一点 $o$ を除いた
+開集合を $U$，包含を $j$ とする．最後の一点を除かなくても以下の
+格子は同じである．滑らかな楕円曲線の一次ホモロジーの局所系を $W$ とし，
+交叉対により一次コホモロジーと同一視する．係数は断らない限り整数とする．
+$L=H^1(C,j_*W)$ とおく．
+
+\begin{lemma}\label{lattice}
+$L$ は $S$ の超越格子で，階数二，行列式19である．
+$W$ の大域余不変群は零である．$U$ の各端を切り取った曲面を $\Sigma$ とし，
+局所モノドロミーを $A_x$ と書くと
+\[
+ H^1(\Sigma,W)\longrightarrow
+ \bigoplus_x\operatorname{coker}(A_x-1)/\mathrm{tors}
+\]
+は全射である．その核 $L'$ は境界への制限で捩れに移る元全体で，
+相対カップ積による $L'\times L\to\Z$ は完全である．
+\end{lemma}
+\begin{proof}
+各特異値の近傍の全空間は中心へ収縮する．$I_n$ の一次の局所不変部分は
+中心の環の一次類が整数上で生成する．実際，節点の円筒を横断して環を
+一周する閉路とその原始な消滅円が滑らかな楕円曲線の基底になり，
+モノドロミーは後者を前者に $n$ 回足す．従って $R^1g_*\Z=j_*W$ である．
+$S$ の二次類のうちファイバー上で消えるものは全成分に直交する類で，
+Leray によりファイバー類で割ると $L$ となる．零切断に直交する代表が
+一意であり，交叉対は符号を除いて相対カップ積と面積形式の対である．
+ファイバーと零切断の張るユニモジュラー平面および負の $A_{18}$ は
+階数20，行列式の絶対値19で，平方因子がないため原始的である．
+従ってこの格子が Néron--Severi 格子を尽くす．直交補は主張の通りである．
+よく知られたこの議論は \cite[\S\S4, 6, 11]{rf-SS} も参照されたい．
+
+次に $H^2(C,j_*W)=H^2_c(U,W)=W_{\pi_1(U)}$ である．
+$H^3(S,\Z)=0$ なので $H^0(C,R^2g_*\Z)$ からの $d_2$ はこの群に
+全射する．一方 $H^0(C,R^2g_*\Z)$ の元は，一般の次数と，$I_{19}$ の
+各成分でその和をこの次数とする整数で指定される．これは近くの
+ファイバーの類が成分の和であるためである．任意の指定は $H^2(S,\Z)$
+から得られる．実際，成分とファイバーが張る格子は上で得た原始格子の
+直和因子で，K3 格子はユニモジュラーである．ゆえに $d_2=0$ となる．
+
+対 $(\Sigma,\partial\Sigma)$ の完全列から，境界への制限は捩れを含めて
+全射であり，核は $L$ である．最後の同定は $j$ の Leray からも分かる．
+$H^1(\Sigma,W)$ は自由である．実際，普遍係数定理で捩れを与える
+$H_0(\Sigma,W)$ が零である．従って $L'$ は $L$ の飽和である．
+双対性により $H^1(\Sigma,\partial\Sigma;W)$ は $H^1(\Sigma,W)$ の整数双対で，
+$L'$ への制限は全射である．その核は絶対コホモロジーへの写像の核と等しい．
+実際，境界から来る相対類は $L'$ 上で消え，逆は $L$ の非退化性による．
+これで完全性が従う．特に $[L':L]=19$ である．
+\end{proof}
+
+$\mathcal H=R^1g_*\OO_S\simeq\OO_C(-2)$ とおく．最後の同型は
+連結な被約種数一のファイバーの双対性と $K_S\simeq\OO_S$ による．
+$W$ の周期を $\mathcal H$ に入れる写像は，面積形式による同一視の下で
+$j_*W\to R^1g_*\OO_S$ である．実際，指数完全列と楕円曲線の自己双対性で，
+一般部分で $\mathcal H/W$ は元の楕円曲線族になる．
+従って
+\[
+       \rho:L\longrightarrow H^1(C,\mathcal H)\simeq H^2(S,\OO_S)
+\]
+は Leray の自然性により超越格子の $(0,2)$ 成分への射影である．
+$L_\C=H^{2,0}\oplus H^{0,2}$ ゆえに実線形に延ばせば同型である．
+$L$ の向きつき基底 $c_1,c_2$ をとり，右辺の複素座標を
+$z_1=\rho(c_1)=1,\ z_2=\rho(c_2)=\tau,\ \operatorname{Im}\tau>0$ とする．
+$\Lambda=\Z+\Z\tau$，$E=\C/\Lambda$ は基底によらず同じ楕円曲線である．
+正定値偶格子 $L$ の被約行列は
+$\left(\begin{smallmatrix}2&1\\1&10\end{smallmatrix}\right)$
+\cite[Table~2, No.~112]{adSZ} で，射影の核が等方直線だから，適切な
+基底で $\tau$ は $\tau^2\pm\tau+5=0$ を満たす．従って $\Lambda$ の
+乗法環は判別式 $-19$ の極大整環である．
+
+\section{トーラスの族と正則三形式}
+
+$C$ を小円板で覆い，$c_i$ を $j_*W$ の Čech コサイクル
+$c_{i,\alpha\beta}$ で表す．$\rho$ に用いた座標で類が $-1$ となる
+$\mathcal H$ 値のコサイクル $h_{\alpha\beta}$ をとる．
+$\rho(c_i)+z_i[h]=0$ なので，必要なら細分して $\mathcal H$ の局所切断
+$u_{i,\alpha}$ を
+\[
+ u_{i,\alpha}-u_{i,\beta}=c_{i,\alpha\beta}+z_i h_{\alpha\beta}
+\]
+となるよう選べる．右辺の第一項はその周期像である．ここで円板は
+特異値も含めた底の開集合であり，$u_{i,\alpha}$ は特異値でも正則である．
+
+一般部分で $\C\oplus\mathcal H$ の点を $(z,w)$ と書き，第二因子の
+周期 $W$ と二つの周期 $(z_i,u_{i,\alpha})$ で割る．重なりで
+\[
+        (z,w)_\beta\longmapsto (z,w+zh_{\alpha\beta})_\alpha
+\]
+と貼れば，零切断をもつトーラス族が得られる．これは $E$ を商とし
+$g$ の楕円曲線を核とする．ホモロジー局所系 $B$ は
+\begin{equation}\label{extension}
+ 0\longrightarrow W\longrightarrow B\longrightarrow\Lambda\longrightarrow0
+\end{equation}
+で，拡大類の二成分は共通の符号を除いて $c_i$ である．
+従って全ての端で整数分裂する．
+
+$S$ の非零正則二形式を $\sigma$ とする．底の局所座標 $t$ で
+$\sigma=dt\wedge\omega_t$ と書くと，不変微分 $\omega_t$ は $\mathcal H$
+と対をなす．従って上の族には
+\[
+                   \Omega=dt\wedge dz\wedge\omega_t
+\]
+が定まる．局所自明化による $dt,dz$ の倍数は消え，底に依存する
+平行移動もこの三形式を保つ．
+
+\paragraph{乗法的退化での座標}
+$I_n$ 値の周りでは原始消滅円の周期を一として，$W$ の周期は
+$1,\ n\log t/(2\pi i)+v_0(t)$ となる．この規格化は円板上の正則な枠で
+可能である．実際，節点 $xy=t$ で $\sigma$ は $dx\wedge dy$ の単元倍で，
+$\omega_t$ の消滅円上の周期はこの単元の定数項の $\pm2\pi i$ 倍に収束し，
+正則に延びる．第二周期は正の向きに一周して $n$ 増える．上半平面に
+値をとるのでその $2\pi i$ 倍の指数は有界で，零点の位数は巻き数 $n$
+である．これで $v_0$ の正則性を得る．特に $n=19$ のときは
+底の座標を $t\exp(2\pi i v_0(t)/19)$ に替え，改めて $t$ と書けば，周期は
+\begin{equation}\label{localbasis}
+ k=(0,1),\quad e_1=(1,u(t)),\quad e_2=(\tau,v(t)),\quad
+ b=(0,19\log t/(2\pi i))
+\end{equation}
+である．$u,v$ は正則で，$\Omega$ は $dt\wedge dz\wedge dw$ の
+底の正則単元倍である．
+
+\paragraph{$I_1$ の五点}
+円板上の $g$ の全空間と $\C_z$ の積に
+$(z_i,u_i(t))$ の平行移動を作用させて割ればよい．
+実際，$\iota_V\sigma=g^*dt$ で定まる正則ベクトル場 $V$ は垂直であり，
+固有性により複素時間で完備である．$\mathcal H$ の枠に対する正則な
+時間をとると $u_i(t)$ による移動が得られる．$z$ 方向に格子が
+作用するので商は滑らかで底上固有であり，$\Omega$ は零点なく延びる．
+中心は $E$ 上の既約な節点曲線の束である．
+
+\section{幅19での充填}\label{hopf}
+
+\begin{proposition}\label{filling}
+\eqref{localbasis} のトーラス族は，滑らかな全空間と二枚の二次 Hopf 曲面を
+中心とする固有な族に延び，$\Omega$ も零点なく延びる．
+二成分の正のメリディアンは，近くのファイバーの基本群で測ると
+差が $\Lambda$ の第一の基底元に射影されるようにとれる．
+\end{proposition}
+\begin{proof}
+\textbf{角方向の選択．}
+$n_1=e_1+jk,\ n_2=19k-n_1$ とする．整数 $j$ は
+\[
+  0< p(t)=\frac{1}{19}\left(j+
+           \frac{\operatorname{Im}(\tau u(t)-v(t))}{\operatorname{Im}\tau}\right)<1
+\]
+を満たすようにとる．零で選んで円板を縮めればよい．
+$n_1,n_2$ を複素基底として座標を $2\pi i$ 倍して指数をとり，乗法座標を
+$X,Y$ と書く．$e_2$ の二係数は
+\[
+  \tau+\frac{v-\tau(u+j)}{19},\qquad\frac{v-\tau(u+j)}{19}
+\]
+である．それぞれの $2\pi i$ 倍の指数を $\alpha,\beta$ とすると
+$|\alpha|<1<|\beta|$ である．$\zeta=\exp(2\pi i/19)$ として，残る作用は
+\[
+ \begin{array}{c|cc}
+       &X&Y\\ \hline
+ k     &\zeta X&\zeta Y\\
+ e_2   &\alpha X&\beta Y\\
+ b     &tX&tY
+ \end{array}
+\]
+である．$k$ はここで位数19をもつ．
+
+\textbf{座標近傍．}
+穿孔上の $(\C^*)^2$ 族に対し，各 $l\in\Z$ で次の二つの座標近傍を加える．
+\[
+\begin{split}
+ A_l &: (X/t^l,\ t^{l+1}/X,\ Y/t^l),\\
+ B_l &: (Y/t^l,\ t^{l+1}/Y,\ X/t^{l+1}).
+\end{split}
+\]
+各行で最初の二座標は積が $t$，最後は非零である．
+穿孔上で表示通りに貼り，中心上でも隣同士で逆変換が可能な最大の開集合を
+貼る．例えば $A_l$ の座標を $(x,x',y)$ とすると，$x'\ne0$ で
+$B_l$ の座標は $(y,t/y,1/x')$ である．$B_l$ から $A_{l+1}$ も
+$(r,s,h)\mapsto(h,t/h,1/s)$ とする．中心で前後の近傍との重なりは
+互いに素である．この滑らかな空間は Hausdorff である．
+実際，$D=-\log|t|$，$a=-\log|X|,\ d=-\log|Y|$ と書けば，
+各座標近傍のコンパクト集合上で，穿孔部では
+\[
+\begin{array}{ll}
+ A_l:& lD-O(1)\le a\le(l+1)D+O(1),\quad d=lD+O(1),\\
+ B_l:& a=(l+1)D+O(1),\quad lD-O(1)\le d\le(l+1)D+O(1).
+\end{array}
+\]
+従って $t\to0$ で二つの座標近傍に極限があれば同じ近傍か隣同士であり，
+後者ではちょうど指定した重なりの点になる．中心上だけでも同じ結論は
+貼り合わせの式から直接従う．
+
+\textbf{商の固有性．}
+$b$ は添字を一つ増やし，$k,e_2$ は各座標近傍を保つ．
+この作用は自由である．中心上では $b$ の非零冪は成分を移し，
+残りは各行の非零座標を見ればよい．穿孔部で
+\[
+                   H=p(t)a+(1-p(t))d
+\]
+とおく．$k,e_2$ はこれを保ち，$b$ は $D$ を足す．
+$A_l,B_l$ のコンパクト集合上で $H$ はそれぞれ
+$[lD,(l+p)D]$，$[(l+p)D,(l+1)D]$ に有界誤差で入る．
+これよりコンパクト集合間を移す $b$ の冪は有界である．その冪を添字に
+吸収すると，$t\to0$ で移動前後の座標近傍は同じか隣同士に限られる．
+同じなら非零座標から $e_2$ の冪 $m$ は有界である．隣同士なら
+移動前と移動後の座標の間に，中心も含めて次の等式がある．
+\[
+\begin{array}{c|cc}
+ &|\alpha|^m&|\beta|^m\\ \hline
+ A_l(x,x',y)\to B_l(r,s,h)&|hx'|&|r/y|\\
+ B_l(r,s,h)\to A_{l+1}(x,x',y)&|x/h|&|ys|
+\end{array}
+\]
+どちらの量も上に有界であるから $m$ は両側に有界である．
+中心上だけで考える場合も添字の移動は隣同士までであり，逆方向には逆元を使う．よって作用は固有不連続である．
+
+商が円板上固有であることもこの評価で分かる．$0\le H<D$ に戻し，
+$H\le pD$ なら $e_2$ の冪で $d$ を有界にすると $A_0$ のコンパクト集合に
+入る．$H\ge pD$ なら $a-D$ を有界にして $B_0$ を使う．
+ここで底は小閉円板に制限し，$p,1-p$ は正の下界をもつ．
+中心上では，例えば隣り合う $B_{l-1},A_l$ の共通成分は
+$(X/t^l,t^l/Y)$ を座標とする $\C^2\setminus\{0\}$ で，二つの座標軸を
+それぞれ片方の近傍で加えている．その商は
+$(\alpha(0),\beta(0)^{-1})$ の対角収縮と重み $(1,-1)$ の自由巡回作用による
+二次 Hopf 曲面である．残る成分は $(t^{l+1}/X,Y/t^l)$ で同様である．
+従って中心もコンパクトで，商では二成分が二本の楕円曲線で交わる．
+
+\textbf{体積とメリディアン．}
+$dt\wedge d\log X\wedge d\log Y$ は各近傍で符号を除き
+$dx\wedge dx'\wedge d\log y$ である．基底変換行列の行列式が非零定数
+なので，これで三形式の主張を得る．
+$A_0$ では $X=Y=1$ と $X=t,\ Y=1$ がそれぞれ異なる成分の
+滑らかな点に達する切断である．前者は零切断で，後者の境界での
+差は $n_1$ である．実際，後者は加法座標で
+$(\log t/2\pi i)n_1$ と書ける．基点 $t_0$ でこのベクトルの
+零倍から一倍までをたどって基点を合わせると，一周による差が $n_1$ になる．
+\end{proof}
+
+\section{大域の貼り合わせと整数係数の制限}
+
+\paragraph{一点での平行移動}
+以上の六点を埋め，残る滑らかな一点 $o$ で元の滑らかな族の貼り合わせを
+次のように変える．その円板で $e_2$ を $\Lambda$ の第二の基底元の局所的な
+周期への持ち上げとし，局所座標を $t$ とする．穿孔上で
+$(\log t/2\pi i)e_2(t)$ だけ平行移動して貼る．周期のため一価であり，
+底を含む三形式を変えない．底で局所的に固有なので，得られる $X$ は
+滑らかでコンパクト，$K_X\simeq\OO_X$ である．
+
+\begin{lemma}\label{pi}
+$X$ は単連結である．
+\end{lemma}
+\begin{proof}
+$X_U=f^{-1}(U)$ の基本群は零切断を用いて
+$B\rtimes\pi_1(U)$ と書け，$X$ の基本群に全射する．除いた集合が
+複素余次元一だからである．六つの特異値の周りの底のループは，零切断が
+各円板で延びるため全て消える．従って底の関係式で $o$ の周りのループも
+消える．残る群は $B$ の大域余不変群の商であり，
+補題~\ref{lattice} よりこれは $\Lambda$ の商である．
+命題~\ref{filling} の二番目の切断が第一の生成元を消し，
+$o$ の円板の切断が平行移動の巻き数によって第二の生成元を消す．
+\end{proof}
+
+$V=B^\vee,\ T=\Lambda^\vee$ とし，自己双対性により
+$0\to T\to V\to W\to0$ と書く．各端の $B$ の不変格子を
+$\Gamma_x$ とする．特異値での $\Gamma_x$ は
+$\langle k,e_1,e_2\rangle$ である．
+
+\begin{lemma}\label{unimodular}
+次の写像は整数係数で同型である．
+\[
+ r_V:H^1(\Sigma,V)\longrightarrow\bigoplus_x\Gamma_x^\vee .
+\]
+各項への写像は円周への制限の後に余不変群をその捩れで割る写像である．
+\end{lemma}
+\begin{proof}
+局所で $\Gamma_x$ は原始的なので $V\to\Gamma_x^\vee$ は全射で，
+モノドロミー差の像の飽和が核である．$T,V,W$ に対する三つの制限を
+縦に並べると，各々の定義域と値域で次の二つの短完全列を得る．
+\[
+\begin{array}{ccccccccc}
+0&\to&H^1(\Sigma,T)&\to&H^1(\Sigma,V)&\to&H^1(\Sigma,W)&\to&0\\
+ &&\downarrow r_T&&\downarrow r_V&&\downarrow r_W\\
+0&\to&\bigoplus_x T&\to&\bigoplus_x\Gamma_x^\vee&\to&
+\bigoplus_x\operatorname{coker}(A_x-1)/\mathrm{tors}&\to&0 .
+\end{array}
+\]
+上は $H^0(\Sigma,W)=0$ と $\Sigma$ がグラフのホモトピー型をもつこと，
+下は各端での整数分裂による．$r_T$ は単射で，余核は向きつき和によって
+$T$ である．補題~\ref{lattice} により $r_W$ は全射で核は $L'$ である．
+
+蛇の補題の写像 $L'\to T$ は共通の符号を除いて
+\[
+                 w\longmapsto
+           (\langle w,c_1\rangle,\langle w,c_2\rangle)
+\]
+である．実際，$w$ を $V$ 値一次類に持ち上げ，境界での分裂に関する
+$T$ 成分を足す．$\Lambda$ の各基底元を，境界では平坦な $B$ 値の
+持ち上げとし，内部へ零次コチェインとして延ばす．その微分は
+$c_i$ の相対持ち上げである．一次類との積にコチェインの Stokes 公式を
+用いれば，境界での評価和が表示した対になる．
+ここで $w$ の境界値は捩れなので，分裂の変更は和に寄与しない．
+相対対の完全性からこれが同型であり，主張を得る．
+特に行列式19の $L$ 自身に制限してしまうと，この結論は出ない．
+\end{proof}
+
+\begin{lemma}\label{invariant}
+任意の素数 $p$ に対し $F=\mathbf F_p$ と書き，添字 $F$ を係数の変更とする．
+\[
+ H^0(U,V_F)=T_F,\qquad
+ H^0(U,\textstyle\bigwedge^2 V_F)=\textstyle\bigwedge^2 T_F .
+\]
+\end{lemma}
+\begin{proof}
+$W$ の余不変群が零なので自己双対性から $W_F$ に不変元はない．
+第一式が従う．第二式では $T_F\wedge V_F$ 内の不変元は
+その商 $T_F\otimes W_F$ を見れば $\bigwedge^2 T_F$ に限る．
+もし $\bigwedge^2 W_F$ の生成元に写る不変二元があれば，その縮約により
+$V_F^\vee\to V_F$ を得る．$W_F^\vee\subset V_F^\vee$ への制限と
+$V_F\to W_F$ の合成は同型だから拡大は分裂する．しかし
+$L\subset L'\subset H^1(\Sigma,W)$ で第二の包含は原始的，最初の指数は
+19である．二つの基底元 $c_i$ が同時に $p$ で割れればこの指数は
+$p^2$ の倍数となる．従って \eqref{extension} は法 $p$ でも分裂しない．
+\end{proof}
+
+\section{第二ホモロジーと双有理型}
+
+\begin{proposition}\label{hom}
+$H_2(X,\Z)=0$ である．
+\end{proposition}
+\begin{proof}
+任意の素数について $F=\mathbf F_p$ を用いる．小閉円板の逆像を $Y_x$，
+その境界を $M_x$，底の円板の補集合の逆像を $X_\Sigma$ とする．
+各 $M_x$ はトーラスの写像トーラスである．
+
+\textbf{局所の対．}
+$H^2(Y_x,M_x;F)$ は双対性により中心の四次ホモロジーで，既約成分が
+基底である．ここで円板を縮める差はカラーで，固有基底変換を使える．
+境界写像 $H^1(M_x;F)\to H^2(Y_x,M_x;F)$ は正のメリディアン上の
+評価である．底の類は全成分で一を与え，二成分の場合も命題~\ref{filling}
+でメリディアンの差を $\Lambda$ の第一座標で測れば一となる．
+従って全射であり，
+\[
+                    H^2(Y_x;F)\hookrightarrow H^2(M_x;F)
+\]
+を得る．さらに $H^1(M_x;F)$ を $Y_x$ からの像で割った商の
+全端での次元の和は $5+2+1=8$ である．
+$H^1(X_\Sigma;F)$ からこの直和への写像は補題~\ref{pi} と
+Mayer--Vietoris により単射である．補題~\ref{invariant} と底の一次元の
+ホモトピー型から左辺の次元も $6+2=8$ である．よって同型であり，
+再び Mayer--Vietoris と上の単射から
+\[
+                    H^2(X;F)\hookrightarrow H^2(X_\Sigma;F)
+\]
+となる．
+
+\textbf{積トーラス．}
+各端で零切断のメリディアンを $\mu$ とする．任意の
+$\gamma\in\Gamma_x$ に対して，$\mu$ と $\gamma$ の積トーラスは
+$Y_x$ で境界になる．実際，$I_{19}$ の $A_0$ で $X,Y$ がともに非零の
+部分を使うと，$t=0$ でも $k,e_1,e_2$ の各ループをとれる．
+具体的には乗法座標で $k$ と $e_2$ については作用の対数の
+$0$ 倍から一倍までをたどり，$n_1$ は $X$ の一周である．
+これらの経路は円板上連続に選べるので，境界上の積は円板と円周の積で埋まる．
+第二のメリディアン $\mu'$ にも同じ議論が $t/X,Y$ の座標で使える．
+$I_1$ では節点曲線の正則部の円周と二つの平行移動のループを使う．
+前者は節点の一方の枝の周りを回り，後二者は流れの時間と $z$ の変位を
+同時に零から指定値まで動かす．$o$ では埋める側の零切断を使う．
+外側の切断で作った積との差はファイバー内の $\pm e_2\wedge\gamma$ であり，
+以下でファイバーへの制限が零になった後の議論に影響しない．
+
+$\xi\in H^2(X;F)$ をとる．滑らかなファイバー上の制限は
+補題~\ref{invariant} より $\bigwedge^2 T_F$ にある．
+$I_{19}$ で $\gamma=e_2$ をとり，$\mu'$ と $\mu$ で作る積トーラスの
+差をとると，ファイバー内の $n_1\wedge e_2$ の像となる．
+実際，$M_x$ は普遍被覆が可縮で，$\gamma$ はその基本群の中心に入る．
+従って積トーラスの類は相手のループに関して加法的である
+（群準同型 $(u,l)\mapsto u\gamma^l$ を使う）．
+$n_1,e_2$ の $\Lambda$ への像は基底だから，二つの積がともに境界であることから
+$\xi$ のファイバーへの制限は零である．
+
+\textbf{境界への制限．}
+従って $\xi|_{X_\Sigma}$ は Leray で $H^1(\Sigma,V_F)$ の元である．
+その $x$ での制限を $\gamma\in\Gamma_x$ で評価した値は，
+$\mu$ と $\gamma$ の積トーラスでの $\xi$ の値である．
+これは円周上の一次コサイクルを不変な一次サイクルと対にする
+Leray の積であり，切断の選び方による差はファイバーの二次類で消える．
+全ての値が零なので補題~\ref{unimodular} の $r_V\otimes F$ で零に移る．
+$\Sigma$ はグラフ型で $H^1(\Sigma,V_F)=H^1(\Sigma,V)\otimes F$ だから
+$\xi=0$ である．ここでは法19で増える局所不変元を全て検出する必要はない．
+全ての素数で $H^2(X;F)=0$ を得たので，有限生成性と普遍係数定理から
+結論が従う．
+\end{proof}
+
+\begin{proof}[定理~\ref{main} の証明の完結]
+全てのファイバーの Euler 数は零である．$I_1$ での中心は楕円曲線を底とする
+局所自明な束であり，二成分の中心は Hopf 曲面とその交わりの Euler 数から分かる．
+従って $\chi_{\mathrm{top}}(X)=0$．単連結性，命題~\ref{hom} と双対性により
+整数ホモロジーは自由で $b_3=2$ である．$X$ はスピンであるから
+Wall の分類 \cite[Theorem~1]{Wall} より $S^3\times S^3$ に微分同相である．
+底を支配する素因子があれば一般トーラス上に実 Chern 類が零の非零有効因子を
+与え，K\"ahler 面積の正値性に反する．従って全ての有理型関数は底から来る．
+
+最後に $X$ の双有理型から，$E$ のホモロジー格子内の一本の原始直線が
+復元できる．実際，代数的簡約の底は同型まで決まり，滑らかな一般ファイバー間の
+双有理型写像はトーラスの同型である．底からさらに有限点を除いて得る
+一次コホモロジーの大域不変格子は $T$ であり，その重さ一の Hodge 構造は
+$E$ のものである．各点の小円板上で全空間の一次類に延びる部分を調べると，
+$I_{19}$ の点以外では $T$ 全体である．$I_{19}$ の点では
+$\mu,\mu'$ の両方で値を零にする必要がある．底の一次類の加減を許すと，
+これは第一基底元を消す条件と同値である．十分性も対の完全列から従う．
+
+この判定は双有理型で不変である．底を同一視すると，共通解消上での二つの
+射は稠密開集合で一致するので至る所一致する．共通解消から両側への固有双有理型射は，
+各小円板の逆像で一次コホモロジーの同型を誘導する．実際，滑らかな標的で
+複素余次元二以上の集合を除いて同型であり，標的ではこれを除いても
+基本群が変わらず，解消側では補集合の基本群が全体の基本群に全射する．
+一般ファイバーでも同じ比較ができる．従って例外的な点とそこでの
+延長部分の零化格子 $\Z z_1\subset\Lambda$ が復元される．
+正規化前の座標に戻すと $E=H^2(S,\OO_S)/\rho(L)$ であり，この直線は
+$\Z\rho(c_1)$ である．$L$ の基底を替えれば任意の原始直線を指定でき，
+楕円曲線の原点を保つ自己同型群は有限である．これで主張を得る．
+\end{proof}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
