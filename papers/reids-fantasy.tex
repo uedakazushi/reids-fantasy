@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月26日\quad v0.26\quad 研究草稿}
+\date{2026年12月26日\quad v0.27\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -47,6 +47,9 @@ Schoen の五次の一つの小解消上で有理楕円曲面の切断を使い�
 無標識の周期で区別される無限個の退化を作る．また幅 $245$ の一つの退化では，
 各点で同じ三次の偏極付き整 Hodge 構造をもつ双有理型モデルの同型類数が
 ある $\alpha>0$ に対して退化座標 $z$ の $|z|^{-\alpha}$ 以上となる．
+さらに次数十一の有理曲線の変形が三重に分岐することを使い，
+同一周期上で互いに双正則同型でない三つのモデルを一つの滑らかな族で結ぶ．
+通常の周期曲線を一周するとこの三つが巡回する．
 任意の $b\ge2$ でも，一つの変形成分に出発点をとり，同一周期上で区別できる
 フロップの個数をいくらでも大きくできる．固定した一点での無限性は未決定である．
 
@@ -469,6 +472,32 @@ $0<|z|<e^{-Cm}$ で変形し，そのうち $m-O(\log m)$ 本のフロップの
 各変形に現れる $27$ 判別直線のうちちょうど $22$ 本で，残る一節点を
 小解消したものが $M_2$ となる．
 
+Szendr{\H o}i \cite{rf-Szendroi,rf-Szendroi-II} の二論文で扱われる，
+一つの変形族の中で同じ三次の Hodge 構造をもつ異なる同型類という問題を，
+ここでは非 K\"ahler の $M_2$ 上で考える．曲線を入れ替える
+モノドロミーを構成する．定理~\ref{thm:cyclic} は通常の周期の一つの穿孔円板の
+上に，三枚が巡回する例を与える．節点を一つ通る次数十一の切断について，
+中心の中での変形が二次まで延び，三次で初めて妨げられることを示す．
+このとき三本を順に結ぶ相対三鎖の和は一つの消滅球面である．
+その周期の係数と分岐次数の違いから，精密第二 Chern 類を伴う周期の芽が
+三つに分かれる．さらに，この操作を同時フロップと組み合わせて，
+各三つ組の内部で変形同値な三つ組をいくらでも多く作れる
+（系~\ref{cor:cyclic-many}）．命題~\ref{prop:ramification-index} はこの議論を
+一般の分岐次数に移し，同一成分内で区別できる同型類数の下界を与える．
+
+固定した一つの周期での無限性を考える上で，定理~\ref{thm:local-radius} は
+曲面の近傍にとどまる延長の半径に指数的な上界を与える．ここでは
+Docquier--Grauert の定理 \cite[Theorem~1.4]{rf-Forstneric} から出発し，
+法束に自明な直線を含む有理曲線の近傍を直接線形化する．
+一方，別の楕円曲面を用いる定理~\ref{thm:independent} は，Schinzel
+\cite{rf-Schinzel} の原始素因子の問題の一例を解いて相対周期の芽の
+整数独立性を導く．また定理~\ref{thm:finite-orders} は任意の
+$X\in\mathcal M_2$ に対し，Atiyah--Singer の正則 Lefschetz 公式
+\cite[Theorem~4.6]{rf-ASIII} により有限位数の自己同型が体積形式を保つことを示す．
+Favale \cite{rf-Favale} は Calabi--Yau 三次元多様体の素数位数の自己同型について，
+特に孤立固定点をもつ場合に商の特異点と位数を調べた．ここでは商の特異点に
+条件を置かず，固定曲線や素数冪位数も含めて $M_2$ の Hodge 数による制約を使う．
+
 定理~\ref{thm:eleven-lines}，\ref{thm:schoen-nested} は部分小解消の別の応用である．
 Schoen の小解消上の $27$ 本から，判別式が $14$ 直線となる二次元の変形を得る．
 一節点だけを残す $11$ 直線で小解消すると，相異なる幅の $M_2$ の退化を得る．
@@ -769,6 +798,10 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/simultaneous}
 \input{sections/higher-flops}
 \input{sections/elliptic-star}
+\input{sections/local-radius}
+\input{sections/cyclic}
+\input{sections/independent}
+\input{sections/finite-orders}
 \input{sections/rigid}
 \input{sections/obstruction}
 \input{sections/rigidmore}

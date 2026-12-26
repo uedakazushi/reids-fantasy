@@ -318,7 +318,7 @@ $F_n$ を $E_n(z)$ を境界とする相対周期とする．ここからは
 集合 $J_m$ をとり，次を満たすようにできる．
 \[
     2\sum_{n\in J_m} b_n F_n\ \text{が整数絶対周期},\quad
-    b_n\in\mathbb Z,\quad |b_n|\le2
+    b_n\in\mathbb Z,\quad |b_n|\le3
     \quad\Longrightarrow\quad b_n=0\quad(n\in J_m).
 \]
 \end{lemma}
@@ -366,9 +366,9 @@ $\sum_{j\ge2} t^j/j\le t^2/(2(1-t))$ を二つの対数に使えばよい．
        1.07|a_n|<|H(a_n)|<2.52|a_n|,
        \qquad \sum_{j>n}|H(a_j)|<0.22|a_n| .
 \]
-従って $0<\max|b_j|\le2$ で最初の非零位置が $n$ なら
+従って $0<\max|b_j|\le3$ で最初の非零位置が $n$ なら
 \begin{equation}\label{eq:leading-log}
-          0.6|a_n|<\left|\sum b_jH(a_j)\right|<6|a_n| .
+          0.4|a_n|<\left|\sum b_jH(a_j)\right|<9|a_n| .
 \end{equation}
 
 \textbf{一般の関係．}
@@ -376,15 +376,15 @@ $L=\lceil10\log(m+1)\rceil$ とする．補題の左辺の条件を満たす非�
 先頭位置のうち，$L$ 以上で互いに $L$ 以上離れたものが四個あると仮定する．
 対応する関係を $b^{(1)},\ldots,b^{(4)}$ とする．三行四列の整数行列
 $(M(b^{(i)}))_i$ の核に，非零の整数ベクトル $d$ で
-$\max|d_i|\le48m^6$ のものがある．実際，各行の上界は $2m,2m^2,2m^3$ であり，
+$\max|d_i|\le162m^6$ のものがある．実際，各行の上界は $3m,3m^2,3m^3$ であり，
 最大階数の小行列式にもう一列加えて余因子をとればよい．階数零なら単位ベクトルをとる．
 $b=\sum_i d_i b^{(i)}$ に \eqref{eq:cross-log} を適用する．
 $d_i\ne0$ のうち先頭位置が最小のものを $n$ とすると，
 \eqref{eq:leading-log} により
 \[
- (0.6-3\cdot48m^6\cdot6|\chi|^L)|a_n|
+ (0.4-3\cdot162m^6\cdot9|\chi|^L)|a_n|
  <\left|\sum b_j H(a_j)\right|
- <4\cdot48m^6\cdot6|x_{38}|\,|\chi|^L .
+ <4\cdot162m^6\cdot9|x_{38}|\,|\chi|^L .
 \]
 十分大きい $m$ で左は正，右は $\pi/2$ 未満となり矛盾する．
 従って $L$ 未満を除き，残る先頭位置を小さい順に，最小の位置から
