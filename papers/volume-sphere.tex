@@ -37,7 +37,7 @@
 \newcommand{\ddc}{i\partial\bar\partial}
 \title{\texorpdfstring{$S^3\times S^3$}{S3 × S3} 上の正則体積形式と極大楕円 K3 曲面}
 \author{}
-\date{2026年12月26日\quad v0.46\quad 研究草稿}
+\date{2026年12月26日\quad v0.47\quad 研究草稿}
 \begin{document}
 \maketitle
 
@@ -48,7 +48,8 @@ $S^3\times S^3$ 上に，至る所消えない正則三形式をもち，
 整数基底でトーラスの族を作り，幅19のところで二枚の Hopf 曲面を貼る．
 格子の判別式19にもかかわらず第二ホモロジーに捩れが残らないことを，
 境界への制限と相対カップ積から示す．これらの多様体は
-$\partial\bar\partial$ 補題を満たさない．
+$\partial\bar\partial$ 補題を満たさず，それぞれの倉西空間は長さ二の
+非被約点である．従って異なる二例を一つの既約な底上の固有平坦族に含められない．
 \end{abstract}
 
 \section{主結果と構成の方針}
@@ -67,12 +68,26 @@ $S^3\times S^3$ には，互いに双有理型同値でない複素構造が無�
 \end{enumerate}
 \end{theorem}
 
+\begin{theorem}\label{double}
+定理~\ref{main} で構成する各 $X$ について
+\[
+ H^0(X,T_X)=0,\qquad h^1(X,T_X)=h^2(X,T_X)=1,\qquad
+ \OO_{\mathrm{Def}(X),0}\simeq\C\{t\}/(t^2).
+\]
+従って $X$ は剛で，非零の一次変形では既に相対標準束の自明性が失われる．
+\end{theorem}
+\begin{corollary}\label{family}
+既約複素空間上の固有平坦族には，定理~\ref{main} の例のうち同型を除き
+高々一つしかファイバーとして現れない．一つでもあれば，全ファイバーで
+$h^1(\OO)\ge1$ となる．途中に特異ファイバーを許してよい．
+\end{corollary}
+
 単連結，標準束自明のコンパクト複素三次元多様体では，正則体積形式と
 その共役が三次の独立な類を与える．そこで $b_2=0$ と $b_3=2$ を同時に
 実現できるかという問いがある \cite{vsQuestion}．定理~\ref{main} は
 整数係数の位相型と代数的簡約を指定してこの問いに答える．
-二個以上の $S^3\times S^3$ の連結和に対する既知の構成については
-\cite{LT} および \cite[\S1.4]{V} を参照されたい．
+二個以上の $S^3\times S^3$ の連結和については，Lu--Tian \cite{LT} に
+帰される結果の範囲を \cite[p.~2]{rf-Xu} と \cite[\S1.4]{V} によった．
 Viaclovsky \cite[Theorem~1.1(i)]{V} は一個の場合も含め K3 曲面を使って
 代数次元零で標準束が無限位数の例を報告している．
 一方，\cite[Theorems~G, 20.3]{adHexIII} は $S^3\times S^3$ 上に
@@ -81,9 +96,31 @@ Viaclovsky \cite[Theorem~1.1(i)]{V} は一個の場合も含め K3 曲面を使�
 $\partial\bar\partial$ 補題を仮定すれば $b_2=0$ から有効因子は存在できない．
 実際，第一 Chern 類が零の因子の曲率をポテンシャルで消せば，平坦な
 Hermite 計量に関する正則切断のノルムに最大値原理を適用できる．
-従ってこの補題を要求する本研究の存在問題は残る．また本稿の例に
+従ってこの補題を要求する本研究の存在問題は残る．またここで得た例に
 balanced 計量があれば，その基本形式の二乗は $H^4(X,\R)=0$ より完全で，
 滑らかなファイバー上の積分の正値性に反する．
+
+\paragraph{剛性と既約性}
+剛だが無限小剛性をもたない多様体は Bauer--Pignatelli
+\cite[Theorem~5.1]{vsBP} により三次元にも知られている．
+B\"ohning--Graf von Bothmer--Pignatelli \cite[Theorem~1.1]{vsBBP} は
+標準束が豊富な曲面で長さ二の倉西空間を実現した．標準束自明な非
+K\"ahler 多様体についても，中村多様体の型 (3b) での障害
+\cite[Proposition~1.3, \S5.1]{vsPSU} や，複素平行化可能な
+五次元の冪零多様体での非被約成分 \cite[Table~2]{vsRol} が知られている．
+本稿では単連結で標準束自明な三次元多様体で倉西空間が長さ二の一点になる．
+証明の鍵は，臨界曲線での接層の計算と，標準束の一次変化を二次障害に
+結び付ける補題~\ref{obstruction} である．
+
+系~\ref{family} は標準束の自明性だけを課した球面の積で既約族による
+収容が破れることを示す．Reid \cite[\S\S4,8,9]{Reid} は大きな $N$ に対する
+$\#_N(S^3\times S^3)$ を考え，Moishezon 空間の変形に対象を限っている
+（\cite[Question~43]{vsFP} も参照）．本稿の例は $N=1$ で
+$h^1(\OO)=1$ である．正規 Moishezon で正則部分が単連結なファイバーでは，
+射影解消は標的の余次元二以上の集合を除いて同型であるから単連結で，構造層の一次コホモロジーは解消のそれに単射するから零である．
+従ってこのようなファイバーと同一の既約族に現れることもない．
+原問への反例，双有理型までの収容の否定，可約な底を含めた非連結性は
+いずれも主張しない．
 
 \paragraph{既知の構成との関係}
 楕円 K3 曲面とその超越格子には \cite[Proposition~1.1]{vsST}，
@@ -394,7 +431,8 @@ $T$ である．補題~\ref{lattice} により $r_W$ は全射で核は $L'$ で
 \]
 である．実際，$w$ を $V$ 値一次類に持ち上げ，境界での分裂に関する
 $T$ 成分を足す．$\Lambda$ の各基底元を，境界では平坦な $B$ 値の
-持ち上げとし，内部へ零次コチェインとして延ばす．その微分は
+持ち上げとし，内部でも同じ $\Lambda$ の元に射影される
+零次コチェインとして延ばす．その微分は
 $c_i$ の相対持ち上げである．一次類との積にコチェインの Stokes 公式を
 用いれば，境界での評価和が表示した対になる．
 ここで $w$ の境界値は捩れなので，分裂の変更は和に寄与しない．
@@ -518,6 +556,231 @@ $\mu,\mu'$ の両方で値を零にする必要がある．底の一次類の加
 正規化前の座標に戻すと $E=H^2(S,\OO_S)/\rho(L)$ であり，この直線は
 $\Z\rho(c_1)$ である．$L$ の基底を替えれば任意の原始直線を指定でき，
 楕円曲線の原点を保つ自己同型群は有限である．これで主張を得る．
+\end{proof}
+
+\section{七本の臨界曲線と一次変形}
+
+以下では定理~\ref{main} の構成で得た $X$ を固定する．
+各点で $f$ は滑らかか，$(x,y,w)\mapsto xy$ という形である．
+従って臨界スキーム $Z$ は被約で，既約な五つの特異ファイバーから各一本，
+可約なファイバーから二本，計七本の互いに素な楕円曲線からなる．
+$D=f^*T_C=f^*\OO(2)$ と書く．
+
+\begin{lemma}\label{coh}
+$\mathcal R=R^1f_*\OO_X$ とすると，次が成り立つ．
+\[
+ \mathcal R\simeq\OO_C\oplus\OO_C(-2),\qquad
+ \bigwedge^2\mathcal R\simeq R^2f_*\OO_X\simeq\OO_C(-2).
+\]
+$H^1(X,\OO_X)$ は一次元であり，その生成元 $\xi$ の $Z$ の各成分への
+制限は零でない．
+\end{lemma}
+\begin{proof}
+$f$ は平坦であり，各ファイバーは被約連結な Cartier 因子で双対化層が
+自明である．従って構造層のコホモロジーの次元は双対性と Euler 標数の
+一定性から $1,2,1$ である．Grauert の定理と相対双対性により
+$R^2 f_*\OO_X\simeq K_C$ で，ファイバーごとの Serre 双対性により
+外積の同型も従う．
+
+$T$ の元で $e_1,e_2$ での値がそれぞれ $0,1$ となるものをとる．
+定理~\ref{main} の最後の延長判定から，これは $R^1 f_*\Z$ の切断を
+与える．実際，対の完全列によるメリディアン評価は整数でも成立し，
+円板上の延長は一意である．$X$ の整数一次類への持ち上げは用いない．
+その $\mathcal R$ への像は滑らかな各ファイバーで零でない．
+既約な特異ファイバーでは $E$ への射が節点の軌跡上で同型なので，
+この軌跡への制限も零でない．可約な値では $t=\epsilon^2$ とし，
+$e_2$ の作用の対数をその加法座標からとる．二つの近傍 $A_0,B_0$ で
+それぞれ経路
+\[
+ (\epsilon\alpha^s,\epsilon\alpha^{-s},\beta^s),\qquad
+ (\epsilon\beta^s,\epsilon\beta^{-s},\alpha^s)\qquad(0\le s\le1)
+\]
+をとる．商では閉路であり，$\epsilon\to0$ で $e_2$ の閉路がそれぞれの
+交曲線上の閉路に移るから，両方で整数類の値は一である．楕円曲線で
+$H^1(\Z)\to H^1(\OO)$ は単射である．以上から $\OO_C\subset\mathcal R$ は
+部分束で，商は $\OO_C(-2)$，この拡大は分裂する．Leray で
+$H^1(X,\OO_X)=H^0(C,\mathcal R)$ なので主張を得る．
+\end{proof}
+
+\begin{proposition}\label{ks}
+$H^0(X,T_X)=0$ で，$H^1(X,T_X)$ は一次元である．さらに
+\[
+ H^1(X,T_X)\xrightarrow{df}H^1(X,D)
+   =H^0(C,T_C\otimes\mathcal R)
+   \longrightarrow H^0(C,T_C\otimes(\mathcal R/\OO_C))
+\]
+は同型である．
+\end{proposition}
+\begin{proof}
+\textbf{相対接層．}
+滑らかな部分での平行移動の Lie 代数束を $\mathcal P$ とする．
+これは構成に使った変換 $(z,w)\mapsto(z,w+zh_{\alpha\beta})$ で
+$C$ 上の束に延びる．拡大
+$0\to\OO_C(-2)\to\mathcal P\to\OO_C\to0$ は $[h]\ne0$ より
+非分裂で，$\mathcal P\simeq\OO_C(-1)^{\oplus2}$ である．
+臨界点の周りでも平行移動の微分は相対接層を生成する．実際，
+$xy=t$ では相対導分は $x\partial_x-y\partial_y$ と $\partial_w$
+を基底とする．既約な場合は節点での $V$ と $z$ 方向，可約な場合は
+二つの乗法座標の対数微分に双対なベクトル場が，単元を除きこの基底を
+与える．貼り替えた平行移動は相対微分に影響しない．
+よって $\mathcal N=f^*\mathcal P$ として完全列
+\begin{equation}\label{kos}
+ 0\longrightarrow\mathcal N\longrightarrow T_X
+ \xrightarrow{df}D\longrightarrow D|_Z\longrightarrow0
+\end{equation}
+を得る．$H^0(\mathcal N)=H^1(\mathcal N)=0$ は補題~\ref{coh}
+と射影公式から従う．また $H^0(D)\to H^0(D|_Z)$ は二次式を六点で
+評価するので単射である．特に $H^0(T_X)=0$ である．
+
+\textbf{二段の連結写像．}
+\eqref{kos} を $\mathcal I_Z D$ で二つに分けて得る写像
+\[
+                 H^0(D|_Z)\longrightarrow H^2(\mathcal N)
+\]
+は全射である．$K_X$ を $\Omega$ で自明化すると，Serre 双対写像は
+\[
+ H^1(\mathcal N^\vee)\longrightarrow H^1(Z,\omega_Z\otimes D^{-1}|_Z)
+\]
+であり，層の写像
+$\mathcal N^\vee\to\mathcal E xt^2_X(D|_Z,\OO_X)
+=\omega_Z\otimes D^{-1}|_Z$ が誘導する．実際，余次元二の正則埋込みなので
+局所 Ext は二次にしかなく，\eqref{kos} の二拡大と合成すればよい．
+局所的には自由な $\partial_w$ の直和因子を除くと $(y,x)$ の
+Koszul 分解であり，双対写像は $x\partial_x-y\partial_y$ で評価して
+$(x,y)$ を法とする．
+
+まずこの層写像は大域切断上単射である．既約な五つの値では評価する
+方向は $\OO(-2)\subset\mathcal P$ のファイバーである．よって核に入る
+$\mathcal P^\vee$ の切断をこの部分束に制限した二次式は零である．
+残るのは射影 $dz$ の定数倍だけだが，可約な値での二方向は
+$n_1,n_2$ で，$dz$ の値は $1,-1$ である．次に
+$H^1(\mathcal N^\vee)=H^0(\mathcal N^\vee)\smile\xi$ であり，
+$Z$ の各成分で $\omega_Z\otimes D^{-1}|_Z$ は自明かつ $\xi$ は非零なので，
+一次でも単射である．これで全射性を示した．
+
+$\dim H^2(\mathcal N)=4=7-3$ なので，二段の連結写像は
+$H^0(D|_Z)/H^0(D)$ から同型を誘導する．従って二つの完全列を合わせると
+\[
+ H^1(T_X)\ \xrightarrow[\ df\ ]{\sim}\
+ \ker\bigl(H^1(D)\to H^1(D|_Z)\bigr).
+\]
+実際，$H^1(\mathcal I_Z D)$ の元を $H^0(D|_Z)$ の像で一意に補正して
+$H^2(\mathcal N)$ で零にできる．$H^1(D)$ の部分空間
+$H^0(D)\smile\xi$ では $Z$ への制限が単射であり，これが
+$H^0(C,T_C\otimes\mathcal R)$ の中の $H^0(C,T_C)$ である．
+従って命題の合成は単射で，値域は一次元である．
+
+\textbf{下界．}
+$H^0(\Omega_X^2)=H^0(T_X)=0$ だから正則一形式は閉じ，$b_1=0$ より零である．
+Fr\"olicher スペクトル系列で $H^1(\OO_X)$ からの $d_1$ は単射である．
+実際，次の微分の行き先 $H^0(\Omega_X^2)$ は零である．従って
+$h^1(\Omega_X^1)\ge1$．補題~\ref{coh} と \eqref{kos} から
+$\chi(T_X)=0$ である（底の直線束の引き戻しと $D|_Z$ の
+Euler 標数は零）．Serre 双対で $h^1(T_X)=h^1(\Omega_X^1)$ だから
+結論が従う．
+\end{proof}
+
+\section{二次障害と剛性}
+
+\begin{lemma}\label{obstruction}
+$Y$ を連結コンパクト複素多様体，$\omega$ を消えない正則体積形式とし，
+$\mu\in H^1(Y,T_Y)$ が次を満たすとする．
+\begin{enumerate}
+\item $\partial[\mu\lrcorner\,\omega]\ne0$ が $H^1(Y,K_Y)$ で成り立つ．
+\item $H^1(Y,\OO_Y)\to H^2(Y,\OO_Y)$，
+$\xi\mapsto\mu\lrcorner\,\partial\xi$ は単射である．
+\end{enumerate}
+このとき $\mu$ は二次まで延びない．ここで $\partial$ は Dolbeault
+コホモロジーでの第一微分を表す．
+\end{lemma}
+\begin{proof}
+$Y_i$ を $\C[t]/(t^{i+1})$ 上の変形とし，$Y_1$ が $\mu$ に対応するとする．
+一次変形を貼る導分のコサイクルを $\mu_{ab}$ とする．各開集合で $\omega$ を
+定数に延ばせば，重なりでの差の一次係数は符号を除き
+$\mathcal L_{\mu_{ab}}\omega=\partial(\mu_{ab}\lrcorner\,\omega)$ である．
+従って第一条件により相対標準束は $Y_1$ 上自明でない．また
+$0\to\OO_Y\xrightarrow{t}\OO_{Y_1}\to\OO_Y\to0$ の連結写像は
+第二条件の写像に符号を除き等しい．実際，関数の一次コサイクル
+$\xi_{bc}$ を同様に持ち上げたときの三重の重なりでの差は
+$\mu_{ab}(\xi_{bc})$ である．従って $H^1(\OO_{Y_1})\to H^1(\OO_Y)$ は零である．
+
+もし $Y_2$ まで延びれば，その相対標準束は中心で自明なので，
+遷移関数を $1$ に合同に選んで対数をとれる．得られる類は
+\[
+              H^1(t\OO_{Y_2})\simeq H^1(\OO_{Y_1})
+\]
+に属する．ここで同型は平坦性による $t$ 倍である．その一次係数は上の
+制限写像により零だから，$Y_1$ 上の相対標準束が自明となり矛盾する．
+\end{proof}
+
+\begin{proof}[定理~\ref{double} の証明]
+$0\ne\mu\in H^1(T_X)$ をとり $\beta=\mu\lrcorner\,\Omega$ とする．
+まず一般ファイバー $F$ で $\beta$ の $H^1(F,\Omega_F^2)$ への像は非零である．
+実際，$dt\wedge\eta_t=\Omega$ で，この像は $df(\mu)$ の値と
+$\eta_t$ の積であり，命題~\ref{ks} から主張が従う．
+もし $\partial[\beta]=0$ なら，$\bar\partial$ 閉な代表を $(3,0)$ 形式で
+補正して閉三形式にできる．$H^3(X,\C)$ は $\Omega,\bar\Omega$ の類で
+尽くされるから，この三形式は $F$ で完全である．補正項は $F$ で消え，
+$F$ は K\"ahler なので $\beta$ の制限が Dolbeault 類として零となり矛盾する．
+
+次に $f^*\OO_C(1)$ は $H^2(X,\Z)=0$ により指数写像で
+$\xi_0\in H^1(\OO_X)$ から来る．$\partial\xi_0$ は定数倍を除いて
+$H^1(C,K_C)$ の生成元の引き戻しである．これは遷移関数の対数微分を
+とれば分かる．従って $\mu\lrcorner\,\partial\xi_0$ は
+$df(\mu)\in H^0(C,T_C\otimes\mathcal R)$ にこの生成元を掛けて得る
+\[
+             H^1(C,\mathcal R)\simeq H^2(X,\OO_X)
+\]
+の元である．ここで $H^0(C,R^2 f_*\OO_X)=0$ と Leray の積を用いた．
+$\mathcal R/\OO_C=K_C$ に射影すれば，命題~\ref{ks} の非零定数と
+生成元との積なので零でない．よって $\xi_0$ は生成元であり，
+補題~\ref{obstruction} の第二条件も満たす．
+
+以上から全ての非零の一次変形は二次で障害を受ける．半普遍変形の存在
+\cite{GrauertDef} と接空間が一次元であることから，倉西空間の局所環は
+$\C\{t\}$ の商である．非零の接方向で二次変形が存在しないので
+定義イデアルはちょうど $(t^2)$ である．
+\end{proof}
+
+\begin{corollary}\label{e2}
+構成した $X$ の Fr\"olicher スペクトル系列で，$E_2$ は四隅
+$(0,0),(3,0),(0,3),(3,3)$ で一次元，その他で零である．特に第二頁で
+退化し，de Rham コホモロジーは純型の閉形式で生成される．
+\end{corollary}
+\begin{proof}
+補題~\ref{coh}，命題~\ref{ks} とその証明，Serre 双対性から
+$(h^{p,q})$ は $q$ を行，$p$ を列として
+\[
+ \begin{pmatrix}
+ 1&0&0&1\\
+ 1&1&1&1\\
+ 1&1&1&1\\
+ 1&0&0&1
+ \end{pmatrix}
+\]
+となる．定理~\ref{double} の証明で $d_1^{0,1}$ と $d_1^{2,1}$ は
+ともに非零だから，積分による双対性で $d_1^{2,2}$ と $d_1^{0,2}$ も非零で
+ある．従って $E_2$ は主張の通りで，四隅は $1,\Omega,\bar\Omega,
+\Omega\wedge\bar\Omega$ で代表される．
+\end{proof}
+特に \cite[Definition~1.1]{vsPSU} の本質的な変形を与える
+$E_2^{2,1}$ は零であり，一方 $d_1^{2,1}\ne0$ なので
+\cite[Theorem~1.2(ii)]{vsPSU} の追加仮定は成立しない．
+
+\begin{proof}[系~\ref{family} の証明]
+既約な底を被約にしてよい．各指定点の近傍では定理~\ref{double} と
+半普遍性により族は自明である．特に $h^1(\OO)\ge1$ という閉解析的な条件は
+開集合上で成立し，従って底全体で成立する．
+
+底の正則部分で族も滑らかな稠密開集合をとる．これは真の解析部分集合の
+補集合で連結であり，指定した滑らかなファイバーの近傍と交わる．
+この上で Kodaira--Spencer 準同型
+$T_B\to R^1\pi_*T_{\mathcal X/B}$ の像の台を除く．ここで $B$ はいまの底，
+$\pi$ は制限した族である．像の台は局所自明な開集合と交わらないから
+真の閉解析部分集合で，残る稠密開集合はやはり連結である．
+そこでは接束の完全列を順像に移した連結写像が零なので，底の座標ベクトル場が
+局所的に全空間に持ち上がる．その正則流を順に用い，固有性で時間を
+一様にとれば局所自明化を得る．従って二つの剛なファイバーは同型になる．
 \end{proof}
 
 \bibliographystyle{alpha}
