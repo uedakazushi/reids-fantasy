@@ -37,7 +37,7 @@
 \newcommand{\ddc}{i\partial\bar\partial}
 \title{\texorpdfstring{$S^3\times S^3$}{S3 × S3} 上の正則体積形式と極大楕円 K3 曲面}
 \author{}
-\date{2026年12月26日\quad v0.55\quad 研究草稿}
+\date{2026年12月26日\quad v0.57\quad 研究草稿}
 \begin{document}
 \maketitle
 
@@ -58,6 +58,8 @@ $\partial\bar\partial$ 補題を満たさず，それぞれの倉西空間は長
 任意の中心を許すときも，穿孔部を積にした後の正規化で，
 全体積と一般のトーラスを保つ成分を一意に決定する．ただし二成分の
 単純正規交叉中心では，この成分の双有理型さえ変わり得る．
+ただし二成分のうち一つが構成例であれば，中心全体を固定すると，外側の
+トーラス族を固定した幅19の充填のうち平滑化で現れるものは高々一つとなる．
 \end{abstract}
 
 \section{主結果と構成の方針}
@@ -348,6 +350,15 @@ Rao--Wang \cite[Question~1.1, Theorems~1.4--1.7]{vsRW} は，
 メリディアンで元の充填も復元できる（命題~\ref{recoverangle}）．
 また定理~\ref{simlimit} では一般の中心について，底の有限点を除けば
 穿孔積の射影そのものが同時に延び，除外点でも相対微分が対数的に延びることを示す．
+
+定理~\ref{uniquesmoothing} はこの延長を用いて，一成分が構成例である
+任意の二成分単純正規交叉中心について，外側のデータを固定した平滑化から
+得られる充填の整数が一意であることを示す．法円周束を介した貼り合わせと
+法束の積の自明化は，シンプレクティック和の構成でも現れる
+\cite[Theorem~2.7 とその直後，v2]{vsTMZ}．本稿の一般ファイバーは
+第二 Betti 数が零なのでシンプレクティック形式をもたない．ここでは特異な
+全空間も許し，絶対四形式の因子から局所方程式を制限して，
+幅19の境界から内側に入ると消える整数一次類を決定する．
 系~\ref{global} の用語は \cite[Definition~2.1(5),(8),(9)]{vsBC} に従い，
 強剛性は同じホモトピー型の同型類が有限個で全て大域的に剛であることをいう．
 
@@ -1491,6 +1502,7 @@ $s\mid r/k$ であり，この場合商の上でも位数 $s$ の類を次数 $s
 \input{sections/normal-limits}
 \input{sections/integral-limits}
 \input{sections/torus-projection}
+\input{sections/snc-smoothing}
 
 \bibliographystyle{alpha}
 \bibliography{references}

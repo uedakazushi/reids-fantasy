@@ -37,7 +37,7 @@
 \newcommand{\ddc}{i\partial\bar\partial}
 \title{代数次元の特殊化と正規な中心}
 \author{}
-\date{2026年12月26日\quad v0.56\quad 研究草稿}
+\date{2026年12月26日\quad v0.57\quad 研究草稿}
 \begin{document}
 \maketitle
 
@@ -84,6 +84,10 @@ $\C\{s,t,z\}/(z^2,tz)$ となる．楕円曲線となる Reeb 葉は稠密であ
 コンパクト複素曲面への支配的有理型写像は存在しない．
 各変形同値類の中の同型類は円環と複素直線の積をなし，非被約な底上の族も
 この積の二乗零拡大への写像と底の直線束で分類される．
+さらに特異ファイバーを許す固有平坦族でも，滑らかな部分の分類写像は
+底の正規化に正則に延びる．特にコンパクトな既約被約の底では
+滑らかなファイバーは互いに同型である．接触形式から得る実五次元の円商で，
+周期トーラスの個数の漸近係数が，各整数対の中で実接触形式を分類する．
 証明では，横断曲面のリンクの充填を用いて二次のモノドロミーを調べ，
 正則部分の上で逆位相の極限を比較し，反射的層を使って切断の増大度を移す．
 \end{abstract}
@@ -435,6 +439,14 @@ $b_3\ne2$ が必要で，本稿の $b_3=2$ の例には適用できない．
 Davison--Dullin--Bolsinov \cite[Theorems~5.2, 6.2]{adDDB} は
 中間二軸が等しいときの測地流の幅二のモノドロミーを計算した．
 ここでは六点とも幅一であり，軌道から六点をめぐる局所系を復元する．
+第\ref{reebcount}節では整数対を固定すると，軌道同値な流れの中で時間の
+情報がどこに残るかを決定する．正則周期トーラスの個数は原始格子点への
+帰着から周期上限の三乗に漸近する．本稿で特に問題となるのは，許容円環の
+境界でこの計数領域が非有界になることである．各端で周回による同一視を
+法とした整数を数え，周期上限を固定したままの発散と，周期上限も
+同時に増やす場合の主項を与える（定理~\ref{countreeb}，\ref{highreeb}）．
+この三次の係数は，接触体積が一定であるにもかかわらず，
+接触形式を保つ微分同相を除いた完全不変量となる（定理~\ref{strictreeb}）．
 
 Fine--Panov \cite[Theorem~2, \S6.4]{vsFP} は異なる位相型
 $(b_2,b_3)=(1,4)$ 上に標準束自明な複素構造を無限個作り，
@@ -477,6 +489,17 @@ Meersseman \cite[arXiv:1311.4170, Theorem~2.10]{rf-Meersseman} は
 周期一の場を延ばすことで，非被約な底でも作用の群は一定となる．
 円環座標が有界なため，一つの変形同値類だけでも可算個の準射影底では
 尽くせない（系~\ref{annulusbase}）．
+
+分類写像を特異ファイバーの上まで延ばせるかという問題は，
+滑らかな族の局所同型性（Meersseman \cite[Propositions~4--5]{adMeerssemanLocal}）
+とは別に残る．定理~\ref{fillmap} では穿孔上のこの族が何らかの固有平坦な
+延長をもつなら，中心が可約でも非被約でも，平行移動の複素数も正則に延びる
+ことを示す．証明では，体積形式の退化だけからは読み取れない貼り合わせを，
+ペンシルの束上の接続の曲率で測る．補題~\ref{flatobstruction} は
+$b_1=0$ を使って相対対数接続の平坦極限を排除する一般的な障害である．
+系~\ref{compactflat} により，コンパクトな既約被約の底では滑らかな
+ファイバーが一種類しか現れない．さらに定理~\ref{isochain} により，
+このとき既約被約なファイバーは必ず滑らかである．
 Moishezon 空間に由来する大きい連結和についての Reid の問いは残る．
 
 \paragraph{接続への応用}
@@ -4462,7 +4485,7 @@ $m\lambda_x=a+\operatorname{lct}_X(D)$ であり，最後の項は零より大�
 \section{正規交叉族の剛性と局所系の整数構造}\label{ncsec}
 
 本節では正規交叉に同一既約成分の異なる枝の交叉を許す．
-別稿 \texttt{volume-sphere.tex}（v0.55）で構成した例の剛性が，
+別稿 \texttt{volume-sphere.tex}（v0.57）で構成した例の剛性が，
 極大楕円 K3 曲面の型や局所系の整数分裂によらずに成り立つことを示す．
 
 \begin{theorem}\label{ncrigid}
@@ -4739,7 +4762,7 @@ $K_C=\OO_C(-2)$ より主張が従う．
 \subsection{接空間と二次障害}
 
 \begin{proof}[定理~\ref{ncrigid} の証明の完結]
-ここからは別稿 \texttt{volume-sphere.tex}（v0.55）の命題7.2と定理1.2の
+ここからは別稿 \texttt{volume-sphere.tex}（v0.57）の命題7.2と定理1.2の
 証明を用いる．その計算が必要とする条件と，整数係数の変更点を記す．
 $Z$ を七本の二重曲線の非交和，$D=f^*T_C$，
 $\mathcal R=R^1f_*\OO_X$ とする．局所方程式 $uv=t$ から
@@ -5200,7 +5223,7 @@ $X$ が局所的に剛なら $\operatorname{Aut}(X)$ は有限である．
 基底変換により積となる．特に局所剛性と大域剛性は同値である．
 \end{theorem}
 \begin{proof}
-別稿 \texttt{volume-sphere.tex}（v0.55）の定理12.6とその拡張である定理13.1を適用する．
+別稿 \texttt{volume-sphere.tex}（v0.57）の定理12.6とその拡張である定理13.1を適用する．
 定理~\ref{pgone} より $b_1=0$ で，$C=\mathbf P^1$ への射は代数的簡約，
 正則値でのファイバーはトーラスである．補題~\ref{ncshape} と
 定理~\ref{nccriterion} の証明から特異値は六つまたは七つで，
@@ -5216,6 +5239,9 @@ $\mathcal P=\OO_C(-1)^{\oplus2}$ で，評価は相対接層を生成する．
 \input{sections/contact-sphere}
 \input{sections/contact-specialization}
 \input{sections/contact-moduli}
+\input{sections/contact-limits}
+\input{sections/reeb-count}
+\input{sections/reeb-equivalence}
 
 \bibliographystyle{alpha}
 \bibliography{references}

@@ -1,0 +1,188 @@
+% !TeX root = ../algebraic-dimension.tex
+\subsection{軌道，時間，接触形式による分類}
+
+定理~\ref{annulusclass} の接触点 $X_{\sigma,0}$ で，$b_\sigma$ を相対周期とする
+接触形式 $\eta_\sigma$ をとる．系~\ref{realreeb} の実円商に誘導される射を
+$p_\sigma:M_\sigma\to C$，実接触形式を $\alpha_\sigma$，
+その Reeb 流を $\Phi_\sigma^s$ と書く．
+$y=\operatorname{Im}\sigma$ とし，異なる整数対を比較するときも
+各対で先に固定した周期の規格化を用いる．
+
+\begin{theorem}\label{strictreeb}
+二つの流れが位相的に軌道同値であるための必要十分条件は
+$(m,k)$ の一致である．このとき軌道の向きを保つ滑らかな軌道同値をとれる．
+さらに次の五条件は同値である．
+\begin{enumerate}
+\item $(m,k,|y|)$ が一致する．
+\item ある微分同相 $F$ が $F^*\alpha_{\sigma'}=\alpha_\sigma$ を満たす．
+\item ある同相 $F$ と実数 $a\ne0$ が全ての $s\in\R$ で
+$F\Phi_\sigma^s=\Phi_{\sigma'}^{as}F$ を満たす．
+\item ある微分同相 $F$ と実数 $a\ne0$ が
+$F^*d\alpha_{\sigma'}=a\,d\alpha_\sigma$ を満たす．
+\item 整数対と，周期 $T$ 以下の正則トーラスの個数の三次の漸近係数
+$\lim_{T\to\infty}N_y(T)/T^3$ が一致する．
+\end{enumerate}
+第三，第四の条件では必ず $|a|=1$ である．
+
+整数対を固定すると定理~\ref{highreeb} の $\mathcal V(y)$ は偶な狭義凸の
+実解析関数で，$0\le y<c$ を $[\mathcal V(0),\infty)$ に全単射で写す．
+$|y|\to c$ のとき，微分同相による引き戻しと非零定数倍を
+各項に許しても，接触形式に $C^1$ 収束する部分列はない．
+\end{theorem}
+
+\begin{proof}
+\textbf{軌道を保つ同一視．}
+系~\ref{realreeb} により整数対は軌道から決まる．以下この対を固定し，
+$\sigma$ を帯の中の線分に沿って動かす．まず平行移動で貼り替える点
+$o$ の近くとその外を別々に考える．底の正則座標を $t$ とし，
+定理~\ref{spherecontact} の座標
+\[
+       Y=P(b_\sigma),\qquad Z=P(db/dt),\qquad P\in F_\sigma^\vee
+\]
+を使うと，円商の正則値上で局所的に
+\[
+    (t,Z,V),\qquad V=\operatorname{Im}Y,\qquad
+    \alpha_\sigma=dV-\operatorname{Im}(Z\,dt)
+\]
+となる．Reeb 場は $\partial_V$ である．格子による $Z$ の移動は
+$db_\sigma=db$ により $\sigma$ に依存しない．底の座標の変更でも
+$Z\,dt$ は変わらない．
+
+端では命題~\ref{reebends} の $a_*, b_\sigma-z_2 a_*$ への評価を
+第一，第二座標とし，第二座標を $z$ と書く．円は $\operatorname{Re}z$ の
+方向に作用する．従って充填の各チャートでの円商の局所座標は
+$(x_j,y_j,\operatorname{Im}z)$ となり，Reeb 場は最後の座標の方向である．
+第一座標 $P(a_*)$ は $Z$ の底上の非零関数倍で，その周期は
+$\sigma$ によらない．従って $q$ も変わらず，$x_j,y_j$ の座標変換は
+$\sigma$ にも最後の座標にも依存しない．これは二重曲線上も含む．
+
+$o$ で $t=0$ とし，$L=(\log t)/(2\pi i)$ とする．小円板側から外側へ
+貼る向きに定理~\ref{spherecontact} の式を使うと，$d(2v)=1$ であるから，
+$\sigma=0$ と比べた $(V,Z)$ の変位の差は
+\[
+              \bigl(\operatorname{Im}(\sigma L/2),\ \sigma L'/2\bigr)
+\]
+である．第一成分には格子の選択が入るが，第二成分は一価である．
+$o$ の座標円板に台をもち，より小さい円板で一の滑らかな動径関数
+$\chi$ をとる．後者を小円板側に使い，外側 $C\setminus\{o\}$ では
+\[
+                       \widehat Z=Z-\sigma\chi L'/2
+\]
+とおく（補正は台の外で零とする）．これで横断座標の遷移は
+全て $\sigma$ と流れの座標に依存しない．
+
+従って線分上の円商の全空間で，横断座標を固定する可積分な実二次元分布が
+定まる．各パラメータのファイバーとの交わりは Reeb 直線である．
+一の分割によりこの分布に接して線分の単位速度を持ち上げる場をとる．
+固有滑らかな族の自由円商なので流れは線分全体にわたって存在する．
+これが向きを保つ軌道同値を与え，底への射も保つ．
+
+\textbf{外微分の変化．}
+今の横断座標を保つ同一視で $M_0$ 上に引き戻し，$p=p_0$ と書く．
+外側で $d\alpha_\sigma=-\operatorname{Im}(dZ\wedge dt)$ に
+$\widehat Z$ を代入すると
+\[
+             d\alpha_\sigma=d\alpha_0+y\,p^*\kappa,\qquad
+             \kappa=-\frac{1}{4\pi}d\chi\wedge d\arg t .
+\]
+実際，動径性から $d\chi\wedge dL=d\chi\wedge d\arg t/(2\pi)$ である．
+$\kappa$ は環状部の外では零とする．小円板側は補正を要さず，
+特異ファイバー上にも連続性で等式が及ぶ．
+$p^*\kappa\wedge d\alpha_0=0$ だから $(d\alpha_\sigma)^2=(d\alpha_0)^2$ であり，
+Stokes の公式より
+\[
+ \int_{M_0}(\alpha_\sigma-\alpha_0)\wedge(d\alpha_0)^2
+     =\int_{M_0}\alpha_0\wedge(d\alpha_\sigma-d\alpha_0)\wedge d\alpha_0=0 .
+\]
+従って定理~\ref{shortreeb} の体積の一定性もこの同一視から直接分かる．
+
+\textbf{実方向の移動．}
+$\sigma'=\sigma+r$，$r\in\R$ なら格子による $V$ の変位も同じである．
+端の第二周期の変化も実定数だから，$o$ での貼り替えの前には
+上の円商座標の恒等写像が接触形式を保つ同型を与える．
+外側ではこれに
+\[
+       (V,Z)\longmapsto(V+H,Z+G),\qquad
+       H=(r/2)\chi\operatorname{Im}L,\qquad
+       \operatorname{Im}(G\,dt)=dH
+\]
+を合成する．$H$ は一価で，最後の等式は複素関数 $G$ を一意に定める．
+この平行移動は接触形式を保ち，$\chi=1$ の所で $G=rL'/2$ だから
+貼り替えの差に一致する．従って小円板側の恒等写像と貼り合わさる．
+
+\textbf{鏡映．}
+$V_\R$ の分解 $\R e\oplus W\oplus\R v$ で
+$S=\operatorname{diag}(1,-1_W,1)$ とする．
+$S$ は $e_1+v$ を $-(e_1+v)+2v$ に，$(e+e_2)/2$ を
+$(e+e_2)/2-e_2$ に移し，格子と $Q$ を保つ．また
+$S n_i^\pm=-n_i^\mp$ である．鏡映 $\rho$ に対し
+$z\circ\rho=-\bar z$，$h\circ\rho=\bar h$ である
+（ここで $z,h$ は $b=e+z+hv$ の係数）．後者は $dh=\omega(z,dz)$ と
+$\Gamma$ で $z$ が純虚，$\varphi=0$，従って $h$ が実であることによる．
+ゆえに $b_{\bar\sigma}\circ\rho=S\bar b_\sigma$ となる．
+
+$X_{\sigma,0}$ の複素共役を $\rho$ で底に移し，閉路を $-S^\vee$ で
+同定すると，周期平面は $F_{\bar\sigma}$ になる．端の局所同型は
+補題~\ref{markedcompletion} の滑らかな軌道と二重曲線での構成で得られる．
+ここで共役側にも同じ局所形と可換な相対場があるので，
+変形同値類への所属をあらかじめ使う必要はない．
+底の向きの反転と $2v$ の符号の反転が相殺し，貼り替えの整数は一である．
+接触形式があるから，定理~\ref{annulusclass} の標識付きの分類で
+これは $X_{\bar\sigma,0}$ に同型である．得られた反正則同型は
+相対周期の比較と正則一形式の一意性から $\eta_{\bar\sigma}$ を
+$-\overline{\eta_\sigma}$ に引き戻す．従って実時間の円を保ち，円商で
+$\alpha_{\bar\sigma}$ を $\alpha_\sigma$ に引き戻す．実方向の移動と合わせて
+第一条件から第二条件が従う．第二条件から第三，第四条件は明らかである．
+
+\textbf{時間の復元．}
+第三条件でも第四条件でも軌道は保たれる．第四条件では
+$\ker d\alpha_\sigma$ が Reeb 直線だからである．どちらの場合も
+閉軌道の最小周期は $|a|$ 倍になる．実際，第四条件では
+$H^1(M_\sigma,\R)=0$ より $F^*\alpha_{\sigma'}-a\alpha_\sigma$ は
+完全であり，閉軌道で積分すればよい．
+
+系~\ref{realreeb} の証明より底の六点と三つの鏡像対は復元される．
+三対の間の三辺の値が相異なるので，各対も識別できる．
+双曲型閉軌道は他の非閉軌道の閉包に含まれる閉軌道として特徴付けられる．
+実際，それ以外の非閉軌道の閉包では各軌道が稠密である．
+上側の特異値 $x_i$ で $\varphi_i=\varphi(x_i)$ とおく．
+命題~\ref{reebends} で $|\lambda|\ne1$ の対を一つとる．
+乗数の絶対値は鏡映の両側で同時に一と異なり，$\sigma$ に依存しない．
+この対の二つの双曲型閉軌道の最小周期は，順序を除いて
+\[
+                      \frac{\varphi_i-y}{2},\qquad
+                      \frac{\varphi_i+y}{2}
+\]
+である．実際，端の枠で $b(0)=e'+c_* n+h(0)v$，
+$\varphi(0)=-\operatorname{Im}h(0)$，$\delta_*(n)=0$，
+$\delta_*(2v)=1$ とすれば第二周期 $\delta_*(b_\sigma(0))$ の
+虚部は $(y-\varphi(0))/2$ である．鏡映で $\varphi$ は符号を変える．
+よって二周期の和 $\varphi_i$ から $|a|=1$ となり，差の絶対値から
+$|y|$ が復元される．
+
+\textbf{個数の漸近係数．}
+鏡映で得た同型は正則トーラスを正則トーラスに移すから，
+$N_y(T)=N_{-y}(T)$ であり，定理~\ref{highreeb} より $\mathcal V$ は偶である．
+一方 $\Gamma$ の外で式~\eqref{reebperiod} を実方向に使うと
+$Y_y=(1-y/R)^{-1}Y_0$ となる．行列式ではこの係数を微分した項が消えるから，
+$\mathcal V(0)$ の被積分測度を $d\mu$ として
+\[
+             \mathcal V(y)=\int_{U\setminus\Gamma}(1-y/R)^{-3}\,d\mu .
+\]
+$|R|>c$ と $\mu$ の有限性より $|y|<c$ で冪級数を項別積分できる．
+二階微分の被積分関数 $12R^{-2}(1-y/R)^{-5}$ は正で，
+$\mu(U\setminus\Gamma)>0$ である．従って狭義凸であり，
+定理~\ref{highreeb} の境界での発散から値域も従う．
+これで第一条件と第五条件も同値である．
+
+\textbf{境界での非コンパクト性．}
+鏡映により $y\to c$ としてよい．$\delta=c-y$ とすると
+定理~\ref{shortreeb} の短い閉軌道の周期 $\delta/2$ は零に収束する．
+仮に引き戻しと定数倍の後に接触形式へ $C^1$ 収束すれば，
+接触体積の絶対値が正の値に収束するから定数倍の絶対値は上下に
+正の限界をもつ．従って変更後にも周期が零に収束する閉軌道がある．
+しかし Reeb 場は零点のない場に一様収束し，速度の一様有界性から
+これらの軌道は部分列で一点に縮む．この点の近くで極限の場に沿い
+一つの座標の微分が正になるようにとれば，近くの場でも同じ座標が
+狭義増加し，閉軌道をもてない．これが矛盾である．
+\end{proof}

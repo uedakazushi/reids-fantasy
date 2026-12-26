@@ -1,0 +1,244 @@
+% !TeX root = ../algebraic-dimension.tex
+\section{円環の境界と実 Reeb 流の周期}\label{reebcount}
+
+定理~\ref{annulusclass} の接触点 $X_{\sigma,0}$ から
+系~\ref{realreeb} の実接触形式 $\alpha$ を作る．
+正則値のうち，その上の実三次元トーラスの全軌道が周期的で，
+最小周期が $T$ 以下であるものの個数を $N_y(T)$ と書く．
+ここで $y=\operatorname{Im}\sigma$ であり，以下の計算で実部は消える．
+個々の閉軌道を数えると一つのトーラスだけでも無限個になる．
+特異値 $x$ では命題~\ref{reebends} の $c_*$ を用いて
+\[
+ E_\pm=\{x\in\Sigma:\varphi(x)=\pm c\},\qquad
+ C_x=|\operatorname{Im}c_*|=\frac{|\log|\lambda||}{\pi}
+\]
+とおく．ここでの $\lambda$ は端の乗数である．
+
+\begin{theorem}\label{shortreeb}
+接触体積は一定で，接触分布は互いに接触同型である．
+$\Gamma$ 上の周期軌道の最小周期を $P_\Gamma>0$ とすると，
+全閉軌道の最小周期は
+\[
+                    \min\{P_\Gamma,(c-|y|)/2\}
+\]
+である．$y\to\pm c$ のとき，ある一様な正定数より短い単純閉軌道は
+ちょうど $E_\pm$ の各二重曲線から来る双曲型閉軌道である．
+これらの周期は $(c-|y|)/2$，正の横断 Lyapunov 指数は
+$2\pi C_x/(c-|y|)$ である．
+\end{theorem}
+
+\begin{proof}
+$\theta=\operatorname{Re}\eta$，$\pi^*\alpha=\operatorname{Im}\eta$，
+$\Omega=\eta\wedge d\eta$ とおく．$(d\eta)^2=0$ より
+$i\Omega\wedge\bar\Omega=4\theta\wedge\pi^*(\alpha\wedge(d\alpha)^2)$，
+円上の $\theta$ の積分は二である．$\Omega$ の周期は符号を除き
+$b_\sigma\wedge db$ なので，式~\eqref{perioddensity} の密度の積分は
+一定倍を除き接触体積である．$y$ の係数は鏡映で符号が変わり，積分は零となる．
+任意の二点を結ぶ滑らかな道に沿い，自由円作用の商も固有滑らかな族となる．
+これを自明化すれば，接触分布上で
+$\iota_{V_s}d\alpha_s=-\dot\alpha_s$ を満たす $V_s\in\ker\alpha_s$ の流れが
+分布を移す．
+
+\textbf{正則値の周期．}
+$L=\Lambda/\Z\ell$ とし，実 Reeb 場の速度 $Y_y\in L_\R$ を
+\[
+              A(Y_y)=0,\qquad \operatorname{Im} b_\sigma(Y_y)=1
+\]
+で表す．実際，複素 Reeb 方向は $A$ を消し，この方向で $\eta$ の値は
+$b_\sigma$ への評価である．$\ell(b_\sigma)=2$ なので虚部は商で定義できる．
+従って $\beta=[Y_y]$ が有理であれば，その直線上の原始元 $r\in L$ に対して
+周期は $P=|\operatorname{Im}r(b_\sigma)|$ である．
+
+実平坦枠で $\tau=p+iu,\ z=X+iB,\ f_0=z_1-\tau z_2$ とし，
+$r_1,r_2,s$ を $W$ の二つの基底ベクトルと $v$ における $r$ の値とする．
+$r_1\tau+r_2+s f_0=0$ であり，$u\ne0$ なら $s\ne0$ である．
+$D=B_1-p B_2$ とすると
+\[
+ r_1/s=X_2-D/u,\qquad r_2/s=-X_1-uB_2+pD/u .
+\]
+$\varphi=-\operatorname{Im}h-X_2B_1+X_1B_2$ を用いると
+\begin{equation}\label{reebperiod}
+  \operatorname{Im}r(b_\sigma)
+       =s\left(y-\varphi-D^2/u-uB_2^2\right)=s(y-R).
+\end{equation}
+$j=2s=r(2v)$ が正となる向きをとる．$j$ は整数で，半球内部の正則値では
+$|R|>c$ より $P>(c-|y|)/2$ となる．
+$\Gamma$ では $\operatorname{Im} f_0\ne0$ より $s=0$ で，速度は
+$y$ によらない．ここでは整数枠で $\tau$ が有理な点で周期軌道が得られる．
+$\Gamma$ はコンパクトで，有限個の平坦枠で速度が有界だから，
+有界周期には有限個の格子元だけが関わる．$\beta$ の各逆像も局所的に離散なので
+最小値 $P_\Gamma$ が存在する．
+
+\textbf{特異値とその近傍．}
+端では命題~\ref{reebends} の枠で $b_\sigma(0)=e'+c_* n+(h(0)+\sigma)v$，
+$\varphi(x)=-\operatorname{Im}h(0)$ である．従って二重曲線の円商の周期は
+$|\varphi(x)-y|/2$ で，他の閉軌道があればその整数倍の周期をもつ．
+これで最小周期の式を得る．同命題の勾配の指数計算から，
+上側で $C_x=0$ の端があれば，それは $\varphi$ の唯一の極大点である．
+実際，内部の最大点では端も含め勾配が消え，零点は一つである．
+従って三つの端の最小値をとる $E_+$ では $C_x>0$ であり，
+下側も符号を変えて同様である．帰還写像の拡大率は $\exp(\pi C_x)$
+なので横断指数が従う．
+
+以下，上側の境界 $y\to c$ で示す．下側では $u<0$，
+$\tau=-(\log t)/(2\pi i)$ とし，$c-y$ を $c+y$ に替えればよい．
+$x\in E_+$ の近くで $\tau=(\log t)/(2\pi i)$ とし，
+$r_1=r(n)$，$r_2=r(u')$ とする．ここで
+\[
+ r_1=-s\operatorname{Im}f_0/u,\qquad
+ r_1z_1+r_2z_2=r_1f_0-s f_0z_2,\qquad
+ h-f_0z_2=h(0)+O(t^2)
+\]
+である．最後の式は $dh=f_0\,dz_2$ による．
+$a=|r_1|$ は正整数で，$s/a=u/|\operatorname{Im} f_0|$ だから，
+$\delta=c-y$ とすると一様に
+\begin{equation}\label{reebneck}
+               P=j\delta/2+a C_x+O(a|t|).
+\end{equation}
+従ってここでも正則閉軌道の周期には正の下界がある．
+残る端の近くでは式~\eqref{reebperiod} の $|y-R|$ に正の下界があり，
+残りのコンパクト部分では $Y_y$ が $y=c$ まで有界である．
+これで短い閉軌道が尽くされた．
+\end{proof}
+
+\subsection{境界に近づくときの個数}
+
+\begin{theorem}\label{countreeb}
+$E=E_\pm,\ \delta=c\mp y$ とし，$q_+=\max(q,0)$ と書く．
+$\delta\downarrow0$ のとき
+\[
+ \delta N_y(T)=
+  2\sum_{x\in E}\sum_{a\ge1}(T-aC_x)_+\,
+               a\prod_{\substack{p\mid a\\ p\ \mathrm{prime}}}(1-p^{-2})
+        +O\bigl(T^3\delta\log(2/\delta)\bigr)
+\]
+が $T\ge1$ に一様に成立する．固定した $0<T<1$ に対しても同じ極限をもつ．
+特に任意の $T>\min_{x\in E} C_x$ について，周期 $T$ 以下の
+正則トーラスの個数は $\delta^{-1}$ の定数倍に漸近する．
+\end{theorem}
+
+\begin{proof}
+\textbf{端での有限分割．}
+まず全ての端の近くで，$\beta$ は実部の幅 $1/2$ の帯ごとに，
+端に十分近づけば単射である．実際，同じ射影方向を与える二解を
+$\tau_i$，$u_i=|\operatorname{Im}\tau_i|$，$u_1\le u_2$ とすると
+\[
+ |f_0(t_1)-f_0(t_2)|=|r_1/s|\,|\tau_1-\tau_2|,\qquad
+             |r_1/s|=|\operatorname{Im} f_0(t_i)|/u_i .
+\]
+$C_x>0$ なら左辺は $O(e^{-2\pi u_1}|\tau_1-\tau_2|)$ だが，
+右辺の係数は $C_x/u_1$ に漸近する．
+$C_x=0$ なら $df_0=-z_2d\tau$ より $df_0/dt$ は端で非零である．
+従って左辺は
+$|t_1|\min(1,|\tau_1-\tau_2|)$ の正定数倍以上となる．
+ここでは幅の条件より，$|1-t_2/t_1|$ が $\tau_1-\tau_2=0$ の近くで
+$|\tau_1-\tau_2|$ と比較でき，そこから離れると正の下界をもつことを使った．
+一方，右辺は $O(|t_2|\,|\tau_1-\tau_2|/u_2)$ だからやはり二解は一致する．
+
+残るコンパクト部分も命題~\ref{reebends} の局所形により有限個の単射な片に分けられる．
+$E$ の近くを除けば各片で速度 $Y_y$ は一様に有界である．実際，端では
+$r_1/s=-\operatorname{Im}f_0/\operatorname{Im}\tau$ と
+$r_2/s=-\operatorname{Re} f_0-p r_1/s$ が有界で，$|y-R|$ に正の下界がある．
+従って長さ $O(T)$ 以下の格子元を数えれば，これらの片の寄与は $O(T^3)$ である．
+
+\textbf{一つの端での整数条件．}
+$x\in E_+$ とする．$n,2v$ は $\ker\ell$ の整数基底に延び，
+補う元は $u'-\theta_0\,2v$ と書ける（$u'$ は $\omega(u_i,u')=1$ となる
+整数基底の持ち上げを使う）．従って $L=(\ker\ell)^\vee$ の原始元の条件は
+\[
+  r_1=-\operatorname{sgn}(\operatorname{Im}c_*)a,\qquad
+  r_2=b+j\theta_0,\qquad b\in\Z,\qquad \gcd(a,b,j)=1
+\]
+である．ここで第一式は端の近くでの符号を指定した．周回は
+$\tau$ を一だけ変え，$b$ を符号を除き $a$ だけ変える．
+従って $b$ は $a$ を法として数える．
+
+$j/a$ が十分大きいとき，各剰余に対し端の近くに解がちょうど一つある．
+実際，$r_1\tau+r_2+(j/2)f_0=0$ で $f_0$ を $c_*$ に置き換えた解を
+$\tau_0$ とすると $\operatorname{Im}\tau_0=j C_x/(2a)$ である．
+中心 $\tau_0$，半径 $1/4$ の円で $r_1$ で割った方程式は
+$\tau-\tau_0$ と $O((j/a)e^{-\pi j C_x/a})$ しか違わず，
+Rouch\'e の定理が使える．逆に端での解は
+$u=j|\operatorname{Im}f_0|/(2a)\ge j C_x/(4a)$ より
+$|\tau-\tau_0|=O((j/a)e^{-\pi j C_x/(2a)})$ で，必ずこの円内にある．
+異なる整数データは異なる点を与える．実際，一点で原始方向は $j>0$ の規格化で
+一意であり，持ち上げの違いは上の周回だけである．
+式~\eqref{reebneck} により得られた周期は
+\[
+             P=j\delta/2+aC_x+O(a e^{-\pi j C_x/a}).
+\]
+下側では $r_1$ の符号を反転し，$\operatorname{Im}\tau_0=-j C_x/(2a)$
+として同じ式を得る．
+
+\textbf{総和．}
+式~\eqref{reebneck} から $a=O(T)$ に限ればよい．
+端の近傍を十分小さく固定しておけば，その中の解は
+$j/a=2|u|/|\operatorname{Im}f_0|$ が上の一意性の成立する範囲にある．
+逆に $j/a$ がさらに大きければ上の解は全てこの近傍に入る．
+十分大きな定数 $M$ をとると $j\le Ma\log(2/\delta)$ の項は
+各 $a$ で高々 $O(a^2\log(2/\delta))$ 個である．残りの周期の誤差は
+$O(a\delta)$ なので，$j$ の上限を $2(T-aC_x)_+/\delta$ としても
+変わるのは $O(a)$ 個の $j$ に限られる．
+各 $j$ の剰余の個数は周期 $a$ で，その平均は
+\[
+ \frac1a\,\#\{(b,j)\bmod a:\gcd(a,b,j)=1\}
+               =a\prod_{p\mid a}(1-p^{-2})
+\]
+である（積は素数についてとる）．一周期未満の余りの誤差は $O(a^2)$ である．
+以上を足せば主張を得る．$T<1$ なら誤差評価に限って $T$ を一で置き換えればよい．
+\end{proof}
+
+\subsection{周期を大きくするときの三乗則}
+
+\begin{theorem}\label{highreeb}
+格子 $L$ の基本領域の体積を一とする．実座標 $(s_1,s_2)$ を用いて
+\[
+ \mathcal V(y)=\int_U
+ \bigl|\det(Y_y,\partial_{s_1}Y_y,\partial_{s_2}Y_y)\bigr|\,ds_1\,ds_2
+\]
+とおく．各 $-c<y<c$ でこれは有限かつ正であり，
+\[
+       \lim_{T\to\infty}\frac{N_y(T)}{T^3}
+                      =\frac{\mathcal V(y)}{3\zeta(3)} .
+\]
+さらに定理~\ref{countreeb} の記号で，相対速度を問わず
+\[
+ \lim_{\substack{\delta\downarrow0\\T\to\infty}}
+               \frac{\delta N_y(T)}{T^3}
+       =\frac1{3\zeta(3)}\sum_{x\in E} C_x^{-2},
+ \qquad
+ \lim_{\delta\downarrow0}\delta\mathcal V(y)=\sum_{x\in E} C_x^{-2}.
+\]
+\end{theorem}
+\begin{proof}
+積分は平坦枠や座標によらない．前定理の有限分割を用い，各片 $D$ で
+\[
+                  \{qY_y(w): w\in D,\ 0<q\le1\}
+\]
+を考える．この集合を $T$ 倍した中の原始格子点は $D$ の数えるべき値と
+一対一である．向きは $q>0$ により選ばれている．
+片は境界が有限個の滑らかな弧と点に含まれるようにとり，重複を除く．
+実際，コンパクト部分では局所同型または二乗の実解析座標で小円板をとり，
+必要なら二分して順に先の部分を除けばよい．端の帯では $y$ を固定すると，
+前定理の $r_i/s$ の式と $R$ の連続性から速度は端で有限な一つの極限をもつ．
+従って各集合は有界で，境界は $q=1$，片の境界，分岐点，端の極限から来る
+測度零集合と原点に含まれ，Jordan 可測である．
+変数変換で体積は上の積分の対応部分の三分の一となる．
+分岐点以外で $\beta$ は局所同型だから体積の和は正である．
+
+有界 Jordan 可測集合の $T$ 倍の非零格子点数を $T^3$ で割れば体積に収束する．
+原始元だけを数えるには，$d$ 倍元の寄与を M\"obius 反転すればよい．
+割った後の各項は $O(d^{-3})$ である．実際，$T/d$ が十分小さければ
+非零格子点はなく，他では半径 $O(T/d)$ の球の格子点で抑えられる．
+従って極限に $1/\zeta(3)$ が掛かる．
+
+最後に M\"obius 関数を $\mu$ として
+\[
+ \sum_{a\le X}a\prod_{p\mid a}(1-p^{-2})
+ =\sum_{d\le X}\frac{\mu(d)}d\sum_{b\le X/d}b
+ =\frac{X^2}{2\zeta(3)}+O(X).
+\]
+部分和法と定理~\ref{countreeb} により，同時極限の式の誤差は
+$O(T^{-1}+\delta\log(2/\delta))$ である．先に $T\to\infty$ とすれば
+積分の極限も従う．
+\end{proof}
