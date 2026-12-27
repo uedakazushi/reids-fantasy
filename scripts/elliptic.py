@@ -147,6 +147,73 @@ def check_width():
     print('Bridge Gram matrix:', (D.T*D).tolist())
 
 
+def check_transport(indices, a, b, n):
+    """Wang classes, relative translations and the angular test (Sections 8.28 ff.)."""
+    from math import gcd
+    from sympy import Rational, Poly
+    # Effective exceptional curves E_p=s_p e_p in a specified projective resolution.
+    desired = Matrix([-Q[0, j] if j in I else Q[0, j] for j in on_quadric])
+    divisor = desired.T * Q[B, on_quadric].inv() * Q[B, :]
+    assert divisor[:, on_quadric] == desired.T
+    signs = [next(int(Q[r, j]) for r in B if Q[r, j]) if not divisor[j]
+             else (1 if divisor[j] > 0 else -1) for j in range(125)]
+    assert sum(z == 0 for z in divisor) == 25
+    other = [j for j in range(125) if j not in indices]
+    m = a[2:26, :]
+    # PD c2 + L1 + L2 + contracted exceptional curves, degree 52.
+    col = 20*ones(125, 1) + L1 + L2 - Q[:, other]*Matrix([signs[j] for j in other])
+    # Use either line as the balancing class, and check all 125 intersections.
+    change = [70, 27, 4, 13, 80, 98, 63, 5]
+    assert set(change).isdisjoint(indices + on_quadric)
+    for line, parity_sign in [(L1, 1), (L2, -1)]:
+        full = Matrix.hstack(col-52*line,
+                              *[signs[j]*Q[:, j] for j in change])
+        coeff = -Q[B, indices].inv()*full[B, :]
+        assert Q[:, indices]*coeff == -full and all(z.is_Integer for z in coeff)
+        base = int(52*parity_sign + m.dot(coeff[:, 0]))
+        if parity_sign == 1:
+            assert base == 4952
+        assert base % 245 == 52
+        shifts = [int(2*m.dot(coeff[:, j])) % 245 for j in range(1, 9)]
+        assert shifts == [4, 8, 229, 32, 181, 128, 234, 22]
+    values = {52}
+    for i, shift in enumerate(shifts):
+        assert (4*2**i-shift) % 245 == 0 or (4*2**i+shift) % 245 == 0
+        values |= {(v+shift) % 245 for v in values}
+    assert len(values) == 245
+    assert len({min(v, -v % 245) for v in values}) == 123
+    print('Wang residues: 52 with shifts', shifts, 'giving all 245, 123 up to sign')
+    # n=60*4^k. Multiplication by 16 on n^2 modulo 245.
+    h = a.dot(b).expand()
+    assert (h.subs(n, 60), (h.subs(n, 60)+14)//245) == (29569730351, 120692777)
+    assert (h.subs(n, 64*n)-h).expand().coeff(n, 2) % 245 == 0
+    res = [int(h.subs(n, 60*4**i)) % 245 for i in range(3)]
+    assert res == [231, 21, 91] and all(gcd(t, 245) == 7 for t in res)
+    assert [(52+2*t) % 245 for t in res] == [24, 94, 234]
+    assert all(gcd(52+2*t, 245) == 1 for t in res)
+    print('Relative residues:', res, 'order 35; first chain shift >=14')
+    slopes = [(b[j]/a[j]).expand() for j in range(26)]
+    assert slopes[1] == 0 and slopes[0] == 77672*n**2
+    assert slopes[16] == 58254*n**2+87*n
+
+    def positive_on_tail(expr):
+        return all(x >= 0 for x in Poly(expr.subs(n, n+60), n).all_coeffs()) and expr.subs(n, 60) > 0
+
+    assert positive_on_tail(slopes[0]-slopes[16])
+    assert slopes[9] == 9709*n**2-87*n/2
+    assert positive_on_tail(slopes[0]-slopes[9]-slopes[16])
+    for j in range(26):
+        if j not in (0, 16):
+            assert positive_on_tail(slopes[16]-slopes[j])
+        if j != 1:
+            assert positive_on_tail(slopes[j])
+    third = sum(a[j]**2*slopes[j]**3 for j in range(26)).subs(n, 60)
+    assert sum(b[j].subs(n, 0)**3/a[j] for j in range(26)) % 1 == Rational(9, 10)
+    assert third == Rational(5280071207303223557421045909, 10)
+    print('Third moment:', third, 'two largest slopes at 60:', slopes[0].subs(n, 60),
+          slopes[16].subs(n, 60))
+
+
 def check_fixed():
     indices = [47, 48, 3, 74, 28, 46, 55, 60, 105, 49, 75, 29,
                50, 21, 35, 88, 94, 112, 104, 101, 65, 124, 91, 93]
@@ -268,6 +335,7 @@ def check_fixed():
     assert G[[16, 23], :].det().expand() == -1
     assert a[26] == 0 and b[26] == 1 and b[0]+b[1] == -77672*n**2
     check_contractions(indices, v, n)
+    check_transport(indices, a, b, n)
     print('Pairs generating the saturated plane:', unit_pairs)
     assert len(minors) == 351 and sum(h*h for h in minors).expand() == det
     assert min(W[i].subs(n, 60) for i in primitive) == 245

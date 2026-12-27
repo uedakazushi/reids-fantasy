@@ -1,0 +1,190 @@
+% !TeX root = ../reids-fantasy.tex
+\subsection{相対周期の経路積分と二変数の芽の延長}\label{subsec:angular-continuation}
+
+以下では $n=60\cdot4^j$ とし，元の行番号 $1,26$ を基底にとる．
+初めの点を $P$，戻る点を $P'$ とし，軸 $y=0$ 上で
+$x$ が両点を含めて局所座標である道 $\gamma$ に限る．
+両端で $x=0$ とし，途中は $x\ne0$ とする．道を細い帯に開き，
+自己交叉があれば別の枝として扱う．最初に軸だけの条件を求め，
+その後に二変数の芽そのものを運ぶ条件を与える．
+
+\begin{proposition}\label{prop:chain-integral}
+軸上の外部周期 $f$ と相対周期 $\nu$ が道に沿って続き，
+$P'$ で $f$ が命題~\ref{prop:transported-width} の幅一の条件を満たすとする．
+\[
+ r=\frac{\nu''}{u''}=-\frac{x\nu''}{f''},\qquad
+ \mathcal J_\nu=r''=\partial_x^2\left(\frac{1}{u''}\partial_x^2\nu\right)
+\]
+とおく．$\mathcal J_\nu$ は相対三鎖の選択によらない．
+$P'$ で $\nu-mu$ が正則となる必要十分条件は，$r$ がそこで正則で
+\begin{equation}\label{eq:chain-transport}
+                -\int_\gamma x\mathcal J_\nu\,dx=m-\frac{\mu_n}{245}
+\end{equation}
+となることである．二直線 $y=0,\ x+my=0$ を得るには $m\in\mathbb Z$ が必要で，
+$n=60$ では右辺は $2/35+\mathbb Z$ に属する．
+\end{proposition}
+\begin{proof}
+系~\ref{cor:rank-four-ode} の作用素であるから，絶対周期を加えると
+$r$ が整数係数の一次式だけ変わり，$\mathcal J_\nu$ は変わらない．
+初めの点では対数項より $r(0)=\mu_n/245$ である．
+戻った点では $u''$ は単純極をもつから，
+$\nu-mu$ の正則性は $r$ の正則性と $r(0)=m$ に同値である．
+実際，二階微分が正則なら二度積分し，正則な一次式の差を許せばよい．
+$d(r-xr')=-x\mathcal J_\nu\,dx$ を積分すれば結論を得る．
+途中の $u''$ の零点は迂回する．その近くで右辺は一価有理型関数の
+完全微分なので，迂回による差はない．
+\end{proof}
+
+\paragraph{軸のデータを全次数で固定したとき}
+ここで $\varphi=\Phi(x,0)$ とし，$y^2\log y$ の値と一階微分は零と解釈する．
+$f=2\varphi-x\varphi',\ u=\varphi'$ なので $\varphi=(f+xu)/2$ である．
+軸の判定を通れば，この二つの関数 $\varphi,\nu$ を全次数で保つ
+抽象的な持ち上げが存在する．
+
+\begin{proposition}\label{prop:axis-lift}
+$P,P'$ を含む単連結な帯上で $x$ は上の性質をもち，
+両端を除いた帯で軸の階数四の変動は偏極されているとする．
+$P$ では実際の $\varphi,\nu$ の芽を指定し，これらを帯に沿って解析接続でき，
+$P'$ で命題~\ref{prop:transported-width} と命題~\ref{prop:chain-integral}
+の条件がそれぞれ幅一と整数 $m$ について成立すると仮定する．
+このとき道の近傍に，$P$ で元の二十七直線，$P'$ で
+$y=0,\ x+my=0$ を判別式とする偏極付き整変動の表示
+\eqref{eq:transport-potential} があり，軸上で与えた $\varphi,\nu$ と一致する．
+$P$ の二変数の正則部分も任意の有限次数まで合わせられる．
+\end{proposition}
+\begin{proof}
+帯を縮めて円板座標 $w$ をとり，$x$ の逆関数の二つの芽を
+$w_P,w_{P'}$ とする．$a_j\ne0$ の行に対し
+\[
+ h_j=w-w_P(-b_j y/a_j),\qquad h_*=w-w_{P'}(-my)
+\]
+とし，次の多価関数をとる．
+\[
+ D=-\frac{1}{4\pi i}\left(y^2\log y+
+     \sum_{a_j\ne0}(a_jx+b_jy)^2\log h_j+(x+my)^2\log h_*\right).
+\]
+各 $h$ は対応する端で指定した線形形式の単元倍で，反対の端では単元である．
+従って $A=\varphi-D|_{y=0},\ B=\nu-D_y|_{y=0}$ は両端に正則に延び，
+周回増分が相殺するので帯上で一価である．ここでは帯から両端を除いた
+領域の基本群が二周回で生成されることを使った．
+\[
+                  \widetilde\Phi=D+A+yB+y^2K
+\]
+とすればよい．$K$ は正則で任意である．$P$ の元の正則部分との差は
+$y^2$ で割れるから，商の有限ジェットに合わせて $w,y$ の多項式をとる．
+
+全周回の整性と水平性は定理~\ref{thm:jet-crossing} と同じである．
+端の近くでは独立な二方向の対数項から微分のブロックが負定値になり，
+体積の極限は正である．両端の小円板を除いた道のコンパクトな部分では，
+$\Pi,\Pi_x$ の Gram 行列は軸の符号 $(1,1)$ の行列に収束する．
+$\Pi_y$ との交叉項は有界で，その自己内積は
+$\pi^{-1}\log|y|+O(1)$ である．従って十分細い管で偏極が成り立つ．
+\end{proof}
+
+\subsubsection*{角度を変えたときの経路積分}
+
+今度は二変数の元の芽を固定する．$Y=(2-E)\Phi$ は外部周期であり，
+$P$ の近くで二十七直線を越えて正則である．
+$Y$ が道に沿って両端を含め二変数の正則関数として続くと仮定する．
+記号 $\int_\gamma$ は標識を運びながらの積分を表す．
+$x$ の平面で射影した閉曲線に沿って一つの枝を積分するという仮定はしない．
+
+\begin{theorem}\label{thm:angular-test}
+整数 $m$ を固定する．上の仮定の下で，$P$ の $\Phi$ の芽が道に沿って $P'$ に
+\[
+        G'(x,y)-\frac{y^2\log y+(x+my)^2\log(x+my)}{4\pi i},
+                  \qquad G'\ \text{正則}
+\]
+の形で続く必要十分条件は，次の二式である．
+\begin{align}
+  2\pi i\,\operatorname{Hess}Y(P')&=
+    \begin{pmatrix}1&m\\m&1+m^2\end{pmatrix},\label{eq:angular-hess}\\
+  2\pi i\int_\gamma Y_{yyy}(x,tx)\,dx
+       &=\frac{m^3}{1+mt}-\sum_{a_j\ne0}\frac{b_j^3}{a_j+b_jt}.
+       \label{eq:angular-test}
+\end{align}
+第二式は $t=0$ における正則関数の芽の等式である．
+これは周期の表示の判定である．偏極には，さらに軸の途中の偏極と
+$\operatorname{Im}Y(P')>0$ を課せばよい．
+\end{theorem}
+\begin{proof}
+$\Phi^\circ=\Phi+y^2\log y/(4\pi i)$，
+$Y^\circ=Y-y^2/(4\pi i)$ とおく．$y=tx$ で $t$ を固定すると
+\[
+ \frac{d}{dx}\big(x^{-2}\Phi^\circ(x,tx)\big)=-x^{-3}Y^\circ(x,tx).
+\]
+従って $P$ の近くで $x\ne0$ の点から始め，端点を除いた道に沿って
+$\Phi^\circ$ を一意に続けられる．実際，各コンパクトな部分道で
+$t$ の小円板を一様にとってこの式を積分すればよい．また
+\[
+ \frac{d}{dx}\big(x\Phi^\circ_{yyy}(x,tx)\big)=-Y_{yyy}(x,tx).
+\]
+$P$ での左辺の括弧内の極限は
+$-\sum_{a_j\ne0} b_j^3/(2\pi i(a_j+b_jt))$ である．
+同様に $P'$ で所望の形なら極限は $-m^3/(2\pi i(1+mt))$ となる．
+積分して第二式を得る．第一式は二次項の比較である．
+
+逆に目標の対数部分を $L$ と書く．
+第一式から $Y-(2-E)L$ には二次項がない．次数 $d\ne2$ の各斉次部分を
+$2-d$ で割ると収束する正則な芽 $G_0$ が得られる．
+$P'$ の近くで対数の枝を一つ選び，$y=tx$，$|t|$ が小さい扇形上で
+\[
+       \Phi-L-G_0=x^2 h(t)
+\]
+となる．左辺が $E$ の固有値二の関数であるからである．
+左辺に $x\partial_y^3$ を施すと $h'''(t)$ となる．
+第二式と上の積分公式によってこれは零である．従って右辺は二変数の
+斉次二次式で，$G_0$ に加えれば求めた正則部分になる．
+偏極については命題~\ref{prop:axis-lift} の最後の評価を使う．
+\end{proof}
+
+\begin{corollary}\label{cor:angular-radius}
+定理~\ref{thm:angular-test} の延長が成立するとする．両端を含む道全体で
+$Y(x,tx)$ が $|t|<R$ の角度にわたり，二変数の枝として一様に
+正則に続くなら
+\[
+ R\le
+ \begin{cases}
+  (77672n^2)^{-1}& m\ne77672n^2,\\
+  (58254n^2+87n)^{-1}& m=77672n^2 .
+ \end{cases}
+\]
+特に $n=60,\ m=0$ では $R\le 1/279619200$ であり，
+\[
+     2\pi i\int_\gamma Y_{yyy}(x,0)\,dx
+           =m^3-\frac{5280071207303223557421045909}{10}
+\]
+は $n=60$ のどの整数 $m$ に対しても零でない．さらに，任意の
+$n=60\cdot4^j$ と整数 $c$ に対し，$x'=x+cy$ で測り直しても
+\[
+ R'\le\frac{2}{58254n^2+87n},\qquad
+ 2\pi i\int_\gamma(\partial_y-c\partial_x)^3 Y(x,0)\,dx
+                    \in\tfrac1{10}+\mathbb Z
+\]
+となる．$R'$ は $t'=y/x'$ での同じ意味の半径である．
+\end{corollary}
+\begin{proof}
+\eqref{eq:angular-test} の左辺は $|t|<R$ で正則である．
+$s_j=b_j/a_j$ とおけば右辺の和の各項は $a_j^2 s_j^3/(1+s_jt)$ で，
+相異なる非零の傾きは相異なる極を与える．$m$ の項で打ち消せるのは
+$s_j=m,\ |a_j|=1$ の項だけである．
+$a_j\ne0$ での傾きは全て非負で，最大と次点は元の行番号 $0,16$ の
+$77672n^2,58254n^2+87n$ である．これは定理~\ref{thm:elliptic-star}
+の二列から，差を $n-60$ の多項式にして係数が非負で定数項が正であることを
+直接検算できる．$n=60$ の最後の式は $\sum_{a_j\ne0}b_j^3/a_j$ の計算による
+（\texttt{scripts/elliptic.py}）．
+
+座標を変えると $s_j,m$ は一斉に $c$ だけ減る．
+$s_1=0,\ s_9=9709n^2-87n/2,\ s_{16},\ s_0$ の四つに注目する．
+$s_0-s_9\ge s_{16}$ なので，一つを取り去っても残りの直径は
+$s_{16}$ 以上である．よって打ち消せない非零の傾きで絶対値が
+$s_{16}/2$ 以上のものが残る．また $a_j\ne0$ なら $a_j$ は $60$ を割り，
+$b_j$ は整数係数多項式だから，$(b_j-ca_j)^3/a_j$ の小数部分は
+$n=0,c=0$ での値に等しい．従って和の小数部分は $9/10$ で不変である．
+\end{proof}
+
+ここでの半径は指定した二つの消滅周期を使う角度 $t=y/x$ で測る．
+軸に沿って任意に細い管で続く可能性は残る．また $x^2h(y/x)$ に
+$h(t)=t^d$，$d\ge3$ を入れれば，外部周期と法方向二階までの軸データに
+現れない項が分かる．これは戻った点の扇形上の局所的な自由度であり，
+初めの二変数の芽を固定すれば \eqref{eq:angular-test} の左辺がこの自由度を決める．

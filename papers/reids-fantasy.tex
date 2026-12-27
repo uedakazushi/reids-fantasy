@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月28日\quad v0.68\quad 研究草稿}
+\date{2026年12月28日\quad v0.69\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -723,6 +723,30 @@ Friedman--Laza \cite[Propositions~4.5, 4.7]{rf-FLhorizontal} の水平写像の
 この構成は偏極付き整 Hodge 構造の変動についてのもので，三次元多様体の
 族としての実現と元の周期の芽全体の解析接続は未解決である．
 
+この問題には周期に見えない位相的な条件がある．定理~\ref{thm:transport-tori} では，
+幅 $245$ の同じ周期の上に，有限被覆を許しても異なる写像トーラスを
+$123$ 個構成する．Kreck--Su \cite[Proposition~1.1]{rf-KreckSu} が
+Torelli 群に用いた第一 Pontryagin 類を，三次に非自明に作用する周回でも
+整数係数で比較する．定理~\ref{thm:transport-torelli} では，その一部で
+幅一への接続に無限位数の Torelli モノドロミーが必要なことを示す．
+底が穴あき球面なら，この特性類と Dettweiler--Wewers \cite[\S1.2]{rf-DWPar}
+の放物コホモロジーの表示により，節点型の端の必要数を下から評価できる．
+さらに二端を単純弧で結べる場合には他の端の幅の積にも制限がある
+（定理~\ref{thm:transport-sphere}）．
+
+曲線も運ぶと，相対三鎖の周回が別の条件を与える．
+Andr\'e \cite[\S5.3.1]{rf-AndreRelative} は許容正規関数について，
+絶対モノドロミー群が Starkov の条件を満たす格子である場合に
+相対整モノドロミーを調べた．定理~\ref{thm:chain-kernel} では，
+同じ消滅方向の二周回の比較から非零の平行移動を得て，
+滑らかな準射影曲線上での有限指数性を絶対群の格子性を仮定せずに導く．
+ミラー五次三様体では Morrison--Walcher \cite{rf-MW}，
+Laporte--Walcher \cite{rf-LWMonodromy} が相対周期の非斉次微分方程式を
+研究している．ここでは軸上の相対周期に対する積分条件に加え，
+軸を離れた周期の芽も固定したとき，戻った枝がちょうど二直線の
+対数型になるための必要十分条件を外部周期の積分で与える
+（定理~\ref{thm:angular-test}）．
+
 定理~\ref{thm:maximal-boundary} では $M_b$ と，さらに一般に
 第一 Betti 数が零，第三 Betti 数が $2b$ の平滑化を扱う．
 Douady \cite[\S VIII]{rf-Douady} による versality の開性と
@@ -1003,6 +1027,8 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/effective-limit}
 \input{sections/torsion-smoothing}
 \input{sections/transported-periods}
+\input{sections/transport-monodromy}
+\input{sections/angular-continuation}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
