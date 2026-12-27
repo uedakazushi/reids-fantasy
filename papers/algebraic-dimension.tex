@@ -37,7 +37,7 @@
 \newcommand{\ddc}{i\partial\bar\partial}
 \title{代数次元の特殊化と正規な中心}
 \author{}
-\date{2026年12月27日\quad v0.66\quad 研究草稿}
+\date{2026年12月27日\quad v0.67\quad 研究草稿}
 \begin{document}
 \maketitle
 
@@ -74,8 +74,12 @@ Moishezon 性が中心に特殊化することを示す．一般ファイバー�
 二次元トーラスとなる．代数次元二のときは全ての正次数の正則微分形式が消えるが，
 $S^3\times S^3$ 上でさえ小平次元一と二を実現できる．
 幾何種数と代数次元が正の場合には小平次元が零か一かを第十二多重種数で判定できる．
-さらにこの場合に標準束が自明で非零大域ベクトル場があれば，全ファイバーの台は既約であり，
-正規交叉を仮定せずに正則接触形式をもつ変形を得る．
+さらにこの場合に標準束が自明なら，不変周期から特異ファイバーの近傍に
+固定点のないトーラス作用を構成し，第三 Betti 数が二であることを示す．
+全ファイバーが被約なら局所剛性は大域ベクトル場の消滅と同値で，
+剛なとき倉西空間は長さ二の非被約点である．正規交叉は仮定しない．
+非零大域ベクトル場があれば全ファイバーの台は既約で，重複度を問わず
+正則接触形式をもつ変形を得る．
 一方，可約なファイバーがあれば切断つき極大楕円 K3 曲面が
 付随し，一般トーラスは虚数乗法をもつ固定楕円曲線を商にもつ．
 全て既約の場合には $S^3\times S^3$ 上に正則接触形式をもつ複素構造を
@@ -397,7 +401,30 @@ $I_{19}+5I_1$ の場合を $S^3\times S^3$ 上で実現する．そこでは
 ただ一つある．定理~\ref{field-fibres} では，さらにこの周期の射影から
 射影直線上の有理型三次微分を作り，極の次数を局所モノドロミーと比べる．
 例えば一次ホモロジーの不変部分が一次元で全ファイバーが被約なら，
-正規交叉性と特異値六つが従う．ベクトル場が消える場合には一般の剛性判定は残る．
+正規交叉性と特異値六つが従う．
+
+補題~\ref{period-extension} は閉路に沿う一次周期の増大度から微分形式を
+延ばす逆向きの判定である．定理~\ref{period-action} はこれを用いて，
+大域場がないときも各端で不変な一次サイクルを正則な周期ベクトルに延ばす．
+局所トーラス作用と $b_3=2$ が従う．特に $N\ge2$ の
+$\#_N(S^3\times S^3)$ 上で標準束が自明なら代数次元は零である．
+トーラス族の Euler 数については \cite[Theorem~C]{adHexagon} が
+$b_1=b_2=0$ だけを仮定して非負性を述べており，これと定理~\ref{auto-reduction}
+からもこの帰結は得られる．ここでは標準束の自明性を使い，その符号定理に
+依存せずに局所作用と相対場の行列式を同時に決定する．
+
+定理~\ref{single-support} では整数三次の特殊化を使って重複度をさらに絞る．
+補題~\ref{jacobian-count} では横断 Jacobian 環と Milnor ファイバーの一次の
+等方群に関する指標を比較する．これによって正規交叉の場合の七本の二重曲線を，
+被約な場合には臨界スキームの七次元の切断空間で置き換えられる．
+定理~\ref{reduced-rigidity} でこれを局所剛性と二次障害に結びつける．
+この判定は多重ファイバーがある場合の剛性を決めない．
+また命題~\ref{seven-periods} では七特異値の非剛な場合に，
+双対局所系の原始切断により倉西接次元が跳び得る周期パラメータを
+高々一つに限る．この型自体の実現は未解決である．
+代数次元零では命題~\ref{zero-dimension-fields} が別の制約を与える．
+$S^3\times S^3$ 上で Picard 群が零なら，二つの独立な正則ベクトル場が
+存在する可能性を，閉軌道の周りの形式曲線を使って排除できる．
 
 \paragraph{正規交叉の場合の剛性}
 別稿の長さ二という結論は個々の貼り合わせによらない．定理~\ref{ncrigid} では
@@ -4694,6 +4721,11 @@ $m\lambda_x=a+\operatorname{lct}_X(D)$ であり，最後の項は零より大�
 \input{sections/multiple-elliptic}
 \input{sections/volume-fields}
 \input{sections/volume-fibres}
+\input{sections/invariant-periods}
+\input{sections/irreducible-fibres}
+\input{sections/critical-algebra}
+\input{sections/reduced-rigidity}
+\input{sections/zero-dimension-fields}
 
 \section{正規交叉族の剛性と局所系の整数構造}\label{ncsec}
 
@@ -5415,6 +5447,7 @@ $\mathcal P=\OO_C(-1)^{\oplus2}$ で，評価は相対接層を生成する．
 \end{proof}
 
 \input{sections/contact-pencils}
+\input{sections/seven-periods}
 \input{sections/contact-sphere}
 \input{sections/contact-specialization}
 \input{sections/contact-moduli}
