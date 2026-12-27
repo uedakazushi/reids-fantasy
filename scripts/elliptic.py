@@ -174,6 +174,28 @@ def check_transport(indices, a, b, n):
         if parity_sign == 1:
             assert base == 4952
         assert base % 245 == 52
+        # Norm of the c2 projection on the node relations.  The signed
+        # basis changes v and the relation by the same diagonal involution.
+        Y = a[:26, :]
+        v = Matrix([-52, 0] if parity_sign == 1 else [0, -52]).col_join(coeff[:, 0])
+        assert v.dot(Y) == base
+        if parity_sign == 1:
+            assert v.dot(v) == 106405
+            assert (v.dot(b[:26, :])).expand() == 176393112*n**2+12552*n-1005
+
+        def scaled_square(col):
+            # The Gram determinant also equals the sum of squared 2-minors.
+            return (245*col.dot(col)-col.dot(Y)**2).expand()
+
+        assert scaled_square(v) == 1546921
+        assert sum((Y[i]*v[j]-Y[j]*v[i])**2 for i, j in combinations(range(26), 2)) == 1546921
+        poly = scaled_square(v+2*b[:26, :])
+        assert poly == (19465279567776*n**4 + 44148764800*n**3 +
+                        10181758496*n**2 + 11936400*n + 1536729)
+        # All eight disjoint changes available in Thm. 8.28.
+        changes = zeros(2, 8).col_join(2*coeff[:, 1:])
+        norms = [scaled_square(v+changes*Matrix(e)) for e in product((0, 1), repeat=8)]
+        assert (min(norms), max(norms)) == (1309761, 1666049)
         shifts = [int(2*m.dot(coeff[:, j])) % 245 for j in range(1, 9)]
         assert shifts == [4, 8, 229, 32, 181, 128, 234, 22]
     values = {52}
@@ -183,6 +205,16 @@ def check_transport(indices, a, b, n):
     assert len(values) == 245
     assert len({min(v, -v % 245) for v in values}) == 123
     print('Wang residues: 52 with shifts', shifts, 'giving all 245, 123 up to sign')
+    # On the sphere a>=1, b>=a+2. With no jump, R=17*a+6*b.
+    # With nine ends, a=1, b=3 and the only variable is the torsion length.
+    q = Rational(1546921, 245)
+    assert 251+248*24 < q <= 251+248*25 and 35+24*25 == 635
+    assert 247*27-490 < q <= 247*28-490 and 17*26+6*28 == 610
+    assert 3*q-718*25 > 610
+    assert poly.subs(n, 60) == 252279595986622066329
+    print('Local c2 square:', q, 'range /245:', (min(norms), max(norms)))
+    print('After flopping C_n, 245 times the square:', poly)
+    print('Nine ends: length >=25, nodes >=635. No jump: b>=28, nodes >=610.')
     # n=60*4^k. Multiplication by 16 on n^2 modulo 245.
     h = a.dot(b).expand()
     assert (h.subs(n, 60), (h.subs(n, 60)+14)//245) == (29569730351, 120692777)

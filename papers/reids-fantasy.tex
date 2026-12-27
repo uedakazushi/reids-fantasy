@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月28日\quad v0.70\quad 研究草稿}
+\date{2026年12月28日\quad v0.71\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -119,6 +119,9 @@ $M_1$ 上の標準束自明な $\partial\bar\partial$ 構造を得るための�
 偏極される場合，大域一次変形次元が $b-1$ であることと小解消が
 $\partial\bar\partial$ 補題を満たすことが同値である．
 さらに第二 Betti 数が正の場合を含む逆定理と，部分小解消の平滑化可能性の判定を得る．
+コンパクトな曲線上では，節点境界での第二 Chern 類の局所寄与を
+Hodge 束の次数と構造層の高次直像の捩れで抑える．全境界で一次変形次元が一なら，
+指定した幅 $245$ の端を含む球面上の節点族には少なくとも $58$ 個の特異値が必要である．
 また次元三以上の孤立完全交叉特異点をもつ中心の平滑化で，
 穿孔円板上の非可算個のファイバーが Moishezon なら中心も Moishezon となる．
 一つの剛な射影的三次元多様体から，任意の有限巡回群を二次ホモロジーにもつ
@@ -734,6 +737,22 @@ Torelli 群に用いた第一 Pontryagin 類を，三次に非自明に作用す
 さらに二端を単純弧で結べる場合には他の端の幅の積にも制限がある
 （定理~\ref{thm:transport-sphere}）．
 
+一方，中心での四次交叉形式を使えば，一周の剰余より強い制約が得られる．
+Green--Griffiths--Kerr \cite[Theorem~V.A.1 と直後の Remark~(i)]{rf-GGKglobal}
+は Calabi--Yau 三様体の族の節点数を Hodge 束の次数と一般ファイバーの
+Euler 数で表した．本稿の一般ファイバーでは $b_2=0$ のため射影性はない．
+そこで Zucker \cite{rf-Zucker} と del Angel ら \cite[Theorem~3.2]{rf-DMSZ} の
+放物コホモロジーの計算を符号数定理と合わせ，構造層の高次直像の捩れも
+残した公式を得る．捩れがなければ節点数の式は既知の公式に
+$\chi_{\mathrm{top}}=-2$ を代入した形になる．さらに全空間の K\"ahler 性を
+使わず第二 Chern 類の放物成分の型を示し，各端からの平方長の和を抑える
+（定理~\ref{thm:nodal-chern}）．定理~\ref{thm:nodal-one-form} では，
+全中心での一次変形次元の最小性を正則一形式の消滅で判定する．
+消滅が破れるときに使うのは Brunella \cite[Propositions~1, 3]{rf-BrunellaForms}
+の可積分な一形式の制約である．指定した幅 $245$ の端と同じ消滅方向の
+幅一の端を含み，すべての中心が一次変形次元一の節点境界である球面上の族には，
+少なくとも $59$ 個の特異値が必要となる（系~\ref{cor:nodal-245}）．
+
 曲線も運ぶと，相対三鎖の周回が別の条件を与える．
 Andr\'e \cite[\S5.3.1]{rf-AndreRelative} は許容正規関数について，
 絶対モノドロミー群が Starkov の条件を満たす格子である場合に
@@ -1029,6 +1048,7 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/transported-periods}
 \input{sections/transport-monodromy}
 \input{sections/angular-continuation}
+\input{sections/nodal-chern}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
