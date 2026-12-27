@@ -1,4 +1,5 @@
 """Exact local and arithmetic checks for algebraic-dimension, section 15."""
+from collections import Counter
 from math import factorial, gcd
 
 from sympy import Matrix, Rational, expand, factorint, prod, simplify, solve, symbols
@@ -68,6 +69,26 @@ def check_primitive_counts(limit):
         assert direct == formula, (a, direct, formula)
 
 
+def check_additive_energy():
+    """Test the local density and the ordered count on formal mirror pairs."""
+    for p in (2, 3, 5, 7, 11, 13, 17, 19):
+        count = sum(sum(gcd(a, b, j, p) == 1
+                        for a in range(p) for b in range(p))**2
+                    for j in range(p))
+        assert count == p**5 - 2*p**2 + 1
+    for sizes in ((1,), (2,), (0, 3, 1), (4, 2, 3, 1), (5, 0, 1, 5, 2)):
+        # Widely spaced powers encode independent centers exactly.
+        values = []
+        for j, n in enumerate(sizes, 1):
+            for _ in range(n):
+                center = 100**(len(values)//2 + 1)
+                values.extend((center-j, center+j))
+        sums = Counter(a+b for a in values for b in values)
+        total = sum(m*m for m in sums.values())
+        N = len(values)
+        assert total - (2*N*N-N) == 4*sum(n*(n-1) for n in sizes)
+
+
 if __name__ == "__main__":
     check_period()
     check_period_hessian()
@@ -76,3 +97,5 @@ if __name__ == "__main__":
     print("Constant, linear and leading inverse-period coefficients verified to order 7.")
     check_primitive_counts(128)
     print("Period identity and primitive residue counts for 1 <= a <= 128 verified.")
+    check_additive_energy()
+    print("Local factors through p=19 and ordered mirror-pair counts verified.")
