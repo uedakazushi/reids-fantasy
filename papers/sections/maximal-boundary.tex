@@ -1,7 +1,7 @@
 % !TeX root = ../reids-fantasy.tex
 \subsection{偏極付きの平滑化から小解消への逆定理}\label{subsec:maximal-boundary}
 
-節点が二つの場合の接写像の階数条件を，平滑な側の偏極を使って外す．
+平滑な側の偏極を使って，任意個の節点で接写像の階数を決定する．
 さらに平滑な側の第二 Betti 数を任意にする．ここでは次の仮定を置く．
 円板上の固有平坦な正則族の中心 $Z$ は連結な正規三次元空間で，
 $\omega_Z\simeq\mathcal O_Z$，特異点は $r\ge1$ 個の節点のみとする．
@@ -47,7 +47,7 @@ $a=b-v,\ k=r-v$ とおく．小解消 $p:W\to Z$ と例外曲線 $C_j$ をとる
 \]
 に対し $\dim R=v$ となる．実際，例外曲線を潰した空間では
 $H_2(Z,\mathbb C)=H_2(X_t,\mathbb C)$ であり，例外曲線の関係空間は
-消滅球面との交叉数写像の像である．命題~\ref{prop:boundary-tangent} の
+消滅球面との交叉数写像の像である．命題~\ref{prop:boundary-tangent} の証明冒頭の
 曲線への制限を $\mathrm{ev}$，その階数を $\ell$ とする．
 \eqref{eq:boundary-leray} は局所計算なので $e(Z)=h^{2,1}+r-\ell$ である．
 $W$ が $\partial\bar\partial$ 補題を満たせば
@@ -55,7 +55,7 @@ $h^{2,1}=a-1$ で，二次はすべて $(1,1)$ 型，$\ell=k$ だから $e(Z)=b-
 
 平滑な側では $h^0(T_{X_t})=0,\ h^1(T_{X_t})=b-1$ である．
 実際 $b_1=0$ と Hodge 分解，Serre 双対性から正則二形式は零である．
-命題~\ref{prop:boundary-tangent} の基底変換完全列で $A^1$ の階数が
+命題~\ref{prop:boundary-tangent} の証明冒頭の基底変換完全列で $A^1$ の階数が
 $b-1$ だから $e(Z)\ge b-1$ で，等号なら $H^0(T_Z)=H^0(T_W)=0$ を得る．
 
 以下等号を仮定する．まず半普遍底 $B$ を $\mathbb C^{b-1}$ の閉部分芽に
@@ -599,15 +599,16 @@ $H_4(P,\mathbb Z)\simeq H_4(Y,\mathbb Z)$ は階数二十五である．
 定理~\ref{thm:maximal-boundary} の設定から三次の偏極だけを外し，
 $e(Z)=b-1$ とする．このとき
 \[
- v-\rk dP_0=\rk(d_1^{1,1})\in 2\mathbb Z_{\ge0}.
+ v-\rk dP_0=\rk(d_1^{1,1}).
 \]
-特に $v=b-1,\ \rk dP_0\ge v-1$ かつ $H^1(Z,\mathcal O_Z)=0$ なら，
+特に $v=b-1,\ \rk dP_0=v$ かつ $H^1(Z,\mathcal O_Z)=0$ なら，
 すべての小解消で $\partial\bar\partial$ 補題と三次の偏極が成り立つ．
 \end{proposition}
 \begin{proof}
 \eqref{eq:defect-rank} と $\ker dP_0=H^1(W,T_W)$ より両辺は $u$ に等しい．
-Serre 双対でこの微分を表す形式は命題~\ref{prop:boundary-tangent} の
-Stokes の計算により交代的である．後半の仮定では $u=0$ となり
+ここで $d_1^{1,1}$ の標的 $H^{2,1}_{\bar\partial}$ の Serre 双対は
+$H^{1,2}_{\bar\partial}$ であり，始域との交代形式から階数を制限することはできない．
+後半の仮定では $u=0$ となり
 $E_1$ 退化を得る．$b_3(W)=2$ なので三次は体積形式と共役で張られ，
 対向性と偏極も従う．
 \end{proof}
