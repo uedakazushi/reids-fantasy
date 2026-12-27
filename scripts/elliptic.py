@@ -231,6 +231,38 @@ def check_fixed():
     assert set(unit_pairs) == {(16, 23)} | {
         (i, 26) for i in (0, 1, 15, 16, 21, 22, 23, 25)}
     assert all(i in primitive and j in primitive for i, j in unit_pairs)
+    # The nine double covers of Corollary 8.26. Over (s,t)=(0,0),
+    # h_j=-2 times the number of flipped pairs not containing j.
+    # Branch sets on the j-th line are disjoint for c_l=1+l*i:
+    # the other 25 factors have nonzero integral product there at
+    # (s,t)=(b_j,-a_j), and the c_l have pairwise nonreal ratios.
+    from collections import Counter
+    from math import prod
+    rows = [(int(a[i]), int(b[i].subs(n, 60))) for i in range(27)]
+    for j, (aj, bj) in enumerate(rows):
+        phase = []
+        for ell, pair in enumerate(unit_pairs, start=1):
+            if j in pair:
+                value = prod(ak*bj-bk*aj for k, (ak, bk) in enumerate(rows)
+                             if k not in pair)
+                assert value
+                assert all(value*im-ell*value*re for re, im in phase)
+                phase.append((value, ell*value))
+        if j == 26:
+            assert len(phase) == 8
+    strata = Counter()
+    for signs in product([0, 1], repeat=len(unit_pairs)):
+        active = [j for j in range(27)
+                  if all(not flip or j in pair for flip, pair in zip(signs, unit_pairs))]
+        strata[len(active)] += 1
+        if sum(signs) == 1:
+            assert tuple(active) == unit_pairs[signs.index(1)]
+        if sum(signs) >= 2:
+            assert len(active) <= 1
+    assert strata[27] == 1 and strata[2] == 9 and sum(strata.values()) == 512
+    print('Number of sheets by count of vanishing h_j:', sorted(strata.items()))
+    print('External Hessian 2*pi*i times (xx,xy,yy) at n=60:',
+          tuple(gram[i, j].subs(n, 60) for i, j in [(0, 0), (0, 1), (1, 1)]))
     # Contraction of the other 25 curves. The last changing basis
     # element has quintic hyperplane degree 77672*n**2.
     assert G[[16, 23], :].det().expand() == -1

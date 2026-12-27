@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月27日\quad v0.67\quad 研究草稿}
+\date{2026年12月28日\quad v0.68\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -711,6 +711,18 @@ $\partial\bar\partial$ 解消を許すときに一変数平滑化の Hodge 構�
 格子条件に加えて局所変形への接写像の全射性が要る．偏極があればこの全射性も
 従う（命題~\ref{prop:two-node-test}，系~\ref{cor:unimodular-crossing}）．
 
+解消に標準束の自明性だけを課し，$\partial\bar\partial$ 補題を外すと，
+$e(Z)$ の条件が不要になる．この場合も解消の代数次元は零に限る．
+そこで定理~\ref{thm:elliptic-star} の共通の端から別の端に至る可能性を
+周期で調べる．命題~\ref{prop:transported-width} は，一つの原始サイクルを
+運ぶ道に沿って，幅の変化を外部周期の一つの正則関数に帰着する．
+Friedman--Laza \cite[Propositions~4.5, 4.7]{rf-FLhorizontal} の水平写像の
+局所表示を用い，定理~\ref{thm:jet-crossing} では，二十七直線の周期を
+任意の有限次数まで再現しつつ別の点で二直線だけを交わらせる．
+系~\ref{cor:all-nine-crossings} では九組全てを一つの変動で扱う．
+この構成は偏極付き整 Hodge 構造の変動についてのもので，三次元多様体の
+族としての実現と元の周期の芽全体の解析接続は未解決である．
+
 定理~\ref{thm:maximal-boundary} では $M_b$ と，さらに一般に
 第一 Betti 数が零，第三 Betti 数が $2b$ の平滑化を扱う．
 Douady \cite[\S VIII]{rf-Douady} による versality の開性と
@@ -990,6 +1002,7 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/maximal-boundary}
 \input{sections/effective-limit}
 \input{sections/torsion-smoothing}
+\input{sections/transported-periods}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
