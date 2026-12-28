@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-28 / v0.71　日本語研究草稿・研究ノート・計算
+2026-12-29 / v0.72　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -10,6 +10,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 
 | 目的 | 再開先 |
 | --- | --- |
+| 弦理論との関係と一次文献を調べる | [弦理論と Reid の構想](research/string-theory.md)・[主稿 §1.1](papers/reids-fantasy.tex) |
 | 節点境界を小解消して $M_1$ に移る | [課題 5 の方針・ノート](research/tasks/conifold.md)・[主稿 §8](papers/sections/primitive-boundary.tex) |
 | $M_1$ を平滑化で得るときの障害を調べる | [ノート §5](research/NOTES.md#積を平滑化として得る方向)・[主稿 §7](papers/sections/rigid.tex) |
 | $M_2$ の変形成分を区別する | [ノート §4](research/NOTES.md#同じ成分の三つのモデルを一周で入れ替える)・[主稿 §6](papers/sections/period.tex) |

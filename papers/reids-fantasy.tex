@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月28日\quad v0.71\quad 研究草稿}
+\date{2026年12月29日\quad v0.72\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -162,6 +162,44 @@ $N$ は入力族に依存してよい．すべての入力を同時に含む一�
 \cite[\S5.2, Conjecture~5.1]{rf-Collins} で Reid の名で問われているのは
 グラフの連結性である．以下で扱うのは \S9 に動機をもつ予想~\ref{conj:bounded}
 の具体例である．
+
+\textbf{弦理論での転移と本稿の問い．}
+Kontsevich \cite[pp.~1--3]{phys-K} は Reid の構想と Strominger の議論を結び，
+有理曲線類の関係から B 模型の周期錐の各層に横断的な特異性を読むことを提案した．
+本稿の定理~\ref{thm:arrange}で扱うのは節点の部分小解消に対応する局所的な層別である．
+この局所記述だけから普遍的な周期錐の存在は従わない．
+
+フラックスのない IIB 型の四次元 $\mathcal N=2$ 有効理論では，
+消滅三球面を巻く D3 ブレーンが軽くなる \cite[\S\S2--4]{phys-St}．
+$k$ 個の消滅球面の張る空間が $r$ 次元なら，対応する $k$ 個の
+超多重項の電荷行列の階数は $r$ である．通常の可換模型で
+$U(1)^r$ が完全に破れる枝の四元数次元は，この部分だけで $k-r$ となる．
+Greene--Morrison--Strominger \cite[\S\S3--5]{phys-GMS} は平面を含む
+五次の $k=16$，$r=15$ の場合に，この数を射影的小解消での
+$h^{1,1}$ の増分と照合した．二つの枝が接するという説明からは，
+上の既約性は従わない．世界面での連結性の問題についても
+\cite[\S2.2, n.~13]{phys-OW} を参照されたい．
+
+本稿では二つの別の極限が重要になる．まず Reid \cite[\S6]{Reid} の構成で
+収縮する曲線類が $H_2(Y,\mathbb R)$ を張るとき，固定した K\"ahler 三次元多様体
+$Y$ 上の K\"ahler 形式 $\omega$ でこれら全ての曲線の面積を零に近づけると，
+その類が零に収束し，$\int_Y\omega^3$ も零に近づく
+\cite[\S6.1]{phys-BB}．この場合にも小平滑化上では balanced 計量
+\cite[Theorem~1.2]{FLY} と接束の Hermitian--Yang--Mills 計量
+\cite[Theorem~1.1]{phys-CPY} が構成され，両側からの距離の収束も知られている
+\cite[Theorem~1.3]{phys-FPS}．ここで小解消側は有限基本群をもつ
+K\"ahler Calabi--Yau 三次元多様体とする．異常消去方程式を加えた主張は
+\cite[Conjecture~3.8]{phys-Pic} である．単連結の場合の特殊 Lagrange 球面の
+存在定理と超対称性の変化についての提案は \cite[Theorem~1.1, \S6]{phys-CGPY} にある．
+
+他方，定理~\ref{thm:primitive-boundary} が扱う $M_2$ から $M_1$ への小解消では
+$k=r=1$ で，上の模型に正次元の Higgs 枝はない．
+Polchinski--Strominger \cite[p.~12]{phys-PS} に続き
+Chuang--Kachru--Tomasiello \cite[\S\S2,3.3,4]{phys-CKT} は，
+Ramond--Ramond フラックスを用いた IIB 型の真空を，ホモロジー類が零の
+例外曲線をもつ小解消で解釈することを提案した．Betti 数の差は同じだが，
+同論文の平滑側は K\"ahler である．本稿の両側は $b_2=0$ であり，
+以下で扱うのはこのような節点境界の複素解析的条件である．
 
 \subsection{五つの完全交叉型に対する結果}
 定理~\ref{thm:all-ci} は予想~\ref{conj:bounded} を，射影空間内の五つの
