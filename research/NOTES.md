@@ -1,6 +1,6 @@
 # 研究ノート　Reid の構想と三つの検証問題
 
-2026-12-29 / v0.77　[研究方針](PLAN.md)・[主稿](../papers/reids-fantasy.tex)・[文献](../papers/references.bib)
+2026-12-29 / v0.78　[研究方針](PLAN.md)・[主稿](../papers/reids-fantasy.tex)・[文献](../papers/references.bib)
 
 **並行課題 5**　$M_2$ の節点境界の小解消、幅 245 の族、Torelli モノドロミーと降下線の補題は[専用の方針・ノート](tasks/conifold.md)に収める。ここでは A・B の共通資料、C の直接判定と $M_1$ を平滑化として得る場合の障害を扱う。
 
@@ -295,7 +295,7 @@ $$
 
 ### M₂ の境界を解消する方向
 
-[課題 5 の研究ノート](tasks/conifold.md#研究ノート)を参照。$M_1$ は小解消側、次項の平滑化では一般ファイバー側にある。現行の判定は [主稿 §8](../papers/sections/primitive-boundary.tex) にある。[定理 8.38–系 8.40](../papers/sections/nodal-chern.tex) はコンパクトな底での節点数、第二 Chern 類の局所平方長、正則一形式の検査を与える。[定理 8.41–8.45](../papers/sections/period-extensions.tex) では周期像の正規化を共通の底とし、全ての端で幅を読み取り、同じ芽を含む別の族を制約する。一般の開曲線の道で消滅方向を比較する部分は、少なくとも一つのコンパクトな節点族の存在を仮定する。九端の候補で必要な代数次元零の小解消は $b_2=r-1$ であり、一節点で原始という条件はまだない。$M_1$ の分類をそのまま使うことはできない。節点と一般の特殊化の仮定は[代数次元の特殊化の論文](https://github.com/uedakazushi/algebraic-specialization/blob/main/papers/algebraic-specialization.tex)で、正規モデルの一意性に使う系 10.7 と正の代数次元での分類は [s3xs3 の分類論文](https://github.com/uedakazushi/s3xs3/blob/main/papers/classification.tex)で確認する。
+[課題 5 の研究ノート](tasks/conifold.md#研究ノート)を参照。$M_1$ は小解消側、次項の平滑化では一般ファイバー側にある。現行の判定は [主稿 §8](../papers/sections/primitive-boundary.tex) にある。[定理 8.38–系 8.40](../papers/sections/nodal-chern.tex) はコンパクトな底での節点数、第二 Chern 類の局所平方長、正則一形式の検査を与える。[定理 8.41–8.45](../papers/sections/period-extensions.tex) では周期像の正規化を共通の底とし、全ての端で幅を読み取り、同じ芽を含む別の族を制約する。一般の開曲線の道で消滅方向を比較する部分は、少なくとも一つのコンパクトな節点族の存在を仮定する。[定理 8.47・系 8.48](../papers/sections/nodal-fields.tex) は、全中心が横断的なら、正則一形式がある端の数とベクトル場の延長の厚さで構造層の跳びの長さを抑える。証明の要点は、相対微分による厚化の直極限と、絶対微分による直和因子の排除である。九端の候補で必要な代数次元零の小解消は $b_2=r-1$ であり、一節点で原始という条件はまだない。$M_1$ の分類をそのまま使うことはできない。節点と一般の特殊化の仮定は[代数次元の特殊化の論文](https://github.com/uedakazushi/algebraic-specialization/blob/main/papers/algebraic-specialization.tex)で、正規モデルの一意性に使う系 10.7 と正の代数次元での分類は [s3xs3 の分類論文](https://github.com/uedakazushi/s3xs3/blob/main/papers/classification.tex)で確認する。
 
 ### 積を平滑化として得る方向
 

@@ -23,6 +23,8 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{注意}
 \renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
 
 
 \newtheorem{problem}[theorem]{問題}
@@ -33,7 +35,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月29日\quad v0.77\quad 研究草稿}
+\date{2026年12月29日\quad v0.78\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -837,6 +839,10 @@ $\chi_{\mathrm{top}}=-2$ を代入した形になる．さらに全空間の K\"
 また定理~\ref{thm:many-finite-bases} では，幅 $245$ の列の無限個の端の
 成分でそれぞれ有限型の底による非定数の変形があれば，固定した一つの
 通常の周期にも相異なる無限個の変形成分が現れる．
+正則一形式のある端も許すとき，定理~\ref{thm:torsion-fields} では
+厚化上の相対微分と絶対微分を併用する．構造層の跳びの長さには，
+中心のベクトル場が延びる最大の厚さの二次の上界がある．
+系~\ref{cor:field-order} は九端の候補で必要な厚さを与える．
 
 曲線も運ぶと，相対三鎖の周回が別の条件を与える．
 Andr\'e \cite[\S5.3.1]{rf-AndreRelative} は許容正規関数について，
@@ -1135,6 +1141,7 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/angular-continuation}
 \input{sections/nodal-chern}
 \input{sections/period-extensions}
+\input{sections/nodal-fields}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

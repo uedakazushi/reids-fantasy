@@ -1,0 +1,300 @@
+% !TeX root = ../reids-fantasy.tex
+\subsection{正則一形式とベクトル場が延びる厚さ}\label{subsec:nodal-fields}
+
+定理~\ref{thm:nodal-one-form} の消滅が破れる場合に，跳びを生じる
+中心を調べる．まず各点での一形式の一次の項を調べ，次いで厚化上での
+延長の長さを全ての端で比較する．この小節の厚化には，特に断らなければ
+全空間の滑らかな横断的な節点族を使う．
+
+\subsubsection*{例外曲線上の作用と厚さ二での延長}
+
+一つの節点中心 $Z$ と小解消 $W$ をとる．節点数を $r$ とする．
+大域的な正則一形式 $\alpha\ne0$ があるとする．
+小解消上の一形式と $Z$ 上の K\"ahler 微分の切断とを同一視し，
+体積形式 $\Omega$ で $\iota_V\Omega=d\alpha$ とおく．
+
+\begin{proposition}\label{prop:field-rulings}
+各節点を $q=\sum_{i=1}^4 x_i^2=0$ とし，$\Omega=w\,dx_1\cdots dx_4/dq$ と書く．
+$\alpha$ を周囲の一形式 $A$ に持ち上げ，$a=A(0),\ B=dA(0)$ とおく．
+\begin{enumerate}
+\item $a,B$ は持ち上げによらず，$a\wedge B=0$ である．
+場の一次部 $K$ は $\mathfrak{so}_4(\mathbb C)$ に属し，
+\[
+   w(0)\iota_{Kx}(dx_1\wedge\cdots\wedge dx_4)=-dq\wedge B.
+\]
+例外曲線上の作用は，$K$ の二つの $\mathfrak{sl}_2$ 成分から
+それぞれの射影直線に誘導される場である．
+\item $h^0(T_W)=2$ なら，ある大域場 $Y$ により $[Y,V]=V$ である．
+すべての節点で $a=0$ であり，$K$ の両成分は冪零である．
+従ってどちらの小解消でも，例外曲線全体が固定されるか，
+$V$ の曲線上の零点は一つの二重零点となる．
+\item 横断族の底座標を $t$ とし，$\alpha$ が $t^2=0$ 上の相対一形式に
+延びるとする．各点で $q=t$ ととり，$B\wedge B=2\operatorname{Pf}(B)
+\,dx_1\wedge\cdots\wedge dx_4$ とする．このとき
+\[
+                         \operatorname{Pf}(B)/w(0)
+\]
+は全節点で同じ値である．この値が非零なら $h^0(T_W)=1$ で，
+各節点で $a=0$ となる．この場合，小解消の向きを選ぶと，
+$V$ は例外曲線上だけで $2r$ 個の非退化な孤立零点をもち，
+それらの外に正次元のコンパクトな零点成分が必要である．
+\end{enumerate}
+最初の二項には全空間の滑らかさもコンパクトな底も要らない．
+\end{proposition}
+\begin{proof}
+$A$ の自由度は $q$ 倍の一形式と $dq$ の関数倍であり，$a,B$ は変わらない．
+定理~\ref{thm:nodal-one-form} の最後の議論は一つの中心で使える．
+特に $\alpha\wedge d\alpha=0$ なので，$dq\wedge A\wedge dA$ は
+$q$ の倍数である．一次の斉次項から $a\wedge B=0$ を得る．
+$w\iota_{\widetilde V}(dx_1\wedge\cdots\wedge dx_4)=-dq\wedge dA$ で
+周囲の場を定めると，$q$ を保ち，節点の外での制限は $V$ である．
+従って一次部の式と歪対称性を得る．
+二次錐を二行二列行列の行列式零の錐とみなすと，節点のブローアップの
+例外面は二つの射影直線の積である．その上では一次部だけが作用し，
+$\mathfrak{so}_4=\mathfrak{sl}_2\oplus\mathfrak{sl}_2$ の二つの作用となる．
+一方の ruling を収縮すれば他方の作用が残る．
+
+$h^0(T_W)=2$ の場合は $V$ と独立な $Y$ をとる．
+代数次元が零であるから一般点で独立であり，
+$\mathcal L_Y\alpha=\iota_Y d\alpha=\iota_Y\iota_V\Omega$ は
+$\alpha$ の非零定数倍となる．ここで $\alpha(Y)=0$ と $h^{1,0}=1$ を使った．
+$Y$ を規格化してこの定数を一とする．体積形式は保存される．実際，
+コンパクトな $W$ 上の正則な流れは体積形式を定数倍し，体積積分から
+倍率の絶対値は一である．よって $[Y,V]=V$ である．
+例外曲線上で両場は接線方向にあるので，$\alpha$ は各点で余接ベクトルとして零となる．
+これから $a=0$ が従う．実際，錐の全ての母線の持ち上げの接ベクトルに
+$a$ は零を与え，それらの像が四次元空間を張る．
+節点での微分をとると，行列の交換子の符号を除き $K$ は自らの
+非零倍に共役作用の微分で移る．従って両 $\mathfrak{sl}_2$ 成分で
+二乗のトレースは零である．これで (2) を得る．
+
+(3) では厚化への延長を $\widetilde\alpha$ とする．$\Omega$ も相対双対化層の
+生成元に延長する．$\widetilde\alpha\wedge d_{\mathrm{rel}}\widetilde\alpha$ を
+相対双対化層に移すと，$H^0(\mathcal O_{Z_2})=\mathbb C[t]/(t^2)$ より
+$c t\Omega$ となる．$c$ は全節点で共通である．厚化からとった持ち上げを
+改めて $A$ と書くと
+\[
+             dq\wedge A\wedge dA=c q w\,dx_1\wedge\cdots\wedge dx_4
+                                      \pmod {q^2}.
+\]
+半径 $\epsilon$ の実四次元球の境界で $A\wedge dA$ を積分する．
+$dq=2\epsilon\,d\epsilon$ と球面積 $2\pi^2\epsilon^3$ から
+$\epsilon^4$ の係数は $c w(0)\pi^2$ である．
+Stokes の公式で球上の $dA\wedge dA$ を積分すれば同じ係数が
+$\operatorname{Pf}(B)\pi^2$ となる．
+
+$c\ne0$ なら $B$ が非退化なので $a=0$ で，(1) から $K$ も可逆である．
+従って (2) は起こらない．二成分の固有値を $\pm u,\ \pm v$ とすると
+四次元の表現の固有値は $\pm u\pm v$ で，全て非零である．
+$u,v$ の非零の方，例えば $u$ 側の射影直線を残せば，その両固定点で
+曲線方向の固有値は $\pm 2u$，法方向の固有値はそれぞれ
+$u\pm v$ と $-u\pm v$ である．実際，法束は第一因子の同伴直線と
+第二因子の二次元表現のテンソル積で，これはブローアップ上の
+例外面の法束への作用から分かる．よって両点は非退化な零点となる．
+この選択を全点で行う．補題~\ref{lem:boundary-surgery} より
+$\chi_{\mathrm{top}}(W)=2r-2$ で，正則場の孤立零点の指数は正である．
+従って Poincar\'e--Hopf の定理から，零点が全て孤立することはない．
+\end{proof}
+
+\subsubsection*{厚化上の二次の完全性と長さの等式}
+
+各端 $i$ の局所環を $A=\mathbb C\{t\}$ とする．
+定理~\ref{thm:nodal-one-form} の証明と同じく
+$\mathcal F^j=\Omega^j_{\mathcal X/B}$ とし，次の有限長加群をとる．
+\[
+\begin{array}{c|cccc}
+ & E_i & U_i & V_i & W_i'\\ \hline
+ \text{定義}&R^2\pi_*\mathcal O&
+     (R^1\pi_*\mathcal F^1)_{\mathrm{tor}}&
+     (R^1\pi_*\mathcal F^2)_{\mathrm{tor}}&
+     (R^2\pi_*\mathcal F^1)_{\mathrm{tor}}\\
+ \text{長さ}&\ell_i&L_i&P_i&M_i
+\end{array}
+\]
+ここでは直像の $i$ での茎をとっている．$P_i$ は前の証明の
+$R^3\pi_*\mathcal F^1$ の捩れの長さと一致することを以下で確かめる．
+$D_i$ を相対微分からの写像 $E_i\to W_i'$ の像の長さとする．
+
+\begin{theorem}\label{thm:torsion-fields}
+横断的な各端で有限長加群の列
+\begin{equation}\label{eq:torsion-fields}
+                0\longrightarrow U_i\longrightarrow V_i
+                      \longrightarrow E_i\longrightarrow W_i'
+\end{equation}
+は完全である（末項への全射は主張しない）．特に
+\[
+                 P_i=\ell_i+L_i-D_i .
+\]
+$U_i=0$ の端ではさらに
+\[
+              h^0(Z_i,T_{Z_i})\le h^1(Z_i,\mathcal O_{Z_i})\le D_i.
+\]
+ここまでは底が円板でよい．
+
+定理~\ref{thm:nodal-chern} のコンパクトな底で全ての端が横断的なら，
+$L,P,M,D'$ を順に $L_i,P_i,M_i,D_i$ の総和として
+\begin{equation}\label{eq:sum-torsion-fields}
+               M=2L-D',\qquad D'\le L,\qquad
+               P-\ell=M-L=L-D'\ge0
+\end{equation}
+が成り立つ．
+\end{theorem}
+
+\begin{proof}
+\proofstep{厚化ごとの列．}
+添字を省略し，$Z_n$ を $t^n=0$ の厚化とする．
+$H^0(\mathcal F^2|_{Z_n})$ は全て閉形式からなり，縮約を逆に使って
+$H^0(T_{\mathcal X}|_{Z_n})$ と同型になる．
+実際，定理~\ref{thm:nodal-one-form} の証明の厚化上のベクトル場の議論に
+一形式の消滅は使っていない．逆に $dt\wedge$ による
+$\mathcal F^2\to\Omega^3_{\mathcal X}$ は余核 $\mathcal F^3$ が底上平坦なので
+厚化上でも単射であり，体積形式によって場に移せる．
+厚化上の Serre 双対により
+\[
+            h^0(\mathcal F^2|_{Z_n})=
+            h^3(\mathcal F^1|_{Z_n})
+             =\dim_{\mathbb C}(R^3\pi_*\mathcal F^1)/t^n .
+\]
+この次元はまた $\dim V_i[t^n]$ である．実際，$\pi_*\mathcal F^2=0$ は
+平坦性と一般ファイバーでの消滅から従う．ここで加群の後の $[t^n]$ は
+$t^n$ 倍の核を表す．これで $P_i$ の二つの表示が一致し，
+$n=1$ では $\dim V_i[t]=h^0(T_Z)$ が分かる．
+同様に $H^0(\mathcal F^1|_{Z_n})=U_i[t^n]$ である．
+$R^1\pi_*\mathcal O=0$ は一般点での消滅と定数関数の持ち上げより従い，
+$H^1(\mathcal O_{Z_n})=E_i[t^n]$ である．
+
+相対 de Rham 複体を厚化に制限したものは二次まで定数層を解消し，
+$H^1(Z,\mathbb C)=H^2(Z,\mathbb C)=0$ である
+（定理~\ref{thm:nodal-one-form} の証明）．
+従って一形式から二形式への大域切断上の微分は単射で，その余核へは
+\[
+   \ker\big(H^1(\mathcal O_{Z_n})\longrightarrow
+                         H^1(\mathcal F^1|_{Z_n})\big)
+\]
+からの第二微分が同型を与える．前者の単射性と第二微分の単射性は
+全次数一，後者の全射性は全次数二の消滅による．
+この同型を逆に使って，厚化ごとに完全列
+\[
+ 0\longrightarrow U_i[t^n]\longrightarrow V_i[t^n]\longrightarrow
+                    E_i[t^n]\longrightarrow H^1(\mathcal F^1|_{Z_n})
+\]
+を得る．$t$ 倍により厚さを一つ増やす写像は相対微分と可換である．
+底変換完全列
+\[
+ 0\longrightarrow U_i/t^nU_i\longrightarrow H^1(\mathcal F^1|_{Z_n})
+                       \longrightarrow W_i'[t^n]\longrightarrow0
+\]
+で，この写像は左項では $t$ 倍，右項では包含を与える．
+従って直極限では左項が消える．他の $[t^n]$ の項も包含なので，
+直極限から \eqref{eq:torsion-fields} を得る．
+
+\proofstep{直和因子への制限．}
+$U_i=0$ とし，$K=\ker(E_i\to W_i')$ とおく．
+このとき余接完全列から
+\[
+    E_i\xrightarrow{dt\wedge}R^2\pi_*\Omega^1_{\mathcal X}
+                   \longrightarrow R^2\pi_*\mathcal F^1
+\]
+は左端で単射かつ中央で完全である．
+絶対微分の $K$ への制限は従って $\mathbb C$ 線形写像
+$\nabla:K\to E_i$ を与え，$\nabla(tx)=x+t\nabla(x)$ を満たす．
+$K$ は $E_i$ の非零の直和因子を一つも含まない．
+もし含めば，その因子に制限し同じ因子へ射影してから，
+$t$ 倍との交換子のトレースをとると矛盾する．
+
+$E_i$ を $A/(t^j)$ の直和に分解し，長さ $n$ の因子の個数を $e_n$ とする．
+$K[t^n]$ の長さ $n$ の各因子への射影は $t$ の倍数だけからなる．
+そうでなければ，単元を成分にもつその元は $t^n$ で消えるから，
+生成する巡回加群はその因子への射影で同型に移り，直和因子になる．
+従って写像 $T:E_i\to W_i'$ について
+\[
+ \dim T(E_i[t^n])-\dim T(E_i[t^{n-1}])
+ =\dim\frac{E_i[t^n]}{E_i[t^{n-1}]+K[t^n]}\ \ge e_n .
+\]
+総和をとると $D_i\ge\sum e_n=h^1(\mathcal O_Z)$ を得る．
+$V_i\simeq K$ より第一の不等式も従う．
+
+\proofstep{コンパクトな底での和．}
+定理~\ref{thm:nodal-one-form} の証明の $\mathcal W$ の次数の議論にも
+$U_i=0$ は使っていない．今度は $R^1\pi_*\mathcal F^1$ からの項を残して
+\[
+     \chi(\mathcal F^1)=1-g-b-L+M-P
+\]
+である．同じ Riemann--Roch の計算から
+$\ell-L+M-P=0$ となる．局所の等式を代入すると $M=2L-D'$ である．
+$D_i\le M_i$ なので $D'\le L$ となり，残りも従う．
+\end{proof}
+
+\subsubsection*{九つの特異値に対する必要条件}
+
+\begin{corollary}\label{cor:field-order}
+定理~\ref{thm:torsion-fields} のコンパクトな底での仮定をおく．
+中心の非零の大域正則ベクトル場が厚化 $t^n=0$ 上に相対的に延びる
+最大の $n$ を，全ての端を合わせて $\nu$ とする．
+場がどこにもなければ $\nu=0$ とする．
+正則一形式のある中心の個数を $m$ とすれば
+\[
+                  \ell\le P\le m\nu(\nu+2).
+\]
+さらに，正則一形式のない全ての端で場もなければ $P\le 2m\nu$ である．
+
+系~\ref{cor:nodal-245} の球面で $s=9$ とする．最初の選択 $w=52$ なら
+$\nu\ge2$ である．また第一の端で $C_{60}$ を一本フロップした場合には
+\[
+       \ell\ge 4\,152\,067\,083\,387\,459,\qquad
+               \nu\ge 24\,354\,721
+\]
+が必要である．いずれも指定した第一の端以外でその厚さが必要になる．
+\end{corollary}
+\begin{proof}
+$H^0(\mathcal F^2|_{Z_n})=V_i[t^n]$ で厚さ一への制限は $t^{n-1}$ 倍である．
+これは底変換の連結写像を二つの厚さで書き比べれば分かる．
+よって $\nu$ は全ての $V_i$ の巡回因子の長さの最大値で，有限である．
+特に $P_i\le\nu h^0(T_{Z_i})$ であり，\eqref{eq:torsion-fields} の単射から
+$U_i$ の全巡回因子も長さ $\nu$ 以下である．
+
+$U_i\ne0$ の端はちょうど正則一形式のある端である．そこでは
+$h^0(T_{Z_i})\le2$，$U_i$ は巡回加群なので $L_i\le\nu$ となる．
+他の端では定理~\ref{thm:torsion-fields} より $h^0(T_{Z_i})\le D_i$ である．
+従って
+\[
+ P\le 2m\nu+\nu\sum_{U_i=0}D_i
+       \le 2m\nu+\nu L\le m\nu(\nu+2)
+\]
+となる．最初の和のところで場がなければ第二の評価も得る．
+
+九端のとき，系~\ref{cor:nodal-245} の証明から自動的に全端が横断的である．
+第一の端では $e=1$ で場も一形式もない．これは指定した曲線を
+中心の小解消でフロップした後でも，定理~\ref{thm:arrange} と
+命題~\ref{prop:uniform} から従う．従って $m\le8$ で，
+$m=8$ なら $P\le16\nu$ である．よっていずれの場合も
+\[
+                   \ell\le P\le 7\nu(\nu+2).
+\]
+第一の選択では $\ell\ge25$ なので $\nu\ge2$ となる．
+$C_{60}$ の場合には $a=1,b=3$ から
+\[
+           251+248\ell\ \ge\ q(60)=\frac{252279595986622066329}{245}.
+\]
+従って表示の下界を得る．実際，$N=24\,354\,721$ として
+$7(N-1)(N+1)=4\,152\,067\,044\,914\,880$ である．
+\end{proof}
+
+例えば全ての端で，厚さ二へのベクトル場の持ち上げが
+中心に零しか誘導しなければ，最初の選択でも九端は不可能である．
+検査には各端の小解消を大域的に族にする必要はない．
+中心の場 $V$ に対し，一次変形の類
+$\xi\in\Ext^1_Z(\Omega_Z^1,\mathcal O_Z)$ を固定して
+$\mathcal L_V\xi=0$ を調べればよい．実際，$V$ による無限小自己同型を
+底の恒等写像の上で厚さ二の族に持ち上げることは，変形の標識を
+$1+\epsilon V$ で変えたときの一次変形との同型に等しい．
+局所方程式の変分と貼合せ写像の変分からなる一次変形の複体を
+$\mathbb C[\epsilon]/(\epsilon^2)$ に定数拡大すると，
+類の差は符号を除き $\epsilon\mathcal L_V\xi$ である．
+差が零なら同型の $\epsilon=0$ での値を定数拡大した逆で補正して，
+$\epsilon=0$ で恒等となる同型をとれる．その一次項が所要の相対場である．
+
+この条件は，各厚さで同じ非零の場を持ち上げる必要性を表す．
+有限の厚さでの持ち上げから，近傍の滑らかなファイバーにも場があるとは
+いえない．また $\nu$ の下界をそのまま一形式の延長の下界に替えることはできない．
+\eqref{eq:torsion-fields} には $E_i$ への写像があるためである．

@@ -217,6 +217,12 @@ def check_transport(indices, a, b, n):
     s_min, k_min = 273314568461871, 12456201250162351
     assert s_min-1 < 2 + q60/factor <= s_min
     assert k_min-1 < ((3*q60+332)/31 - 245)/8 <= k_min
+    length_min, field_min = 4152067083387459, 24354721
+    assert 251 + 248*(length_min-1) < q60 <= 251 + 248*length_min
+    assert 7*(field_min-1)*(field_min+1) == 4152067044914880
+    assert 7*(field_min-1)*(field_min+1) < length_min <= 7*field_min*(field_min+2)
+    assert 7*3 < 25 <= 7*2*4
+    print('Nine ends after C_60: length, field thickness >=', length_min, field_min)
     print('C_60: s if widths <=245, max other width if s=9:', s_min, k_min)
     print('Local c2 square:', q, 'range /245:', (min(norms), max(norms)))
     print('After flopping C_n, 245 times the square:', poly)
@@ -386,6 +392,30 @@ def check_fixed():
     print("Width 245:", len(primitive), "primitive axes, 17 odd widths")
 
 
+def check_nodal_field():
+    """First jet and quadratic trace of dq wedge A wedge dA, with w(0)=1."""
+    from sympy import symbols
+    a = symbols('a:4')
+    linear = Matrix(4, 4, symbols('l:16'))
+    def second(i, j, k):
+        return symbols('s%d%d%d' % (i, min(j, k), max(j, k)))
+    form = linear.T-linear
+    pf = form[0, 1]*form[2, 3] - form[0, 2]*form[1, 3] + form[0, 3]*form[1, 2]
+    K = zeros(4)
+    trace = 0
+    for i, j, k, l in permutations(range(4)):
+        if k < l:
+            sign = parity((i, j, k, l, 4))
+            K[i, j] -= 2*sign*form[k, l]
+            trace += 2*sign*(linear[j, i]*form[k, l]
+                             + a[j]*(second(l, k, i)-second(k, l, i)))
+    assert K + K.T == zeros(4)
+    assert (K.det(method='berkowitz')-16*pf**2).expand() == 0
+    assert (trace - 4*pf).expand() == 0
+    print('Nodal field: det K = 16 Pf^2, quadratic trace = 4 Pf.')
+
+
 if __name__ == '__main__':
+    check_nodal_field()
     check_width()
     check_fixed()
