@@ -57,7 +57,10 @@ def signatures():
     bigger = [((2-sum(F(1, n) for n in ns)), ns) for ns in combinations(allowed, 3)
               if sum(F(1, n) for n in ns) < 1]
     assert min(bigger) == (F(21, 20), (2, 4, 5))
-    assert sorted(bigger)[1][0] > F(21, 20)
+    assert sorted(bigger)[1][0] == F(13, 12)
+    assert {ns for d, ns in bigger if d == F(13,12)} == {
+        (2, 3, 12), (2, 4, 6), (3, 3, 4)}
+    assert allowed[4] == {0, 1, 3} and allowed[5] == {0, 1}
     print("Signatures of area 2*pi and the next value", plane, min(bigger))
     # 2*pi < 44/7 and 2*cosh(3x)=8*cosh(x)^3-6*cosh(x).
     assert F(44, 7)**3-3*F(44, 7) < 245
@@ -72,7 +75,7 @@ def sphere():
         if l == 1 and gamma:
             continue
         s = beta+2*gamma+2*l*m-1
-        if s in (10, 11) and 21*(2*l) <= 20*(s-2):
+        if s in (10, 11) and 13*(2*l) <= 12*(s-2):
             # The local degree n(y0)=1 forces m >= 1.
             marked = gamma+l*m
             if s == 11:
@@ -114,17 +117,27 @@ def brute(m):
 
 
 def explicit_bound(T, genus, ends, cones):
-    """Right side of (5.1), once a candidate ordinary curve is fixed."""
+    """Two cover sums in Theorem 1.2, for fixed ordinary curve data."""
     u = 2*genus+ends-2
     delta = u+sum((1-F(1, n) for n in cones), F(0))
-    assert delta >= F(21, 20) and ends >= 1 and T > 0
+    assert delta >= F(13, 12) and ends >= 1 and T > 0
     total = F(0)
     for m in range(1, T//delta+1):
+        if all(m % n == 0 for n in cones):
+            assert (m*delta).denominator == 1
+            num = m*2**(1+int(m*delta))*F(factorial(m))**u
+            for n in cones:
+                cycles = factorial(m)//(n**(m//n)*factorial(m//n))
+                assert cycles**n <= factorial(m)**(n-1)
+                num *= cycles
+            total += num
+        if 2*m*delta > T:
+            continue
         num = m*2**(1+m*(u+len(cones)))*F(factorial(m))**u
         for n in cones:
             num *= perm_count(m, n)
         total += num
-    return total*2**(4*T-3)
+    return total*F(2)**(3*T-4)
 
 
 def check_permutation_bound():
@@ -148,7 +161,8 @@ def check_permutation_bound():
             assert (high-1)**n < value <= high**n
             upper += F(5, 6)**d*F(high, 16*precision)
         assert upper < F(bound, 100)
-    assert 2**62*6**82 < 2**84*5**82
+    assert 2**38*6**50 < 2**52*5**50
+    assert all(4**t <= 16*factorial(t) for t in range(1, 5))
     print("Permutation estimate: all 96 initial cases and 6 divisor sums.")
 
 
@@ -167,6 +181,21 @@ def short_loops():
     assert F(7, 4)*pi2+F(3, 2) < 13 and 13**3-26 < 245**2-2
     assert 2*(pi2+1)**2 < 11**2 and 11**3-22 < 7*245
     assert 2*(2+2*11**4) < 245**2
+    # Disjoint cone disks, and three trace bounds for (2,4,5).
+    q, r = F(708, 1000), F(588, 1000)
+    assert q**2 > F(1, 2) and 0 < 5-8*r**2 and (5-8*r**2)**2 < 5
+    L = F(633, 100)
+    assert pi2*(F(21, 20)-((q+1/q)/2-1)/4-((r+1/r)/2-1)/5) < L
+    assert L**3-3*L < 245
+    l, h, phi = F(1414,1000), F(1415,1000), F(1619,1000)
+    assert l**2 < 2 < h**2 and phi**2-phi > 1
+    bound = F(796, 100)
+    assert (L-l)*phi < bound and bound**3-2*bound < 490
+    first = F(106,10)
+    assert L*h+phi < first and first**3-2*first < 5*245-1
+    assert L*phi+h < 12 and h*phi+L < 9 and 9**3-18 < 3*245
+    assert 1+2*(2+12**4+12**3) < 245**2
+    assert 2*(2**2+9**2+2*9) == 206 < 245
     print("Short traces: strict upper bounds including 546, 7*245 and 245^2.")
 
 
@@ -181,7 +210,7 @@ if __name__ == "__main__":
             assert perm_count(m, n) == sum(v for d, v in counts.items() if n % d == 0)
     print("Cycle counts verified on all permutations through eight letters.")
     for T in range(1, 51):
-        for g, s, ns in [(0, 1, [2, 4, 5]), (0, 1, [2, 3, 12]), (0, 3, [2]),
+        for g, s, ns in [(0, 1, [2, 4, 6]), (0, 1, [2, 3, 12]), (0, 3, [2]),
                          (1, 2, []), (0, 1, [2, 2, 2, 3])]:
-            assert explicit_bound(T, g, s, ns) <= T*T*2**(8*T-2)*factorial(T)
-    print("Checked (5.1) against T^2*2^(8T-2)*T! for 250 numerical inputs.")
+            assert explicit_bound(T, g, s, ns) <= T*2**(4*T)*factorial(T)
+    print("Checked the two sums against T*2^(4T)*T! for 250 numerical inputs.")

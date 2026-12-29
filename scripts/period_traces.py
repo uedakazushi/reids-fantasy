@@ -85,10 +85,70 @@ def sharp():
     on_involution(trace(Uminus**2)-trace(U**2) -
                   2*k*(u-Q(v, (P+D*B)**2*v))-k**2*(r**2-q**2))
     zero(trace(Uplus**2)-2*k*u-k**2*(p**2+s**2+2*q*r))
+    # Involution times an order-four element. No restriction on tr(U).
+    on_involution(trace(Uminus) - trace(U) + k*(q+r))
+    on_involution(trace(B**2*D*T) + k*(v.T*w)[0])
+    on_involution((trace(Uminus)**2-trace(Uminus**2)-trace(U)**2+trace(U**2))/2
+                  + k*u)
+    zero((trace(Uplus)**2-trace(Uplus**2))/2 + k*u-k**2*(p*s-q*r))
     print("Primitive eighth roots: trace of squares and both short loops.")
+
+
+def fifths():
+    # The product C D when the two rotation planes of C are exchanged.
+    from sympy import sqrt
+    x, y, z, t = symbols('x y z t')
+    L = Matrix([[x, y], [z, t]])
+    c1, c2 = (sqrt(5)-1)/4, -(sqrt(5)+1)/4
+    u = symbols('u', nonzero=True)
+    v = -sqrt(5)/(4*u)
+    R = Matrix([[c1, -u], [u, c1]])
+    S = Matrix([[c2, -v], [v, c2]])
+    zero(2*trace(R*L*S*L.adjugate()) + L.det()
+         - sqrt(5)*trace(L.T*L)/2)
+
+    # The rank-one compression M on a rational Lagrangian plane.
+    a, b, c, l, k = symbols('a b c l k')
+    B = Matrix([[0, 0, 0, -1], [1, 0, 0, 0],
+                [0, 1, 0, 0], [0, 0, 1, 0]])
+    Q = B**2
+    d = Matrix([[a, b], [c, -a]])
+    E = Matrix([[0, l], [-l, 0]])
+    D = Matrix.vstack(d.row_join(E), zeros(2).row_join(d.T))
+    zero(D.T*Q - Q*D)
+    zero(D**2 - (a**2+b*c)*eye(4))
+    V = Matrix([x, y, 0, 0])
+    W = D*V
+    T = eye(4)+k*V*V.T*Q
+    P = B*D*T
+    q = (V.T*Q*B*W)[0]
+    r = (W.T*Q*B*V)[0]
+    n = q+r
+    U = (V.T*V+W.T*W)[0]
+    delta = r-q
+    zero(delta - x*W[1]+y*W[0])
+    zero(n+c*x**2+b*y**2)
+    zero(trace(P) - (b+c-l+k*q))
+
+    def invol(poly):
+        zero(expand(poly).as_poly(a).rem((a**2+b*c-1).as_poly(a)).as_expr())
+
+    invol(b*delta - x**2 + W[0]**2)
+    invol(c*delta - W[1]**2 + y**2)
+    invol(a*delta - W[0]*W[1] + x*y)
+    exterior = (trace(P)**2 - trace(P**2))/2
+    invol(2*(1-exterior.subs(l, b+c+k*q-z))
+          - 2*(1+b**2+c**2-z*(b+c))-k*(U+(b+c)*n))
+    # Independently enumerate the mod-4 contradiction in the line case.
+    for sign in (-1, 1):
+        for twist in (-1, 1):
+            num = -1-2*245*sign*twist + 245**2 - 4*245
+            assert num % 4 == 2
+    print("Order five: two rotation planes, Lagrangian determinant and small integer.")
 
 
 if __name__ == '__main__':
     fricke()
     split()
     sharp()
+    fifths()
