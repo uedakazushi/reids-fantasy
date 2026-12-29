@@ -1,0 +1,673 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\Delta}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\T}{\mathcal T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\KS}{\mathrm{KS}}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\coker}{Coker}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\PD}{PD}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Reg}{Reg}
+\newcommand{\M}{\mathcal M}
+\newcommand{\hX}{\widehat X}
+\newcommand{\hF}{\widehat F}
+\newcommand{\hL}{\widehat L}
+\newcommand{\hV}{\widehat V}
+\newcommand{\hs}{\widehat\sigma}
+
+\title{三次元特異点の平滑化に沿う因子と加群の延長\\
+\large 消滅サイクルと有限被覆による判定}
+\author{}
+\date{2026年12月30日\quad v1.31\quad 研究草稿}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+三次元の孤立正規 Cohen--Macaulay 特異点の平滑化に対し，
+解析的局所類群のうち全空間から来る部分を整数係数で決定する．
+延長の障害はリンク上の Poincar\'e 双対を Milnor ファイバーに送った
+三次サイクルであり，全空間から来る部分は飽和している．
+加群の制限と反射包の差の長さについて双対な二項の和公式を示し，
+階数一の極大 Cohen--Macaulay 加群を延ばす条件を得る．
+有理 Gorenstein の場合，リンクの任意の有限 Galois 被覆に対し，
+被覆の類群に現れる正則表現の重複度を評価し，残りの表現の
+交代形式を求める．特に第三 Betti 数零の Milnor ファイバーが
+存在するための条件を，特異点側だけのデータで与える．次数六の del Pezzo 曲面の錐では，
+二つの平滑化に対し，延長可能な類と加群の欠損の長さを全て計算する．
+\end{abstract}
+
+\section{平滑化に伴う三次サイクル}
+
+$(X,o)$ を複素三次元の正規 Cohen--Macaulay 空間の芽で
+原点の外では滑らかなものとし，$U=X\setminus\{o\}$，
+$L$ を向き付けたリンクとする．平滑化
+\[
+                  f:(V,o)\longrightarrow(\D,0),\qquad X=f^{-1}(0)
+\]
+は円板上平坦で，原点外で滑らかな写像とする．
+$F$ をコンパクトな Milnor ファイバーとし，襟で $\partial F=L$ と同一視する．
+全空間は深さ四で原点外では滑らかなので正規である．
+$\Cl$ は解析的局所 Weil 因子類群で，階数一の反射的加群で表す．
+$\rho:\Cl(V)\to\Cl(X)$ は制限の反射包をとる写像である．
+位相的な群の係数は明記しなければ $\Z$ とする．
+
+\begin{theorem}\label{thm:kernel}
+全空間から $F$ への制限と第一 Chern 類の合成は
+$\Cl(V)\simeq H^2(F)$ を与える．次の列は完全である．
+\begin{equation}\label{eq:main}
+ 0\longrightarrow\Cl(V)\xrightarrow{\ \rho\ }\Cl(X)
+ \xrightarrow{\ \gamma\ } H_3(F),\qquad
+ \gamma(M)=i_*\PD_L(c_1(M|_U)),\quad i:L\hookrightarrow F .
+\end{equation}
+従って延長可能な類は飽和部分群をなし，捩れは全て延びる．
+この部分群は境界の標識を固定すれば平滑化成分だけで決まり，
+有限底変換で変わらない．
+
+$X$ が有理なら $\Cl(X)\simeq H^2(L)$ で，
+\eqref{eq:main} はさらに右へ
+\[
+ H_3(F)\longrightarrow H_3(F,L)\longrightarrow H_2(L)
+       \longrightarrow H_2(F)\longrightarrow0
+\]
+と続く．特に余核 $\Cl(X)/\rho\Cl(V)$ の階数は
+$k=b_2(L)-b_2(F)$ であり，その有理化は三次交叉形式の根基である．
+\end{theorem}
+
+単射性は深さ四での局所 Lefschetz 定理に対応する
+\cite[問2とその後の解説]{sd-kl}．ここでは余核をサイクルとして調べる．
+解析的局所 Picard 群の記述 \cite[(33.2)，第34項]{sd-kl} と，
+平滑化の変分を計算する開本 \cite[補題6.2]{lv-sc}，\cite[第2節]{qn-link}
+を使う．有理特異点におけるリンクの半純粋性は
+\cite[(1.1)--(1.5)，定理1.6]{rf-FL} による．
+整数を保つ理由は二つある．有限被覆に由来する捩れ類を扱うことと，
+階数一の加群そのものを平滑化上で扱うことである．
+第\ref{sec:defect}節の長さ公式は，類として延びたときに
+反射包をとる操作を省けるかを判定する．
+
+\begin{theorem}\label{thm:cover}
+$X$ はさらに有理 Gorenstein とする．
+$\hL\to L$ を群 $G$ の連結有限 Galois 被覆，$h=|G|$ とする．
+対応する原点外で不分岐な正規被覆 $\hX\to X$ 上に
+平滑化は一意に持ち上がり，Milnor ファイバーは連結被覆 $\hF\to F$ となる．
+$\sigma=b_2(L)$，$\hs=b_2(\hL)$ とする．複素表現環で
+\begin{equation}\label{eq:rep}
+ [\Cl(\hX)_{\C}]+[\mathbf1]-\chi(F)[\Reg_G]
+\end{equation}
+は非退化な $G$ 不変交代形式をもつ有限次元表現の類である．
+ここで $\Cl(\hX)_{\C}=\Cl(\hX)\otimes_{\Z}\C$ とする．
+
+特に $b_3(F)=0$ なら，$\Cl(\hX)_{\C}\oplus\mathbf1$ は
+$\sigma+1$ 個の正則表現の直和を含み，
+\begin{equation}\label{eq:bound}
+ \hs+1-h(\sigma+1)=b_3(\hF)+\hs-b_2(\hF)\in 2\Z_{\ge0}.
+\end{equation}
+この左辺が零ならば被覆でも $b_3(\hF)=0$ である．
+\end{theorem}
+
+例えば非自明な被覆で，群が被覆の類群の有理化に自明に作用すれば，
+第三 Betti 数零の平滑化は存在しない．また直交型の既約表現の
+\eqref{eq:rep} での重複度は偶数である．
+第\ref{sec:cover}節では交代形式を構成し，局所変形が被覆上で
+障害をもたない場合には，交叉形式の階数とリンク周期についても結論を得る．
+個々の平滑化成分の次元を決める式 \cite[定理1.1]{lv-sc} と併せて使うと，
+定理~\ref{thm:cover} は次元に対する表現ごとの制約になる．
+
+\section{開本と局所類群}
+
+\begin{lemma}\label{lem:c1}
+$X$ に対し $c_1:\Cl(X)\to H^2(L)$ は単射である．
+深さ四以上の孤立正規特異点でも同じ写像を考えると同型である．
+$X$ が有理の場合も同型である．また $H^1(L)=0$ である．
+\end{lemma}
+\begin{proof}
+十分小さい可縮 Stein 代表上で考える．原点を除いた部分の直線束は，
+Siu の延長定理より解析的局所類群を与える \cite[(33.2)]{sd-kl}．
+$H^1(U,\OO)=0$ は深さ三によるから指数完全列で単射を得る．
+$U$ の可逆関数は逆数とともに原点に延びて対数をもつので，
+同じ完全列で $H^1(L)=0$ も従う．深さ四なら $H^2(U,\OO)=0$ も
+成り立つので全射となる．
+
+有理の場合，原点外で同型な良い解消 $Z\to X$ の被約例外因子を $D$ とする．
+$H^2(Z,\OO_Z)=0$ なので $H^2(Z)$ の全ての元は直線束から来る．
+$H^2(Z;\C)\simeq H^2(D;\C)\to H^2(L;\C)$ は全射である．
+最初は十分小さい代表をとったことにより，後はリンクの半純粋性による．
+従って $H^2(L)$ の有限指数の部分群が第一 Chern 類の像に入る．
+一方，この像の余核は $H^2(U,\OO)$ に入るので捩れがない．
+\end{proof}
+
+全空間のリンクを $K$ とする．
+\begin{lemma}\label{lem:pair}
+包含で $\pi_1(L)\simeq\pi_1(F)\simeq\pi_1(K)$ および
+$H^2(K)\simeq H^2(F)\hookrightarrow H^2(L)$ を得る．
+\end{lemma}
+\begin{proof}
+$F$ は境界で正則な強多重劣調和関数の劣位集合ととれる．
+内部を Morse 摂動すると各臨界点の指数は三以下である．
+実際，負部分空間が実四次元以上ならば複素直線を含んでしまう．
+逆向きにすると $F$ は $L$ に指数三以上のハンドルを付けて得られる．
+従って $F$ は連結で，最初の基本群の同型と $H^j(F,L)=0$ ($j\le2$)
+および最後の単射を得る．
+
+$K$ を，$F$ の写像トーラスと $L\times\D$ を貼った開本で表す．
+この記述には全空間の滑らかさを要しない．球と円板の積で切り，
+球面上の自明化をとり，境界の角を丸めればよい
+\cite[補題6.2の証明]{lv-sc}．周回は境界を固定するので
+$\pi_1(F)$ 上で恒等である．写像トーラスの基本群は直積で，
+綴じ目を入れると円周因子だけを殺す．また一ページで割ると
+$K/F$ は $F/L$ の被約懸垂である．従って
+$H^2(K,F)=H^3(K,F)=0$ を得る．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:kernel} の証明]
+補題~\ref{lem:c1} を全空間に使い，補題~\ref{lem:pair} により
+$\Cl(V)=H^2(K)=H^2(F)$ と同一視する．$L$ への制限は
+$\rho$ と第一 Chern 類の合成である．対の列
+\[
+ 0\longrightarrow H^2(F)\longrightarrow H^2(L)
+ \longrightarrow H^3(F,L)\longrightarrow H^3(F)
+ \longrightarrow H^3(L)\longrightarrow H^4(F)\longrightarrow0
+\]
+に Poincar\'e--Lefschetz 双対性を用いる．末尾の全射には $H_1(L)\to H_1(F)$
+が同型であることを使った．接続写像は向きの規約による符号を除き
+$L$ 上の双対サイクルの押出しである．$H_3(F)$ は三次元以下の
+有限 CW 複体の最上次のホモロジーなので自由であり，部分群は飽和する．
+有理の場合には補題~\ref{lem:c1} で中間の $H^2(L)$ を $\Cl(X)$ と書ける．
+なお $H_3(F,L)\simeq H^3(F)$ の捩れは除いていない．
+有理化すると $H_3(F)\to H_3(F,L)$ は交叉形式そのものである．
+
+半普遍底で原点の周りの襟を自明化しておくと，同一成分の滑らかな
+ファイバーを結ぶ道に沿って $F$ を運べる．そのような点の集合は連結だから
+$H^2(L)$ の部分群は一定である．有限底変換後も同じページを使えるので
+主張を得る．
+\end{proof}
+
+この証明から，$X$ が有理な場合，
+$\Cl(X)/\rho\Cl(V)$ と $H_3(F)$ の交叉形式の\emph{整数}根基との
+差も読める．後者を前者で割ったものは
+\[
+             \ker\big(H_3(F,L)_{\mathrm{tors}}\longrightarrow H_2(L)\big)
+\]
+である．従って飽和という結論は $\Cl(X)$ 内の延長可能な類についてであり，
+$H_3(F)$ 内の像についてはこの有限群の検査を要する．
+
+\begin{proposition}\label{prop:index}
+$X$ が有理のとき，三次の整数根基を $R_{\Z}$ と書き，
+$B=H_2(L)_{\mathrm{tors}}$，$T=H_2(F)_{\mathrm{tors}}$ とする．
+$A=H_3(F)/R_{\Z}$ 上の交叉形式を $\bar Q:A\to A^\vee$ と書くと
+\[
+          [R_{\Z}:\gamma\Cl(X)]=[T:\im(B\to T)]
+                  =|T|\sqrt{\frac{\det\bar Q}{|B|}} .
+\]
+$L$ の捩れ絡み形式で $J=\ker(B\to T)$ は $J^\perp$ を含み，
+$J/J^\perp\simeq\coker\bar Q$ である．特に $b_3(F)=0$ なら
+$|T|^2=|B|$ である．
+\end{proposition}
+\begin{proof}
+普遍係数定理により $H^3(F)_{\mathrm{tors}}$ は
+$T^\#=\Hom(T,\Q/\Z)$ であり，$H^3(L)_{\mathrm{tors}}=B^\#$ への制限は
+$B\to T$ の双対である．従ってその核の位数が最初の二つの指数である．
+$B\simeq B^\#$ の同一視は向きの符号を除き捩れ絡み形式だから，
+制限の像は $J^\perp$ であり，対の完全列から $J$ に含まれる．
+
+$H^3(F)$ を $H_3(F)$ の像で割ると $H_2(L)$ の部分群を得て，
+その捩れが $J$ である．さらに $T^\#$ の像を割ると
+$H_3(F)^\vee$ を交叉形式の像で割った群になる．この捩れは一方で
+$J/J^\perp$ であり，他方では $R_{\Z}$ が原始的なので
+$A^\vee/\bar Q(A)$ である．よって
+$|B|=|J||J^\perp|=(\det\bar Q)|J^\perp|^2$ である．
+最後の主張では両指数と空行列の行列式が一になる．
+\end{proof}
+
+\section{反射包との差と極大 Cohen--Macaulay 加群}\label{sec:defect}
+
+$S=\OO_{V,o}$，$R=S/(t)=\OO_{X,o}$ とし，$t$ は底座標の引戻しとする．
+有限反射的 $S$ 加群 $\M$ は原点外では局所自由と仮定する．
+$M=(\M/t\M)^{\vee\vee}$ とし，双対は所属する環に関してとる．
+$\M/t\M$ は深さ一以上で原点外で $M$ と一致するから，
+$\M/t\M\to M$ は単射で余核は有限長である．
+\[
+        d(\M)=\ell_R\big(M/(\M/t\M)\big)
+\]
+と定める．極大 Cohen--Macaulay 加群は以下 MCM 加群と略す．
+
+\begin{theorem}\label{thm:defect}
+$M$ が MCM ならば $d(\M)=0$ で $\M$ も MCM である．
+一般に $\omega_S$ を標準加群，$\M^\dagger=\Hom_S(\M,\omega_S)$ として
+\begin{equation}\label{eq:duality}
+       \boxed{\displaystyle d(\M)+d(\M^\dagger)
+                       =\ell_R H^2_{\mathfrak m_R}(M).}
+\end{equation}
+右辺は局所環上の局所コホモロジーの長さである．
+\end{theorem}
+\begin{proof}
+$\mathfrak m$ を $S$ の極大イデアルとし，
+$E_i=H^i_{\mathfrak m}(\M)$ と書く．$i<4$ では局所双対性と
+$\M$ の原点外での局所自由性により $E_i$ は有限長である．
+実際その Matlis 双対は $\Ext^{4-i}_S(\M,\omega_S)$ の完備化であり，
+この Ext は原点にしか台をもたない．$E_0=E_1=0$ である．
+$t$ 倍の列および $M$ の深さから
+\[
+ \begin{split}
+ M/(\M/t\M)&\simeq H^1_{\mathfrak m}(\M/t\M)\simeq E_2[t],\\
+ 0\longrightarrow E_2/tE_2&\longrightarrow H^2_{\mathfrak m_R}(M)
+                  \longrightarrow E_3[t]\longrightarrow0
+ \end{split}
+\]
+を得る．ここで $[t]$ は $t$ 倍の核である．$M$ が MCM なら
+有限長性から $E_2=E_3=0$ となり，前半が従う．
+
+局所双対性で $E_3$ の双対は $\Ext^1_S(\M,\omega_S)$ である．これは
+$H^2_{\mathfrak m}(\M^\dagger)$ に同型である．実際，
+$W=\operatorname{Spec}S\setminus\{\mathfrak m\}$ に制限すると
+$\Ext^1_S(\M,\omega_S)=H^1(W,\widetilde{\M^\dagger})$ となる．
+$\M$ の有限階数自由加群による分解に $\Hom(-,\omega_S)$ を施し，
+各項について切断が変わらず一次コホモロジーが消えることを使えばよい．
+これは $\omega_S$ の深さ四による．従って $\ell(E_3[t])=d(\M^\dagger)$
+である．ここでは有限長加群の $t$ 倍の核と余核の長さが等しいことを使った．
+同じ理由で $\ell(E_2/tE_2)=d(\M)$ であり，式を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:mcm}
+階数一の MCM $R$ 加群 $M$ が $t$ に関して平坦な有限 $S$ 加群に延びる条件は
+$\gamma(M)=0$ である．延長は同型を除き一意である．
+特に $b_3(F)=0$ なら全ての階数一 MCM 加群が延びる．
+
+階数一の反射的加群 $M_1,\dots,M_s$ の各類が延び，
+全ての $\Hom_R(M_i,M_j)$ が MCM なら，各類の反射的延長 $\M_i$ に対し
+\[
+       \End_S\Big(\bigoplus_i\M_i\Big)\big/t
+             \ \simeq\ \End_R\Big(\bigoplus_i M_i\Big)
+\]
+は代数の同型であり，左辺の剰余をとる前の加群は MCM である．
+\end{corollary}
+\begin{proof}
+平坦な延長があれば深さ四となるので反射的である．逆は
+定理~\ref{thm:kernel} と定理~\ref{thm:defect} による．
+後半では $\Hom_S(\M_i,\M_j)$ は反射的であり，原点外での制限が
+中心で所要の Hom を与える．従って同じ定理を各項に適用できる．
+合成の一致は原点外で確かめればよい．
+\end{proof}
+
+例えば $X$ が Gorenstein で $2[M]=0$ なら，
+$[M]$ は延び，その反射的延長は自己双対である．このとき
+\eqref{eq:duality} の右辺は偶数となる．
+一般には $[M]$ が延びても，制限自体が同型を与えるかは別の問題である．
+第\ref{sec:six}節で正の欠損をもつ例を計算する．
+
+\section{有限被覆と交代形式}\label{sec:cover}
+
+以下 $X$ は有理 Gorenstein とする．
+\begin{proof}[定理~\ref{thm:cover} の証明]
+\proofstep{解析的被覆．}
+補題~\ref{lem:pair} により $\hL$ に対応する連結被覆を
+$U$，$V\setminus\{o\}$ の上でとり，一意な不分岐解析的被覆の構造を入れる．
+これらはともに原点を越えて正規な有限被覆に一意に延びる．
+これは Grauert--Remmert および Stein の延長定理
+\cite[定理4.1]{sd-lav} を，除く集合が一点で局所的に分離しない場合に
+用いたものである．原点の上は一点である．実際，二点以上なら
+固有性があるので十分小さい近傍の穿孔部の上で被覆が分かれる．
+被覆をそれぞれ $p:\hX\to X$，$P:\hV\to V$ と書く．
+$G$ の作用も一意性によって延びる．
+
+$\hX$ は有理 Gorenstein である．実際，中心の標準形式を引き戻すと
+原点外で標準束を自明化し，解消上でも正則である．後者を見るには
+$X$ の解消上で引き戻しが正則なことを使い，両解消を結ぶ有理写像を
+さらに解消すればよい．従って $\hX$ は標準因子が Cartier で canonical，
+よって有理である \cite[注意1.9]{rigid-ks}．この議論は被覆の原点が
+滑らかな場合も含む．
+
+$\M=P_*\OO_{\hV}$ は原点外で局所自由で，正規性から反射的である．
+制限の反射包 $M=p_*\OO_{\hX}$ は有限写像による MCM 加群の順像なので
+MCM である．従って定理~\ref{thm:defect} より，制限そのものが $M$ である．
+積の一致も原点外から従う．これで持上げた平坦族の中心が
+スキームとして $\hX$ になる．逆にそのような被覆は穿孔部で決まり，
+正規延長の一意性を使える．
+$\hV$ で下の Milnor 近傍の逆像を使うと，ページと境界は
+$\hF$ と $\hL$ である．この近傍の族も原点で共終であり，穿孔部での
+襟の積構造は被覆に持ち上がる．従ってこれは被覆特異点自身の
+Milnor ファイバーを計算する．
+
+\proofstep{表現の分解．}
+以下この証明では複素係数を使う．全ての表現は左作用に統一する．
+$\hF$ の一次コホモロジーは補題~\ref{lem:c1}，\ref{lem:pair} で零である．
+$F$ の有限セル分割を引き戻して Euler 標数をとると
+\[
+ [\mathbf1]+[H^2(\hF)]-[H^3(\hF)]=\chi(F)[\Reg_G].
+\]
+一方 $C=H^2(\hL)/H^2(\hF)$ は定理~\ref{thm:kernel} により
+$H_3(\hF)$ の交叉形式の根基である．$D=H_3(\hF)/C$ とおくと
+$D$ は交叉形式で非退化な交代表現になる．従って \eqref{eq:rep} は
+\[
+                  [C]+[C^\vee]+[D^\vee]
+\]
+に等しい．最初の二項の直和には評価による標準交代形式がある．
+これで第一の結論を得る．$b_3(F)=0$ なら $\chi(F)=1+\sigma$
+だから重複度評価と \eqref{eq:bound} が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:ineq}
+$\sigma=b_2(L)$，$2q$ を $H_3(F;\Q)$ の交叉形式の階数とする．
+既約複素表現 $E$ ごとに
+$m_E$ を $\Cl(\hX)_{\C}\oplus\mathbf1$ における重複度とすると，
+\[
+  2(k+q)\ \ge\ 1+\sigma-\frac{m_E}{\dim E},\qquad
+  m_E\equiv(1+\sigma)\dim E\pmod 2\quad(E\text{ が直交型のとき}) .
+\]
+右の合同条件は平滑化可能性自体の必要条件である．
+\end{corollary}
+\begin{proof}
+交叉形式から $b_3(F)=k+2q$，従って
+$\chi(F)=1+\sigma-2(k+q)$ である．正則表現での重複度は $\dim E$ で，
+非退化な交代表現において，直交型の因子の重複度空間は
+Schur の補題により非退化な交代形式をもつ．
+\end{proof}
+
+\begin{remark}
+$G$ の部分群についても同じ比較ができる．また
+$\dim S=b^{2,1}+k+q$ により系の左辺は $2(\dim S-b^{2,1})$ である．
+ここで $S$ は平滑化成分，$b^{p,q}=h^q(Z,\Omega_Z^p(\log D)(-D))$
+は良い解消による Du Bois 不変量である．第三 Betti 数零の判定では
+$\sigma$ を被覆の類群の不変部分の次元として計算してもよい．
+\end{remark}
+
+\section{変形の障害とリンク周期}
+
+\begin{proposition}\label{prop:unobs}
+$\hX\to X$ は原点外で不分岐な有限全射で，両者は正規 Cohen--Macaulay
+の孤立三次元特異点とする．Galois 性は不要である．
+$\hX$ の半普遍変形の底が滑らかなら $X$ の底も滑らかである．
+\end{proposition}
+\begin{proof}
+Artin 局所 $\C$ 代数上の変形と，特殊ファイバーの同一視を扱う．
+まず $U$ の変形は $X$ へ一意に延びる．これを小拡大
+$A'\twoheadrightarrow A$ ごとの帰納法で確かめる．核を $I$ とする．
+$U$ 上の変形の構造層を，一点を補う包含 $j$ で押し出すと，
+$R^1j_*\OO_U=0$ であるから
+\[
+   0\longrightarrow I\otimes_\C\OO_X
+   \longrightarrow j_*\OO_{U_{A'}}\longrightarrow j_*\OO_{U_A}
+   \longrightarrow0
+\]
+が完全となる．消滅は小さい Stein 代表の深さ三による．
+小拡大に対する平坦性判定から中央は $A'$ 平坦である．
+解析性も直接確認できる．局所埋込みの座標の持上げを選び，
+収束冪級数を穿孔部で代入して $j_*\OO_{U_{A'}}$ への写像を作る．
+これは底の極大イデアルの冪による有限フィルトレーションの各次数商で
+全射であり，核も各次数商の核が連接なので連接である．
+従って閉解析部分空間が得られる．もとの変形が $X$ 上にある場合には
+同じ列と帰納法でその構造層を回復する．この議論は $\hX$ でも使える．
+
+$X$ の $A$ 上の変形を $U$ に制限し，$\widehat U\to U$ の局所同型を
+使って被覆に引き戻し，今の議論で $\hX$ の変形とする．これは仮定により
+$A'$ 上に延びる．一方 $U$ の変形を持ち上げる障害は
+$H^2(U,T_U)\otimes_\C I$ にある．実際，座標近傍で自明な持上げをとり，
+二重交叉での同型を持ち上げ，三重交叉のずれをとったものが障害である．
+Stein 被覆の細分を許せば，これが零なら二重交叉で補正して貼り合う．
+この構成は局所同型による引戻しと可換で，障害は $\widehat U$ で
+消える．有限不分岐被覆のトレースで元の障害も零である．
+$U$ の持上げを $X$ に延ばすと，任意の小拡大で持上げ可能となる．
+これは半普遍底の滑らかさを与える．
+\end{proof}
+
+\begin{corollary}\label{cor:zero}
+$X$ は特異な孤立三次元有理 Gorenstein 芽とする．
+原点外で不分岐な有限正規被覆のうち一つで半普遍底が滑らかなら，
+任意の平滑化で $b_2(F)=0$，$b_3(F)>0$ である．
+さらに $q=0$ ならば任意の相対双対化層の局所生成元の
+リンクでの周期は恒等的には零にならない．
+\end{corollary}
+\begin{proof}
+命題~\ref{prop:unobs} が適用でき，被覆が有理 Gorenstein なのは
+定理~\ref{thm:cover} の証明と同じである．次元公式とその等号条件
+\cite[定理1.1]{lv-sc} より $b_2(F)=0$，$q=b^{1,1}$ となる．
+$q>0$ なら $b_3(F)\ge2q$ である．$q=0$ なら
+$b^{2,1}\le b^{1,1}=0$ \cite[定理2.1 (iv)]{rf-FL} なので，
+\cite[命題5.1]{lv-sc} で周期の非消滅を得る．リンク上の三次サイクルは
+$F$ にも入るので後者の場合にも $b_3(F)>0$ である．
+\end{proof}
+
+より一般に，持ち上げた平滑化で引戻し生成元のリンク周期が非零ならば，
+そのサイクルの押出しで下でも非零となる．これは群平均による
+取り消しを考慮する必要のない検査である．逆に $b_3(F)=0$ なら，
+全ての被覆の上で引戻した体積形式の三次周期は
+すべて零になる．被覆上の第三 Betti 数の正値だけではこの事態を排除できない．
+
+
+\section{対数的な接方向の降下}
+
+$X$ と $\hX$ は三次元の孤立有理 Gorenstein 特異点，
+$p:\hX\to X$ は有限全射で原点外では不分岐とする．
+局所体積形式は下で選び，上には引き戻す．
+$T^1=H^1(U,T_U)=H^1(U,\Omega^2_U)$ の部分空間として
+\[
+ \begin{split}
+ R_X&=\im\big(H^1(Z,\Omega^2_Z(\log D)(-D))\to T^1\big),\\
+ W_X&=\im\big(H^1(Z,\Omega^2_Z(\log D))\to T^1\big)
+ \end{split}
+\]
+を使う．これらは解消によらず，
+$\dim R_X=b^{2,1}$，$\dim(T^1/W_X)=b^{1,1}$ である
+\cite[補題2.1]{lv-sc}．被覆側の記号にも添字を付ける．
+
+\begin{theorem}\label{thm:trace}
+穿孔部での引戻しとトレースは，互いに次数倍を除いて分裂する
+フィルトレーション付きの写像
+\[
+ (R_X\subset W_X\subset T^1_X)
+ \ \underset{\operatorname{Tr}}{\stackrel{p^*}{\rightleftarrows}}\
+ (R_{\hX}\subset W_{\hX}\subset T^1_{\hX})
+\]
+を与える．特に $b^{2,1}(X)\le b^{2,1}(\hX)$，
+$b^{1,1}(X)\le b^{1,1}(\hX)$ である．
+Galois のとき，左辺は右辺の $G$ 不変部分に一致する．
+従って
+\[
+ b^{2,1}(X)=\dim R_{\hX}^G,\qquad
+ b^{1,1}(X)=\dim (T^1_{\hX}/W_{\hX})^G .
+\]
+\end{theorem}
+\begin{proof}
+$Z$ 上の主成分の正規化と解消により，可換な固有写像
+$a:\widehat Z\to Z$ で $a^{-1}(D)_{\mathrm{red}}=\widehat D$ となるものを作る．
+境界は両側とも単純正規交叉とする．対数微分は引き戻せて
+$a^*D\ge\widehat D$ だから，二つの層のどちらについても
+引戻しは所要の部分空間を保つ．
+
+$\mathcal E$ を $Z$ 上のいずれかの層とし，
+$\mathcal E'=\mathcal E^\vee\otimes\omega_Z$ とする．
+この双対はそれぞれ $\Omega^1_Z(\log D)$ と
+$\Omega^1_Z(\log D)(-D)$ である．よって同じ引戻しを
+コンパクト台で使って
+\[
+         H^2_c(Z,\mathcal E')\longrightarrow
+         H^2_c(\widehat Z,\widehat{\mathcal E}')
+\]
+を得る．実際に Dolbeault 代表を引き戻すと台は固有性によりコンパクトである．
+Serre 双対をとれば $H^1(\widehat Z,\widehat{\mathcal E})\to H^1(Z,\mathcal E)$
+となる．ここで正次数の連接コホモロジーは，Stein 空間への固有写像の
+高次順像が一点に台をもつことから有限次元である．
+
+この双対写像を $U$ に制限したものはトレースである．
+実際，$U$ 上のコンパクト台の双対形式を零で延ばして使えば，
+等式は有限不分岐被覆での積分公式になる．これらの試験形式は
+$H^1(U,\Omega^2_U)$ の元を分離する．念のため，この群は $T^1_X$ として
+有限次元であり，Dolbeault 複体のコサイクルの中で境界は閉である．
+これは境界作用素に有限個の代表の線形結合を直和して全射を作り，
+Fr\'echet 空間の開写像定理を使えば分かる．よってコホモロジーの
+線形汎関数は連続で，延長によりコンパクト台の閉カレントで表せる．
+台をコンパクトに保つ Dolbeault 分解で滑らかな代表もとれる．
+以上によりフィルトレーションを保つことが分かった．
+$\operatorname{Tr}\,p^*=\deg p$ であり，Galois のとき
+$p^*\operatorname{Tr}$ は群の元の和だから，不変部分に関する主張も従う．
+\end{proof}
+
+\begin{corollary}
+$q=0$ でリンク周期が恒等的に消える平滑化があれば，
+全ての有限 Galois 被覆で $R_{\hX}^G\ne0$ である．
+特に被覆の $b^{2,1}$ が正でも，その全てが非自明な表現に属すれば
+この種の平滑化は存在しない．
+\end{corollary}
+\begin{proof}
+\cite[命題5.1]{lv-sc} から $b^{2,1}(X)>0$ である．
+\end{proof}
+
+
+\section{次数六の錐での二つの延長と欠損の長さ}\label{sec:six}
+
+$S$ を $\PP^2$ の三つの座標点でのブローアップとし，
+直線の引戻しを $H$，例外曲線を $E_i$，
+$A=3H-\sum_i E_i$ とする．$X$ を $A$ による錐の頂点とする．
+次の二つの超平面による平滑化を使う．
+\[
+ \begin{array}{c|c|c}
+ &Y&S\text{ の方程式}\\ \hline
+ 1&(\PP^1)^3&x_0y_0z_0=x_1y_1z_1\\
+ 2&\{x^{\mathsf t}y=0\}\subset\PP^2\times\PP^2&
+                  x^{\mathsf t}\Lambda y=0
+ \end{array}
+\]
+$\Lambda$ は相異なる対角成分をもつ対角行列である．
+全空間は $Y$ の Segre 埋込みの錐であり，右欄の一次形式の値が底座標である．
+これらの模型とリンク上の二次ホモロジーの有理核 $A_1,A_2$ は
+Wuebben \cite[\S2.3，命題2.1]{tv-W1} を参照．
+ここでは整数係数の延長と反射包との差を求める．
+
+\begin{proposition}\label{prop:six}
+$\Cl(X)=\Pic(S)/\Z A$ において，第一，第二の平滑化で延びる部分群は
+それぞれ
+\[
+           B_1=\langle H-E_i:1\le i\le3\rangle,\qquad B_2=\Z H,
+             \qquad \Cl(X)=B_1\oplus B_2
+\]
+である．この二つの平滑化の反射的延長の欠損 $d$ は次のようになる．
+\begin{enumerate}
+\item $B_1$ で係数を並べ替えて $a\le b\le c$ とすると，
+      $u_+=\max(u,0)$ として
+\[
+       d_1(a,b,c)=\sum_{r\ge1}(b-a+1-2r)_+(c-a+1-2r)_+ .
+\]
+中心の加群が MCM となるのは $b-a\le1$ かつ $c-b\le1$ のときである．
+\item $B_2$ で類を $\pm mH$ ($m\ge0$) と書き，
+      $C(v)=v_+(v-1)_+/2$ と置くと
+\[
+ d_2(m)=\sum_{\substack{t\ge1\\2t<m-1}}
+       \big(3 C(t+1)- C(3t-m+2)\big)
+          +\begin{cases}C((m+1)/2)&m\text{ が奇数},\\0&m\text{ が偶数}.\end{cases}
+\]
+中心の加群が MCM となるのは $m\le2$ のときである．
+\end{enumerate}
+従って各平滑化に加群として延びる階数一 MCM 同型類は順に
+$13,5$ 個であり，両方に延びるのは自由加群だけである．
+\end{proposition}
+\begin{proof}
+錐の穿孔部は負の直線束から零切断を除いたものである．
+上の三つの射影多様体では高次の構造層コホモロジーは消えるので
+$H^2$ は Picard 群と同型であり，円周束の Gysin 列で錐のリンクの
+$H^2$ は偏極で割った群になる．これらの類は全て直線束で表され，
+補題~\ref{lem:c1} の単射から解析的類群そのものを得る．
+なお斉次座標環は表示した多重射影空間上での切断環またはその
+超平面切断である．負の次数も含む対角捩りの中間コホモロジーの消滅は
+K\"unneth 公式で分かり，超平面の制限は非負次数で全射となる．
+従って各錐は正規 Cohen--Macaulay で，$X$ は反標準埋込みから
+Gorenstein である．
+
+第一の $S$ への三つの射影は三つの鉛筆 $|H-E_i|$ であり，
+第二では $H,2H-\sum_i E_i$ である．実際，前者は座標の三つの比，
+後者は $x$ と $x,\Lambda x$ の外積で与えられる．これらの写像は
+三点をブローアップすると基点が消える．表示した曲面への写像は双有理で，
+超平面類の引戻しが豊富な $A$ なので有限である．両曲面は偏微分により
+滑らかであり，従って写像は同型である．$Y$ 側の Picard 群は各射影の
+超平面類で生成される．従って延長部分群は表示した通りで，
+$H,H-E_1,H-E_2,H-E_3$ が $\Pic(S)$ の基底だから直和になる．
+
+長さの計算は代数的な錐で行える．直線束の全次数の切断加群は
+穿孔部からの順像として反射的である．局所化して解析化しても
+深さと有限長は保たれ，原点外の一致から求める反射的延長になる．
+第一では多重次数 $(a,b,c)$ をとり，次数 $n$ での切断の制限の余核を
+計算する．これは $Y$ 上での一次コホモロジーの間の方程式倍
+\[
+ H^1\big(\OO_Y(a+n-1,b+n-1,c+n-1)\big)
+   \longrightarrow H^1\big(\OO_Y(a+n,b+n,c+n)\big)
+\]
+の核である．左辺が出るのは $r=-a-n\ge1$，
+$p=b+n-1\ge0$，$q=c+n-1\ge0$ のときだけである．
+第一因子の Serre 双対基底を使うと，核は二重次数 $(p,q)$ の
+$r$ 個の多項式 $P_i$ に対する
+\[
+    y_0z_0 P_i=y_1z_1 P_{i+1}\qquad(0\le i<r-1)
+\]
+の解である．二つの係数は互いに素なので，共通の二重次数
+$(p-r+1,q-r+1)$ の多項式一つで解が決まり，逆も成り立つ．
+次元を足して第一の式を得る．双対の係数は $-c,-b,-a$ だから
+定理~\ref{thm:defect} で MCM 条件も従う．共通の平行移動を除けば
+$(0,0,0),(0,0,1),(0,1,1),(0,1,2)$ の全ての置換である．
+
+第二では二因子の交換が族を保ち，類を負にするので両欠損は等しい．
+定理~\ref{thm:defect} により $2d_2(m)$ は
+\[
+                   \sum_{n\in\Z}h^1(S,\OO_S(mH+nA))
+\]
+である．これは代数的な穿孔錐から $S$ へのアフィン射による．
+$n\ge0$ では Kodaira 消滅を使える．$n=-1-t$ ($t\ge0$) の項は
+Serre 双対で $h^1(tA-mH)$ となり，さらに二因子の交換が
+$H$ を $A-H$ に移すので $t$ と $m-1-t$ の項は等しい．
+ここでは $t$ を全整数に動かして比較した．従って $2t\le m-1$ の
+非負の $t$ だけを計算すればよい．
+
+$t=0$ の項は零であり，$t\ge1$ では三つの座標点で重複度 $t$ を
+課した次数 $3t-m$ の平面式を考える．ブローアップで
+$\OO(-t\sum E_i)$ の高次順像は零であり，
+求める一次の次元は三点でのジェットへの評価の余核次元である．
+今は $3t-m<t$ だから評価は単射で，余核次元は
+$3 C(t+1)-C(3t-m+2)$ である．中央の項 $2t=m-1$ では
+$2C(t+1)$ になる．これで式を得る．$m\ge3$ なら $t=1$ の寄与が
+正であり，$m\le2$ なら全て零である．
+\end{proof}
+
+例えば $(0,2,2)$ の類は第一の全空間に延びるが，制限を反射的にするには
+長さ一を補う必要がある．双対の $(0,0,2)$ では補う必要がない．
+従って非 MCM の場合，類の延長と加群の延長の違いには方向性がある．
+補助検算 \texttt{scripts/divisor\_defects.py} は曲面上の単項式の計数と
+Riemann--Roch で，$a=0\le b\le c\le32$ および $|m|\le64$ において
+中心の局所コホモロジーの長さを二つの欠損の和と照合する．
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
