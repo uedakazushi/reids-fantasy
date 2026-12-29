@@ -1,0 +1,334 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\PD}{PD}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\Diff}{Diff}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\D}{\Delta}
+\newcommand{\Om}{\Omega}
+\hypersetup{pdftitle={商節点での充填と写像トーラスの G2 不変量}}
+\title{商節点での充填と写像トーラスの $G_2$ 不変量\\
+\large 幅 $245$ の退化に必要な特異点の数}
+\author{}
+\date{2026年12月30日\quad v1.04\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+通常二重点を頂点の外で自由な有限群で割った特異点を商節点と呼ぶ．
+その平滑化の写像トーラスに誘導される $G_2$ 構造を，
+球面商の不変量と整数の二次形式で記述する．
+各点の群の位数はモノドロミーの幅に，共役類数は
+Crowley--Nordstr\"om の不変量 $\nu$ に現れる．
+この二つの数を区別し，さらに有理数値の $\xi$ と
+局所の第二 Chern 類を合わせて，三次元球面の積の二つの連結和上の
+穿孔円板族に応用する．幅 $245$ の二十六節点の横断平滑化は，
+有限底変換を許しても一つの商節点では埋まらない．
+そのうち第二 Chern 類の一周が $52$ の指定した族には，
+二つの商節点による充填も存在しない．非可換な群も許す．
+\end{abstract}
+
+\section{充填の問題}
+
+$M_2=(S^3\times S^3)\#(S^3\times S^3)$ とする．
+穿孔円板上の滑らかな固有正則族をとり，ファイバーは $M_2$ と
+微分同相で，標準束が正則に自明とする．
+\emph{商節点による充填}とは円板上の固有平坦正則族への延長で，
+中心が正規，双対化層自明かつ特異点は全て商節点であるものをいう．
+特異点の数は正とする．商節点は
+\[
+             \{Q(x)=x_1^2+\cdots+x_4^2=0\}/G
+\]
+の頂点での解析的な芽であり，有限群 $G$ は頂点の外で自由に作用する．
+自明群を許す．非中心部を保つ正則同型で比較し，底は縮めてよい．
+
+三次の交叉対の符号は，正の一節点周回が
+$U_\delta x=x+\langle\delta,x\rangle\delta$ となるように選ぶ．
+三次の周回が原始元 $\delta$ に対して $U_\delta^K$ であるとき，
+正整数 $K$ を幅という．小円周上の写像トーラスを $P$ とし，
+垂直正則余接束の第二 Chern 類の双対を $w$ と書く．
+これは Wang 完全列により $H_3(M_2;\Z)/(T-1)H_3(M_2;\Z)$ の元となる．
+捩れのときは $\Z\delta/K\Z\delta$ の係数を同じ文字で表す．
+符号の選択は明記しない限り同一視する．
+
+\begin{theorem}\label{thm:exclude}
+\begin{enumerate}
+\item 幅 $245$ で二十六個の通常二重点を同時に横断的に平滑化した
+任意の上記の族には，どの有限底変換の後にも，
+ただ一つの商節点による充填は存在しない．
+\item \cite[定理8.28の証明]{rf-073} の二十六節点の最初の族，
+すなわち例外曲線を追加でフロップする前の $w=52$ の族には，
+どの有限底変換の後にも，二つの商節点による充填も存在しない．
+従ってこの例では商節点だけで埋めるためには三点以上が必要である．
+\end{enumerate}
+\end{theorem}
+横断的とは各局所平滑化関数の零点が単純なことをいう．
+第二の主張では $w$ の値に加えて，
+第\ref{sec:pair}節に明記する交叉数も使う．
+第三の特異点を加えれば充填が存在するという主張ではない．
+
+この問題では，滑らかな型だけを指定したときの候補の個数も比較できる．
+\cite[定理1.1，4.1]{qn-mt} では，幅 $245$ で第一 Pontryagin 類が捩れの
+写像トーラスの微分同相型は $3\,444$ 個であり，
+同じ偏極付き整周期の芽をもつ上記 (1) の形の族で全て実現する．
+\begin{theorem}\label{thm:count}
+この $3\,444$ 個のうち，一つの商節点の横断平滑化の
+写像トーラスになり得るものは高々 $49$ 個である．
+さらに連結な $d$ 重被覆どうしが微分同相になることだけを要求すれば，
+元の $3\,444$ 個に対する上界は次の通りである．
+\[
+\begin{array}{c|rrrrrr}
+  \gcd(d,28)&1&2&4&7&14&28\\ \hline
+  \text{上界}&49&98&196&245&490&980
+\end{array}
+\]
+\end{theorem}
+後の比較では一つの商節点の側も被覆前に幅 $245$ をもつ．
+ここでの上界には大域的実現を仮定していない．
+定理~\ref{thm:exclude} (1) では，正則族の充填で保たれる
+$G_2$ 構造を使うことで，これらの候補も全て排除する．
+
+\paragraph{先行研究との関係}
+Davies \cite[定理3.1，3.4，付録A]{qn-Davies} は巡回群による
+商節点を分類し，トーリックな場合に消滅サイクルをレンズ空間として
+記述した．以下では，群を初めから巡回群には限らず，
+平滑化可能性から四次元球体の回転群の有限部分群に帰着する．
+\cite[定理5.2，系5.3]{qn-link} の変分と第二 Chern 類の公式を
+この場合に具体化し，同じ整数係数を全空間の相対交叉形式にも用いる．
+\cite[定理3.1]{qn-mt} の節点での計算に加わるのは，
+各点の七次元リンクに $\SU(4)$ 構造から入る $G_2$ 構造の寄与である．
+Crowley--Nordstr\"om \cite[定義1.2，式(9)，(10)]{mt-CN} の
+不変量を Kawasaki \cite[pp.~139--140]{qn-Kawasaki} の指数公式で求める．
+そのうち $\nu$ は有限群の共役類数だけで表せるが，
+$\xi$ には球面上の作用の情報が残る．
+
+\section{商節点の平滑化と二つのリンク}\label{sec:local}
+
+\begin{lemma}\label{lem:action}
+平滑化可能な商節点で双対化層が自明なら，
+座標を選んで $G\subset\SO(4)$ とでき，$G$ は実単位球面 $S^3$ 上で自由に作用する．
+半普遍変形は滑らかな一次元の底をもち，
+\[
+                       \{Q(x)=s\}/G\longrightarrow\D_s
+\]
+で与えられる．Milnor ファイバー $F_G$ は $S^3/G$ に縮む．
+\end{lemma}
+\begin{proof}
+まず頂点での余接空間の基底を平均により同変に持ち上げ，
+四つの埋込み座標とする．方程式も二次の主要部の指標 $\rho$
+に射影すれば，指標 $\rho$ で変換する生成元が得られる．
+同変 Morse 補題で主要部だけとしてよい．実際，主要部と方程式を
+線形に結び，高次項を偏微分で生成されるイデアルの中で書く．
+Hessian が非退化なので係数を二次以上にとれ，
+得られた座標変換の場を群で平均して積分すればよい．
+
+$U$ を通常二重点の頂点を除いた部分とする．両特異点の変形接空間は
+正則部分の接層の一次コホモロジーなので，商の変形接空間は
+$H^1(U,T_U)^G$ である．実際，商は正規 Gorenstein で深さ三であり，
+この同定には埋込みの法層列を使える \cite[補題4.2の証明]{lv-sc}．
+通常二重点の空間は定数項による一次元である．従って
+$\rho\ne1$ なら不変部分は零となって平滑化できない．
+$\rho=1$ のとき，留数形式に対する作用は行列式である．
+商の生成元は留数形式の単元倍に引き戻されるので，頂点でその単元を
+評価すると行列式も一である．従って $G\subset\SO(4,\C)$ であり，
+有限群なので共役により実直交群に入る．これは不変な正定値 Hermite 形式を
+とり，それに関して二次形式をユニタリな座標変換で正の対角形にすると，
+各固有値ごとに実直交変換になることからも分かる．
+
+もし非自明元が実固定ベクトルをもてば，回転の固有値一の重複度は偶数なので，
+複素化した固定空間に非零等方ベクトルがある．これは自由性に反する．
+逆に $S^3$ 上で自由なら，非自明元は $\C^4$ の原点外で固定点をもたない．
+表示した変形は不変部分をとることで平坦であり，正則部分へ制限して
+被覆に戻せば通常二重点の平滑化を与えるので，接写像が同型である．
+よってこれが半普遍変形である．正の実数 $s$ で $x=u+iv$ と書くと
+$u\perp v$，$|u|^2=s+|v|^2$ である．$v$ を縮める同変収縮が最後の主張を示す．
+\end{proof}
+
+この商は有理 Gorenstein である．実際，留数形式は商に降り，
+商の解消に延びる．延びることは，解消を通常二重点からの有限被覆で
+引き戻してさらに解消し，そこで正則であることから分かる．
+因子に沿う極の位数が一以上なら有限分岐で引き戻しても残るからである．
+通常二重点への延長は頂点をブローアップすればよい．
+
+$n=|G|$ とし，横断平滑化の全空間のリンクを $L_G=S^7/G$ と書く．
+中心のリンクは $\partial F_G$ であり，$L_G$ とは次元が異なる．
+\begin{lemma}\label{lem:residue}
+$H_3(F_G;\Z)=\Z\gamma$ であり，変分の係数は $n$，
+$H_3(L_G;\Z)=(\Z/n)\gamma$ である．さらに
+\[
+            \PD_{L_G}c_2(T^*(\C^4/G)|_{L_G})=a_G\gamma
+\]
+とおく．位数 $n$ の巡回群で，生成元の複素四次元での重みを
+$(1,-1,b,-b)$，$(b,n)=1$ と書けば
+\begin{equation}\label{eq:residue}
+                         a_G\equiv\pm(b+b^{-1})\pmod n
+\end{equation}
+である．
+\end{lemma}
+\begin{proof}
+$\gamma$ は向きを選んだ $S^3/G$ である．それに双対な相対三次類は
+余接円板束の一つのファイバーで表される．被覆上で一つの持上げを一周し，
+通常二重点の変分を下に送ると，$S^3\to S^3/G$ の次数は $n$ である．
+ここで被覆の周回は境界の自明化も含め同変にとれる．
+従って変分係数は $n$ で，開本の完全列
+\cite[命題4.1]{qn-link} から三次の主張が従う．
+
+巡回群については，標準指標の線束の第一 Chern 類を $u$ とすると
+余接束の第二 Chern 類は $-(1+b^2)u^2$ である．
+一方，二つの指定重み $1,b$ の座標平面の単位球面を割ったものは，
+重み $-1,-b$ の二座標の共通零集合なので双対は $b u^2$ である．
+これは符号を除いて $\gamma$ の双対である．実際，
+実部分の球面は複素共役のグラフの単位球面に対応し，
+グラフの傾きを零に縮め半径を規格化することで同変同位になる．
+これらを比べれば \eqref{eq:residue} を得る．
+\end{proof}
+
+\section{球面商の \texorpdfstring{$G_2$}{G2} 不変量}\label{sec:sphere}
+
+$\C^4$ の標準 $\SU(4)$ 構造から
+$\frac12\omega^2+\Re\Omega$ による $\Spin(7)$ 構造をとり，
+外向き単位法線との縮約で $L_G$ に入る $G_2$ 構造を $\psi_G$ とする．
+$G$ の各 $g\ne1$ の実四次元での二つの回転角を $\alpha_g,\beta_g$ とし，
+\[
+ \begin{split}
+ A_G&=\frac1{16n}\sum_{g\ne1}
+          \csc^2(\alpha_g/2)\csc^2(\beta_g/2),\\
+ S_G&=\frac1n\sum_{g\ne1}
+          \cot^2(\alpha_g/2)\cot^2(\beta_g/2)
+ \end{split}
+\]
+とおく．$c(G)$ を共役類の数とする．全ての $\mu$ は
+\cite[式(9)]{mt-CN} の $\Q/28\Z$ に値をとる規格化とする．
+
+\begin{theorem}\label{thm:lens}
+この構造とスピン構造で
+\begin{align}
+       \nu(\psi_G)&=3-2c(G) &&\pmod {48},\label{eq:lensnu}\\
+       2\xi(\psi_G)&=\frac{14}{n}+45S_G &&\text{in }\Q,\label{eq:lensxi}\\
+       \mu(L_G)&=28 A_G+S_G/8 &&\pmod {28}.\label{eq:lensmu}
+\end{align}
+\end{theorem}
+\begin{proof}
+$\psi_G$ を誘導する滑らかな $\Spin(7)$ 充填 $V$ をとる
+\cite[補題3.4]{mt-CN}．$L_G$ は有理ホモロジー球面なので，
+$p=p_1/2$ の平方は相対持上げで測れる．同文献の定義で
+\[
+ \nu=\chi(V)-3\sigma(V),\qquad
+ 2\xi=14\chi(V)+3p_V^2-45\sigma(V),\qquad
+ \mu=(p_V^2-\sigma(V))/8
+\]
+である．$V$ に向きを逆にした $B^8/G$ を貼って閉スピン
+オービフォールド $Z$ を作る．スピン持上げには
+$G\subset\SU(4)\subset\Spin(8)$ を使う．
+$Z$ 上の $\widehat A,L$ 多項式の主部分の積分をそれぞれ $A,S$ と書く．
+
+\proofstep{孤立固定点の寄与．}
+Kawasaki の指数公式 \cite[pp.~135--140，特に p.~139 の定理]{qn-Kawasaki} で
+\begin{equation}\label{eq:kaw}
+          A-A_G\in\Z,\qquad \sigma(V)=\sigma(Z)=S-S_G .
+\end{equation}
+係数を記す．正の向きの球の固定点におけるスピン Dirac 作用素の
+局所項は，半スピノルの指標の差を実行列式 $\det_{\R}(1-g)$ で割る．
+四つの複素重みに対応する角は $\alpha_g,-\alpha_g,\beta_g,-\beta_g$
+である．$\SU(4)$ の持上げなので，正負の差は外積代数の偶奇の差となり，
+分母を一つ消すと
+\[
+  \frac1{(1-e^{i\alpha_g})(1-e^{-i\alpha_g})
+          (1-e^{i\beta_g})(1-e^{-i\beta_g})}
+\]
+となる．符号作用素では各角 $\theta$ に対する
+$(1+e^{i\theta})/(1-e^{i\theta})$ の積となる．
+これは Dirac 作用素に全スピノルを係数としても得られる．
+各共役類の重みは中心化群の位数の逆数だから，
+総和はそれぞれ $A_G,S_G$ である．$Z$ ではこの球の向きが逆である．
+また球の商の四次有理ホモロジーは零である．これで \eqref{eq:kaw} を得る．
+
+\proofstep{正半スピノルの Euler 数．}
+$Z$ の接束のオービフォールド Euler 数は $\chi(V)+1/n$ である．
+$V$ では外向きの場を使い，球の商の半径場は一つの単純零点を
+重み $1/n$ で与えるからである．一方，正半スピノル束の Euler 数は
+$1/n$ である．実際，$V$ では充填の非零正スピノルを使う．
+正の向きの球の一定正スピノルに位置ベクトルを Clifford 乗法すると，
+同じ境界構造を与える負スピノルが得られ，零点は原点だけである．
+この零点の符号は負であり，球の向きを逆にして正スピノルとすると
+正になる \cite[式(15)，補題3.1 (iii) の証明]{mt-CN}．
+この計算は被覆上で同変であり，境界全体でのスピノルの一斉符号は選べる．
+
+従って \cite[命題2.4，式(16)]{mt-CN} の特性類の恒等式を $Z$ 上で
+積分すると
+\[
+       1/n=24 A+\tfrac12\bigl(\chi(V)+1/n-3 S\bigr),\qquad
+       (p_V^2-S)/8=28 A .
+\]
+後者で $p_Z^2=p_V^2$ は球面商が有理ホモロジー球面だからである．
+これらと \eqref{eq:kaw} から \eqref{eq:lensxi}，\eqref{eq:lensmu} と
+\begin{equation}\label{eq:nu-intermediate}
+                   \nu\equiv 1/n+3 S_G-48 A_G\pmod {48}
+\end{equation}
+を得る．
+
+\proofstep{共役類の数．}
+$J_2(h)=h^2\prod_{p\mid h,\ p\ \mathrm{prime}}(1-p^{-2})$ とおく．
+位数 $h>1$ の巡回部分群 $C$ の全生成元について，
+それぞれの回転平面で余割の二乗の和は $J_2(h)/3$ である．
+実際，作用が自由だから両平面で忠実であり，
+$\sum_{j=1}^{h-1}\csc^2(\pi j/h)=(h^2-1)/3$ に M\"obius 反転を使えばよい．
+この和の公式は $\sin(hx)$ の積表示の対数二階微分で $x\to0$ として従う．
+
+また $G$ の可換部分群は巡回群である．同時対角化すると
+どの固有指標も自由性から忠実だからである．
+$J_2(h)$ は $C$ を生成する順序つき二元組の数であり，従って
+\[
+        1+\sum_{\substack{C\subset G\ \text{巡回}\\ |C|>1}} J_2(|C|)
+              =\#\{(g,h)\in G^2:gh=hg\}=n c(G).
+\]
+$\cot^2=\csc^2-1$ で \eqref{eq:nu-intermediate} の右辺を展開すると
+四つの余割の積の項は相殺し，
+$(1+3(n-1)-2(nc(G)-1))/n=3-2c(G)$ となる．
+\end{proof}
+
+\begin{remark}
+巡回群なら $c(G)=n$ である．一方，位数八の四元数群の左乗法では
+$c(G)=5$ で，$\nu\equiv-7$ となる．位数をそのまま
+\eqref{eq:lensnu} に入れると，後の二点の検査で候補を落とすことになる．
+\end{remark}
+
+\input{sections/quotient-filling}
+\input{sections/quotient-count}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

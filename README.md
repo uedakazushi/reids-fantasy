@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.03　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.04　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -13,6 +13,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 弦理論との関係と一次文献を調べる | [弦理論と Reid の構想](research/string-theory.md)・[主稿 §1.1](papers/reids-fantasy.tex) |
 | 普遍的な B 模型の周期錐を定義し、鏡での交換を判定する | [別稿](papers/period-cones.tex) の命題2.3・定理3.1・定義4.4。局所の縮約と線形な交換には証明がある。正則項までの復元には追加条件を課し、大域的な交換は未解決 |
 | 孤立有理 Gorenstein 特異点の平滑化成分とリンク周期を求める | [平滑化成分の独立稿](papers/smoothing-components.tex)・[大域での下限](papers/sections/rigid.tex) |
+| 球面商の不変量で商節点の個数を制限する | [商節点の充填](papers/quotient-nodes.tex)・[二点の検査](papers/sections/quotient-count.tex) |
 | 局所の変分の符号、写像トーラスの第二 Chern 類を調べる | [変分形式と絡み数](papers/link-variation.tex)・[大域の公式](papers/sections/link-global.tex) |
 | 局所の変分写像と幅を混合面積で計算する | [トーリック三次元特異点の変分写像と混合面積](papers/toric-variation.tex)・[面積と全域木の検算](scripts/toric_variation.py) |
 | 第三 Betti 数四の平滑化で節点を判別する | [第三 Betti 数四の平滑化と孤立完全交叉](papers/isolated-boundaries.tex)・[交叉形式と周期の検算](scripts/isolated_boundaries.py) |
@@ -53,6 +54,8 @@ A の共通収縮先、B の周期と変形成分、C の存在問題を同じ�
 - [algebraic-specialization](https://github.com/uedakazushi/algebraic-specialization) で[一般の固有平坦族の代数次元と Moishezon 性の特殊化](https://github.com/uedakazushi/algebraic-specialization/blob/main/papers/algebraic-specialization.tex)を扱う。節点境界での次元差の計算と直接証明は本リポジトリの[定理 8.20・系 8.21](papers/sections/effective-limit.tex)にある。
 
 ## M₂ の境界から M₁ を構成する
+
+[独立稿「商節点での充填と写像トーラスの $G_2$ 不変量」](papers/quotient-nodes.tex) 定理 1.1–1.2。商節点は通常二重点の原点外で自由な有限群による商で、自明群も含める。幅 $245$ で二十六節点を同時に横断的に平滑化した $M_2$ の穿孔円板族は、**どの有限底変換の後も一つの商節点で埋められない**。指定した追加フロップ前の族では **三点以上** が必要である。滑らかな型だけの比較では、全 $3\,444$ 型中、一点の横断平滑化に由来し得るものは高々 $49$ 型。正則族ではさらに体積形式が定める $G_2$ 構造を使える。[定理 4.4](papers/sections/quotient-filling.tex) で球面商の補正と相対交叉数から $\nu,\xi,\mu$ を求めた。
 
 [独立稿「孤立三次元特異点の平滑化の変分形式」](papers/link-variation.tex) 定理 1.1・3.5。孤立有理 Gorenstein 三次元特異点の任意の平滑化で、三次交叉形式の根基に変分の逆像との交叉で正定値な形式を定めた。全空間のリンクでの絡み数を、二重交叉面上の原始的な $(1,1)$ 類の交叉数で計算する。三次交叉形式が零で被約平滑化成分が余次元一で正則なら、[定理 4.4](papers/sections/link-arrangement.tex) により変分は超平面の周回の和で、重みは横断変形の全空間のリンクの $H_3$ の位数。[定理 5.2・系 5.3–5.4](papers/sections/link-global.tex) で、幅と第二 Chern 類の可除性、三周で閉じるフロップの端と変形成分の障害をこの範囲に拡張した。$b^{1,1}=0$ はこの局所条件の十分条件である。
 
@@ -230,6 +233,7 @@ python3 scripts/cubic_types.py
 OPENBLAS_NUM_THREADS=1 python3 scripts/moduli.py
 python3 scripts/periods.py
 python3 scripts/elliptic.py
+python3 scripts/quotient_nodes.py
 python3 scripts/mapping_tori.py
 python3 scripts/quintic_walks.py
 python3 scripts/period_covers.py
@@ -315,6 +319,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [isolated_boundaries.py](scripts/isolated_boundaries.py) | [孤立完全交叉の分類](papers/isolated-boundaries.tex) §§2–4。二次式の完全交叉の Euler 数、拡大した平面曲線での留数と特異点、交叉符号、位数の候補を検算する。 |
 | [ramified_ends.py](scripts/ramified_ends.py) | [分岐したフロップ](papers/ramified-ends.tex) §§4–7。節点での引戻しに使う係数列を 125 行で検算。補助曲線の全 131,072 選択を二次式の増分と Gray 符号順の内積で二重に調べ、二十通りの六角形の全 120 辺が次数十一の切断を避けることも確認する。 |
 | [rational_polygons.py](scripts/rational_polygons.py) | [多角形稿](papers/rational-polygons.tex) 命題 5.1・5.2。円分整数で倍率、有限体で各辺の非交差性・125点での五次式による補間・周期解の二十通りを検算。命題 4.1 の両端の寄与も辺数 5 から 101 の 17 例で確認。§8 の分岐次数、二種の刻み幅で各 59,048 個の符号付き差、128 通りの配置と百組の全 5,050 対の和を検算。標準ライブラリのみ |
+| [quotient_nodes.py](scripts/quotient_nodes.py) | [商節点稿](papers/quotient-nodes.tex) §§5–6。球面商の局所項、一点の候補の上界、巡回・非巡回の二点の排除、三点の数値例を有理数で検査 |
 | [mapping_tori.py](scripts/mapping_tori.py) | [写像トーラス稿](papers/mapping-tori.tex) 系 4.7・補題 5.1。125 行の交点数、16 本の全 65,536 選択を二通りに集計、3,444 型の各代表を二次小行列式でも照合。原始一節点の周回の 245 乗と滑らかな型が一致する 9 選択。SymPy を使う。幾何的な族と分類は原稿の証明による |
 | [elliptic.py](scripts/elliptic.py) | 補題 6.75–定理 6.78。八点の共面条件、二十面の関係、二つの幅多項式、幅245の対数係数とノルム、定理 6.89 の27直線・幅・モノドロミー指数、系 8.8・命題 8.9 の351小行列式と単元九組、定理 8.17 の基底交換、定理 8.22 の二切断の関係と幅、系 8.26 の512通りの符号と $n=60$ の分岐点の分離。定理 8.28–8.31 の二通りの交点計算と245剰余、相対三鎖の位数、系 8.37 の傾きと三次の和、系 8.40 の局所平方長・全256通りの範囲・フロップ後の四次式・下界、系 8.44 に続く数値例、命題 8.46 の一次部の行列式と二次の跡、系 8.48 の厚さ、補題 8.52 の百一本の例外曲線・短いベクトルと二超平面、系 8.54 の曲面の四次式を検算。schoen.py を読み込む。定理 8.60 の101列の Gram 行列の慣性指数を特性多項式と合同変換で検算 |
 | [specialization.py](scripts/specialization.py) | 補題 6.82 の二つの交点、切断の乗法座標と公比を整数平方根と有理数で囲う。標準ライブラリのみ |
