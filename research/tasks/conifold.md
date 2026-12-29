@@ -1,6 +1,6 @@
 # 課題 5　コニフォールド転移と Torelli モノドロミー
 
-2026-12-29 / v0.82　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
+2026-12-29 / v0.83　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
 
 ## 研究方針
 
@@ -13,6 +13,8 @@
 **現在の結論。** [定理 8.1–系 8.6](../../papers/sections/primitive-boundary.tex) に上の判定の証明がある。原始一節点の条件は節点型と分かっている場合に正規化した幅 1 と同値で、$e(Z)$ の確認は別に要る。解が $(-1,-1)$ 曲線を含めば逆にこの境界を得る。曲線のない解の有無、所望の中心とそこに至る経路は未解決。既知の幅 245 の端には、同じ絶対周期をもつ写像トーラスを区別する整数の制約がある。[定理 8.38–系 8.40](../../papers/sections/nodal-chern.tex) では同じ端の第二 Chern 類の平方長を用いた。球面上で全中心が $e=1$ の節点境界なら、指定した最初の選択と同方向の幅一の端を結ぶためには特異値 59 個以上が必要である。
 
 **一節点の物理的な比較。** [先行研究ノート §§3–5, 8](../string-theory.md) を参照。通常の IIB 型で独立な電荷一つと超多重項一つの零レベルの商は一点。Chuang–Kachru–Tomasiello (3.4) は同じ Betti 数の変化を RR フラックス下で提案するが、平滑側は Kähler である。この比較は原始性・幅・大域変形次元の検査を代替しない。
+
+**特異値十一個までの比較。** [多角形稿 §8](../../papers/sections/polygon-sphere.tex) で、九端なら通常の周期像の正規化への有限写像は一枚または二点で完全分岐する次数 2, 3, 4 の巡回被覆となる。特異値十一個までは、全ての端に引戻しを仮定しない場合も、比較すべき精密類の芽を有理次元三以下の高々六つの空間に入れた。式 (8.1) の組の選択数についての定理 8.8 と、族と同定を動かして解析的サイクルを追う系 8.5 は使う対象が異なる。
 
 ## 開始指示
 
@@ -32,6 +34,7 @@
 | --- | --- |
 | 方針・残る障害・未収録の計算 | `research/tasks/conifold.md` の該当節を現在有効な内容に置き換える |
 | 節点数・局所交叉形式・厚化上の一形式 | [papers/sections/nodal-chern.tex](../../papers/sections/nodal-chern.tex) |
+| 球面上での通常・精密周期の比較とフロップの選択数 | [papers/sections/polygon-sphere.tex](../../papers/sections/polygon-sphere.tex)・[scripts/rational_polygons.py](../../scripts/rational_polygons.py) の `check_sphere` |
 | 有理曲線族を運んだ曲面・有限被覆・短い格子ベクトル | [papers/sections/nodal-surfaces.tex](../../papers/sections/nodal-surfaces.tex)・[scripts/elliptic.py](../../scripts/elliptic.py) の `check_surface` |
 | 場の持ち上げ・節点での一次部・厚さ | [papers/sections/nodal-fields.tex](../../papers/sections/nodal-fields.tex)・[scripts/elliptic.py](../../scripts/elliptic.py) |
 | 写像トーラスの分類・局所平方長と体積形式 | [papers/mapping-tori.tex](../../papers/mapping-tori.tex)・[scripts/mapping_tori.py](../../scripts/mapping_tori.py) |
@@ -77,7 +80,7 @@ $2\xi=3q_D-31R+45$、$\nu=3-2R\bmod48$。全空間の体積形式を外法線で
 - **厚化上の完全列。** [定理 8.47](../../papers/sections/nodal-fields.tex) で、厚化上の相対 de Rham 複体の第二微分から式 (8.18) を得る。$U_i=0$ の端では、$E_i\to W_i'$ の核の上で絶対微分から Leibniz 則を満たす写像が得られ、核は $E_i$ の非零の直和因子を含めない。ここから $h^0(T_{Z_i})\le h^1(\mathcal O_{Z_i})\le D_i$。全端での和について $P\ge\ell,\ D'\le L$。最大の厚さ $\nu$ は実際に場を $t^\nu=0$ 上に相対的に持ち上げ、厚さ一への制限が非零となる最大値である。厚さ一の異なる場の個数とは区別する。
 - **九端の次の検査。** $w=52$ では $25\le\ell\le7\nu(\nu+2)$ なので $\nu\ge2$。$C_{60}$ では $\ell\ge4152067083387459,\ \nu\ge24354721$。非零の場が延びる中心と正則一形式のある中心が同一とは限らない。命題 8.46 では、$d\alpha=\iota_V\Omega$ とすると、場が二次元なら $\alpha$ は例外曲線上で余接ベクトルとして零で、両 ruling 上の $V$ の一次部は冪零となる。さらに $\alpha$ 自身が厚さ二まで延びるなら $\operatorname{Pf}(d\alpha(0))/w(0)$ が全節点で一定。非零なら例外曲線外での零点の指数の総和は $-2$ である。零の場合の曲線に沿う一次の退化と $\mathcal L_V\xi$ の関係が残る。
 - **曲線を運ぶ条件。** [主稿 §8.16](../../papers/sections/nodal-surfaces.tex) で、全空間が滑らかなら解析的二次サイクルの四次類は交叉形式の正定値部分に入る。一般ファイバーが有理曲線の合併である滑らかな曲面 $S$ について $\|2[S]-c_2\|^2=c_2^2+8(ea-\beta-k)$。$e$ は Stein 分解の有限次数、$\beta$ は全分岐量、$k$ は相対極小化の回数。$e$ の有界な範囲で類は有限個。像が特異な場合の補正は未処理。
-- **節点を避けて全域で法束を保つ場合。** 各端が横断的またはその引戻しなら、任意の次数 $e$ の有限被覆で曲線を運ぶには重み付き局所平方長の総和が $ea$ 以下でなければならない。指定した $w=52$ の端で既約曲線の平方長は少なくとも2。等号でも第二 Chern 類との交点数が52なので $a\ge3$ となる。球面なら $s\ge12$。特に九端は他の端の分岐条件を仮定せずにこの移送を排除する。`check_surface` で次数零の最小値 $686/245$、次数一の二超平面、$C_n$ の四次式を検算。次は曲線やその軌跡の特異化を許すため、精密類の一次元の放物成分と、異なる九端の底の比較を使う。
+- **節点を避けて全域で法束を保つ場合。** 各端が横断的またはその引戻しなら、任意の次数 $e$ の有限被覆で曲線を運ぶには重み付き局所平方長の総和が $ea$ 以下でなければならない。指定した $w=52$ の端で既約曲線の平方長は少なくとも2。等号でも第二 Chern 類との交点数が52なので $a\ge3$ となる。球面なら $s\ge12$。特に九端は他の端の分岐条件を仮定せずにこの移送を排除する。`check_surface` で次数零の最小値 $686/245$、次数一の二超平面、$C_n$ の四次式を検算。曲面の特異化も許す別の検査では、多角形稿の系 8.5 により、四本の符号付き差が整係数の解析的サイクルに延びる周回数は、九端の球面族を替えても高々一つ。
 - **残る分岐。** 局所的に横断族の底変換と分からない場合、位数 $d_i$ が判明しても $u_i'$ を $t^{d_i-1}$ で割れるとは限らない。中央の対数 Higgs 写像の留数の計算と、第二 Chern 類の放物成分が $(2,2)$ 型であるための持ち上げを区別する。非コンパクトな道の延長には以下の外部周期・相対周期の検査を使う。
 
 **先行研究と検証範囲。** [Green–Griffiths–Kerr, V.A.1](https://publications.ias.edu/sites/default/files/someenumerative.pdf) の節点公式、[Zucker](https://doi.org/10.2307/1971221) の曲線上の理論と[本人の解説 §1](https://www.numdam.org/article/AST_1983__101-102__365_0.pdf)、[del Angel ほか, §§2–3](https://arxiv.org/pdf/0911.0277)、[Brunella, Propositions 1, 3](https://ems.press/content/serial-article-files/42850) と比較した。非 Kähler の全空間での $c_2$ の型と局所交叉、厚化の相対三形式の点支持部分、端の分岐の貼合せを本文で直接扱った。原稿上の証明と整数検算であり、外部検証、形式検証、新規性の確定は未了。

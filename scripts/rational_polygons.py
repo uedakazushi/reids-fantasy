@@ -234,6 +234,91 @@ def check_pairing(left, right, periodic):
     print('Pairing minus linear part, lengths 5 through 101:', *values)
 
 
+def check_sphere():
+    """§8. Cyclic ramification and all signed differences on ten positions."""
+    from math import gcd
+    from functools import reduce
+
+    # h divides 9 or 8. Test invariance of the eigenvalue multiset, with
+    # either common sign, by the Galois group on the 2h-th roots.
+    allowed = []
+    for h in range(1, 10):
+        if 9 % h and 8 % h:
+            continue
+        units = [u for u in range(1, 2*h) if gcd(u, 2*h) == 1]
+        results = []
+        for shift in (0, h):
+            eigen = sorted((i+shift) % (2*h) for i in (-4, -2, 2, 4))
+            results.append(all(sorted(i*u % (2*h) for i in eigen) == eigen
+                               for u in units))
+        assert results[0] == results[1]
+        if results[0]:
+            allowed.append(h)
+    assert allowed == [1, 2, 3, 4]
+    print("Sphere. Possible degrees from eigenvalues:", allowed)
+
+    def direction(v):
+        divisor = reduce(gcd, v)
+        assert divisor
+        if next(x for x in v if x) < 0:
+            divisor = -divisor
+        return tuple(x//divisor for x in v)
+
+    def powers(step, end):
+        t = Cyclo(1)
+        for _ in range(step):
+            t *= 1+z(2)
+        values = [Cyclo(1)]
+        for _ in range(end):
+            values.append(values[-1]*t)
+        return values
+
+    for step in (3, 12):
+        v = powers(step, 9)
+        lines = {}
+        for mask in product((-1, 0, 1), repeat=10):
+            if not any(mask):
+                continue
+            supp = [j for j, x in enumerate(mask) if x]
+            vector = tuple(sum(mask[j]*v[j][k] for j in supp) for k in range(4))
+            key = direction(vector)
+            ends = (supp[0]+supp[-1], supp[0] % 5)
+            assert lines.setdefault(key, ends) == ends
+        print("Digit step", step, "signed differences", 3**10-1,
+              "rational directions", len(lines))
+    # Check directly that the finite construction gives no three collinear.
+    prime = 7
+    positions = [2*prime*j + j*j % prime for j in range(prime)]
+    assert len({x+y for x in positions for y in positions}) == prime*(prime+1)//2
+    v = powers(12, max(positions))
+    points = [tuple(sum(v[i][k] for i, use in zip(positions, mask) if use)
+                    for k in range(4)) for mask in product((0, 1), repeat=prime)]
+    assert len(set(points)) == 2**prime
+    for p in points:
+        lines = {direction(tuple(x-y for x, y in zip(q, p))) for q in points if q != p}
+        assert len(lines) == len(points)-1
+    print("No three collinear among", len(points), "patterns at", positions)
+
+    # (8.1): simultaneous congruences and uniqueness of every pair sum.
+    m, prime = 100, 101
+    positions = [10*prime*(2*prime*j + j*j % prime)+j for j in range(m)]
+    assert all(v % 5 == j % 5 for j, v in enumerate(positions))
+    assert all(x < y for x, y in zip(positions, positions[1:]))
+    assert len({x+y for x in positions for y in positions}) == m*(m+1)//2
+    # Nonuniform cusp. A normal cusp exists unless s<=2, so k<=6.
+    for s in (10, 11):
+        counts = []
+        for k, M, delta, gamma in product(range(1, 7), range(1, 7), range(2), range(2)):
+            if k == 1 and gamma:
+                continue
+            if 2*k*M+delta+2*gamma-1 == s:
+                counts.append(k*M+gamma)
+        assert max(counts) == (s+1)//2
+        assert max(counts)+(s == 10) <= 6
+    print("100 blocks: pair sums", m*(m+1)//2,
+          "eleven-end bound", 6*2**((m+4)//5+2))
+
+
 def main():
     first = check_edges(POLYGON)
     second = check_edges(list(map(involution, POLYGON)))
@@ -248,6 +333,7 @@ def main():
     assert all(len(set(row)) == 20 for row in zip(*all_s))
     print('Each of the six columns takes 20 distinct values.')
     check_pairing(left, right, all_s[1])
+    check_sphere()
 
 
 if __name__ == '__main__':
