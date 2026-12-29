@@ -212,6 +212,12 @@ def check_transport(indices, a, b, n):
     assert 247*27-490 < q <= 247*28-490 and 17*26+6*28 == 610
     assert 3*q-718*25 > 610
     assert poly.subs(n, 60) == 252279595986622066329
+    q60 = poly.subs(n, 60) / 245
+    factor = max(74, Rational(31, 2)*245 - 30)
+    s_min, k_min = 273314568461871, 12456201250162351
+    assert s_min-1 < 2 + q60/factor <= s_min
+    assert k_min-1 < ((3*q60+332)/31 - 245)/8 <= k_min
+    print('C_60: s if widths <=245, max other width if s=9:', s_min, k_min)
     print('Local c2 square:', q, 'range /245:', (min(norms), max(norms)))
     print('After flopping C_n, 245 times the square:', poly)
     print('Nine ends: length >=25, nodes >=635. No jump: b>=28, nodes >=610.')

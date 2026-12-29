@@ -33,7 +33,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月29日\quad v0.75\quad 研究草稿}
+\date{2026年12月29日\quad v0.76\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -818,6 +818,16 @@ $\chi_{\mathrm{top}}=-2$ を代入した形になる．さらに全空間の K\"
 幅一の端を含み，すべての中心が一次変形次元一の節点境界である球面上の族には，
 少なくとも $59$ 個の特異値が必要となる（系~\ref{cor:nodal-245}）．
 
+この個数の制約は開いた底での接続にも一部移せる．
+定理~\ref{thm:period-ends} は，コンパクトな底で節点境界だけの延長が
+一つあれば，その端での正規化幅が成分内の別の節点境界の正規化幅を尽くすことを示す．
+同じ周期像の上での比較により，構造層の跳びを許しても，所定の分岐条件の下で
+相異なる $m$ 個のフロップの端を同時に含むには特異値数と種数の和が
+少なくとも $m$ の五次で増える（系~\ref{cor:flop-cost}）．
+また定理~\ref{thm:many-finite-bases} では，幅 $245$ の列の無限個の端の
+成分でそれぞれ有限型の底による非定数の変形があれば，固定した一つの
+通常の周期にも相異なる無限個の変形成分が現れる．
+
 曲線も運ぶと，相対三鎖の周回が別の条件を与える．
 Andr\'e \cite[\S5.3.1]{rf-AndreRelative} は許容正規関数について，
 絶対モノドロミー群が Starkov の条件を満たす格子である場合に
@@ -1114,6 +1124,7 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/transport-monodromy}
 \input{sections/angular-continuation}
 \input{sections/nodal-chern}
+\input{sections/period-extensions}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
