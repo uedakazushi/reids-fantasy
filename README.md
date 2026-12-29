@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.29　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.30　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [相対周期と留数](papers/period-residues.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -38,6 +38,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | $M_2$ の変形成分を区別する | [ノート §4](research/NOTES.md#同じ成分の三つのモデルを一周で入れ替える)・[主稿 §6](papers/sections/period.tex) |
 | 鎖の収縮条件と多角形への極限を調べる | [余法束と部分鎖の孤立性、極限の重複度](papers/contracting-chains.tex)・[座標と交点数の検算](scripts/contracting_chains.py) |
 | 五次上の任意の互いに素な二次数、五型の次数指定を比較する | [直線を鎖に沿って動かす](papers/sliding-lines.tex)・[検算](scripts/sliding_lines.py) |
+| 正標数の指定点で交代群と対称群を区別する | [正標数での有理曲線](papers/positive-characteristic.tex)・[32 元体の八点](scripts/cubic_frobenius.py) |
 | 指定点を通る有理曲線の定義体と節点の置換を調べる | [指定点を通る有理曲線の Galois 群](papers/point-monodromy.tex)・[一点で二重な曲線の検算](scripts/point_monodromy.py) |
 | 三節点四次の節点と枝まで区別して置換する | [平面四次曲線](papers/plane-quartics.tex) 定理 1.1–1.2、6.1 |
 | 四次までの有理曲線の全配置と四つの対称群を調べる | [有理四次曲線](papers/rational-quartics.tex)・[二本の条件](scripts/quartic_pairs.py)・[分岐](scripts/quartic_folds.py) |
@@ -285,6 +286,8 @@ $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則�
 
 **指定点を通る曲線の Galois 群**　[独立稿](papers/point-monodromy.tex) 定理 1.1–1.3、2.1、系 4.3。標数零で [Kass–Levine–Solomon–Wickelgren](https://arxiv.org/abs/2307.01941v3) の評価写像と二重点の分岐定理を用いた。[Holmes–Rome 予想 1.5](https://doi.org/10.5802/jtnb.1123) の証明案を全次数で与えた。$3d-1$ 個の有理点を通る次数 $d$ の整有理平面曲線について、薄集合の外で全対称群を得る。節点と枝も標識すると、$d\ge3$ では枝全体と曲線全体の置換の符号が一致し、この条件で許される群全体を得る。点自体の置換を含めると三次だけで点の符号も現れる。十一点の四次 620 本では一般の三次元線形系の群の指数二となる。異なる部分点配置の問題をまとめても群は直積である。査読・形式検証・先行研究の網羅的な確認は未了。
 
+**正標数での指定点**　[独立稿](papers/positive-characteristic.tex) 定理 1.1–1.3、8.1。$d\ge3$、順序付き $3d-1$ 点を通る整有理平面曲線の本数は全標数で一致し、幾何的モノドロミーは奇標数で全対称群、標数二で交代群。枝と曲線の符号は一致し、標数二ではどちらも偶である。尖点の局所次数は標数五以上で二、標数三で三、標数二で四となる。標数二の三次で定数体を $\mathbb F_{2^a}$ とすると、算術的な群は $a$ が奇数なら $S_{12}$、偶数なら $A_{12}$ となる。[検算例](scripts/cubic_frobenius.py) では 32 元体の八点から曲線に長さ四の軌道三つ、枝に長さ八の軌道三つを得た。標数二の四次以上における定数体の効果は未決。
+
 **五型での次数指定**　[独立稿「直線を鎖に沿って動かす有理曲線のモノドロミー」](papers/sliding-lines.tex) の定理 1.1、系 1.2、定理 1.3。表の三次数に加え、四以上の各次数を四回まで許す。各 $N\ge103$ で各型ごとに $N-h^{2,1}$ 本を指定し、**最大公約数一の全ての次数列** につき少なくとも一つの標識付き連結成分を一つの族に収める。特に $N=103$ の五次の二本では **任意の互いに素な二次数** を使える。四以上の各次数で、他の指定長の鎖を保って四つの始点を自由に置換できる。次数の引き算を反復できる。例えば $(5,12)$ は $(5,7),(5,2),(3,2),(1,2)$ を経由する。各 $d\ge4$ で他の指定次数の標識を固定した周回により、少なくとも $d+3$ 本の曲線が同じ軌道に入る。$d-1=4q+r$、$0\le r<4$ とすれば順序つき四本組の軌道は $(d+3)(d+2)(d+1)(1+2q+\min(2,r))$ 以上であり、各次数での下界を掛け合わせられる。高次数の全成分を比較する問題は残る。
 
 **直線だけで比較する範囲**　[独立稿の定理 1.1・系 1.2](papers/curve-exchange.tex) は、各 $103\le N\le577$ で射影空間内の Calabi–Yau 完全交叉三次元多様体の全五型を一つの既約解析族に入れる。$N=103$ では $(5),(2,4),(3,3),(2,2,3),(2,2,2,2)$ から順に 2, 14, 30, 30, 38 本の直線を収縮する。各型の方程式空間のある Zariski 開稠密集合の全点と、条件を満たす全配置を扱う。底は滑らかな $N-1$ 次元で各点で半普遍。滑らかな入力の比較では全ての滑らかなファイバーが $M_N$ で $\partial\bar\partial$ 補題と三次の偏極を保つ。正則部分の単連結性と配置条件を満たす正規 canonical な特異入力まで含めると、滑らかな部分の $E_1$ 退化と真の閉実解析部分集合の外での $\partial\bar\partial$ 補題が結論となる。
@@ -439,6 +442,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [complete_exchange.py](scripts/complete_exchange.py) | [五型の同時モノドロミー](papers/sections/exchange-three.tex)。表の全型の本数、三型の移動行列、一周のトレース、[三次の移動](papers/sections/exchange-cubic.tex)を含む分岐で長さ 128 までの核を検算する。 |
 | [contracting_chains.py](scripts/contracting_chains.py) | [鎖の収縮](papers/contracting-chains.tex) の20座標で方程式と貼り合わせ・四小行列式、5添字で値1から3の全59,049表中358表の実現、87,380通りの重複度で式 (6.1) |
 | [sliding_lines.py](scripts/sliding_lines.py) | [直線の移動](papers/sliding-lines.tex)。五型の辺の行列、一周の跡の留数、三組各128周の分岐係数、次数1024までの四本組の下界、三点の条件、二本と三本の延べ9,000通りの始点指定、次数5から106まで各四本での互除法 |
+| [cubic_frobenius.py](scripts/cubic_frobenius.py) | [正標数の稿](papers/positive-characteristic.tex) 定理 8.1。32 元体の三次曲線束、特異値を与える行列式と因数次数、節点の座標と接線の絶対トレースを検算 |
 | [point_monodromy.py](scripts/point_monodromy.py) | [指定点の稿](papers/point-monodromy.tex) 補題 5.1。一点の吹き上げの漸化式で次数 45 まで三つの重複度の値と偶奇を検算 |
 | [quartic_pairs.py](scripts/quartic_pairs.py) | [有理四次曲線の稿](papers/rational-quartics.tex) §2。共通部分の長さ、対称形式の階数、二本への同時制限の余核の不等式を確認 |
 | [quartic_folds.py](scripts/quartic_folds.py) | 同稿命題 3.1。法 1009 で方程式の一次条件、余核、二次の障害と余法線の階数を再計算。有理数上への持上げは本文で証明 |
