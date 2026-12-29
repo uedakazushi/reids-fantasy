@@ -45,6 +45,20 @@ def signatures():
     assert set(cases[2, 3, 3]) == {(0, 0, 0), (0, 1, 0), (0, 0, 1)}
     rest = [ns for ns in cases if ns[:2] != (2, 2) and ns != (2, 3, 3)]
     assert rest == [(2, 3, 4), (2, 3, 5)]
+    plane = {}
+    for ns in combinations(allowed, 3):
+        if sum(F(1, n) for n in ns) != 1:
+            continue
+        plane[ns] = [rs for rs in product(*(sorted(allowed[n]) for n in ns))
+                     if 0 < sum(F(r, n) for n, r in zip(ns, rs)) < 1]
+    assert sorted(plane) == [(2, 3, 6), (2, 4, 4), (3, 3, 3)]
+    assert [r for r in plane[2, 3, 6] if r[0]] == [(1, 0, 1)]
+    assert sorted(r for r in plane[2, 4, 4] if r[0]) == [(1, 0, 0), (1, 0, 1), (1, 1, 0)]
+    bigger = [((2-sum(F(1, n) for n in ns)), ns) for ns in combinations(allowed, 3)
+              if sum(F(1, n) for n in ns) < 1]
+    assert min(bigger) == (F(21, 20), (2, 4, 5))
+    assert sorted(bigger)[1][0] > F(21, 20)
+    print("Signatures of area 2*pi and the next value", plane, min(bigger))
     # 2*pi < 44/7 and 2*cosh(3x)=8*cosh(x)^3-6*cosh(x).
     assert F(44, 7)**3-3*F(44, 7) < 245
     print("One-cusp triples under the strict slope bound", cases)
@@ -58,7 +72,7 @@ def sphere():
         if l == 1 and gamma:
             continue
         s = beta+2*gamma+2*l*m-1
-        if s in (10, 11) and 11*(2*l) <= 12*(s-2):
+        if s in (10, 11) and 21*(2*l) <= 20*(s-2):
             # The local degree n(y0)=1 forces m >= 1.
             marked = gamma+l*m
             if s == 11:
@@ -67,7 +81,7 @@ def sphere():
             else:
                 assert beta == 1 and marked == 5
             possibilities.append((s, l, beta, gamma, m))
-    assert {row[1] for row in possibilities} == {1, 2, 3, 4}
+    assert {row[1] for row in possibilities} == {1, 2, 3}
     assert 5*2**2+2**3 == 28
     assert (6-1)*2**3 == 40 and 1+5*(2**3-1) == 36 and 5*2**2 == 20
     print("Degree-two excess at one cusp (s,l,beta,gamma,M)", sorted(possibilities))
@@ -103,7 +117,7 @@ def explicit_bound(T, genus, ends, cones):
     """Right side of (5.1), once a candidate ordinary curve is fixed."""
     u = 2*genus+ends-2
     delta = u+sum((1-F(1, n) for n in cones), F(0))
-    assert delta >= F(11, 12) and ends >= 1 and T > 0
+    assert delta >= F(21, 20) and ends >= 1 and T > 0
     total = F(0)
     for m in range(1, T//delta+1):
         num = m*2**(1+m*(u+len(cones)))*F(factorial(m))**u
@@ -113,16 +127,61 @@ def explicit_bound(T, genus, ends, cones):
     return total*2**(4*T-3)
 
 
+def check_permutation_bound():
+    for n, bound in zip((2, 3, 4, 5, 6, 12), (91, 71, 77, 50, 68, 49)):
+        for m in range(16):
+            assert (perm_count(m, n)*5**m)**n <= 6**(m*n)*factorial(m)**(n-1)
+        # Bound 16^(d/n) from above using integers only.
+        upper = F(0)
+        precision = 10**6
+        for d in range(1, n+1):
+            if n % d:
+                continue
+            low, high = 0, 16*precision
+            value = 16**d*precision**n
+            while high-low > 1:
+                mid = (low+high)//2
+                if mid**n < value:
+                    low = mid
+                else:
+                    high = mid
+            assert (high-1)**n < value <= high**n
+            upper += F(5, 6)**d*F(high, 16*precision)
+        assert upper < F(bound, 100)
+    assert 2**62*6**82 < 2**84*5**82
+    print("Permutation estimate: all 96 initial cases and 6 divisor sums.")
+
+
+def short_loops():
+    # The rational bound for 2*pi; 2*cos(pi/5) < 13/8.
+    pi2 = F(44, 7)
+    assert F(13, 8)**2-F(13, 8)-1 > 0
+    x = F(33, 4)
+    assert (F(29, 30)*pi2-1)*F(13, 8) < x
+    assert x**3-2*x < 546 < 3*245-1
+    assert 2*(pi2**3-2*pi2) < 735
+    assert pi2**2 < 4+3*6**2 and 6**3-2*6 < 245
+    assert 3*(F(23, 24)*pi2-1)**2 < 9**2 and 9**3-18 < 732
+    assert pi2-F(3, 2) < 5 and 5**3-10 < 243
+    assert F(7, 5)**2 < 2 and 2*(pi2-F(7, 5))**2 < 7**2 and 7**3-14 < 490
+    assert F(7, 4)*pi2+F(3, 2) < 13 and 13**3-26 < 245**2-2
+    assert 2*(pi2+1)**2 < 11**2 and 11**3-22 < 7*245
+    assert 2*(2+2*11**4) < 245**2
+    print("Short traces: strict upper bounds including 546, 7*245 and 245^2.")
+
+
 if __name__ == "__main__":
     signatures()
     sphere()
+    short_loops()
+    check_permutation_bound()
     for m in range(1, 9):
         counts = brute(m)
         for n in range(1, 13):
             assert perm_count(m, n) == sum(v for d, v in counts.items() if n % d == 0)
     print("Cycle counts verified on all permutations through eight letters.")
     for T in range(1, 51):
-        for g, s, ns in [(0, 1, [2, 3, 4]), (0, 1, [2, 3, 5]), (0, 3, []),
-                         (1, 1, []), (0, 1, [2, 2, 2, 2])]:
-            assert explicit_bound(T, g, s, ns) <= T*T*(2**20*T)**T
-    print("Checked (5.1) against T^2*(2^20*T)^T for 250 numerical inputs.")
+        for g, s, ns in [(0, 1, [2, 4, 5]), (0, 1, [2, 3, 12]), (0, 3, [2]),
+                         (1, 2, []), (0, 1, [2, 2, 2, 3])]:
+            assert explicit_bound(T, g, s, ns) <= T*T*2**(8*T-2)*factorial(T)
+    print("Checked (5.1) against T^2*2^(8T-2)*T! for 250 numerical inputs.")
