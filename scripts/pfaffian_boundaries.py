@@ -102,7 +102,78 @@ def residue():
     print("Pfaffian chart: Schur complement and cancellation of the pivot.")
 
 
+def deformation():
+    x, y, z, u, v, w = sp.symbols("x y z u v w")
+    A, B, C, p, h, t, n = sp.symbols("A B C p h t n")
+    M = alternating({12: p, 13: x+C, 14: y, 15: z, 23: u, 24: v,
+                     25: -x, 34: A-z, 35: w, 45: B-u})
+    q = pfaffians(M)
+    # Three equations on w != 0 and the other two Pfaffians.
+    Y = (x+C)*(B-u)+z*(A-z)
+    V = u*(B-u)-x*(A-z)
+    assert sp.expand(q[1]-(x+C/2)**2-z*u-w*p+C**2/4) == 0
+    assert sp.expand(q[3]+w*y-Y) == sp.expand(q[4]+w*v-V) == 0
+    assert sp.expand(w*q[0]-(A-z)*q[1]-(x+C)*q[4]+u*q[3]) == 0
+    assert sp.expand(w*q[2]-(B-u)*q[1]+x*q[3]+z*q[4]) == 0
+
+    # Four coordinates on the derivative annihilator when P'(0)=h.
+    L = alternating({12: a, 35: -a*h, 34: b, 15: b, 45: c, 23: c, 13: d, 25: d})
+    assert pfaffians(L) == [a*b, b*c-d**2-a**2*h, a*c, b**2+c*d, b*d+c**2]
+    eq = M.subs(w, 0)*L
+    one = eq.subs({a: 0, b: 1, c: t**2, d: -t})
+    simple = {A: t*C-t**2*B, u: (B+t**2*C)/3, y: t**2*p, v: t*p}
+    simple[x] = -t*simple[u]
+    simple[z] = t*(C+simple[x])
+    assert all(sp.rem(f.subs(simple), t**3-1, t) == 0 for f in one)
+    # Verify necessity uniformly in the three cube roots.
+    cols = (x, y, z, u, v, A)
+    coeff = sp.Matrix(list(one)).jacobian(cols)
+    minors = coeff.T*coeff.subs(t, t**2)
+    assert sp.gcd(sp.rem(minors.det(), t**3-1, t), t**3-1) == 1
+    other = eq.subs({a: 1, b: 0, c: 0, h: -d**2})
+    assert sp.linsolve(list(other), (C, p, x, u, z, y, v)) == \
+        sp.FiniteSet((0, 0, 0, 0, 0, -d*B, -d*A))
+
+    # Pivot A-z and the extra curve over w=0.
+    assert sp.expand(((A-z)*q[0]).subs(C, 0) - v*q[4]
+                     - ((A-z)**2*p+w*v**2-u*((B-u)*v-(A-z)*y))) == 0
+    E = {x: -t*u, z: t*(C-t*u), w: 0}
+    f = B+t*A-t**2*C-(1-t**3)*u
+    assert sp.expand(q[3].subs(E)-(C-t*u)*f) == sp.expand(q[4].subs(E)-u*f) == 0
+    assert sp.rem(f-t*(A+t**2*B-t*C), t**3-1, t) == 0
+    moments = [3 if j % 3 == 0 else 0 for j in range(5)]
+    assert moments[2]*A + moments[4]*B - moments[3]*C == -3*C
+    assert sp.expand(3*(n+1)+4*n+2-2*(3*n+2)) == n+1
+    print("Normal form: two pivots, all conormals, three omitted fibres and weights.")
+
+
+def lattice():
+    for n in range(2, 26):
+        size = n+3
+        form = sp.zeros(size)
+        for i in range(n-1):
+            form[i, i+1], form[i+1, i] = 1, -1
+        basis = sp.eye(size)
+        chain = basis[:, :n]
+        tube = basis[:, n:]*sp.ones(3, 1)
+        assert form.rank() == 2*(n//2) and form*tube == sp.zeros(size, 1)
+
+        def twist(v):
+            return basis + v*v.T*form
+
+        first = chain[:, 0]
+        extra = twist(first+tube)
+        assert extra*(2*basis-twist(first)) == basis+tube*first.T*form
+        assert extra.T*form*extra == form
+        assert extra*twist(first) == twist(first)*extra
+        second = twist(chain[:, 1])
+        assert extra*second*extra == second*extra*second
+    print("Integral actions: ranks, shear and braid relations for n = 2,...,25.")
+
+
 if __name__ == "__main__":
     sections()
     example()
     residue()
+    deformation()
+    lattice()
