@@ -1,6 +1,6 @@
 # 課題 5　コニフォールド転移と Torelli モノドロミー
 
-2026-12-30 / v1.04　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
+2026-12-30 / v1.05　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
 
 ## 研究方針
 

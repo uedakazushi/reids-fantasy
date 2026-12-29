@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.04　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.05　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -25,6 +25,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 孤立有理曲線の Abel–Jacobi 像の稠密性と独立性を調べる | [一周の倍率の変化と三鎖積分](papers/abel-jacobi.tex)・[倍率の微分](scripts/abel_jacobi.py) |
 | 固定した周期で無限個のモデルを得る | [有理曲線の多角形と同一周期上の無限個の小解消](papers/rational-polygons.tex)・[有限計算](scripts/rational_polygons.py) |
 | $M_2$ の変形成分を区別する | [ノート §4](research/NOTES.md#同じ成分の三つのモデルを一周で入れ替える)・[主稿 §6](papers/sections/period.tex) |
+| 五次上の任意の互いに素な二次数、五型の次数指定を比較する | [直線を鎖に沿って動かす](papers/sliding-lines.tex)・[検算](scripts/sliding_lines.py) |
 | 三次までの全配置と三つの対称群を調べる | [ねじれ三次曲線](papers/twisted-cubics.tex)・[検算](scripts/twisted_cubics.py) |
 | 固定した $N$ で共通の既約族を作る | [曲線の交換による五型の共通族](papers/curve-exchange.tex)・[直接比較の下限](papers/sections/common-ci.tex) |
 | 数値を検算し論文を組版する | [再現手順とコード別の検証範囲](#再現) |
@@ -161,7 +162,7 @@ $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則�
 | $(2,2,3)$ | 720 | 22,428 | 1,611,504 | 23,221 | 1,634,725 |
 | $(2,2,2,2)$ | 512 | 9,728 | 416,256 | 10,305 | 426,561 |
 
-**五型での次数指定**　表の三次数に加え、四以上の各次数を四回まで許す。次数四以下の項または差が四以下の異なる次数対があれば、最大公約数一の全指定を扱う。各指定につき少なくとも一つの標識付き連結成分を得る。[§§15–17](papers/sections/exchange-quintic.tex) の整数上の交換に [§21](papers/sections/exchange-cubic.tex) のねじれ三次曲線の移動を加えた[交換稿の定理 1.6](papers/curve-exchange.tex) で、四以下を含まない場合にも使える算術条件を示した。$N=103$ の五次側で次数 $(d,d+1),(2,2d+1),(3,3d+1),(3,3d+2),(4,2d+1)$ を一つの族で比較できる。
+**五型での次数指定**　[独立稿「直線を鎖に沿って動かす有理曲線のモノドロミー」](papers/sliding-lines.tex) の定理 1.1、系 1.2、定理 1.3。表の三次数に加え、四以上の各次数を四回まで許す。各 $N\ge103$ で各型ごとに $N-h^{2,1}$ 本を指定し、**最大公約数一の全ての次数列** につき少なくとも一つの標識付き連結成分を一つの族に収める。特に $N=103$ の五次の二本では **任意の互いに素な二次数** を使える。次数が四の倍数でなければ、他の指定長の鎖を全て保って四つの始点を置換でき、次数の引き算を反復できる。例えば $(5,12)$ は $(5,7),(5,2),(3,2),(1,2)$ を経由する。$d\ge5$ が四の倍数でないとき、他の指定次数の標識を固定した周回で少なくとも $d+3$ 本の曲線が同じ軌道に入る。高次数の全成分を比較する問題は残る。
 
 **直線だけで比較する範囲**　[独立稿の定理 1.1・系 1.2](papers/curve-exchange.tex) は、各 $103\le N\le577$ で射影空間内の Calabi–Yau 完全交叉三次元多様体の全五型を一つの既約解析族に入れる。$N=103$ では $(5),(2,4),(3,3),(2,2,3),(2,2,2,2)$ から順に 2, 14, 30, 30, 38 本の直線を収縮する。各型の方程式空間のある Zariski 開稠密集合の全点と、条件を満たす全配置を扱う。底は滑らかな $N-1$ 次元で各点で半普遍。滑らかな入力の比較では全ての滑らかなファイバーが $M_N$ で $\partial\bar\partial$ 補題と三次の偏極を保つ。正則部分の単連結性と配置条件を満たす正規 canonical な特異入力まで含めると、滑らかな部分の $E_1$ 退化と真の閉実解析部分集合の外での $\partial\bar\partial$ 補題が結論となる。
 
@@ -227,6 +228,7 @@ python3 scripts/square_walks.py
 python3 scripts/path_exchange.py
 python3 scripts/quintic_exchange.py
 python3 -B scripts/complete_exchange.py
+python3 -B scripts/sliding_lines.py
 python3 -B scripts/twisted_cubics.py
 python3 scripts/small_resolutions.py
 python3 scripts/cubic_types.py
@@ -301,6 +303,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [square_walks.py](scripts/square_walks.py) | [命題 9.3](papers/sections/exchange-square.tex) の四つの係数例。各辺での第一射影の単射性、法微分の逆、四方向の階数、一周の行列と全ての長さへの帰納に使う16不等式を各例で検算。SymPy が必要 |
 | [path_exchange.py](scripts/path_exchange.py) | [§12–14](papers/sections/exchange-paths.tex) の係数の微分、二つの二重分岐、本文の表の全32項、長さ80までの三点条件11880件、長さ3–5での部分集合4096個の移動。SymPy が必要 |
 | [complete_exchange.py](scripts/complete_exchange.py) | [五型の同時モノドロミー](papers/sections/exchange-three.tex)。表の全型の本数、三型の移動行列、一周のトレース、[三次の移動](papers/sections/exchange-cubic.tex)を含む分岐で長さ 128 までの核を検算する。 |
+| [sliding_lines.py](scripts/sliding_lines.py) | [直線の移動](papers/sliding-lines.tex)。五型の辺の行列、三点の条件、二本と三本の延べ9,000通りの始点指定、次数5から106まで各四本での互除法 |
 | [twisted_cubics.py](scripts/twisted_cubics.py) | [ねじれ三次曲線](papers/twisted-cubics.tex)。Hilbert 概型の各座標三次元空間で 130 個の固定点を使い、二組の重みで有理数の和を計算。表 (1.1) と §§3–4 の次元不等式も検算。 |
 | [quintic_exchange.py](scripts/quintic_exchange.py) | [五次の交換](papers/sections/exchange-quintic.tex) の辺の伝播と単純分岐、本文の表の64項。五型の直線・平面二次曲線の最高 Chern 数を二組の重みで計算。命題17.2の整数グラフの判定を9164配置の交換の探索と照合。SymPy が必要 |
 | [period_cones.py](scripts/period_cones.py) | 別稿 §5。一般の五次の直線・二次曲線の最高 Chern 数と鏡五次の周期展開を別々に有理数で計算し、湯川結合の次数二までと逆変換を比較。Python 3.8 以上の標準ライブラリのみ |
