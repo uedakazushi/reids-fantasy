@@ -1,6 +1,6 @@
 # 研究ノート　Reid の構想と三つの検証問題
 
-2026-12-29 / v0.84　[研究方針](PLAN.md)・[主稿](../papers/reids-fantasy.tex)・[文献](../papers/references.bib)
+2026-12-29 / v0.85　[研究方針](PLAN.md)・[主稿](../papers/reids-fantasy.tex)・[文献](../papers/references.bib)
 
 **並行課題 5**　$M_2$ の節点境界の小解消、幅 245 の族、Torelli モノドロミーと降下線の補題は[専用の方針・ノート](tasks/conifold.md)に収める。ここでは A・B の共通資料、C の直接判定と $M_1$ を平滑化として得る場合の障害を扱う。
 
@@ -312,6 +312,8 @@ $$
 ### M₂ の境界を解消する方向
 
 [課題 5 の研究ノート](tasks/conifold.md#研究ノート)を参照。[動く曲面の制約](../papers/sections/nodal-surfaces.tex) では、底を被覆した後の一本の曲線の延長と、元の全空間での多価な軌跡の滑らかさを区別する。後者は写像の異なる二枚が交わると失われうる。幅245で次数一を除外するには格子だけでなく、Schoen の五次上の二次曲面とそれを含む超平面を使う。$M_1$ は小解消側、次項の平滑化では一般ファイバー側にある。現行の判定は [主稿 §8](../papers/sections/primitive-boundary.tex) にある。[定理 8.38–系 8.40](../papers/sections/nodal-chern.tex) はコンパクトな底での節点数、第二 Chern 類の局所平方長、正則一形式の検査を与える。[定理 8.41–8.45](../papers/sections/period-extensions.tex) では周期像の正規化を共通の底とし、全ての端で幅を読み取り、同じ芽を含む別の族を制約する。一般の開曲線の道で消滅方向を比較する部分は、少なくとも一つのコンパクトな節点族の存在を仮定する。[定理 8.47・系 8.48](../papers/sections/nodal-fields.tex) は、全中心が横断的なら、正則一形式がある端の数とベクトル場の延長の厚さで構造層の跳びの長さを抑える。証明の要点は、相対微分による厚化の直極限と、絶対微分による直和因子の排除である。九端の候補で必要な代数次元零の小解消は $b_2=r-1$ であり、一節点で原始という条件はまだない。$M_1$ の分類をそのまま使うことはできない。節点と一般の特殊化の仮定は[代数次元の特殊化の論文](https://github.com/uedakazushi/algebraic-specialization/blob/main/papers/algebraic-specialization.tex)で、正規モデルの一意性に使う系 10.7 と正の代数次元での分類は [s3xs3 の分類論文](https://github.com/uedakazushi/s3xs3/blob/main/papers/classification.tex)で確認する。
+
+[分岐した節点族](../papers/sections/nodal-ramification.tex) では、各端で測る二つの消滅次数を区別する。余接完全列の連結写像の零の位数 $h_i$ は、十分厚い近傍での底方向の場の像から決まる。小さい厚化では捩れの拡大を分裂と仮定できない。平滑化の位数を $d_i$ として $\epsilon_i=d_i-1-h_i$ は非負であり、原始形式の積分の微分を $t^{d_i-1}$ で割ると極の位数は高々 $\epsilon_i$。この差の総和が零なら本来の平方長の上界が残る。一般のときに負の方向を数える方法は定理 8.60 と[課題 5](tasks/conifold.md#コンパクトな底と第二-chern-類) を参照。
 
 ### 積を平滑化として得る方向
 

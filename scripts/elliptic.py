@@ -163,6 +163,38 @@ def check_surface(indices, Y, b, v, n):
     sols = Q[B, indices].inv()*Q[B, others]
     assert Q[:, indices]*sols == Q[:, others] and len(others) == 101
     assert all(x.is_Integer for x in sols)
+    # Project to m^perp.  The 101-column Gram matrix has the nonzero
+    # spectrum of this 24 by 24 matrix, since the first two rows vanish.
+    from sympy import eye, Poly
+    w = Y[2:, :]
+    proj = eye(24)-w*w.T/245
+    S = sols*sols.T
+    assert S.det(method='domain-ge') != 0 and w.dot(w) == 243
+    char = (proj*S).charpoly()
+    def above(a):
+        # All roots are real, so the sign changes in p(x+a) are exact.
+        coeff = [v for v in Poly(char.as_expr().subs(
+            char.gen, char.gen+a), char.gen).all_coeffs() if v]
+        assert char.eval(a) != 0
+        count = sum(1 for x, y in zip(coeff, coeff[1:]) if x*y < 0)
+        # Independent inertia count, by congruence.  Since
+        # proj^{-1}=I+ww^T/2, test 2*S - a*(2*I + ww^T).
+        A = 2*S-a*(2*eye(24)+w*w.T)
+        assert proj*(2*eye(24)+w*w.T) == 2*eye(24)
+        pos = 0
+        while A.rows:
+            j = next(j for j in range(A.rows) if A[j, j] != 0)
+            A.row_swap(j, 0)
+            A.col_swap(j, 0)
+            pos += int(bool(A[0, 0] > 0))
+            A = A[1:, 1:]-A[1:, 0]*A[0, 1:]/A[0, 0]
+        assert count == pos
+        return count
+    ranks = [above(a) for a in range(1, 12)]
+    assert ranks == [22, 17, 15, 14, 14, 12, 11, 10, 10, 9, 9]
+    assert [above(j) for j in (195, 196)] == [1, 0]
+    assert min(2*a+6+2*((r+1)//2) for a, r in enumerate(ranks, 1)) == 28
+    print("101 traces: inertia", ranks, "s >= 28, or 398 at zero defect")
     lengths = [(square(zeros(2, 1).col_join(sols[:, j])), p)
                for j, p in enumerate(others)]
     assert min(lengths) == (686, 122)

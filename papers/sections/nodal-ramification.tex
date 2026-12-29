@@ -1,0 +1,467 @@
+% !TeX root = ../reids-fantasy.tex
+\subsection{分岐した節点族の補正項と厚化上の場}\label{subsec:nodal-ramification}
+
+定理~\ref{thm:nodal-chern} の設定で全空間の滑らかさを外す．
+各端 $i$ での節点の平滑化の共通の位数を $d_i$ とする．
+これは定理~\ref{thm:normalized-width} で存在する．
+方程式を各節点で $q(x)=t^{d_i}$ とできても，端の族全体が
+横断族の引戻しであるとは限らない．以下ではそのような表示を仮定しない．
+$R=\sum_i d_i r_i$ とし，$\mathcal F^p$ と各直像の有限長加群は
+定理~\ref{thm:torsion-fields} の記号を使う．
+\[
+ \mathcal W=R^2\pi_*\mathcal F^1/(\text{捩れ}),\qquad
+ \delta:\mathcal W\longrightarrow K_B\otimes R^3\pi_*\mathcal O_{\mathcal X}
+\]
+を余接完全列の連結写像とする．これは滑らかな部分で外側の Higgs 写像の
+双対側の表示なので恒等的には零でない．各端で
+\[
+       h_i=\operatorname{ord}_i\delta,\qquad
+       \epsilon_i=d_i-1-h_i,\qquad
+       \epsilon=\sum_i\epsilon_i
+\]
+とおく．$h_i$ は捩れを除いた後の次数であり，中心の変形が初めて
+非自明になる次数から一を引いたものとは，ここでは同一視しない．
+
+\begin{theorem}\label{thm:ramification}
+上の任意のコンパクトな節点族について次が成り立つ．
+\begin{enumerate}
+\item $\epsilon_i\ge0$ である．各端で \eqref{eq:torsion-fields} は完全であり，
+$U_i=0$ なら $h^0(T_{Z_i})\le h^1(\mathcal O_{Z_i})\le D_i$ も成り立つ．
+\item 全空間の孤立特異点を小球の中で局所平滑化した八次元多様体を
+$X^\#$ とする．殻で複素構造を補間したとき
+\begin{align}
+ R&=17a+6b+24\ell,\qquad
+       \int_{X^\#}c_2^2=245a+2b+248\ell,\label{eq:ram-char}\\
+ M+D'+\epsilon&=2L,\qquad
+       D'+\epsilon/2\le L,\qquad P-\ell=L-D'\ge\epsilon/2 .
+       \label{eq:ram-torsion}
+\end{align}
+特に系~\ref{cor:field-order} の $\ell\le P\le m\nu(\nu+2)$ が同じ記号で成立する．
+\item 全中心で $H^0(\Omega^1_{Z_i})=0$ であることは，全中心で $e(Z_i)=1$
+であることと同値である．このとき $\ell=\epsilon=0$ である．
+\item $\epsilon=0$ なら，定理~\ref{thm:nodal-chern} の第二 Chern 類の
+放物成分は $(2,2)$ 型で，
+\begin{equation}\label{eq:ram-budget}
+               \sum_i d_i q_i\le245a+2b+248\ell .
+\end{equation}
+従って定理~\ref{thm:degree-cost} の二つの上界で
+「各端が横断的または横断族の引戻し」を $\epsilon=0$ に緩められる．
+\end{enumerate}
+\end{theorem}
+
+\subsubsection*{局所計算}
+
+一つの端で添字を省き，$A=\mathbb C\{t\}$，$A_n=A/(t^n)$ とする．
+$\Omega^1_{\mathcal X}$ は孤立超曲面特異点で長さ一の自由分解をもち
+深さ三以上である．従って捩れがなく，底上平坦である．余接完全列
+\[
+ 0\longrightarrow\pi^*K_B\longrightarrow\Omega^1_{\mathcal X}
+                 \longrightarrow\mathcal F^1\longrightarrow0
+\]
+の左端での単射性は稠密開集合での単射性から従う．
+$\mathcal F^j$ は $j\le3$ で底上平坦である．節点で $q=\sum x_k^2=t^d$ とし，
+相対形式を $x$ の微分で表す．$x_1,\ldots,x_4$ は全空間の局所環の
+正則列なので，$d_x q\wedge$ による Koszul 複体の完全性から，
+$\mathcal F^j$ は $j+1$ 次の $x$ の自由な形式の層に入る．
+特に $\mathcal F^2$ は体積形式による縮約で垂直な場の層，
+$\mathcal F^3$ は相対双対化層の $(x_1,\ldots,x_4)$ 倍である．
+
+\begin{lemma}\label{lem:ram-lift}
+$n$ が十分大きいとき，厚化 $Z_n$ 上で
+\[
+ H^0\bigl(\mathcal Hom(\Omega^1_{\mathcal X}|_{Z_n},\mathcal O_{Z_n})\bigr)
+                     \longrightarrow A_n,\qquad V\longmapsto V(t)
+\]
+の像は $t^{n-h} A_n$ である．特に $h\le d-1$ である．
+一方，任意の $n$ で
+$\mathcal Hom(\mathcal F^1|_{Z_n},\mathcal O_{Z_n})$ の大域切断は
+体積形式による縮約で $\mathcal F^2|_{Z_n}$ の大域切断に同型に移り，
+得られた二形式は相対的に閉じている．
+\end{lemma}
+
+\begin{proof}
+$d\pi(V)=s(t)$ と書く．$\Omega$ を共通外部の一周期を一に規格化した
+相対体積形式とする．沈め込みの場所で $\mathcal L_V^{\mathrm{rel}}\Omega=D\Omega$
+とすれば $D=0$ である．実際 $D$ は Hartogs 延長で $A_n$ に属し，
+定理~\ref{thm:nodal-one-form} の外部での積分の議論が使える．
+ここでは $s(0)=0$ は要らない．全空間の相対形式に Lie 微分を施してから
+$t^n$ を法とし，$V$ の局所持ち上げはいずれも
+$t$ 成分を同じ $s(t)$ とする．ファイバー方向の微分しか持ち上げの
+係数に作用しないためこの操作は定まる．
+
+節点で $V$ の $x$ 成分を周囲の正則な場 $B$ に持ち上げ，
+$\Omega=w(x,t)\,dx_1\cdots dx_4/d_xq$ と書き，
+$J=(q-t^d,t^n)$，$\beta=dt^{d-1}s(t)$ とする（$d$ は整数）．
+ある正則関数 $g,k$ により
+\begin{equation}\label{eq:ram-div}
+ B(q)=\beta+(q-t^d)g+t^n k,\qquad
+ \operatorname{div}_x(wB)+s\partial_t w-wg=0\pmod J .
+\end{equation}
+第二式は留数をとる前の分母の変化を引くことで得られる．
+
+$x=\sqrt u\,\theta$，$\theta\in S^3\subset\mathbb R^4$ とおき，
+$\theta$ に関する平均を山括弧で表す．平均は $u,t$ の正則関数となる．
+$F=\langle w\rangle,\ G=\langle wg\rangle,\ K=\langle wk\rangle$，
+$H=\langle w B(q)\rangle$ とおけば
+\[
+      H=\beta F+(u-t^d)G+t^n K,\qquad H(0,t)=0,\qquad
+      \langle\operatorname{div}_x(wB)\rangle=\partial_u H+H/u .
+\]
+最後の式は実四次元の球で発散定理を使い半径で微分すれば得られる．
+\eqref{eq:ram-div} の第二式の平均に $u$ を掛け $u=t^d$ とすれば
+\[
+ 0=\beta(F+t^d F_u)+t^d s F_t\pmod {t^n}.
+\]
+$F(0,0)\ne0$ より $t^{d-1}s=0$ が $A_n$ で成立する．
+
+他方，余接完全列により
+\[
+   0\longrightarrow A/(t^h)\longrightarrow R^3\pi_*\Omega^1_{\mathcal X}
+       \longrightarrow R^3\pi_*\mathcal F^1\longrightarrow0
+\]
+を得る．三次の直像は底変換と可換である．両直像は有限長だから
+十分大きい $n$ で $t^n$ を法としても列は変わらない．
+厚化上の Serre 双対で最初の射を $A_n$ からの写像として双対化すれば，
+像は $(t^h)$ の零化部分 $t^{n-h}A_n$ となる．これで前半と $h\le d-1$ が従う．
+小さい $n$ で最初の単射が底変換で保たれるとは仮定していない．
+
+$s=0$ とする．今度は第二式を $u$ 倍せず平均する．
+$H(0,t)=0$ により $H/u$ は正則で，
+\[
+ (H/u)(t^d,t)=G(0,t)\pmod {t^n}.
+\]
+実際，$H=uG-t^d(G-G(0,t))+t^n(K-K(0,t))$ と書けばよい．
+従って $G(0,t)=0\bmod t^n$，すなわち $g(0,t)=0\bmod t^n$ となる．
+$x=0$ で第一式を使えば $g(0,t)=t^n b(t)$，$k(0,t)=t^d b(t)$ である．
+これらの項は合わせて $t^n b(t)q$ となる．従って $B(q)\in J(x_1,\ldots,x_4)$
+であり，$B$ を $J$ 倍だけ変えて $B(q)=0$ とできる．
+この持ち上げに対し $\operatorname{div}_x(wB)\in J$ で，平均は恒等的に零である．
+$J$ の二生成元に掛かる係数からそれぞれの平均（$u=q$ とする）を引けば，
+同じ発散を $J(x_1,\ldots,x_4)$ の元として書ける．
+従って縮約は $\mathcal F^2|_{Z_n}$ の切断であり，
+微分は $\mathcal F^3|_{Z_n}$ で零である．
+逆に二形式からの場への写像は厚化上でも単射である．
+実際，$d_xq\wedge$ の余核は $\mathcal F^3$ で底上平坦である．
+これで持ち上げの選択によらず大域的な同型となる．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:ramification} (1) の証明]
+補題の垂直な場の記述と Serre 双対により
+$R^3\pi_*\mathcal F^1$ の長さは $P_i$ である．
+厚化上の相対 de Rham 複体の二次までの完全性は，厚さ一での斉次錐の収縮と
+三次までの平坦性から前と同じく成立する．従って
+定理~\ref{thm:torsion-fields} の直極限の証明と，
+$U_i=0$ のときの絶対微分の交換子を使った証明を変更なく適用できる．
+\end{proof}
+
+\subsubsection*{全空間に対する局所平滑化と二つの指数}
+
+\begin{lemma}\label{lem:local-index}
+$X$ がコンパクトな四次元複素空間で，特異点は有限個の
+$\sum_{\alpha=1}^4 x_\alpha^2=t^d$，$d\ge2$ とする．
+それらを小球で局所平滑化して得る $X^\#$ について
+\[
+ \chi(X,\mathcal O_X)=\int_{X^\#}\mathrm{td}(TX^\#),\qquad
+ \chi(X,\Omega_X^1)=\int_{X^\#}\mathrm{ch}(T^*X^\#)\mathrm{td}(TX^\#).
+\]
+ここで $\Omega_X^1$ は K\"ahler 微分である．
+\end{lemma}
+\begin{proof}
+特異点を逐次ブローアップして $\rho:\widetilde X\to X$ をとる．
+実際，一点を吹くと $t$ チャートだけで指数が二減った同形の方程式が残り，
+他のチャートは滑らかである．$p=0,1$ について
+$\chi(\widetilde X,\Omega^p_{\widetilde X})-\chi(X,\Omega^p_X)$ は
+各特異点の芽だけで決まる数の和である．
+$\Omega_X^p\to\rho_*\Omega^p_{\widetilde X}$ の核と余核，および正の次数の
+高次直像は特異点に台をもつ連接層なので，Leray 系列から従う．
+
+滑らかな $\widetilde X$ に対する指数公式 \cite{rf-ASIII} の右辺と
+$X^\#$ での右辺の差も局所的である．実際，殻で平滑化の複素構造は
+元に滑らかに近づくから，近い複素構造を補間し，殻の外で同じ接続を使い，
+殻の部分も固定した特異点の座標で同じ選択をすればよい．
+従って各指数で主張の両辺の差を，各 $d$ につき一つの特異点しかない
+射影的な例で決められる．
+
+$\mathbb P^5$ の座標を $[x_1:\cdots:x_4:t:u]$ とし，
+\[
+                u^{d-2}\sum x_\alpha^2-t^d+F_d(x)=0
+\]
+で $F_d$ を $x$ だけの一般の次数 $d$ の式とする．
+$x\ne0$ では Bertini で滑らかであり，$x=0$ では一点だけが現れ，
+その芽は正則 Morse 補題により指定のものである．
+右辺を $\eta u^d$ に変えれば十分小さい $\eta\ne0$ で滑らかになる．
+外部は滑らかに自明化でき，複素構造の変化はホモトピーなので，
+平滑化の Chern 数は $X^\#$ の局所的な置換で計算したものと一致する．
+一方，超曲面のイデアルの列と余接完全列
+\[
+ 0\longrightarrow\mathcal O_X(-d)
+ \longrightarrow\Omega^1_{\mathbb P^5}|_X\longrightarrow\Omega_X^1
+ \longrightarrow0
+\]
+により二つの正則 Euler 数は平滑化で変わらない．
+左端の単射性は特異点の外での単射性による．
+滑らかな射影超曲面で指数公式を使えば局所的な差はどちらも零となる．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:ramification} (2)，(3) の証明]
+小閉円板の逆像を上記のように平滑化した部分に
+\cite[命題2.1]{rf-tori-075} を適用する．消滅球面の階数は一，
+各節点の位数は $d_i$ であり，結果は次の通りである．
+\[
+ \chi_{\mathrm{top}}=-2+d_i r_i,\qquad
+ b_4=\sigma=d_i r_i-1,\qquad
+      (p_1/2)^2=d_i q_i .
+\]
+最後は相対類への持ち上げで測る．実際，局所平滑化による各節点の
+$d_i-1$ 個の四次元球面の交叉形式は正定値で，そこでは接束は安定自明である．
+残りの局所交叉形式は $m_i^\perp$ 上で標準内積の $1/d_i$ 倍となる．
+これは同稿の平面対の交叉の計算による．
+
+従って局所からの正定値部分を取り除けば，
+定理~\ref{thm:nodal-chern} と同じ放物コホモロジーが直交補に残る．
+元の $s$ に関して $h^{3,1}=b-a+2g-2$，$h^{2,2}=s-2b+2g-2$ である．
+ここでは外側の Higgs 写像の端での零点を含めて数える．
+実際，定理~\ref{thm:normalized-width} の周期表示で
+$z=t^{d_i}$ とすれば，規格化した枠 $\Omega$ に対し
+$\Omega,\nabla_{\partial_z}\Omega$ が Deligne 延長で $F^2$ の枠である．
+外側の零点は $d_i-1$ 次，中央の対数留数は非零なので
+同じ二項複体の計算が適用できる．
+
+$X^\#$ の第一 Chern 類は $-\pi^*(c_1(K_B)+c_1(E^{3,0}))$ である．
+この式は外部で成り立ち，Milnor ファイバーの二次とリンクの一次が零なので，
+元の底への連続写像を局所で延長すればよい．従って
+\[
+ c_1^2=0,\quad c_1c_3=2a+4g-4,\quad c_4=R+4g-4,\quad
+                  \sigma=R+4a-4b .
+\]
+ここで $c_j$ は $X^\#$ の Chern 類，最高次では積分を表す．
+補題~\ref{lem:local-index} により $\chi(\mathcal O_{\mathcal X})=a+\ell$
+を用いた定理~\ref{thm:nodal-chern} の二つの指数の計算がそのまま通り，
+\eqref{eq:ram-char} および
+\[
+              \chi(\Omega^1_{\mathcal X})=(\sigma-c_4)/4=1-g+a-b
+\]
+が得られる．
+
+$\delta$ と $E^{1,2}\to K_B\otimes E^{0,3}$ は滑らかな部分で同じであり，
+端では後者の零の位数の方が $\epsilon_i$ だけ大きい．従って
+\[
+ \deg\mathcal W=-b+\epsilon,\qquad
+ \chi(\mathcal F^1)=1-g-b+\epsilon-L+M-P .
+\]
+これに $\chi(\pi^*K_B)=a+\ell$ を加えると
+$\epsilon+\ell-L+M-P=0$ となる．(1) の $P=\ell+L-D'$ と $D'\le M$ より
+\eqref{eq:ram-torsion} が従う．
+系~\ref{cor:field-order} の厚さによる上界の証明は $D'\le L$ と
+(1) の局所計算だけで通る．
+
+全中心で一形式が消えれば $L=0$ であり，$M=D'=\epsilon=0$ となる．
+(1) から全ての $h^1(\mathcal O_{Z_i})$ が消えるので
+$\ell=P=0$ となり，底変換により $e(Z_i)=1$ である．
+逆は命題~\ref{prop:boundary-tangent} から従う．
+\end{proof}
+
+\subsubsection*{端での原始形式の積分とその微分}
+
+\begin{lemma}\label{lem:ram-period}
+$\mathcal X$ の正則部分上で，第一添字が二以上の成分だけをもつ閉四形式
+$\Phi$ をとる．$\Phi$ は全空間の特異点の近くでは零とし，各端の
+穿孔円板の逆像で完全とする．そこで $d\Psi=\Phi$ とし，外部周期で
+規格化した $\Omega$ に対し $u(t)=\int_{X_t}\Psi\wedge\Omega_t$ とおく．
+$u$ は正則に延び，$u'(t)$ は $t^{h_i}$ で割れる．
+\end{lemma}
+\begin{proof}
+穿孔円板での正則性は定理~\ref{thm:nodal-chern} と同じく
+$\Phi\wedge(\Omega\wedge dt)=0$ による．
+$d_i=1$ のときは同定理の有界性の議論で十分である．
+以下 $d=d_i\ge2$，$h=h_i$ とする．
+
+\proofstep{原始形式の選択．}
+各節点の小球で $r=|x|$ とおく．$\Psi$ を取り替えて，
+外部のファイバー上で有界，小球ではファイバーに制限して
+$|\Psi|\le C r^{-3}$ とできる．ノルムは小球で Euclid 計量を使う．
+実際，$q=t^d$ の小球内の三次コホモロジーの生成元は，写像
+\[
+        x\longmapsto
+        \frac{\operatorname{Re}(e^{-id\arg(t)/2}x)}
+             {|\operatorname{Re}(e^{-id\arg(t)/2}x)|}
+\]
+による $S^3$ の体積形式の引戻しで表せる．符号の変化は体積形式を保ち，
+分母の平方は $(r^2+|t|^d)/2$ である．穿孔円板上のこの小球族の
+全空間でも三次は一次元である．Milnor ファイバーの二次が零で
+周回が三次に自明に作用するからである．$\Phi$ はここで零なので，
+定数倍をとってもとの原始形式と完全形式の差で一致させられる．
+
+外部と固定した厚みの接着帯では，$t$ を極座標で書き，
+半径零の円周まで加えた空間を用いる．ファイバーの外部は円板全体で
+滑らかに自明化でき，内部の上の代表も接着帯でこの円周まで滑らかである．
+外部には同じく滑らかな原始形式を選べる．実際，境界円周を加えても
+内部の包含はホモトピー同値で，$\Phi$ は境界まで滑らかである．
+閉形式を加えてもとの $\Psi$ との差を完全にできる．接着帯での差も
+同じ理由で境界まで滑らかな形式の微分となるから，切断関数で貼れる．
+得られた原始形式ともとのものとの差は閉形式であり，積分の差は
+固定した絶対周期である．一価なので対数項はなく，
+定理~\ref{thm:normalized-width} の周期表示で微分は $t^{d-1}$ で割れる．
+
+小球では $|\Omega_t|\le C/r$，$r\le R_0$ の部分の体積は $O(R_0^6)$ である．
+後者は三次元の座標空間への各射影が高々二対一であることによる．
+よって $r^{-4}$ の積分は一様有界であり，$u$ は正則に延びる．
+
+\proofstep{底方向の微分．}
+補題~\ref{lem:ram-lift} の十分大きい $n$ に対して
+$s=t^{n-h}$ とし，厚化上の持ち上げをとる．$h=0$ なら厚化上は零でよい．
+外部では局所持ち上げの $t$ 成分を $s$ として分割統一で貼り，
+滑らかな $(1,0)$ 型の場 $V$ を作る．
+$\mathcal L_V^{\mathrm{rel}}\Omega$ のファイバー上のノルムは
+$O(|t|^n)$ である．実際，正則な各局所表示では
+\eqref{eq:ram-div} の前の $D=0$ を使い，分割統一の微分に掛かる場の差も
+$t^n$ の倍数である．ここで滑らかな場については Lie 微分の全成分をとる．
+
+小球では \eqref{eq:ram-div} の持ち上げを使い，$t$ 成分は $s$ のまま，
+$x$ 成分を
+\[
+                   B-t^n k\,\frac{\bar x}{2|x|^2}
+\]
+にして $q=t^d$ に接するようにする．接着帯では外部との違いが
+$O(|t|^n)$ なので再び貼れる．小球内では
+\[
+        |\mathcal L_V^{\mathrm{rel}}\Omega|
+                      \ \le\ C|t|^n r^{-3}.
+\]
+実際，$B+s\partial_t$ は $q-t^d$ を
+$(q-t^d)g+t^n k$ に送る．補正後は周囲でも $(q-t^d)g$ に送るので，
+留数の分母からは $-g$ が出る．分子の発散と合わせた正則な項は
+\eqref{eq:ram-div} で $O(|t|^n)$，補正項の $x,\bar x$ 微分は
+$O(|t|^n r^{-2})$ である．これを $d_xq$ で割ると上の評価となる．
+同じ計算は $|x_j|\ge r/2$ の各チャートで $dx_j$ を消去しても得られる．
+
+$t\ne0$ で $V$ によって積分を微分すると，
+$\Psi$ の Lie 微分にある完全形式は Stokes で消え，
+$\iota_V\Phi$ も第一添字が一以上なので $\Omega_t$ との積が零となる．
+従って
+\[
+  |t|^{n-h}|u'(t)|
+       \le C |t|^n\left(1+\int_{\text{小球}\cap X_t} r^{-6}\,d\mathrm{vol}\right)
+       \le C' |t|^n(1+|\log|t||).
+\]
+最後は $r\ge |t|^{d/2}$ と二進環での体積評価による．
+正則な $u'$ の零の位数は少なくとも $h$ である．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:ramification} (4) の証明]
+正則部分上で $c_2$ を補題~\ref{lem:ram-period} の形に表す．
+余接束の Chern 接続から始める．各特異点の穿孔近傍には
+$0\to\mathcal O\to\mathcal O^5\to\Omega^1\to0$ がある．
+中央に部分束を保つ接続を入れ，対角には自明な平坦接続と
+商の Chern 接続を使い，$(0,1)$ 部分は元の正則構造とする．
+滑らかな分裂で上三角にすればこの選択ができる．
+第二 Chern 形式は商のものと一致する．
+中央の自明な平坦接続とこの接続を直線で結ぶと，接続の差は $(1,0)$ 型，
+途中の曲率は $(0,2)$ 成分をもたない．従って Chern--Weil の変分公式で
+得る原始三形式は第一添字二以上である．その切断関数倍の微分を引いて，
+所要の代表を得る．これは複素形式でよい．
+穿孔円板の逆像への制限が完全であることは局所平方の相対持ち上げから従う．
+
+$\epsilon=0$ なら $h_i=d_i-1$ だから，補題より
+$\nabla_{\partial_z}\Omega\mapsto u'(t)/(d_i t^{d_i-1})$ は端まで正則である．
+従って定理~\ref{thm:nodal-chern} の $F^2$ 上の汎関数の証明を適用できる．
+放物成分が実であることと合わせて $(2,2)$ 型を得る．
+局所の平方と \eqref{eq:ram-char} から \eqref{eq:ram-budget}，
+さらに定理~\ref{thm:degree-cost} の証明と同じ消去で二つの上界を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:ram-transport}
+$\epsilon=0$ の節点族では，系~\ref{cor:trace-cover}，
+定理~\ref{thm:no-compact-transport}，系~\ref{cor:section-trace} (1) が，
+横断族の引戻しの仮定を外しても成立する．
+\end{corollary}
+\begin{proof}
+端の局所次数 $e_y$ の有限底変換では $\epsilon_y=e_y\epsilon_i$ である．
+実際，平坦底変換で $\mathcal F^1$ とその直像を引き戻し，
+$\delta$ に底の微分を掛けると $h_y=e_y h_i+e_y-1$ となる．
+従って変換先でも補題~\ref{lem:ram-period} が使える．
+曲面が節点を避けるので，その双対類は命題~\ref{prop:surface-positive}
+の滑らかな形式とカレントの比較をコンパクト台で正則部分に施して，
+同補題の形の閉形式で表せる．穿孔円板上での完全性は局所交叉形式の
+非退化性により，微分の評価は補題から従う．
+よって曲面の放物成分も $(2,2)$ 型である．
+
+曲面と中心からの四サイクルの交点数は \eqref{eq:curve-proj} と同じである．
+局所平滑化の四次元球面には交わらず，中心からの交叉形式は
+$1/(e_y d_i)$ 倍だから双対ノルムの平方には $e_y d_i$ が掛かる．
+曲面の自己交叉と $c_2$ との交点数は正則部分で計算でき，
+定理~\ref{thm:surface-bound} の法束の計算で $ea,-ea$ である．
+従って \eqref{eq:trace-cover} と等号時の \eqref{eq:trace-equality} を得る．
+以下二つの結論はそのまま従う．
+\end{proof}
+
+\subsubsection*{分岐に仮定を置かない同時移送の障害}
+
+\begin{theorem}\label{thm:ram-inertia}
+任意の節点族で，底全体にわたり節点を避ける $k$ 個の滑らかな
+有理曲線族をとり，ファイバーごとに互いに交わらない $(-1,-1)$ 曲線とする．
+端 $i$ においてこれらの列に \eqref{eq:curve-proj} を適用した行列を $U(i)$ とする．
+このとき
+\[
+           \#\left\{\textstyle\sum_i d_i U(i)^{\mathsf t}U(i)
+                          \text{ の }a\text{ より大きい固有値}\right\}
+                                  \le 2\epsilon
+\]
+となる．固有値は重複度つきで数える．左辺で端の一部だけを使ってもよい．
+
+特に，指定した $Z_*$ の上で，残りの百一本の例外曲線を全てこのように
+運ぶには，球面上で
+\[
+                 s\ge28,\qquad \epsilon=0\ \Longrightarrow\ s\ge398
+\]
+が必要である．この球面の主張は曲線族を有限被覆上でとっても成立する．
+また $\epsilon=0$ で $C_{60}$ 一本を運ぶときの
+$s\ge514\,856\,243\,649\,394\,096$ も，球面の有限被覆を許したまま成立する．
+\end{theorem}
+
+\begin{proof}
+各曲面の双対類について系~\ref{cor:ram-transport} と同じ代表と
+原始形式を一度ずつ選び，係数 $\lambda\in\mathbb R^k$ で線形結合する．
+各端で補題~\ref{lem:ram-period} により $u_i'$ の $h_i$ 次未満の項は零である．
+$h_i$ 次から $d_i-2$ 次までの係数も零にするのは全部で高々
+$2\epsilon$ 個の実線形条件である．この部分空間で放物成分は $(2,2)$ 型となり，
+その平方は非負である．曲面は離れ，自己交叉は各々 $a$ だから
+\[
+                a|\lambda|^2-\sum_i d_i\|U(i)\lambda\|^2\ge0 .
+\]
+これで固有値についての結論を得る．
+
+有限被覆上で曲線を運ぶ場合，節点を避けて常に法束が $\mathcal O(-1)^2$
+なら，その族は元の底の有限不分岐被覆上で定義できる．
+実際，各点で得られる曲線のそれぞれは，法束の両コホモロジーの消滅により
+元の底の小円板上ですでに一意に変形する．被覆の各枝で与えたものは
+この変形の引戻しであり，異なる曲線の芽は縮小後も異なる．
+これら有限個の芽を貼り合わせれば不分岐被覆となる．
+順序つきの有限配置でも同じである．従って球面なら元の底で扱える．
+これと系~\ref{cor:ram-transport} で $C_{60}$ の主張も従う．
+
+百一本の場合，補題~\ref{lem:short-effective} の行列で
+$V=M^{-1}B_{J,(I')^c}$，$w=m_E$ とおく．
+符号の変更は固有値に影響しない．$Z_*$ だけから来る Gram 行列の非零固有値は
+\[
+              \left(I_{24}-ww^{\mathsf t}/245\right)VV^{\mathsf t}
+\]
+の二十四個の固有値である．実際，$w^{\mathsf t}w=243$，
+$\rk V=24$ であり，$U(*)$ の射影前の最初の二行は零である．
+この固有値で $a$ より大きいものの数を $n(a)$ とすると，
+\[
+\begin{array}{c|rrrrrrrrrrr|rr}
+ a&1&2&3&4&5&6&7&8&9&10&11&195&196\\\hline
+ n(a)&22&17&15&14&14&12&11&10&10&9&9&1&0
+\end{array}
+\]
+となる．再現には特性多項式 $p$ に対し $p(X+a)$ の零でない係数の
+符号変化を数える．全根実なので Descartes の符号則を正負に使えば
+この個数は正根数に一致する（\texttt{scripts/elliptic.py}）．
+球面で $\epsilon\le\sum_i(d_i-1)\le b-a-2$，$2b\le s-2$ だから
+\[
+               s\ge2a+6+2\lceil n(a)/2\rceil .
+\]
+$a\ge11$ と $1\le a\le10$ の両方で $s\ge28$ となる．
+$\epsilon=0$ なら $a\ge196$ なので $s\ge398$ である．
+\end{proof}

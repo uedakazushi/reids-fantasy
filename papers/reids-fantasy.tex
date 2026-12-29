@@ -35,7 +35,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月29日\quad v0.84\quad 研究草稿}
+\date{2026年12月29日\quad v0.85\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -884,6 +884,16 @@ $6\cdot2^{22}$ 通りとなる．
 球面上で特異値が九つの節点族ならば，有限被覆を許しても
 全てのファイバーで節点を避ける $(-1,-1)$ 曲線を運ぶことはできない．
 
+定理~\ref{thm:ramification} では端の族が横断族の引戻しであることを仮定せず，
+節点を重複度つきで数える二つの特性数の公式と正則一形式による判定を得る．
+外側の Higgs 写像の消滅次数から，余接完全列の連結写像の自由部分の
+消滅次数を引いた差は非負であり，直像の長さの公式に現れる．
+定理~\ref{thm:ram-inertia} ではこの差の総和により，曲線を運んだ曲面の
+放物成分に生じ得る負の方向の数を制限する．例えば上の指定した端の
+残りの百一本の例外曲線を，節点を避け法束と非交差性を保って運ぶには，
+球面上で特異値が少なくとも $28$ 個，差の総和が零なら少なくとも
+$398$ 個必要である．
+
 曲線も運ぶと，相対三鎖の周回が別の条件を与える．
 Andr\'e \cite[\S5.3.1]{rf-AndreRelative} は許容正規関数について，
 絶対モノドロミー群が Starkov の条件を満たす格子である場合に
@@ -1183,6 +1193,7 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/period-extensions}
 \input{sections/nodal-fields}
 \input{sections/nodal-surfaces}
+\input{sections/nodal-ramification}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
