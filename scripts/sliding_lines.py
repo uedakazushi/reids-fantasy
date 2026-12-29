@@ -6,6 +6,7 @@ passage through a vertex and continuation of the markings use the paper.
 from itertools import combinations_with_replacement, product
 from math import gcd
 from collections import Counter
+from fractions import Fraction
 import sympy as sp
 
 t = sp.symbols("t")
@@ -31,7 +32,26 @@ def check_square(name, left, right, transfers, directions):
         for k in range(i, 4):
             v = transfers[k-1].subs(t, 0)*v
             assert v.row_join(directions[(k+1) % 4]).det() != 0
-    print(name, "det(L),det(R):", sp.factor(left.det()), sp.factor(right.det()))
+    # The graph of one circuit has a finite small eigenvalue and a pole.
+    # In the quintic case keep ker(ell_0) invariant by varying b_0.
+    loop = -right.inv()*left
+    if name == "5":
+        b = sp.Symbol("b")
+        adjusted = left + sp.Matrix([[0, b], [0, 0]])
+        loop = -right.inv()*adjusted
+    for g in transfers:
+        loop = g*loop
+    if name == "5":
+        value, = sp.solve(loop[0, 1], b)
+        assert sp.limit(value, t, 0) == 0
+        loop = sp.simplify(loop.subs(b, value))
+        assert loop[0, 1] == 0
+    residue = sp.limit(t*loop.trace(), t, 0)
+    limit_det = sp.limit(loop.det(), t, 0)
+    assert residue.is_finite and residue != 0
+    assert limit_det.is_finite and limit_det != 0
+    print(name, "det(L),det(R):", sp.factor(left.det()), sp.factor(right.det()),
+          "trace residue and determinant limit:", residue, limit_det)
 
 
 def examples():
@@ -74,6 +94,43 @@ def examples():
         assert K[(i+2) % 4]*z == target
     check_square("2,2,2,2", *eqs[0], maps,
                  [I[:, 0]]+[sp.Matrix([1, a]) for a in (7, 11, 13)])
+
+
+def repeated_folds():
+    # Independently accumulate the three coefficients by gluing at each cut.
+    for lam, nu in [(Fraction(1, 7), Fraction(1, 7)),
+                    (Fraction(-2, 11), Fraction(1, 9)),
+                    (Fraction(1, 4), Fraction(-1, 13))]:
+        A, D, E = 0, 0, 0
+        seen = set()
+        for j in range(128):
+            A = A/nu + lam**(2*j)
+            D = D/nu + lam**j
+            E = E/nu + 1
+            k = j + 1
+            coeff = D*D/(A*E)
+            base = (1-lam*lam*nu)*(1-nu)/(1-lam*nu)**2
+            extra = (1-lam**k)**2*nu**k/((1-(lam*lam*nu)**k)*(1-nu**k))
+            assert coeff == base*(1+extra)
+            assert coeff not in seen
+            seen.add(coeff)
+    print("Curvatures: three rational pairs, k=1 through 128, exact and distinct.")
+
+
+def orbit_sizes():
+    for d in range(4, 1025):
+        q, r = divmod(d-1, 4)
+        visits = [q+int(i < r) for i in range(4)]
+        # Count the reachable marked tails for each possible edge carrying J.
+        count = 1
+        for starts in [(0, 1, 2, 3), (0, 1, 2), (0, 2), (0,)]:
+            tails = set(starts) | {(i+1) % 4 for i in starts}
+            extra = max(sum(visits[(e-i) % 4] for i in tails) for e in range(4))
+            count *= len(starts) + extra
+        assert count == (d+3)*(d+2)*(d+1)*(1+2*q+min(2, r))
+        if d == 4:
+            assert count == 630
+    print("Ordered orbit bounds d=4 to 1024 checked.")
 
 
 def three_marks():
@@ -149,5 +206,7 @@ def degree_tests():
 
 if __name__ == "__main__":
     examples()
+    repeated_folds()
+    orbit_sizes()
     three_marks()
     degree_tests()
