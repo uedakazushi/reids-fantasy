@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.14　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.15　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -30,6 +30,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 孤立有理曲線の Abel–Jacobi 像の稠密性と独立性を調べる | [一周の倍率の変化と三鎖積分](papers/abel-jacobi.tex)・[倍率の微分](scripts/abel_jacobi.py) |
 | 固定した周期で無限個のモデルを得る | [有理曲線の多角形と同一周期上の無限個の小解消](papers/rational-polygons.tex)・[有限計算](scripts/rational_polygons.py) |
 | $M_2$ の変形成分を区別する | [ノート §4](research/NOTES.md#同じ成分の三つのモデルを一周で入れ替える)・[主稿 §6](papers/sections/period.tex) |
+| 鎖の収縮条件と多角形への極限を調べる | [余法束と部分鎖の孤立性、極限の重複度](papers/contracting-chains.tex)・[座標と交点数の検算](scripts/contracting_chains.py) |
 | 五次上の任意の互いに素な二次数、五型の次数指定を比較する | [直線を鎖に沿って動かす](papers/sliding-lines.tex)・[検算](scripts/sliding_lines.py) |
 | 三次までの全配置と三つの対称群を調べる | [ねじれ三次曲線](papers/twisted-cubics.tex)・[検算](scripts/twisted_cubics.py) |
 | 固定した $N$ で共通の既約族を作る | [曲線の交換による五型の共通族](papers/curve-exchange.tex)・[直接比較の下限](papers/sections/common-ci.tex) |
@@ -194,6 +195,12 @@ $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則�
 - **有限配置から得る位相の下界**　[命題 6.29–定理 6.31](papers/sections/ends.tex) と [命題 6.72–系 6.74](papers/sections/hausdorff.tex) では、倉西円板から位相を定めた同型類空間の分離的な解析空間への普遍写像を構成した。この有限配置だけでも奇数幅17,221通りを用いて $b_0+b_1\ge 46\,312\,162\,643\,667\,111\,072\,320$ を得た。連結なら基本群は階数 46,312,162,643,667,111,072,319 の自由群を分裂商にもつ。連結性と全同型類の網羅は未解決。[命題 6.34・系 6.35](papers/sections/packing.tex) は指定した十三の端を含む有限型の周期曲線の種数を制約する。
 - **検証と次の課題**　原稿に証明を記載し、下記の整数計算と周期区間を検算した研究段階。外部査読は未実施で新規性は未確定。[研究ノート §4](research/NOTES.md) に例外集合を忘れた後の同型問題と、十一の退化に共通する周期の補間式を整理した。
 
+## 被約な鎖の解析的収縮と多角形への極限
+
+[鎖の独立稿](papers/contracting-chains.tex) の定理 1.1・1.2 は、滑らかな複素三次元多様体の中の有理曲線の鎖で各成分上の標準束の次数が零の場合を扱う。鎖を被約なファイバーとして一点に解析的に収縮できる必要十分条件は、余法束が大域切断で生成され、連続する全ての部分鎖が Douady 空間で孤立すること。収縮先は $xy=\prod_{i=0}^n(z-g_i(t))$ となり、順序を保って近傍の変形も記述できる。部分鎖の変形環の長さは両端に対応する二枝の接触次数である。各成分が剛でも鎖全体が動く例がある。
+
+同稿 §6 では余法束の条件だけで、被約で連結な曲線の平坦極限が鎖を台とすれば被約であることを示す。多角形の被覆に持ち上げて適用すると、五型で四角形を含む一般の方程式の近くで、像に双有理な種数零の写像が四角形の中に特殊化する枝は各次数でちょうど四つである。次数の上限は先に任意に固定する。四角形以外の成分をもつ極限、多重被覆自体の成分の計数は別の問題である。
+
 ## 五次上の曲線の指数下界と稠密な整曲線
 
 [独立稿](papers/quintic-walks.tex) 定理 1.1・1.2、命題 5.2。滑らかな五次三次元超曲面の一つの複素開集合で、全次数 $d\ge1$ について $25\cdot4^{d-1}$ 本ずつの滑らかな有理曲線と、偶数次数で漸近的に $4^d/d$ 本の滑らかな楕円曲線を同時に得る。これらは全体で互いに交わらず、法束に切断がない。実点をもつ実曲線だけで同じ下界を実現する実開集合もある。非常に一般の複素五次ではコンパクトな曲線について同じ選択ができ、楕円曲線の法束を任意の有限被覆で引き戻しても切断がない。
@@ -280,6 +287,7 @@ python3 scripts/square_walks.py
 python3 scripts/path_exchange.py
 python3 scripts/quintic_exchange.py
 python3 -B scripts/complete_exchange.py
+python3 -B scripts/contracting_chains.py
 python3 -B scripts/sliding_lines.py
 python3 -B scripts/twisted_cubics.py
 python3 scripts/small_resolutions.py
@@ -358,6 +366,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [square_walks.py](scripts/square_walks.py) | [命題 9.3](papers/sections/exchange-square.tex) の四つの係数例。各辺での第一射影の単射性、法微分の逆、四方向の階数、一周の行列と全ての長さへの帰納に使う16不等式を各例で検算。SymPy が必要 |
 | [path_exchange.py](scripts/path_exchange.py) | [§12–14](papers/sections/exchange-paths.tex) の係数の微分、二つの二重分岐、本文の表の全32項、長さ80までの三点条件11880件、長さ3–5での部分集合4096個の移動。SymPy が必要 |
 | [complete_exchange.py](scripts/complete_exchange.py) | [五型の同時モノドロミー](papers/sections/exchange-three.tex)。表の全型の本数、三型の移動行列、一周のトレース、[三次の移動](papers/sections/exchange-cubic.tex)を含む分岐で長さ 128 までの核を検算する。 |
+| [contracting_chains.py](scripts/contracting_chains.py) | [鎖の収縮](papers/contracting-chains.tex) の20座標で方程式と貼り合わせ・四小行列式、5添字で値1から3の全59,049表中358表の実現、87,380通りの重複度で式 (6.1) |
 | [sliding_lines.py](scripts/sliding_lines.py) | [直線の移動](papers/sliding-lines.tex)。五型の辺の行列、一周の跡の留数、三組各128周の分岐係数、次数1024までの四本組の下界、三点の条件、二本と三本の延べ9,000通りの始点指定、次数5から106まで各四本での互除法 |
 | [twisted_cubics.py](scripts/twisted_cubics.py) | [ねじれ三次曲線](papers/twisted-cubics.tex)。Hilbert 概型の各座標三次元空間で 130 個の固定点を使い、二組の重みで有理数の和を計算。表 (1.1) と §§3–4 の次元不等式も検算。 |
 | [quintic_exchange.py](scripts/quintic_exchange.py) | [五次の交換](papers/sections/exchange-quintic.tex) の辺の伝播と単純分岐、本文の表の64項。五型の直線・平面二次曲線の最高 Chern 数を二組の重みで計算。命題17.2の整数グラフの判定を9164配置の交換の探索と照合。SymPy が必要 |
