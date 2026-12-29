@@ -35,7 +35,7 @@
 \title{Reid の既約性問題と非 K\"ahler 三次元多様体の退化\\
 \large 節点の部分小解消，共通の解析族，低次元の周期と剛性}
 \author{}
-\date{2026年12月29日\quad v0.81\quad 研究草稿}
+\date{2026年12月29日\quad v0.82\quad 研究草稿}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -863,6 +863,12 @@ $\chi_{\mathrm{top}}=-2$ を代入した形になる．さらに全空間の K\"
 中心のベクトル場が延びる最大の厚さの二次の上界がある．
 系~\ref{cor:field-order} は九端の候補で必要な厚さを与える．
 
+さらに定理~\ref{thm:surface-bound} では，動く有理曲線の描く曲面に
+随伴公式を使い，曲面と第二 Chern 類との交点数をその自己交叉に結びつける．
+定理~\ref{thm:no-compact-transport} により，幅 $245$ の指定した横断的な端をもち，
+球面上で特異値が九つの節点族ならば，有限被覆を許しても
+全てのファイバーで節点を避ける $(-1,-1)$ 曲線を運ぶことはできない．
+
 曲線も運ぶと，相対三鎖の周回が別の条件を与える．
 Andr\'e \cite[\S5.3.1]{rf-AndreRelative} は許容正規関数について，
 絶対モノドロミー群が Starkov の条件を満たす格子である場合に
@@ -1161,6 +1167,7 @@ Wall の分類 \cite{Wall} により $M_{103}$ と微分同相である．
 \input{sections/nodal-chern}
 \input{sections/period-extensions}
 \input{sections/nodal-fields}
+\input{sections/nodal-surfaces}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

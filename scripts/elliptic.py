@@ -147,6 +147,63 @@ def check_width():
     print('Bridge Gram matrix:', (D.T*D).tolist())
 
 
+def check_surface(indices, Y, b, v, n):
+    """Local intersection pairing for horizontal ruled surfaces (§8.16)."""
+    from collections import Counter
+    from sympy import Rational, ceiling
+    assert Y.rows == b.rows == v.rows == 26 and Y.dot(Y) == 245
+
+    def square(x):
+        return (245*x.dot(x)-Y.dot(x)**2).expand()
+
+    h = Matrix([1, 1]+[0]*24)
+    assert h.dot(Y) == 0 and h.dot(-v) == 52 and h.dot(b) == -77672*n**2
+    # All uncontracted exceptional curves have degree zero.
+    others = [j for j in range(125) if j not in indices]
+    sols = Q[B, indices].inv()*Q[B, others]
+    assert Q[:, indices]*sols == Q[:, others] and len(others) == 101
+    assert all(x.is_Integer for x in sols)
+    lengths = [(square(zeros(2, 1).col_join(sols[:, j])), p)
+               for j, p in enumerate(others)]
+    assert min(lengths) == (686, 122)
+    assert [p for val, p in lengths if val <= 490] == []
+    # Nearest integer in each exceptional coordinate, and closest integers
+    # with sum one for the first pair. Also check without using the counts.
+    assert Counter(map(abs, Y)) == {1: 8, 2: 7, 3: 2, 4: 5, 5: 3, 6: 1}
+    lower = []
+    for j in range(123):
+        one = min((245*x+j)**2+(245*(1-x)-j)**2 for x in (-1, 0, 1, 2))
+        tail = sum(min((245*k-j*int(w))**2 for k in range(-4, 5))
+                   for w in Y[2:, :])
+        rho = lambda z: abs((z+122) % 245-122)
+        assert one+tail == 245*(245-2*j)+sum(rho(int(w)*j)**2 for w in Y)
+        lower.append(one+tail)
+    assert min(lower[17:]) == 122500 > 2*245**2
+    assert lower[16] < 2*245**2
+    # The two hyperplanes used to exclude lifts of degree one.
+    for L in (L1, L2):
+        rows = [i for i in range(125) if L[i] == 2]
+        assert len(rows) == 5
+        for p in indices:
+            assert sum(Q[i, p] == 0 for i in rows) >= 2
+    print("Surface test. Least exceptional numerator:", min(lengths),
+          "degree-one bound for residues >=17:", min(lower[17:]))
+    # Gram formula using the last row removed from the 27-curve relation.
+    norm = square(b)
+    assert norm == (4866319891944*n**4 + 11037191200*n**3 +
+                    3934112*n**2 - 91140*n + 1029)
+    neg = square(v-2*b)
+    assert neg == (19465279567776*n**4 + 44148764800*n**3 -
+                   10150285600*n**2 - 12665520*n + 1565345)
+    assert (square(v+2*b)+neg-2*square(v)-8*norm).expand() == 0
+    assert norm.subs(n, 60) == 63069889847050775829
+    ea = ceiling(norm.subs(n, 60)/245)
+    jump = ceiling((Rational(neg.subs(n, 60), 245)-259)/248)
+    assert ea == 257428121824697045 and 2*ea+6 == 514856243649394096
+    assert jump == 4152065878699592
+    print("Transport C_60: ea >=", ea, "smooth trace, nine ends: ell >=", jump)
+
+
 def check_transport(indices, a, b, n):
     """Wang classes, relative translations and the angular test (Sections 8.28 ff.)."""
     from math import gcd
@@ -181,6 +238,7 @@ def check_transport(indices, a, b, n):
         assert v.dot(Y) == base
         if parity_sign == 1:
             assert v.dot(v) == 106405
+            check_surface(indices, Y, b[:26, :], v, n)
             assert (v.dot(b[:26, :])).expand() == 176393112*n**2+12552*n-1005
 
         def scaled_square(col):
