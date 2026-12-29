@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-29 / v0.80　日本語研究草稿・研究ノート・計算
+2026-12-29 / v0.81　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -14,6 +14,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 普遍的な B 模型の周期錐を定義し、鏡での交換を判定する | [別稿](papers/period-cones.tex) の命題2.3・定理3.1・定義4.4。局所の縮約と線形な交換には証明がある。正則項までの復元には追加条件を課し、大域的な交換は未解決 |
 | 節点境界を小解消して $M_1$ に移る | [課題 5 の方針・ノート](research/tasks/conifold.md)・[主稿 §8](papers/sections/primitive-boundary.tex) |
 | $M_1$ を平滑化で得るときの障害を調べる | [ノート §5](research/NOTES.md#積を平滑化として得る方向)・[主稿 §7](papers/sections/rigid.tex) |
+| 五次上で曲線を全次数同時に数え、稠密な整曲線を作る | [二十五本の直線を辿る経路](papers/quintic-walks.tex)・[有理数と有限列による検算](scripts/quintic_walks.py) |
 | 固定した周期で無限個のモデルを得る | [有理曲線の多角形と同一周期上の無限個の小解消](papers/rational-polygons.tex)・[有限計算](scripts/rational_polygons.py) |
 | $M_2$ の変形成分を区別する | [ノート §4](research/NOTES.md#同じ成分の三つのモデルを一周で入れ替える)・[主稿 §6](papers/sections/period.tex) |
 | 固定した $N$ で共通の既約族を作る | [曲線の交換による五型の共通族](papers/curve-exchange.tex)・[直接比較の下限](papers/sections/common-ci.tex) |
@@ -95,6 +96,12 @@ $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則�
 - **有限配置から得る位相の下界**　[命題 6.29–定理 6.31](papers/sections/ends.tex) と [命題 6.72–系 6.74](papers/sections/hausdorff.tex) では、倉西円板から位相を定めた同型類空間の分離的な解析空間への普遍写像を構成した。この有限配置だけでも奇数幅17,221通りを用いて $b_0+b_1\ge 46\,312\,162\,643\,667\,111\,072\,320$ を得た。連結なら基本群は階数 46,312,162,643,667,111,072,319 の自由群を分裂商にもつ。連結性と全同型類の網羅は未解決。[命題 6.34・系 6.35](papers/sections/packing.tex) は指定した十三の端を含む有限型の周期曲線の種数を制約する。
 - **検証と次の課題**　原稿に証明を記載し、下記の整数計算と周期区間を検算した研究段階。外部査読は未実施で新規性は未確定。[研究ノート §4](research/NOTES.md) に例外集合を忘れた後の同型問題と、十一の退化に共通する周期の補間式を整理した。
 
+## 五次上の曲線の指数下界と稠密な整曲線
+
+[独立稿](papers/quintic-walks.tex) 定理 1.1・1.2、命題 5.2。滑らかな五次三次元超曲面の一つの複素開集合で、全次数 $d\ge1$ について $25\cdot4^{d-1}$ 本ずつの滑らかな有理曲線と、偶数次数で漸近的に $4^d/d$ 本の滑らかな楕円曲線を同時に得る。これらは全体で互いに交わらず、法束に切断がない。実点をもつ実曲線だけで同じ下界を実現する実開集合もある。非常に一般の複素五次ではコンパクトな曲線について同じ選択ができ、楕円曲線の法束を任意の有限被覆で引き戻しても切断がない。
+
+同じ複素開集合の各点で、像が Zariski 稠密で互いに交わらない単射整曲線を連続体濃度だけ構成した。微分は $O((1+|z|)^{-1})$。通常の閉包には上の全ての楕円曲線が入る。定理 7.1 は各 $N\ge103$ の $M_N$ の半普遍な開集合で、面積について指数的に増える有理曲線と、真の閉解析的部分集合に入らない整曲線を与える。無限路の主張を非常に一般の五次へ移すこと、五次の全有理曲線の有限性や仮想数との一致は未解決。原稿での証明と有限計算の段階で、外部査読と新規性の確定は未了。
+
 ## 共通の既約族に関する成果
 
 **五型を固定した位相で結ぶ**　[独立稿の定理 1.1・系 1.2](papers/curve-exchange.tex) は、各 $103\le N\le577$ で射影空間内の Calabi–Yau 完全交叉三次元多様体の全五型を一つの既約解析族に入れる。$N=103$ では $(5),(2,4),(3,3),(2,2,3),(2,2,2,2)$ から順に 2, 14, 30, 30, 38 本の直線を収縮する。各型の方程式空間のある Zariski 開稠密集合の全点と、条件を満たす全配置を扱う。底は滑らかな $N-1$ 次元で各点で半普遍。滑らかな入力の比較では全ての滑らかなファイバーが $M_N$ で $\partial\bar\partial$ 補題と三次の偏極を保つ。正則部分の単連結性と配置条件を満たす正規 canonical な特異入力まで含めると、滑らかな部分の $E_1$ 退化と真の閉実解析部分集合の外での $\partial\bar\partial$ 補題が結論となる。
@@ -138,7 +145,7 @@ $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則�
 
 ## 再現
 
-標準の TeX Live または MacTeX に LuaTeX-ja、原ノ味フォント、BibTeX、latexmk が必要。検算は Python 3 と NumPy 2.3.5、SymPy 1.14.0 で確認した。リポジトリ直下で実行する。
+標準の TeX Live または MacTeX に LuaTeX-ja、原ノ味フォント、TikZ、BibTeX、latexmk が必要。検算は Python 3 と NumPy 2.3.5、SymPy 1.14.0 で確認した。リポジトリ直下で実行する。
 
 ```sh
 latexmk -norc -r "$PWD/.latexmkrc"
@@ -162,6 +169,7 @@ OPENBLAS_NUM_THREADS=1 python3 scripts/moduli.py
 python3 scripts/periods.py
 python3 scripts/elliptic.py
 python3 scripts/mapping_tori.py
+python3 scripts/quintic_walks.py
 python3 scripts/rational_polygons.py
 python3 scripts/specialization.py
 python3 scripts/cubic.py
@@ -225,6 +233,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [common_ci.py](scripts/common_ci.py) | 補題 5.32・5.33 の固定点和を二組の重みで有理数計算し、定理 5.35 と系 5.37 の整数条件を列挙。定理 5.42・系 5.43 の符号領域、法 17, 19 の零点数と有理基底変換六つの恒等式を検算。Python 3.8 以上、標準ライブラリ。assert を有効にする |
 | [toric.py](scripts/toric.py)・[入力](scripts/toric-seeds.txt) | 59個の指数行列と境界の生成格子を整数上で、二直線の条件を有限体上で確認。下端での孤立性、命題 5.23 の三つの最大値を検算し、逆行列を出力 |
 | [intervals.cpp](scripts/intervals.cpp) | 格子点の極を二度取って列挙、Hodge 数と補正項、格子不変量、特異集合の有限性を集計。系 5.21 と命題 5.22–5.23 |
+| [quintic_walks.py](scripts/quintic_walks.py) | [五次の整曲線稿](papers/quintic-walks.tex) の十五個の高さ、各辺の行列、平滑化量の下界、実符号と特性多項式を有理数で検算。閉路は左右五文字で次数 8 まで、三文字で 12 まで全列挙と比較。標準ライブラリのみ。収束と単射性は原稿で証明 |
 | [rational_polygons.py](scripts/rational_polygons.py) | [多角形稿](papers/rational-polygons.tex) 命題 5.1・5.2。円分整数で倍率、有限体で各辺の非交差性・125点での五次式による補間・周期解の二十通りを検算。命題 4.1 の両端の寄与も辺数 5 から 101 の 17 例で確認。標準ライブラリのみ |
 | [mapping_tori.py](scripts/mapping_tori.py) | [写像トーラス稿](papers/mapping-tori.tex) 系 4.7・補題 5.1。125 行の交点数、16 本の全 65,536 選択を二通りに集計、3,444 型の各代表を二次小行列式でも照合。原始一節点の周回の 245 乗と滑らかな型が一致する 9 選択。SymPy を使う。幾何的な族と分類は原稿の証明による |
 | [elliptic.py](scripts/elliptic.py) | 補題 6.75–定理 6.78。八点の共面条件、二十面の関係、二つの幅多項式、幅245の対数係数とノルム、定理 6.89 の27直線・幅・モノドロミー指数、系 8.8・命題 8.9 の351小行列式と単元九組、定理 8.17 の基底交換、定理 8.22 の二切断の関係と幅、系 8.26 の512通りの符号と $n=60$ の分岐点の分離。定理 8.28–8.31 の二通りの交点計算と245剰余、相対三鎖の位数、系 8.37 の傾きと三次の和、系 8.40 の局所平方長・全256通りの範囲・フロップ後の四次式・下界、系 8.44 に続く数値例、命題 8.46 の一次部の行列式と二次の跡、系 8.48 の厚さ。schoen.py を読み込む |
