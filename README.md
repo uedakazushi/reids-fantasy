@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.11　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.12　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -12,6 +12,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | --- | --- |
 | 弦理論との関係と一次文献を調べる | [弦理論と Reid の構想](research/string-theory.md)・[主稿 §1.1](papers/reids-fantasy.tex) |
 | 普遍的な B 模型の周期錐を定義し、鏡での交換を判定する | [別稿](papers/period-cones.tex) の命題2.3・定理3.1・定義4.4。局所の縮約と線形な交換には証明がある。正則項までの復元には追加条件を課し、大域的な交換は未解決 |
+| Rødland の対の整数係数の Chow モチーフを比較する | [旗対応と Tate 成分の消去](papers/pfaffian-motives.tex)・[Pieri 則と旗の検算](scripts/pfaffian_motives.py) |
 | 埋込み次元六の三次元単純 Gorenstein 特異点を分類する | [分類表と正規形](papers/simple-pfaffians.tex)・[54 個の行列](scripts/simple_pfaffians.py) |
 | 余次元三の孤立特異点を局所の交叉形式から制限する | [Pfaffian の独立稿](papers/pfaffian-boundaries.tex)・[三次元での応用](papers/sections/rigid.tex) |
 | 孤立有理 Gorenstein 特異点の平滑化成分とリンク周期を求める | [平滑化成分の独立稿](papers/smoothing-components.tex)・[大域での下限](papers/sections/rigid.tex) |
@@ -32,6 +33,12 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 三次までの全配置と三つの対称群を調べる | [ねじれ三次曲線](papers/twisted-cubics.tex)・[検算](scripts/twisted_cubics.py) |
 | 固定した $N$ で共通の既約族を作る | [曲線の交換による五型の共通族](papers/curve-exchange.tex)・[直接比較の下限](papers/sections/common-ci.tex) |
 | 数値を検算し論文を組版する | [再現手順とコード別の検証範囲](#再現) |
+
+## 双対な線形切断と整数係数の Chow モチーフ
+
+[独立稿](papers/pfaffian-motives.tex) 定理 1.1、1.2、4.1。奇数階数 $m=2r+1$ の交代形式が余階数一または三で、余階数三の層に横断的なら、等方的二平面を集めた超曲面のモチーフは底の捻りと退化軌跡の捻りに分解する。核の直線を記録する旗対応の転置が左逆になる。滑らかな Rødland の対では整数係数の Chow モチーフが同型で、三次の部分の逆射も転置で書ける。
+
+一般に $4\le k\le\min(10,2m-4)$ 個の超平面による Grassmann 多様体の切断 $X$ と双対な Pfaffian 切断 $Y$ を考える。両方が横断的で、余階数五以上を避けるとする。$m\ge k$ なら $h(X)$ は $h(Y)\mathbb L^{m-k}$ と、$[\!m-k\!]_{\mathbb L}[r]_{\mathbb L^2}$ が表す Tate モチーフの直和である。ここで $[a]_t=1+t+\dots+t^{a-1}$、$[0]_t=0$。$k\ge m$ では $X,Y$ と $m-k,k-m$ を交換する。定理 6.1 は局所平滑化に使える整コホモロジー版である。
 
 ## 三次元の単純 Gorenstein 特異点の余次元三での分類
 
@@ -356,6 +363,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [cusp_comparison.py](scripts/cusp_comparison.py) | [カスプ稿](papers/cusp-comparison.tex) §§2,4,5。重根を含む Hankel 行列式と Toda 方程式、階数四の最良上界、幅 245 と十三の端の有理区間、球面上の候補の列挙 |
 | [period_traces.py](scripts/period_traces.py) | [面積が境目の場合の排除](papers/sections/period-euclidean.tex) に使う三つの半回転、固定平面、[二回転への道の選択](papers/sections/period-twists.tex)、[相反四次多項式と Lagrange 平面](papers/sections/period-fifths.tex) の行列恒等式を記号計算。SymPy が必要 |
 | [abel_jacobi.py](scripts/abel_jacobi.py) | [三鎖積分稿](papers/abel-jacobi.tex) 命題 4.1。有限体で二十方向につき一周の倍率とその逆の対数微分を算出。40 件の混合一次変形を五次式に戻して Laurent 係数を全て検算。標準ライブラリのみ |
+| [pfaffian_motives.py](scripts/pfaffian_motives.py) | [モチーフ稿](papers/pfaffian-motives.tex) §§2, 4。19個の奇数階数、129組の線形切断、旗の9個の小行列式、交点数3の例を整数上で検算。python3 scripts/pfaffian_motives.py（Python 3.8 以上、標準ライブラリ、最適化なし）。 |
 | [simple_pfaffians.py](scripts/simple_pfaffians.py) | [単純特異点の分類](papers/simple-pfaffians.tex) §§4, 7–8。七通りの分割で54個の行列を構成し、双対切断の式と標数1009での一次変形空間の次元を検算する。 |
 | [pfaffian_boundaries.py](scripts/pfaffian_boundaries.py) | [Pfaffian の独立稿](papers/pfaffian-boundaries.tex) §§3–10。双対切断の局所長さと変形、留数、一次変形、余法方向、二次形式の束の判別式と $2\le n\le25$ の変分行列を検算する。 |
 | [toric_variation.py](scripts/toric_variation.py) | [トーリック変分写像](papers/toric-variation.tex) §§1, 3–5。混合面積 438 組、対数項の係数、全域木と行列式、$A_4$ と幅の例を検算する。 |

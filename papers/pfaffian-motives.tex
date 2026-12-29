@@ -1,0 +1,705 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\Delta}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\CH}{CH}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\cl}{cl}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\tr}{{}^{t}\!}
+\title{交代形式の退化軌跡と整数係数の Chow モチーフ\\
+\large Grassmann 超平面束と Rødland の三次元多様体}
+\author{}
+\date{2026年12月30日\quad v1.12\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+奇数階数のベクトル束上の交代形式が余階数一または三で，
+余階数三の層と横断的であるとする．等方的な二平面を集めた超曲面の
+整数係数の Chow モチーフを，底のコピーと退化軌跡の一つのコピーの
+Tate 捻りに分解する．退化した形式の核に含まれる直線を記録する
+旗多様体から対応を作る．その転置が左逆になることも示す．
+応用として，双対な線形切断で得られる Rødland の
+Calabi--Yau 三次元多様体の間に，整数係数の Chow モチーフの同型を与える．
+三次の部分には，互いに転置である逆対応が得られる．
+一般の奇数階数でも，余階数五以上を避ける横断的な双対切断について，
+次元差に応じた Tate 成分を明示し，整数係数で比較する．
+\end{abstract}
+
+\section{二種類の線形切断}
+
+以下では複素数上で考える．$\PP(E)$ は直線の空間であり，
+$\Gr(2,E)$ は二次元部分空間をパラメータとする．
+$\CH$ は整数係数の Chow 群，$h$ は整数係数の Chow モチーフで，
+$\LL$ を Lefschetz モチーフとする．
+$\CH^j(h(X)\LL^i)=\CH^{j-i}(X)$ の規約を使い，
+モチーフの積にはテンソル積，非負係数の多項式の和には直和を用いる．
+例えば $[a]_t=1+t+\cdots+t^{a-1}$ とし，
+$h(\PP^{a-1})=[a]_{\LL}$ と書く．
+
+\begin{theorem}\label{thm:rod}
+$\dim V=7$，$W\subset\bigwedge^2 V^*$ を七次元部分空間とする．
+双対な線形切断
+\[
+   X=\Gr(2,V)\cap\PP(W^\perp),\qquad
+   Y=\{[\omega]\in\PP(W):\rk\omega\le4\}
+\]
+が滑らかな三次元多様体であるとする．このとき
+\begin{equation}\label{eq:rod}
+                              h(X)\simeq h(Y).
+\end{equation}
+さらに三次の整コホモロジーの交叉形式を保つ Hodge 同型を，
+一つの整数係数の代数的対応が与える．適切な三次の射影子に制限すれば，
+この対応とその転置は Chow モチーフにおいて互いの逆となる．
+\end{theorem}
+
+\paragraph{先行研究}
+この組の Pfaffian 側の一般点と鏡対称性を Rødland が調べた
+\cite[命題2]{pm-R}．両側の導来同値は Borisov--Căldăraru
+\cite[定理0.3]{pm-BC} による．Picard 数は一で，
+豊富な生成元の三乗はそれぞれ $42,14$ であり，両者は双有理同値でない
+\cite[第0.5節]{pm-BC}．
+Borisov \cite[命題2.4，2.8]{pm-B} は入射超曲面を二方向に射影して
+多様体の Grothendieck 環における関係を得た．
+Martin \cite[定理1.1，命題3.1，3.2]{pm-M} はこれを
+$([X]-[Y])[\mathbb A^1]^6=0$ に強めた．
+Laterveer \cite[定理3.17，系4.1]{pm-L} は，線形切断の
+超越部分の対応を有理係数の Chow モチーフに持ち上げ，
+この三次元の場合に有理係数で \eqref{eq:rod} を示した．
+
+本稿では入射超曲面への二つの射影から，直接に整係数の対応を作る．
+一方には Jiang \cite[定理3.1，系3.4]{pm-J} の
+射影束の Cayley trick を使う．他方に必要な Grassmann 束の分解が
+次の定理である．さらに二つの分解に共通する Tate 部分を消去する際に，
+$X$ 内の一本の直線を使う．第4節ではより一般の次元でも整数係数で
+共通部分を消せる．
+
+\begin{theorem}\label{thm:main}
+$B$ は滑らかな射影多様体，$E$ はその上の階数 $m=2r+1\ge5$ の
+ベクトル束，$L$ は直線束とする．
+$\omega\in H^0(B,\bigwedge^2 E^\vee\otimes L)$ の余階数は一または三で，
+余階数三の層に横断的とする．
+\[
+  D=\{b:\dim\ker\omega_b=3\},\qquad
+  \cH=\{(b,U)\in\Gr_B(2,E):\omega_b|_U=0\}.
+\]
+このとき $\cH$ は滑らかで，次の分解がある．
+\begin{equation}\label{eq:cayley}
+        \boxed{\displaystyle
+          h(\cH)\simeq h(B)[m-1]_{\LL}[r]_{\LL^2}
+                           \oplus h(D)\LL^{m-1}.}
+\end{equation}
+右辺の最後の成分の埋込みには下の旗対応 $\Gamma$ を使え，
+$\tr\Gamma\circ\Gamma=\Delta_D$ となる．
+\end{theorem}
+
+$D$ 上の階数三の核束を $K$ とする．用いる旗は
+\begin{equation}\label{eq:flag}
+  D\xleftarrow{\ p\ }
+  T=\{(b,\ell,U):b\in D,\ \ell\subset K_b,\ \ell\subset U\subset E_b,\
+                       \dim\ell=1,\ \dim U=2\}
+       \xrightarrow{\ g\ }\cH
+\end{equation}
+である．$T$ は $\PP_D(K)$ 上の相対次元 $m-2$ の射影束で，
+$p$ の相対次元は $m$ である．$\eta=c_1(\ell^\vee)$ として，
+対応とその転置の作用は
+\begin{equation}\label{eq:maps}
+        \Gamma_* z=g_*(\eta\, p^*z),\qquad
+        (\tr\Gamma)_* u=p_*(\eta\,g^*u)
+\end{equation}
+である．$g$ は固有で，$g^*$ は滑らかな多様体の間の引戻しである．
+$\Gamma$ は余次元を $m-1$ 増やす．
+特に $\eta$ が必要であり，核と交わる二平面の軌跡だけでは次数が一つ足りない．
+
+\section{交代形式を固定した超平面切断}\label{sec:cell}
+
+$G=\Gr(2,m)$，$d=\dim G-1=2m-5$ とし，
+Schubert 類 $\sigma_{a,b}$ ($m-2\ge a\ge b\ge0$) を
+普遍部分束の双対の Schur 多項式で表す．
+$\sigma_1$ を Plücker 超平面類とする．
+交代形式の余階数が $i=1,3$ のとき，対応する超平面切断を $H_i$ と書く．
+ここでは特異な $H_3$ 上でも，
+$G$ の類を基本類に作用させた Chow \emph{ホモロジー}を使う．
+
+\begin{lemma}\label{lem:basis}
+次の多重集合 $\mathcal B$ をとる．各 $0\le j\le m-3$，
+$0\le b\le\lfloor j/2\rfloor$ について
+\[
+        \sigma_{j-b,b}\quad\text{と}\quad
+        \sigma_{m-2-b,\,m-3-j+b}
+\]
+を入れる．これらの余次元の母関数は
+$[m-1]_t[r]_{t^2}$ である．
+\begin{enumerate}
+\item $\alpha\cap[H_1]$ ($\alpha\in\mathcal B$) は $\CH_*(H_1)$ の
+整数基底である．
+\item $\alpha\cap[H_3]$ に，核内の固定した二平面と交わる二平面の類
+$\beta\in\CH_{m-1}(H_3)$ を加えると，$\CH_*(H_3)$ の整数基底を得る．
+これは \eqref{eq:flag} の一つのファイバーでの $g_*(\eta)$ である．
+\end{enumerate}
+両基底は整数係数の特異ホモロジーの基底にもなる．
+\end{lemma}
+\begin{proof}
+\proofstep{セルの数．}
+交代形式を，初めの $2s$ 座標に反対角線上で対を作り，
+残りを核とする標準形にとる．行簡約形で左の主成分の列を $a<b$ とする
+Schubert セル上で，$a+b=2s+1$ なら等方条件は満たされない．
+$a+b>2s+1$ なら常に満たされる．
+$a+b<2s+1$ なら，第二行の第 $2s+1-a$ 成分が非零定数の係数で
+一次に現れ，消去できる．従って Schubert フィルトレーションを制限すると
+アフィン空間による舗装が得られ，セル数は $\binom m2-s$ である．
+局所化完全列と Borel--Moore ホモロジーの完全列を順に使うと，
+セルの閉包が Chow 群と整数ホモロジーの双方の基底になり，
+奇数次ホモロジーは消える．実際，偶数次のホモロジーの列が短完全列となり，
+Chow 群の生成元の独立性もそこで検出できる．
+
+\proofstep{整数係数の対．}
+$\alpha,\alpha'$ の余次元が $j,d-j$ なら
+\[
+           \int_{H_i}\alpha\alpha'=\int_G\sigma_1\alpha\alpha'.
+\]
+Pieri 則で $\sigma_1\sigma_{j-b,b}$ には
+$\sigma_{j-b+1,b}$ と，存在すれば $\sigma_{j-b,b+1}$ が現れる．
+前者の双対が上の第二の類である．
+従って対の行列は三角で対角が一である．
+低次側の個数は各 $j$ で $\lfloor j/2\rfloor+1$，
+高次側はその逆順だから，母関数は表示の通りであり，
+合計は $2r^2=\binom m2-r$ である．
+これで $H_1$ の基底が得られる．
+
+$H_3$ では一つ余分なセルがある．
+$\beta$ の $G$ への押出しは $\sigma_{m-3,0}$ である．
+実際，$\PP(K)$ の超平面を選ぶことは核に二平面を選ぶことで，
+旗の射影は対応する Schubert 多様体へ双有理である．
+一方，
+\begin{equation}\label{eq:primitive}
+        \kappa=\sum_{j=1}^r(-1)^{j-1}\sigma_{m-1-j,j}
+\end{equation}
+とおくと，Pieri 則と双対性から
+\[
+          \sigma_1\kappa=0,\qquad
+          \int_{H_3}\kappa\cap\beta=1 .
+\]
+従って $\kappa$ は同次元の全ての $\alpha\cap[H_3]$ を消し，
+追加する類との対が一である．
+以上の対がユニモジュラーなので有限指数の問題も残らない．
+\end{proof}
+
+\section{旗対応の分解}\label{sec:split}
+
+$\pi:\cH\to B$ を射影とし，$i:D\hookrightarrow B$ とする．
+横断性を仮定しているので $D$ は空または滑らかで余次元三である．
+実際，非退化な $(m-3)$ 次ブロックを消去すると，
+残る三次交代行列の三成分が $D$ の法方向の座標になる．
+$\cH$ のファイバーが特異になり得るのは $U\subset K_b$ のときだけである．
+そのとき法方向の微分が $\bigwedge^2U^\vee\otimes L_b$ を張るので，
+$\cH$ は滑らかである．また全ファイバーが超平面切断なので $\pi$ は平坦である．
+
+$\mathcal B$ の各元は普遍束の多項式により相対 Grassmann 束にも
+$\cH$ にも定義される．その余次元を $|\alpha|$ とする．
+任意の $q$ に対し次の写像を考える．
+\begin{equation}\label{eq:chow}
+ \begin{split}
+     \bigoplus_{\alpha\in\mathcal B}\CH^{q-|\alpha|}(B)
+                   \oplus\CH^{q-m+1}(D)&\longrightarrow\CH^q(\cH),\\
+             ((b_\alpha),z)&\longmapsto
+             \sum_\alpha\alpha\,\pi^* b_\alpha+\Gamma_*z .
+ \end{split}
+\end{equation}
+
+\begin{lemma}\label{lem:onto}
+\eqref{eq:chow} は全射である．
+\end{lemma}
+\begin{proof}
+まず $B\setminus D$ 上に制限する．任意の既約部分多様体の
+生成点上で，形式は体上の交代形式の標準形にできる．
+補題~\ref{lem:basis} の最初の部分により，ファイバーの Chow 群は
+$\mathcal B$ の基本類への作用で生成される．この全射性には体が
+代数閉であることも要らない．実際，セルとその閉包は標準形の上で定義でき，
+生成性は Chow 群の局所化だけで，対の行列は Schubert 計算だけで得られる．
+従って任意のサイクルを，その像の生成点の上でこれらの類の和にし，
+閉包をとったときに生じる差をより小さい次元の像に台をもつものにできる．
+像の次元に関する帰納法で全射性が従う．
+
+底に戻して引いておくと，残りは $\cH_D=\pi^{-1}(D)$ 上の
+Chow 群からの押出しである．同じ議論を $D$ 上で補題の第二の部分を
+使って繰り返す．$\alpha$ による項は平坦引戻しと固有押出しの
+交換により，$i_*$ の像を使う \eqref{eq:chow} の項である．
+$\beta$ による項は $p$ が射影束を二つ重ねたものであることから
+$\Gamma_*$ の像である．これは $\cH_D$ 自身の滑らかさを必要としない．
+\end{proof}
+
+\begin{lemma}\label{lem:left}
+$D$ の各連結成分 $D_a$ 上で，符号 $\epsilon_a\in\{1,-1\}$ を用いて
+\[
+                      \tr\Gamma\circ\Gamma
+                          =\sum_a\epsilon_a[\Delta_{D_a}]
+\]
+となる．\eqref{eq:chow} は単射である．
+\end{lemma}
+\begin{proof}
+二つの対応の合成を精密交叉積で作ると，その台は
+$D\times_B D=\Delta_D$ 上に取れる．合成の次元は $\dim D$ だから，
+右辺の形で係数は整数である．
+
+$\alpha$ からの成分を余次元 $j=|\alpha|$ ごとにまとめ，
+それらを $A_j$ と書く．$\mathcal B$ の余次元 $d-j$ の各元
+$\alpha'$ について，$\pi_*(\alpha' \cdot -)$ を並べた写像を $P_j$ とする．
+射影公式と次数から
+\[
+   P_j A_k=0\quad(k<j),\qquad
+   P_j A_j\text{ は定数のユニモジュラー行列}
+\]
+である．また旗対応には
+\begin{equation}\label{eq:gap}
+        P_j\Gamma_*=0\quad(j>m-4),\qquad
+                   (\tr\Gamma)_* A_j=0\quad(j<m-1)
+\end{equation}
+が成り立つ．実際，前者には $p_*(\eta\, g^*\alpha')$ が現れ，
+余次元は $1+d-j-m=m-4-j$ である．後者では
+$p_*(\eta\,g^*\alpha)$ の余次元が $j+1-m$ である．
+
+相対 Grassmann 束の類 \eqref{eq:primitive} を $\cH$ に制限したものも
+$\kappa$ と書く．\eqref{eq:chow} でこれを表示する．
+$j>m-1$ の項は次数によりなく，$P_{m-1}\kappa=0$ が
+$\sigma_1\kappa=0$ のファイバーでの計算から従うので，
+$j=m-1$ の係数も零である．一方
+$(\tr\Gamma)_*\kappa=1\in\CH^0(D)$ である．
+従って \eqref{eq:gap} により各 $D_a$ で $1=\epsilon_a z_a$ となり，
+$\epsilon_a$ は単元である．
+
+今度は \eqref{eq:chow} で零を表す関係をとる．$j=d$ から順に
+$P_j$ を施すと $j>m-4$ の項は全て零になる．
+次いで $(\tr\Gamma)_*$ により $z=0$ となり，
+残りの $P_j$ を大きい順に施せば他の係数も全て零である．
+\end{proof}
+
+\begin{lemma}\label{lem:sign}
+全ての $\epsilon_a$ は $+1$ である．
+\end{lemma}
+\begin{proof}
+この符号は局所的に決まり，$m$ だけに依存する．
+これを確認するため，対角上に台をもつ合成を整数係数の
+Borel--Moore ホモロジーに写して考える．
+$\Delta_{D_a}$ の一般点の近傍での係数は，台を指定した交叉積で計算できる．
+対応は $\cH$ を通るが，底の同じ点を保つので，底を任意に小さく
+制限して計算できる．非退化ブロックの正則な基底を選び，
+残る三次交代行列の三成分を法座標にすると，全ての写像と
+$\eta$ は固定した三次元の法方向の模型と $D_a$ 上の恒等写像の積になる．
+従って対角の係数はこの模型の一点での交叉数である．
+同じ結論は，この積表示で $D_a$ に横断する三次元の円板に
+交叉積を引き戻すことでも得られる．
+
+そこで $B=\PP^3$，$E=\OO^m$，$L=\OO(1)$ として一般の四つの
+交代形式の一次結合を考える．$D$ は相異なる二点以上をもつ．
+実際，余階数三以上の射影多様体は核を先に選べば既約で余次元三であり，
+余階数五以上は余次元十以上である．前者は全ての階数二の形式を含んで
+全空間を張るので線形空間ではなく，次数は二以上である．
+従って一般の射影三次元空間は所要の切断を与える．
+
+このとき $\cH$ は $\PP^3\times G$ の型 $(1,1)$ の滑らかな
+豊富な因子であり，次元は $2m-2$ である．$D$ の異なる点 $b_1,b_2$ に対し
+\[
+                  u=\Gamma_*([b_1]-[b_2])
+\]
+は中間次元の類で，周囲から来る全ての中間次元の類と直交する．
+実際，底の正次数の類は両方の点の上で消え，$G$ からの類との対は
+二つとも $\sigma_{m-3,0}$ による同じ積分である．
+弱 Lefschetz 定理により $u$ は原始的である．
+その自己交叉数は前補題から $2\epsilon$ で非零である．
+型は $(m-1,m-1)$ で $m-1$ は偶数だから，Hodge--Riemann 関係式により
+自己交叉数は正である．従って $\epsilon=1$ である．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:main} の証明]
+上の議論は全てのデータに任意の滑らかな射影多様体の恒等写像を
+直積しても適用できる．従って \eqref{eq:chow} が与える対応は
+Manin の恒等原理により同型である．実際，任意の $h(T)$ の捻りからの
+射に対して同型であり，その直和因子からも同型となる．
+これと補題~\ref{lem:basis} の母関数，補題~\ref{lem:sign} を合わせればよい．
+\end{proof}
+
+\section{双対な線形切断の整数係数での比較}\label{sec:linear}
+
+$\dim V=m=2r+1\ge5$ とし，$4\le k\le\min(10,2m-4)$ とする．
+$k$ 次元の $W\subset\bigwedge^2V^\vee$ に対して
+\[
+ X=\Gr(2,V)\cap\PP(W^\perp),\qquad
+ Y=\PP(W)\cap\{\rk\omega\le m-3\}
+\]
+を考える．両切断は横断的で，$\PP(W)$ は余階数五以上の点を含まないとする．
+従って $X,Y$ の次元はそれぞれ $2m-4-k,k-4$ である．
+これらは一般の $W$ では満たされる．上限の十は余階数五の層の
+余次元に由来する．$[0]_t=0$ とおく．
+
+\begin{theorem}\label{thm:linear}
+上の全範囲で整数係数の Chow モチーフの同型
+\begin{align}
+       h(X)&\simeq h(Y)\LL^{m-k}\oplus[m-k]_{\LL}[r]_{\LL^2}
+                              &&(m\ge k),\label{eq:linear1}\\
+       h(Y)&\simeq h(X)\LL^{k-m}\oplus[k-m]_{\LL}[r]_{\LL^2}
+                              &&(k\ge m)\label{eq:linear2}
+\end{align}
+がある．
+\end{theorem}
+
+特に，$m=k=5,7,9$ では Tate 成分の追加も捻りも不要である．
+Laterveer \cite[定理3.17]{pm-L} の奇数階数の部分と比較すると，
+ここでは超越コホモロジーの非消滅やその論文の条件 (NL) を課さない．
+証明は周囲から来る Tate 成分を追跡する．整数係数では，
+共通の直和因子が消去できることは形式的には従わない．
+
+\subsection{二つの分解}
+
+$B=\PP(W)$，$E=V\otimes\OO_B$，$L=\OO_B(1)$ とし，
+普遍交代形式に定理~\ref{thm:main} を適用する．
+一方，$G=\Gr(2,V)$ 上で $X$ は束 $W^\vee\otimes\OO_G(1)$ の
+正則切断の零点であり，その Cayley 超曲面は同じ
+$\cH\subset B\times G$ である．
+従って Jiang \cite[定理3.1，系3.4]{pm-J} により，$t=\LL$ として
+\begin{equation}\label{eq:stable}
+ \begin{split}
+ h(\cH)&\simeq h(X)t^{k-1}\oplus[k-1]_t[m]_t[r]_{t^2}\\
+       &\simeq h(Y)t^{m-1}\oplus[k]_t[m-1]_t[r]_{t^2}.
+ \end{split}
+\end{equation}
+ここで $h(G)=[m]_t[r]_{t^2}$ は Schubert セルによる．
+第一の行の $X$ からの写像は
+\[
+       C_*z=j_*q^*z,\qquad
+         X\xleftarrow{\ q\ }X\times B\xrightarrow{\ j\ }\cH
+\]
+である．このとき
+\begin{equation}\label{eq:signC}
+                 \tr C\circ C=(-1)^{k-1}\Delta_X .
+\end{equation}
+実際，$j$ の法束は $q^*N_{X/G}$ から $\OO(1,1)$ への全射の核で，
+各 $\PP^{k-1}$ 上で全 Chern 類が $1/(1+c_1(\OO(1)))$ となる．
+自己交叉公式と $q$ による積分から \eqref{eq:signC} を得る．
+この計算では法束の階数 $k-1$ を用いる．
+
+多項式として
+\[
+ [k]_t[m-1]_t-[k-1]_t[m]_t
+ =\begin{cases}
+     t^{k-1}[m-k]_t&m\ge k,\\
+     -t^{m-1}[k-m]_t&k\ge m.
+   \end{cases}
+\]
+従って \eqref{eq:stable} は，主張する同型の両辺を同時に
+$\LL^{\min(m,k)-1}$ だけ捻り，さらに同じ Tate モチーフの直和を
+両辺に加えた形になっている．
+
+\subsection{消去に必要な整数}
+
+\begin{lemma}\label{lem:cancel}
+加法圏で $\operatorname{End}(T)=\Z$ とし，$M\oplus T\simeq N\oplus T$
+とする．次のいずれかが成り立てば $M\simeq N$ である．
+\begin{enumerate}
+\item $T\to M\to T$ の合成が全て零である．
+\item そのような合成の一つが $1$ または $3$ である．
+\end{enumerate}
+$M,N$ は入れ替えてよい．
+\end{lemma}
+\begin{proof}
+右辺の $T$ の包含を左辺に移したものを $(u,v)$ と書く．
+$f:M\to T$ と整数 $s$ があって $fu+sv=1$ である．
+左辺の自己同型で $v$ を $\pm1$ にできれば，さらに
+$u$ を零にでき，ブロック三角行列の対角から結論を得る．
+第一の場合は既に $v=\pm1$ である．
+
+合成が生成するイデアルが $\Z$ なら，合成の一つが $1$ になる．
+実際，有限個の対を選んで，成分の最大公約数が一となる
+合成の行列を作り，Smith 標準形の初めの行と列を使えばよい．
+従って第二の場合のイデアルは $e\Z$，$e=1,3$ で，
+$a:T\to M,\ b:M\to T$ を $ba=e$ ととれる．
+$v=0$ なら $u$ による合成 $fu=1$ で直ちに処理できる．
+以下 $v\ne0$ とする．
+
+$b$ を $b+n(f-(fa/e)b)$ に変えても $ba=e$ である．
+$v$ の各素因子について，$bu$ が零でなければ $n=0$，
+零であれば $n=1$ をその素数を法として選ぶ．
+後者では $fu\equiv1$ である．中国剰余定理で一つの $n$ を選び，
+変更後の $b$ に対して $\gcd(bu,v)=1$ とできる．
+
+$x=bu$ とおく．非対角成分に $a,b$ の倍数を置く基本変換により，
+\[
+        (x,v)\mapsto(x+lev,v),\qquad
+        (x,v)\mapsto(x,v+hx)\qquad(l,h\in\Z)
+\]
+を実行できる．$|v|>1$ なら前者により
+$0<|x|\le e|v|/2$ とし，後者により $|v|$ を直前の
+$e/4$ 倍以下にできる．最大公約数は変わらず $e<4$ なので，
+$|v|=1$ または $v=0$ に到達する．これで証明を終える．
+\end{proof}
+
+同じ次数の $T$ が消去後に一つでも片側に残れば，
+合成 $1$ を使える．幾何的には，$T=\LL^a$，$M=h(X)$ のとき，
+余次元 $a$ と次元 $a$ のサイクルの交点数がこの合成である．
+また $a$ が $[0,\dim X]$ の外なら第一の場合が使える．
+
+\subsection{切断の中の線形空間}
+
+\begin{lemma}\label{lem:planes}
+$n=m-1$ とし，$1\le a<n$ とする．
+$c=k-n+a>0$ について $ac\le n$ とする．
+$a=1$ の場合だけは $c\le n-1$ も仮定する．
+このとき任意の $W$ に対して，$X$ は Plücker 埋込みで線形な
+$\PP^a$ を含む．
+\end{lemma}
+\begin{proof}
+$V=\C e_0\oplus U\oplus R$，$\dim U=a$，$\dim R=n-a$ とする．
+旗 $(\ell,A)=(\C e_0,\C e_0\oplus U)$ に対し，
+$\ell$ を含み $A$ に入る二平面は線形な $\PP^a$ をなす．
+これが $X$ に入る条件は，各形式 $\omega_i$ が
+$\ell\wedge A$ 上で零となることである．
+$k$ 個の形式の組と旗の入射を考える．旗多様体は固有なので，
+これら $ka$ 個の条件の旗方向の微分が全射になる一例を作れば，
+入射の形式の組への像は開集合を含む閉集合となり，全空間になる．
+
+最初の $n-a$ 個の形式を $e_0^\vee\wedge r_j^\vee$
+（$r_j^\vee$ は $R^\vee$ の基底）とする．
+これらの条件の微分は $U$ の $R$ 方向への変位に関する同型である．
+残る $c$ 個には $U\oplus R$ 上の形式 $\theta_i$ を使う．
+$\ell$ の変位 $v\in U\oplus R$ に関する微分は
+\[
+             v\longmapsto
+             (\theta_i(v,-)|_U)_{1\le i\le c}
+                      \in (U^\vee)^c .
+\]
+$U$ 上には $c$ 個の交代行列を自由に置け，$R$ 上の列には
+任意の成分を置ける．$a$ が偶数なら初めの交代行列を非退化にし，
+$a\ge3$ が奇数で $c\ge2$ なら核直線が異なる最大階数の行列を
+二つ選ぶ．どちらも $U$ からの階数は $a$ なので $ac\le n$ から
+残りの列で全射にできる．$a\ge3$ が奇数で $c=1$ なら，
+不足する一列を $R$ から補える．$a=1$ では $R$ の列だけで
+全射にできる．これで全ての場合に所要の微分を得る．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:linear} の証明]
+\eqref{eq:stable} の共通部分を一つずつ補題~\ref{lem:cancel} で消す．
+次数は共通の捻りを引いた値で記す．
+$|m-k|\ge2$ なら $[|m-k|]_t[r]_{t^2}$ が
+$0$ から $\max(\dim X,\dim Y)$ の全ての次数に正の係数をもつ．
+この範囲の外では合成は零である（消去すべき同次数の別のコピーが
+あれば合成 $1$ がある）．従って全て消せる．
+
+$|m-k|\le1$ では $X$ 側を使い，$h(X)$ の内部の次数を $j$ とする．
+すなわち元の \eqref{eq:stable} での指数は $j+k-1$ である．
+$0\le j\le\dim X$ だけを調べればよく，$m\ne k$ なら
+$j+k-1-(\min(m,k)-1)$ が偶数の部分には既に Tate 成分が残る．
+$j$ と $\dim X-j$ は交点数について対称である．
+$j=0$ には一点を使える．残りを表に掲げる．
+\[
+\begin{array}{c|c|c|c}
+ m-k &(m,k)&\dim X& 1\le j\le\dim X/2\ \text{で必要な値}\\ \hline
+ 0&(5,5),(7,7),(9,9)&1,3,5 &\varnothing\,;\quad 1\,;\quad 1,2\\
+ 1&(5,4),(7,6),(9,8),(11,10)&2,4,6,8&1\,;\quad 1\,;\quad 1,3\,;\quad 1,3\\
+ -1&(5,6),(7,8),(9,10)&0,2,4 &\varnothing\,;\quad\varnothing\,;\quad 2
+\end{array}
+\]
+$(m,k,j)=(9,8,3)$ 以外では，$a=j$ として
+補題~\ref{lem:planes} の不等式を満たす．従って $\PP^j$ と
+Plücker 類の $j$ 乗との積が $1$ を与える．
+例外では $\sigma_{3,0},\sigma_{2,1}$ の $X$ 上の交点行列は
+\[
+             \begin{pmatrix}69&48\\48&42\end{pmatrix}.
+\]
+実際，$G$ 上で積に $\sigma_1^8$ を掛けて積分すればよい．
+特に $\sigma_{3,0}$ と $7\sigma_{3,0}-10\sigma_{2,1}$ の
+交点数は $3$ である．よってこの場合も消去できる．
+両辺に共通の捻りは対応の群を変えないので外すことができる．
+\end{proof}
+
+\section{交叉形式と三次の射影子}
+
+二つの分解の比較から，消去の途中での選択によらない対応が得られる．
+\begin{proposition}\label{prop:odd}
+定理~\ref{thm:linear} の下で
+\[
+                             A=\tr\Gamma\circ C
+\]
+は，任意の奇数 $j$ に対し
+\[
+    H^j(X,\Z)\ \xrightarrow{\ \sim\ }\
+    H^{j+2(k-m)}(Y,\Z)(k-m)
+\]
+を与える．逆は $(-1)^{k-1}\tr A$ であり，中間次数では
+\[
+     \int_Y A_*x\smile A_*y=(-1)^{k-1}\int_X x\smile y .
+\]
+これらは $W$ の許された開集合上で平行移動と可換である．
+\end{proposition}
+\begin{proof}
+\eqref{eq:stable} の追加の項は奇数次コホモロジーをもたない．
+従って $C,\Gamma$ はそれぞれ奇数次で同型である．
+両者と転置の合成は \eqref{eq:signC} と定理~\ref{thm:main} で
+計算してある．主張はこれらと転置の随伴性から従う．
+二つの入射対応および $\eta$ は全て開集合上の族で定義される．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:rod} の証明]
+$Y$ が滑らかな所期次元をもつので，階数二以下の点は存在しない．
+実際，そのような点では六次の主部分行列の Pfaffian の微分が
+全て消えてしまう．従って定理~\ref{thm:linear} と
+命題~\ref{prop:odd} を適用できる．
+残るのは三次の部分に制限した Chow 対応の主張である．
+
+$X$ では $H^2(X,\Z)$ は Plücker 類 $h$ で生成され，
+$H^1(X,\Z)=0$ である．これは弱 Lefschetz 定理であり，
+$X$ を切る七枚の超平面を，途中の切断が滑らかになる順序つきの
+一般の基底から選べばよい．実際，$X$ 上では微分が独立で，
+外では Bertini の定理が使える．ホモロジー版の同じ定理と
+Poincaré 双対性から $H^4(X,\Z)=\Z$ である．
+補題~\ref{lem:planes} から直線 $l\subset X$ があり，
+$1,h,[l],[\mathrm{pt}]$ が偶数次の整数基底をなす．
+\eqref{eq:rod} によって $Y$ の偶数次にも代数的サイクルの整数基底があり，
+$H^1(Y,\Z)=0$ である．
+
+$Z=X,Y$ それぞれで，各余次元 $0\le i\le3$ にサイクル $z_i$ を選び，
+その類が $H^{2i}(Z,\Z)$ を生成し，$\int_Z z_i z_{3-i}=1$ となるようにする．
+各サイクルの符号を選べば可能である．
+\[
+                  P_Z=\Delta_Z-\sum_{i=0}^3 z_{3-i}\times z_i
+\]
+は自己転置の射影子で，実現は三次の射影である．
+ここで $P_Z$ の像から Tate モチーフの直和を経て $P_Z$ の像に戻る
+任意の射は零である．実際，各 Tate モチーフを介する射の両側は
+$P_Z$ を作用させた相補な余次元のサイクルに対応し，ともに
+コホモロジー類は零である．その一方は余次元一以下だから，
+$H^1(Z,\OO_Z)=0$ と指数完全列により Chow 群でも零である．
+
+$\Delta_{\cH}-\Gamma\circ\tr\Gamma$ は \eqref{eq:stable} の第二の
+分解において $\Gamma$ の像を消すので Tate モチーフの直和を経由する．
+$\Delta_{\cH}-C\circ\tr C$ も第一の分解から同じ性質をもつ．
+また $\Delta_Z-P_Z$ も Tate モチーフの直和を経由する．
+従って
+\[
+        A_3=P_Y\circ A\circ P_X,\qquad
+            \tr A_3\circ A_3=P_X,\qquad A_3\circ\tr A_3=P_Y .
+\]
+例えば第一の合成で $P_Y$ を恒等に，次に $\Gamma\circ\tr\Gamma$ を
+恒等に置き換える二つの差は，どちらも上で示した消滅の対象である．
+これで整数係数の対応としての主張が従う．
+\end{proof}
+
+\begin{remark}
+三次の偏極 Hodge 構造とモチーフの同型を得ても，
+Plücker 類を含む環の構造を保つとは限らない．
+実際，導入で述べた三乗の相違は残る．
+また命題~\ref{prop:odd} の対応が族にわたることから，
+定理~\ref{thm:linear} の消去に使った線形空間が族にわたって
+一つ選べることは従わない．
+\end{remark}
+
+\section{解析的な底とコンパクト台}\label{sec:top}
+
+局所的な平滑化への適用のために，定理~\ref{thm:main} の
+位相的な形を記す．底 $B$ は開球でもよい．
+この節だけ $[-]$ は複体のシフトを表す．
+
+\begin{theorem}\label{thm:top}
+定理~\ref{thm:main} で $B$ を複素多様体，束と形式を正則とし，
+射影性を仮定しない．余階数と横断性の条件を保つと，$B$ 上に
+整数係数の層の導来圏での同型
+\begin{equation}\label{eq:sheaf}
+ \bigoplus_{\alpha\in\mathcal B}\Z_B[-2|\alpha|]
+   \ \oplus\ i_*\Z_D[-2m+2]\ \xrightarrow{\ \sim\ }\ R\pi_*\Z_{\cH}
+\end{equation}
+がある．各成分は \eqref{eq:chow} と同じ式である．
+従って通常およびコンパクト台つきの整コホモロジーに同じ分解を得る．
+二つの $D$ 成分は互いの Poincaré 双対性を保つ．すなわち
+相補な次数の $z\in H_c^*(D,\Z)$ と $z'\in H^*(D,\Z)$ に対し
+\[
+             \int_{\cH}\Gamma_*z\smile\Gamma_*z'
+                   =\int_D z\smile z' .
+\]
+分解は底の開集合への制限，開集合からの零拡張と可換である．
+\end{theorem}
+\begin{proof}
+$\pi,p,g$ はいずれも固有で，その始域と終域は複素多様体である．
+引戻しと Chern 類の作用，向きのついた多様体間の固有写像の
+Gysin 写像で \eqref{eq:maps}，\eqref{eq:chow} を層の射にする．
+例えば $g$ に対して使う射は
+$Rg_*\Z_T\to\Z_{\cH}[2(m-2)]$ で，引戻しの Verdier 双対である．
+$\eta$ による次数二を加えると \eqref{eq:sheaf} のシフトとなる．
+
+各茎でコホモロジーをとる．右辺は固有底変換により
+$H^*(H_i,\Z)$ であり，補題~\ref{lem:basis} と普遍係数定理から
+左辺と各次数の階数が等しい自由群である．実際，
+$\beta$ は実次元 $2m-2$ のホモロジーを一つ増やす．
+ここでは特異ファイバー上の Poincaré 双対性は使っていない．
+
+補題~\ref{lem:left} の $P_j$ と $\tr\Gamma$ を同じく層の射として作る．
+茎での $P_jA_j$ は補題~\ref{lem:basis} のユニモジュラー行列になる．
+これは局所定数層の間の次数零の射なので稠密開集合で計算すればよい．
+追加された次数 $2m-2$ において，$P_{m-1}\Gamma$ は零である．
+実際，その像は $D$ に台をもつ定数層の切断だからである．
+また $\tr\Gamma\circ\Gamma$ は
+$i_*\Z_D$ の次数零の自己準同型で，各点で $1$ になる．
+補題~\ref{lem:sign} の複素解析的な積表示と台つきの交叉数の計算が
+そのまま使えるためである．詳しくは，横断する三次元の開球上で，
+原点の $1$ が $\Gamma$ により表すコンパクト台つきの類を
+$\tr\Gamma$ で積分した数に等しい．この数はその開球を含む
+同補題の射影模型に零拡張して計算しても変わらない．
+従って各茎で \eqref{eq:sheaf} にこれらの射を合成した行列は
+ユニモジュラーであり，階数の一致から同型である．
+
+最後に，$\pi$ が固有なので大域切断でもコンパクト台つき切断でも
+主張する帰結が得られる．積分の等式は随伴性と
+$\tr\Gamma\circ\Gamma=1$ による．開集合についての主張も
+層の射および固有性から従う．
+\end{proof}
+
+\begin{corollary}\label{cor:ball}
+$B$ が複素六次元の開球で $m=5$ とする．$D$ は滑らかな三次元多様体，
+$\cH$ は滑らかな十一次元多様体である．旗対応は整数係数で
+\[
+             H^3(D)\simeq H^{11}(\cH),\qquad
+             H_3(D)\simeq H_{11}(\cH)
+\]
+を与え，評価とホモロジー上の交叉形式を保つ．
+\end{corollary}
+\begin{proof}
+通常のコホモロジーでもコンパクト台つきでも底には奇数次がない．
+後者の同型に Poincaré 双対性を適用し，コンパクト台を忘れる写像と
+\eqref{eq:sheaf} が可換であることを使う．
+\end{proof}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
