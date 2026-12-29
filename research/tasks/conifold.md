@@ -1,10 +1,12 @@
 # 課題 5　コニフォールド転移と Torelli モノドロミー
 
-2026-12-30 / v1.19　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
+2026-12-30 / v1.20　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
 
 ## 研究方針
 
 **達成基準。** $M_N=\#_N(S^3\times S^3)$ とする。円板上の固有平坦な正則族で、穿孔円板上の全ファイバーが $M_2$ 上の標準束自明な $\partial\bar\partial$ 構造となるものを探す。中心 $Z$ は正規かつ双対化層自明で、特異点が通常二重点一つ、消滅球面が整数上原始的、$e(Z)=\dim\operatorname{Ext}^1_Z(\Omega_Z^1,\mathcal O_Z)=1$ を確認する。このとき小解消は $M_1$ 上の標準束自明な $\partial\bar\partial$ 構造を与える。$M_2$ と $M_1$ はこの転移の両側に位置する。$M_1$ が平滑な一般ファイバーになる場合の障害は[別の検討](../NOTES.md#積を平滑化として得る方向)である。
+
+**周期の枝からの一次検査。** [周期の芽の稿](../../papers/period-germs.tex) 定理 1.2、5.1–5.2、命題 7.1。与えられた端を $X=t^k,\ z=z(t)$ で表し、$D$ を $k$ と $z$ の台の最大公約数とする。原始一節点で $e(Z)=1$ の平滑化と同じ周期像なら $k=\operatorname{ord}_0 z=D$。正規化上の消滅周期の位数は一か三分の一である。後者なら小解消の三次の周期格子は Eisenstein 格子と相似で、例外曲線の Abel–Jacobi 像は位数三の自己同型の非零固定点となる。正則級数の台にも法三の条件があり、有限ジェットだけでは一般に判定できない。滑らかな写像類で根を取れること、整変動が降下すること、中心で自己同型が存在することを別に調べる。
 
 **通常の周期曲線の端。** [被覆稿定理 6.1](../../papers/sections/period-two-cusps.tex)。指定した幅245の芽をもつ節点族で、正規化に端が二つ以上あるだけで $17h\le12(2g+s-2)$。端が一つなら正規化幅一の境界に至れない。二端目が見つかっても同方向であることは自動ではない。
 
@@ -74,6 +76,7 @@
 | 商節点の個数・球面商の不変量 | [papers/quotient-nodes.tex](../../papers/quotient-nodes.tex)・[scripts/quotient_nodes.py](../../scripts/quotient_nodes.py) |
 | 写像トーラスの分類・局所平方長と体積形式 | [papers/mapping-tori.tex](../../papers/mapping-tori.tex)・[scripts/mapping_tori.py](../../scripts/mapping_tori.py) |
 | 整数行列の根・滑らかな商 | [冪根稿](../../papers/transvection-roots.tex) 定理 1.1–1.2、5.1、6.2–6.3、7.2 |
+| 周期の枝の接触と底の回転 | [周期の芽の稿](../../papers/period-germs.tex)・[scripts/period_germs.py](../../scripts/period_germs.py) |
 | 実際の周回と位相的な必要条件 | [papers/sections/transport-monodromy.tex](../../papers/sections/transport-monodromy.tex) |
 | 外部周期の枝・有限ジェット・相対周期の接続 | [papers/sections/transported-periods.tex](../../papers/sections/transported-periods.tex)・[papers/sections/angular-continuation.tex](../../papers/sections/angular-continuation.tex) |
 | 小解消と一般の逆定理 | [papers/sections/primitive-boundary.tex](../../papers/sections/primitive-boundary.tex)・[papers/sections/maximal-boundary.tex](../../papers/sections/maximal-boundary.tex) |
@@ -87,6 +90,7 @@
 python3 scripts/elliptic.py
 python3 scripts/mapping_tori.py
 python3 -B scripts/transvection_roots.py
+python3 -B scripts/period_germs.py
 python3 scripts/period_residues.py
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/mapping-tori.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/reids-fantasy.tex"
@@ -105,7 +109,7 @@ $2\xi=3q_D-31R+45$、$\nu=3-2R\bmod48$。全空間の体積形式を外法線で
 
 幅 $245$ で第一 Pontryagin 類が捩れなら、全ての滑らかな共役類の完全不変量は $(\{\pm w\},(q_D-R+1)/8\bmod28)$。$245$ 乗であるものは四つあり、原始一節点の周回の $245$ 乗の型は $w=0,\ \mu=-244/8\bmod28$ の一つに限られる。$n\equiv0\bmod54880$ で十六本の全選択を[検算](../../scripts/mapping_tori.py)すると、この型を与える選択は九つ。上の例の $q_D(0)=5605$。いずれも $\nu=47$ で、原始一節点の位数 $245$ の $\nu=41$ と異なる。従って滑らかな共役だけで同じ芽を埋めることはできない。位相の回転を許す比較や一般の道には、両端の規格化を照合してから適用する。
 
-**円周への射影を指定しない商。** [冪根稿](../../papers/transvection-roots.tex) §§5–7。商の基本群を無限巡回群と仮定すれば、Browder–Levine 定理 1.4 と円柱の $h$ コボルディズムで写像類の冪根に帰着する。$w=52$ の例は幅245と $w$ が互いに素だから、非自明な商は三重商ただ一つ。先に任意の連結有限被覆をとる場合でも次数の比の最大値は三である。幅735で節点族の三重底変換から来ない6,860型では三重商がなく、先に $e$ 重被覆をとっても $3e$ 重商はない。商で周期や複素構造も降りるとは仮定しない。[検算](../../scripts/transvection_roots.py) は $n=12$、両符号で1,008件の整数方程式を調べる。一般の分母の排除は定理 7.2 の証明を使う。
+**円周への射影を指定しない商。** [冪根稿](../../papers/transvection-roots.tex) §§5–7。商の基本群を無限巡回群と仮定すれば、Browder–Levine 定理 1.4 と円柱の $h$ コボルディズムで写像類の冪根に帰着する。$w=52$ の例は幅245と $w$ が互いに素だから、非自明な商は三重商ただ一つ。先に任意の連結有限被覆をとる場合でも次数の比の最大値は三である。幅735で節点族の三重底変換から来ない6,860型では三重商がなく、先に $e$ 重被覆をとっても $3e$ 重商はない。[周期の芽の稿 定理 7.2](../../papers/period-germs.tex) により、幅245の横断族の整変動は三重商には降りない。幅735の3,444型で与えた三重引戻しでは五つの滑らかな三重商のうち一つだけが整変動の降下と両立する。[検算](../../scripts/transvection_roots.py) は $n=12$、両符号で1,008件の整数方程式を調べる。一般の分母の排除は定理 7.2 の証明を使う。
 
 **先行研究と検証範囲。** [Crowley–Nordström §1.6 (9), (10), Lemma 4.1](https://msp.org/gt/2015/19-5/gt-v19-n5-p12-s.pdf)、[Krannich Lemma 1.1, (1.4)–(1.5), (2.2)](https://arxiv.org/pdf/1902.10097v2)、[Cerf p.8](https://www.numdam.org/item/PMIHES_1970__39__5_0.pdf) と照合した。交叉準同型の値域の四倍、射影を忘れた同一視、位相の一回転、分岐した節点における交叉 $1/d$ は独立稿中で扱った。計算は全数の二重集計と代表の再検算。外部査読・形式検証・新規性の確定は未了。
 

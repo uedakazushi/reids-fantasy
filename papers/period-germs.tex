@@ -1,0 +1,919 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wh}{\widehat}
+\newcommand{\Om}{\Omega}
+\newcommand{\G}{\mathcal G}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ddbar}{\partial\bar\partial}
+\hypersetup{pdftitle={階数四の周期の芽の接触と巡回商}}
+\title{階数四の周期の芽の接触と巡回商\\
+\large 一つの正則関数による無標識の周期と計量の比較}
+\author{}
+\date{2026年12月30日\quad v1.20\quad 研究草稿}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+重さ三，各 Hodge 数一で，モノドロミーの対数の階数が一の
+偏極付き整変動を考える．二つの端で無標識の周期が一致する条件を，
+点付き楕円曲線と平面曲線の枝で与える．一致しないときも，
+一方の周期点から他方の像までの距離の漸近次数が枝の接触から決まる．
+同じ座標で，最高の Hodge 束の曲率が復元する情報を決定する．
+さらに，周期を保つ底の回転を拡張類，幅の合同条件と
+正則関数の冪級数から全て求める．半単純部分の位数が三のとき非零の三捩れが実際に現れ，
+この場合の整性について既存の記述に例外がある．
+幅 $245$ と $735$ の節点平滑化とフロップに応用し，
+滑らかな束，周期，正則族の降下を比較する．
+\end{abstract}
+
+\section{周期の像を比較する三つの量}
+
+穿孔円板上の階数四，重さ三，Hodge 数 $(1,1,1,1)$ の偏極付き
+整 Hodge 構造の変動を考える．格子 $H$ はユニモジュラーとし，
+交代形式 $Q$ の符号は $H^{3,0}$ で $h(x,x)=\ii Q(x,\bar x)>0$
+とする．平坦な標識の下で $F^3$ は非定数とし，周期の正の一周で
+\[
+       T^k,\qquad T=I+vQ(v,-),\qquad v\in H\text{ は原始的},
+                      \qquad 0\ne k\in\Z
+\]
+が作用するとする．これは非自明なユニポテント周回で対数の階数が一の場合
+を尽くす．実際，対数は二乗零で，像の原始方向を $v$ とすれば
+その核は $v^\perp$ である．
+
+$Q(v,f)=1$ として $H=\Z v\oplus L\oplus\Z f$ と書く．$L$ は
+$v,f$ に直交する整平面である．次の定理の座標 $t$ を用いて
+\[
+ X=t^k,\qquad Y=\frac{\log X}{2\pi\ii},\qquad
+ P=\frac{1}{2\pi}\int_0^t z\,\frac{dX}{X},\qquad
+ J=-\frac{1}{2\pi}\int_0^t z^2\,\frac{dX}{X}
+\]
+と書く．ここで $z$ は消滅周期で，$Y$ は普遍被覆上でとる．
+
+\begin{theorem}\label{thm:normal}
+$k>0$ である．次のデータがとれる．
+\[
+ \begin{gathered}
+ w\in L_\C,\quad \ii Q(w,\bar w)=1,\qquad p\in L_\R,\qquad
+ z=z(t)\in t\C\{t\},\quad z\not\equiv0,\\
+ \wh x=x+Q(p,x)v\quad(x\in L_\C),\qquad u=f+p .
+ \end{gathered}
+\]
+適当な底の座標 $t$ により，周期は
+\begin{equation}\label{eq:normal}
+ \begin{aligned}
+     \Phi&=\wh w+J\wh{\bar w}+\ii P v, &
+     \Psi&=u+P\wh{\bar w}+Y v,\\
+     \Om&=\Phi+z\Psi, &
+     F^3&=\C\Om,\qquad F^2=\langle\Phi,\Psi\rangle,\qquad F^1=(F^3)^\perp
+ \end{aligned}
+\end{equation}
+と表される．逆に全てのこのようなデータが変動を与える．
+分解と $w$ の位相を固定すれば $X$ と $z$ は一意であり，$t$ は
+$k$ 乗根の選択を除き一意である．
+\end{theorem}
+
+$E_w=\C/Q(L,w)$ とし，$p$ の与える点を
+$[p]=[-Q(p,w)]\in E_w$ と書く．二番目の変動には添字 $2$，
+一番目には必要に応じて添字 $1$ を付ける．
+向きを保つ整同型 $A:L_1\to L_2$ と $|\lambda|=1$ について
+\begin{equation}\label{eq:mark}
+         Aw_1=\lambda w_2,\qquad b_0=p_2-Ap_1\in L_2
+\end{equation}
+を考える．第一の条件は楕円曲線の群としての同型，両方合わせると
+指定した点も保つ同型である．このような組は有限個である．
+各組に対し
+\begin{equation}\label{eq:contact}
+      \chi_A=\exp(2\pi\ii Q(p_2,Ap_1)),\qquad
+      t_2^{k_2}=\chi_A t_1^{k_1},\qquad
+      z_2(t_2)-\lambda^{-1} z_1(t_1)
+\end{equation}
+の最後の差を考える．真ん中の等式の各枝で，$X_1$ の分数冪で測った
+差の位数をとり，恒等的に零なら無限大とする．
+全ての組と枝についての最大を $c$ と書く．
+
+周期領域 $\D$ に $\Sp_4(\R)$ 不変な Riemann 計量を一つとり，
+無標識の周期点の距離には $\Sp_4(\Z)$ による商距離を使う．
+第一の変動の $t_1$ での点から第二の変動の十分小さい穿孔円板の像までの
+距離を $\Delta(t_1)$ とする．$B\asymp C$ は正の定数倍を除いて上下から
+評価できることを表す．
+
+\begin{theorem}\label{thm:contact}
+両方の原点に近づく点列で無標識の周期点が一致することと，
+\eqref{eq:mark} を満たす組があり $c=\infty$ となることは同値である．
+このとき対応する枝で共通の有限底変換後に整変動が同型となる．
+一致しない場合，$T_0=\log(1/|X_1|)$ として
+\[
+ \Delta(t_1)\asymp
+ \begin{cases}
+  1 & E_{w_1}\not\simeq E_{w_2},\\
+  T_0^{-1/2}& E_{w_1}\simeq E_{w_2}\text{ で点を保つ同型がない},\\
+  T_0^{1/2}|X_1|^c &\text{点を保つ同型がある}.
+ \end{cases}
+\]
+いずれの行でも，右辺で割った比に正の有限極限がある．
+\end{theorem}
+
+\begin{theorem}\label{thm:metric}
+底の計量 $g=-\ddbar\log h(\Om,\Om)$ を考える．ここでは
+$dt\,d\bar t$ の係数を使い，正則な等長写像を考える．
+原点を保つ二つの芽の等長写像はちょうど
+\[
+ t_2=\xi t_1,\qquad
+ \sqrt{k_2}\,z_2(\xi t)=\lambda\sqrt{k_1}\,z_1(t),\qquad
+                         |\xi|=|\lambda|=1
+\]
+で与えられる．特に底の計量は $w,p$ を検出しない．
+\end{theorem}
+
+\paragraph{先行研究との関係}
+Green--Griffiths--Kerr \cite[式(I.B.12)，命題(I.C.13)，(I.C.15)]{pg-GGK}
+はこの型の極限混合 Hodge 構造を記述した．彼らの実数の組
+$(\gamma,\delta)$ がここでの $p$ である．Bastian，van de Heisteeg，
+Schlechter \cite[式(3.30)--(3.36)]{pg-BHS} は conifold 点の周期について，
+導関数の比から標準座標を求め，一つの正則関数と積分で周期と湯川結合を
+表した．\eqref{eq:normal} はこの表示を実シンプレクティック分解で書いたものに
+当たる．以下では全ての偏極付き変動への適用，逆構成と一意性を示した上で，
+標識の異なる二つの枝を比較する．第\ref{sec:example}節で
+同論文の式(6.14)の整性条件を検討する．
+
+非 K\"ahler 三次元多様体の節点退化に対する
+\cite[命題6.3，6.7，定理6.12，補題6.30，定理8.4]{zr-main} では，
+横断的な端の周期像の一致，極限楕円曲線の自己同型が符号に限られる
+奇数幅での単射性，および一般の端での正規化幅の不変性を扱った．
+本稿では任意の分岐を許し，整数変換を有限個の選択に帰着させて
+接触の次数と巡回商の次数を求める．正則族による実現は，第\ref{sec:nodal}節で
+挙げるもの以外は仮定しない．
+
+\section{極限の実分解と座標}
+
+\begin{proof}[定理~\ref{thm:normal} の証明]
+\proofstep{極限の直線．}
+底の一時的な座標を $s$，$\ell=\log s/(2\pi\ii)$ とする．
+Schmid の一変数の冪零軌道定理 \cite[(4.9)]{rf-Schmid} により，
+$\exp(-\ell k N)F^\bullet$，$N=vQ(v,-)$ は原点まで正則に延び，
+その値 $F_\infty^\bullet$ から得る $\exp(\ell kN)F_\infty^\bullet$
+は $\operatorname{Im}\ell\gg0$ で周期領域に属し，水平である．
+特に $x\in F^3_\infty$ に対し $Q(x,Nx)=-Q(v,x)^2=0$ である．
+従って $F_\infty^3\subset v^\perp_\C$ で，この直線は動かないので
+$h$ に関して正である．$F_\infty^2$ は $v$ を含まない．実際，
+含めば軌道上でも含み，Lagrange 平面上で $h$ が退化する．
+
+直線の $L_\C$ への射影の生成元 $w$ を $h(w,w)=1$ にとる．
+$\Re w,\Im w$ が実基底なので，$F_\infty^3=\C\wh w$ となる
+$p\in L_\R$ が一意に定まる．$Q(v,u)=1$ で $\wh L$ は平面 $v,u$ に
+直交する．$\wh w$ の係数を一にして
+\[
+    \Om=\wh w+z u+F\wh{\bar w}+(g+k\ell z)v
+\]
+と書くと，$z,F,g$ は $s$ の正則関数で全て原点で零である．
+$z\equiv0$ なら $Q(\Om,d\Om)=0$ より $dF=0$ で，$dg\ne0$ の点では
+$v\in F^2$ となる．よって $g$ も一定となり，非定数性に反する．
+
+\proofstep{導関数の比．}
+$z$ は穿孔円板を縮めれば臨界点をもたない．$z$ での微分を添字で記す．
+$y=g/z+k\ell$ とおく．
+\[
+  Q(\Om,d\Om)=-\ii\,dF-z^2dy=0,\qquad
+          P=F_z=\ii z^2 y_z,\qquad Y=(zy)_z .
+\]
+従って $P=\ii(zg_z-g+k z^2\ell_z)$ は原点で消える正則関数である．
+$\Om_z=u+P\wh{\bar w}+Yv$ は $F^2$ に属する．$Y-k\ell=g_z+kz\ell_z$
+に極があれば，$\exp(-\ell kN)\Om_z$ の極限直線は $\C v$ となり矛盾する．
+従って $Y-k\ell$ は正則である．$z\ell_z$ は正則だから
+$g_z$ も正則で，$g(0)=0$ より $\ord_0 g\ge\ord_0 z$ である．
+これで $y-k\ell$ も正則となる．
+
+$F_\infty^2$ は $\wh w$ と $u+c v$ で張られ，$c=(Y-k\ell)(0)$ である．
+冪零軌道で後者のベクトルは $u+(c+k\ell)v$ に移り，$\wh w$ に
+$h$ 直交し，その平方は $-2\operatorname{Im}(c+k\ell)$ である．
+符号が負となるには $k>0$ でなければならない．
+そこで $X=\exp(2\pi\ii Y)$ と定めれば $s^k$ の単元倍で，
+$t=X^{1/k}$ を座標にできる．$Y$ は $F^2$ の中で
+$\wh w$ 係数が零，$u$ 係数が一のベクトルの $v$ 係数としても読める．
+対数の枝による整数の変更は $X$ に影響しない．
+
+$J=F-zP$ とすれば $J(0)=P(0)=0$ であり，
+\[
+         dP=\ii z\,dY,\qquad dJ=-z\,dP,\qquad
+         zy=zY+\ii P .
+\]
+これが二つの積分と \eqref{eq:normal} を与える．
+
+\proofstep{逆構成．}
+任意のデータについて $Q(\Phi,\Psi)=0,\ d\Phi=-z\,d\Psi$ なので，
+$d\Om=\Psi\,dz$ であり，横断性を満たす．
+一周で $Y$ が $k$ 増すから所定の整変換で降下する．
+$T_0=\log(1/|X|)$ とし，対数の偏角を有界にとると
+$h(\Om,\Om)\to1$，$h(\Psi,\Psi)=-T_0/\pi-|P|^2$ である．
+よって $F^2$ 上の $h$ は非退化で符号数 $(1,1)$ となり，
+$F^2\cap\overline{F^2}=0$ である．これで偏極条件が従う．
+\end{proof}
+
+\begin{remark}\label{rem:yukawa}
+湯川結合からも，この規格化での $z$ を符号を除き復元できる．実際，
+$Q(\Psi,d\Psi)=-dY$ だから
+\begin{equation}\label{eq:yukawa}
+             \frac{2\pi\ii t}{k}\, Q(\Om,\Om_{ttt})=z_t^2 .
+\end{equation}
+一方，$y$ を用いる表示では $F=J+zP$ が
+$dF=\ii z^2dy$ と $F(0)=0$ から決まる．第\ref{sec:metric}節では
+$y$ と $Y$ の両方を使う．
+\end{remark}
+
+\section{周期領域の距離と枝の接触}\label{sec:comparison}
+
+\subsection{標識の有界性}
+
+$D_0(w)$ を $\C w$ と
+$\langle w,f+\ii v/(2\pi)\rangle$ で与えられる周期領域の点とする．
+$F^3,F^2$ の二つを書けば旗は定まる．各変動の実標識を
+\begin{equation}\label{eq:frame}
+        v_*=\sqrt{T_0}\,v,\quad \wh L,\quad u_*=\frac{u}{\sqrt{T_0}}
+\end{equation}
+に変える．これはシンプレクティック基底の変更で，その座標では
+有界な偏角で周期点が $D_0(w)$ に収束する．中間の平面は任意の固定実基底で
+読む．以下 $|\cdot|$ はこの平面の固定 Euclid ノルムにも用いる．
+
+\begin{lemma}\label{lem:short}
+実ベクトルの Hodge ノルムは一様に
+\[
+     \|a v+\wh x+c_0 u\|^2\asymp a^2/T_0+|x|^2+c_0^2 T_0
+\]
+を満たす．十分原点に近ければ，最短の非零整ベクトルは $\pm v$ であり，
+それらの張る直線の外の整ベクトルの長さには正の下限がある．
+\end{lemma}
+\begin{proof}
+\eqref{eq:frame} で極限が周期領域内にあるので評価を得る．
+整ベクトルでは $c_0$ が整数で，これが零なら $x\in L$ である．
+さらに $x=0$ なら $a$ も整数なので後半を得る．
+\end{proof}
+
+以下二つの変動を比較するとき $T_i=\log(1/|X_i|)$ と書く．
+整シンプレクティック同型 $M:H_1\to H_2$ がある点対での
+標識付き周期点の距離を有界にするとき，$M$ による Hodge ノルムの比は
+上下から有界である．実際，$\D$ は等質 Riemann 多様体なので完備で
+有界閉球はコンパクトである．一方の点を固定点に移せば主張は連続性から従う．
+特に $t_1\to0$ のとき，他方も $t_2\to0$ となり，
+$T_2\asymp T_1$ である．ここでは最短長を比べ，第二の小円板の
+外縁付近はコンパクトな円環で比較した．補題~\ref{lem:short} により，
+$M$ に必要なら $-I$ を掛けて $Mv_1=v_2$ としてよい．
+
+このときある $A:L_1\to L_2$，$b\in L_{2,\R}$，$a\in\R$ により
+\begin{equation}\label{eq:parabolic}
+ \begin{aligned}
+    M u_1&=u_2+\wh b_2+a v_2,\\
+    M\wh x_1&=\wh{Ax}_2+Q(b,Ax)v_2 .
+ \end{aligned}
+\end{equation}
+ここで $\wh x_i$ は第 $i$ の分解で持ち上げた $x$ とする．
+$A$ は整シンプレクティック同型で，$M$ が整である条件は
+\begin{equation}\label{eq:lattice}
+  b\in Ap_1-p_2+L_2,\qquad
+  a+Q(p_2,b)-Q(p_2,Ap_1)-Q(b,Ap_1)\in\Z .
+\end{equation}
+実際，$Mf_1$ の $L_2$ 成分は $p_2+b-Ap_1$，$v_2$ 成分は左記の数であり，
+この二つの条件の下で $M x$，$x\in L_1$ も整である．
+補題~\ref{lem:short} を $\wh x_1,u_1$ に適用すると
+\[
+         A\text{ は有限通り},\qquad b=O(\sqrt{T_1}),\qquad a=O(T_1).
+\]
+両側を共通の $T_1$ で \eqref{eq:frame} のように書く．この座標で
+$M$ は $A,b/\sqrt{T_1},a/T_1$ を成分とする同じ形になる．
+
+\begin{lemma}\label{lem:small}
+二点の距離が零に近づく列に対しては，十分先で $Aw_1=\lambda w_2$，
+$|\lambda|=1$ であり，
+\[
+             b/\sqrt{T_1}\longrightarrow0,\qquad
+             a/T_1\longrightarrow0,\qquad T_2/T_1\longrightarrow1 .
+\]
+\end{lemma}
+\begin{proof}
+$A$ を固定し有界な各成分が収束する部分列で比べる．
+$F^3$ の極限で，$Aw_1$ は $w_2$ の定数倍で，規格化から定数の
+絶対値は一である．また $Q(b/\sqrt{T_1},Aw_1)\to0$ となる．
+$Aw_1$ の実虚部は実基底だから $b/\sqrt{T_1}\to0$ である．
+$F^2$ の極限で $a/T_1+\ii/(2\pi)$ と $\ii T_2/(2\pi T_1)$ を比較すれば，
+残りの二つの主張を得る．
+\end{proof}
+
+\subsection{三つの漸近次数}
+
+\begin{proof}[定理~\ref{thm:contact} の証明]
+\proofstep{極限の二段階の比較．}
+まず $T_2=T_1$ として一つの整同型 \eqref{eq:parabolic} を固定すれば，
+共通の実標識で極限がともに領域内となるので距離は有界となる．
+楕円曲線が同型でなければ補題~\ref{lem:small} から正の下限がある．
+
+同型なら $Aw_1=\lambda w_2$ とする．$A$ を一つ固定し，
+\eqref{eq:lattice} の $b,a$ を一つ選べば距離は $O(T_1^{-1/2})$ となる．
+逆に $b\ne0$ なら有限個の $A$ について，その長さは正の定数以上である．
+距離が零に向かうとき，共通の実標識の $F^3$ の $v_*$ 係数を比較する．
+$w_2$ 係数を一にすると，その差は，ある $\eps>0$ について
+\[
+         \frac{Q(b,w_2)}{\sqrt{T_1}}+O(e^{-\eps T_1})
+\]
+である．実際，$z_i,P_i,J_i$ は $T_i$ に関して指数的に減衰し，
+$M$ はこの標識で有界である．実二次元平面上で $|Q(b,w_2)|\asymp|b|$ で，
+極限の近傍で座標の差は距離の定数倍以下である．これで第二の場合の下界を得る．
+
+\proofstep{点まで一致する場合の座標．}
+以後は $b=0$ とする．\eqref{eq:lattice} は
+$a\equiv Q(p_2,Ap_1)\bmod\Z$ となる．$M$ による移動で
+第一のデータは第二の分解で
+\begin{equation}\label{eq:action}
+           (\lambda^{-1} z_1,\lambda^{-1} P_1,\lambda^{-2} J_1,Y_1+a)
+\end{equation}
+に変わる．実際，$M\Phi_1$ を $\lambda$ で割り，$M\Psi_1$ は
+そのままとればよい．同じ $T_1$ による実標識の旗の正則座標は
+\begin{equation}\label{eq:flag}
+      \left(\sqrt{T_1}\,z,\ \frac{P}{\sqrt{T_1}},\ J,\ \frac{Y}{T_1}\right)
+\end{equation}
+である．ここで $w_2$ と $u_*$ を軸とする $F^2$ のグラフの三成分と
+その中の直線の一成分をとった．グラフの残りの一成分は等方性で決まる．
+従って近い二点の距離は座標差のノルムと一様に比較できる．
+
+\eqref{eq:contact} の枝上で $Y_2=Y_1+a$ とできる．差
+$z_2-\lambda^{-1}z_1$ が位数 $c'$ なら，積分の式から $P$ の差も同じ
+位数，$J$ の差はそれより高い位数をもつ．差が恒等的に零なら
+四成分全てが一致し，枝のパラメータをとった円板で周回も一致する．
+実際，$X_1,X_2$ の引戻しの位数は同じであり $Mv_1=v_2$ である．
+逆に二点の周期が一致すれば，十分原点に近ければ前段より
+$Aw_1=\lambda w_2,\ b=0$ である．\eqref{eq:flag} の最後と最初の成分で
+\eqref{eq:contact} の関係式と差の消滅を得る．有限個の枝のいずれかで
+差が無限に零となれば，分数冪の共通の変数で恒等的に零となる．
+
+\proofstep{有限の接触での下界．}
+$c<\infty$ とする．最大の位数の枝を選んだ比較から
+$\Delta(t_1)=O(\sqrt{T_1}|X_1|^c)$ を既に得ている．
+この上界の範囲に入る全ての点と標識を考えればよい．
+前段により $b=0$ である．最後の座標で
+\[
+             E=Y_2-Y_1-a=O(T_1^{3/2}|X_1|^c)
+\]
+となる．$t_2^0=t_2\exp(-2\pi\ii E/k_2)$ とすれば
+$(t_2^0)^{k_2}=\chi_A X_1$ である．$d_i=\ord_0 z_i$ と書くと
+\[
+  |z_2(t_2)-z_2(t_2^0)|
+     =O(|X_1|^{d_2/k_2}|E|)=o(|X_1|^c).
+\]
+従って位数 $c$ 未満の枝は候補から外れ，第一座標の差の絶対値は
+$\sqrt{T_1}|X_1|^c$ で割れば位数 $c$ の枝の先頭係数の絶対値に近づく．
+これで下界が従う．
+
+\proofstep{先頭係数．}
+同じ補正で $P,J$ への影響もそれぞれ
+$O(|X_1|^{d_2/k_2}|E|),O(|X_1|^{2d_2/k_2}|E|)$ である．従って
+\eqref{eq:flag} の第二，第三座標の差は
+$o(\sqrt{T_1}|X_1|^c)$ である．極限点 $D_0(w_2)$ で $w_2$ の位相を
+回し $u_*,v_*$ を固定する円群は，第一座標を回し第四座標を固定する．
+従ってこの二方向は不変計量で直交し，第一方向のノルムは
+通常の絶対値の一定倍である．極限点の局所座標での距離は，二点の
+座標差のこの接空間ノルムの $1+o(1)$ 倍である．以上から求める極限は，
+位数 $c$ の枝の先頭係数の絶対値の最小に，第一方向のノルムの倍率を
+掛けたものとなる．実際，$t_2=t_2^0$ と選ぶと第四座標の差を零にできる．
+残る二行の極限については直後の命題で示す．
+\end{proof}
+
+\begin{proposition}\label{prop:leading}
+定理~\ref{thm:contact} の最初の二行でも，右辺で割った比は
+正の有限極限をもつ．第二行の極限は，周期領域の計量のみによる
+一定の正数と
+\[
+      \min_{\substack{Aw_1=\lambda w_2,\ |\lambda|=1\\
+                       b\in Ap_1-p_2+L_2}} |Q(b,w_2)|
+\]
+との積である．ここで $A$ は向きを保つ整同型を動く．
+\end{proposition}
+\begin{proof}
+第一行では，\eqref{eq:parabolic} を両側の共通の実標識で読み，
+極限で $b/\sqrt{T_1}, a/T_1,T_2/T_1$ として任意の
+$B\in L_{2,\R}, c_0\in\R, r>0$ を許す．
+このとき第一の極限点 $D_0(w_1)$ を $A,B,c_0$ による
+\eqref{eq:parabolic} の変換で移した点と，
+$D_0(w_2)$ の $\ii/(2\pi)$ を $\ii r/(2\pi)$ に替えた点との距離をとる．
+この距離の全 $A,B,c_0,r$ での下限が求める極限である．
+実際，任意の有界な距離を与える列でこれらの成分には収束部分列がとれ，
+逆に任意の極限値を \eqref{eq:lattice} の格子と整数への丸めおよび
+$T_2=rT_1$ で実現できる．従って下極限と上極限が一致する．
+
+第二行で $O(T_1^{-1/2})$ の距離を与えるには直線の比較から
+$b=O(1)$ であり，平面を比較すれば
+$a/T_1,\ T_2/T_1-1$ も $O(T_1^{-1/2})$ となる．後者は
+\eqref{eq:parabolic} で $b/\sqrt{T_1}$ を零にする変更が
+$O(T_1^{-1/2})$ に収まることから分かる．一次の変化のうち，
+$b/\sqrt{T_1}$ による方向は，$L_2$ に $-I$ を作用させる変換で
+負号を受け，他の二方向は固定される．従って両者は直交する．
+$b$ による接ベクトルは直線の変化から $b\ne0$ のとき非零で，
+$w_2$ の位相の回転による不変性からそのノルムは $|Q(b,w_2)|$ の
+一定倍である．どの $w_2$ も実シンプレクティック変換で移り合うため，
+倍率は共通である．最小の $b$ をとり $a$ を有界，$T_2=T_1$ とすれば
+他の二方向は一次の極限に寄与しない．
+\end{proof}
+
+\begin{corollary}\label{cor:slope}
+無標識の周期像の芽から $\kappa=k/d$，$d=\ord_0 z$ が定まる．
+また $\kappa_1\ne\kappa_2$ で点付き楕円曲線が同型なら
+$c=\min(1/\kappa_1,1/\kappa_2)$ である．
+\end{corollary}
+\begin{proof}
+\eqref{eq:contact} の差の二項の位数は $X_1$ で測ると $d_i/k_i$ となる．
+\end{proof}
+
+\section{底の計量が決めるもの}\label{sec:metric}
+
+\begin{proof}[定理~\ref{thm:metric} の証明]
+$y=Y+\ii P/z,\ F=J+zP$ とおき
+\[
+    Z=\sqrt{k}\,z,\qquad q=\exp(2\pi\ii y/k)
+                   =t\exp\left(-\frac{2\pi P}{k z}\right)
+\]
+を用いる．$P/z$ は正則で定数項は $k/(2\pi d)$ だから
+$q$ は単純零点をもつ．
+\begin{equation}\label{eq:metric}
+ \mathcal H=h(\Om,\Om)=1-|F|^2+\frac{|Z|^2}{\pi}\log|q|,
+ \qquad dF=\frac{Z^2}{2\pi}\frac{dq}{q}.
+\end{equation}
+計量は $-\partial_t\partial_{\bar t}\log\mathcal H$ で，
+$d\Om=\Psi\,dz$ と偏極から穿孔円板を縮めれば正である．
+
+二番目を底の正則同型で引き戻して添字を付ける．計量が同じならば
+$\log\mathcal H_1-\log\mathcal H_2$ は有界調和で原点に延び，そこで零である．
+実は恒等的に零である．実際，各 $\log\mathcal H_i$ を \eqref{eq:metric}
+で任意の次数まで展開すると，定数項は零で，他は
+$t^a\bar t^b(\log|t|)^j$，$a,b\ge1$ の形のみである．
+任意の指定次数までの展開は，対数の級数を十分先で切って得られる．
+調和関数の最初の非零斉次項が次数 $m$ なら円周上で周波数 $\pm m$
+をもつが，総次数 $m$ 以下の上記の項にはそれがない．
+
+従って $\mathcal H_1=\mathcal H_2$ であり，$\log|t|$ の係数の比較から
+$|Z_1|^2=|Z_2|^2$ を得る．ここでは実解析的係数をもつ対数展開の一意性を
+用いた．最初の非零項を動径上で比べればよい．正則性から
+$Z_2=\lambda Z_1,\ |\lambda|=1$ となる．さらに
+\[
+ \frac{1}{\pi}\log|q_1/q_2|
+          = |F_1/Z_1|^2-|F_2/Z_2|^2 .
+\]
+左辺は調和で，右辺は $F_i/Z_i$ が原点で消えるので純正則項も
+純反正則項もない．従って $q_2/q_1$ は絶対値一の定数である．
+これで $y_2/k_2-y_1/k_1$ は実定数である．$Y=y+z\,dy/dz$ なので
+$Y_2/k_2-Y_1/k_1$ も同じ実定数となる．従って $t_2=\xi t_1$，
+$|\xi|=1$ となる．逆は積分の式で $P_2/\sqrt{k_2}=\lambda P_1/\sqrt{k_1}$，
+$J_2=\lambda^2 J_1$ となることと \eqref{eq:metric} から直ちに従う．
+\end{proof}
+
+\begin{corollary}\label{cor:continuum}
+$k$ と極限混合 Hodge 構造，底の計量を固定しても，
+二つずつ比べたとき十分小さい穿孔円板で無標識の周期像が互いに交わらない
+連続体濃度の変動の芽がある．
+\end{corollary}
+\begin{proof}
+$k=1,\ p=0$ とし，$\Aut(E_w,0)=\{\pm1\}$ となる $w$ を固定する．
+$0\le\theta<\pi$ に対して $z=e^{\ii\theta}(t+t^2)$ とおく．
+極限の旗は $F_\infty^3=\C w,\ F_\infty^2=\langle w,f\rangle$ であり，
+計量も共通である．しかし \eqref{eq:contact} では $t_2=t_1$，
+$\lambda=\pm1$ であり，異なる二つの $\theta$ で $c=1$ となる．
+\end{proof}
+
+\begin{proposition}\label{prop:real}
+底の正則同型が計量を保つことと，偏極付き実変動の同型を誘導することは
+同値である．一つの等長写像を固定すると，その上の実同型は符号を除き
+一意である．定理~\ref{thm:metric} の $\xi,\lambda$ に対し，
+\[
+  \alpha=\sqrt{k_2/k_1},\qquad
+  c_0=\frac{k_2}{2\pi\ii}\log\xi,\qquad A w_1=\lambda^{-1}w_2
+\]
+とする．最後の式で $A$ を実線形に定める．有理変動の同型を与える条件は
+\[
+ \alpha\in\Q,\qquad A\text{ が有理},\qquad
+ \alpha^{-1}p_2-Ap_1\in L_{2,\Q},\qquad
+ \alpha^{-1}c_0-Q(p_2,Ap_1)\in\Q
+\]
+である．
+\end{proposition}
+\begin{proof}
+実同型は計量を保つ．逆に等長ならば，対数の枝を合わせて
+$Y_2=\alpha^2Y_1+c_0$ とする．
+\[
+       Mv_1=\alpha v_2,\quad
+       M\wh x_1=\wh{Ax}_2,\quad
+       Mu_1=\alpha^{-1}(u_2+c_0v_2)
+\]
+とおくと，$M$ は周回と両立する実シンプレクティック同型であり，
+$M\Phi_1=\lambda^{-1}\Phi_2,\ M\Psi_1=\alpha^{-1}\Psi_2$
+により変動を移す．全ての周期直線を保つ実同型は，各直線に同じ固有値で
+作用する．これは固有値が有限通りで，底が連結だからである．
+\eqref{eq:yukawa} と $Q(\Om,\Om_t)=Q(\Om,\Om_{tt})=0$ より，
+一般点で $\Om$ と三階までの導関数は基底をなす．従ってこの実同型は
+スカラーで，偏極から $\pm I$ に限られる．
+最後に $Mv_1,Mf_1$ と $L$ 上の作用を書けば上の有理性の四条件が必要となる．
+これらがあれば $x\in L_1$ に対し $Mx$ の $v_2$ 係数も
+$Q(p_2-\alpha Ap_1,Ax)$ で有理となるので十分でもある．
+\end{proof}
+
+\begin{remark}\label{rem:constant}
+横断的な場合の \cite[命題6.3]{zr-main} の実不変量 $I$ は
+この計量の先頭係数に現れる．同稿の周期の順を
+$(1,s,f_0,U)$，$f_0=\tau+\alpha_0 s+O(s^2)$，
+$U=\alpha_0+\beta_0s-k s\log s/(2\pi\ii)+O(s^2)$ とし，
+$y_0=\operatorname{Im}\tau$ とおく．このとき
+\[
+ \log|\sqrt{k}\,z_t(0)|=\tfrac12\log(k/2)-1-\frac{2\pi}{k}I,\quad
+ I=\operatorname{Im}\beta_0-\frac{(\operatorname{Im}\alpha_0)^2}{y_0}
+                          +\frac{k}{4\pi}\log y_0 .
+\]
+実際，$w=(1,\tau)/\sqrt{2y_0}$，$p=(p_1,p_2)$，
+$p_2-p_1\tau=\alpha_0$ とすれば
+$z=s/\sqrt{2y_0}+O(s^2)$ で，
+$y=(-U-p_1 f_0+p_2)/s$ である．
+$Y=y+z y_z,\ t^k=\exp(2\pi\ii Y)$ に代入すれば従う．
+\end{remark}
+
+\section{局所次数と整数条件}\label{sec:rotation}
+
+\subsection{周期を保つ底の回転}
+
+一つの変動に戻る．$z(t)=\sum_{j\ge d} z_jt^j,\ z_d\ne0$ とする．
+$E_w$ の原点を固定する自己同型を $A\in\Sp(L)$，$Aw=\lambda w$ と表す．
+楕円曲線上では $\lambda^{-1}$ 倍となる．
+
+\begin{theorem}\label{thm:rot}
+十分小さい穿孔円板での無標識の周期点の一致は，次の有限群 $\G$ の
+軌道による一致と同値である．
+\begin{equation}\label{eq:rot}
+ \begin{aligned}
+ \G=\{\xi\in\C^\times:\ &\exists A\in\Sp(L),\quad
+       Aw=\xi^{-d}w,\quad (I-A)p\in L,\\
+     &\xi^k=\exp(2\pi\ii Q(p,Ap)),\qquad z(\xi t)=\xi^d z(t)\}.
+ \end{aligned}
+\end{equation}
+$e=|\G|$ とする．次数 $n$ の底変換による整変動の引戻しとして
+書けるための必要十分条件は $n\mid e$ である．
+そのうち降下先の周回もユニポテントとなる条件は
+\[
+         n\mid D,\qquad D=\gcd\big(\{k\}\cup\{j:z_j\ne0\}\big)
+\]
+である．
+\end{theorem}
+\begin{proof}
+\eqref{eq:contact} の真ん中の式は $t_2=\xi t_1$ を与える．
+差の先頭係数から $\lambda=\xi^{-d}$ が必要で，この式を満たし
+最後の差が恒等的に消える条件が \eqref{eq:rot} である．
+恒等的に消えない有限個の差は，十分縮めれば零点をもたない．
+他の一致の列が存在しないことは定理~\ref{thm:contact} の証明で示した．
+従って一致を与える回転全体であり，有限群である．
+
+任意の次数 $n$ の有限底変換は座標を選べば $n$ 乗写像であり，
+その被覆変換は周期を保つ．\eqref{eq:rot} の回転の中に入るので
+$n\mid e$ が必要である．実際，穿孔円板上で像が同じ二点の比は
+有限集合に属するから，各被覆変換でこの比は一定となる．
+逆に $\xi=\exp(2\pi\ii/n)\in\G$ とし，式 \eqref{eq:parabolic} で
+$b=0,\ a=k/n$ とすれば，\eqref{eq:lattice} により $M$ は整で
+$M^n=T^k$ である．$\log t$ を $2\pi\ii/n$ だけ進めたときの旗は
+\eqref{eq:action} により $M$ による像だから，これが降下先の変動を与える．
+
+ユニポテントな降下では $Mv=v$，$A=I$ でなければならない．
+このとき \eqref{eq:rot} は $\xi^k=1,\ z(\xi t)=z(t)$ となり，
+ちょうど $n\mid D$ である．逆にそのとき上で作った $M$ は $T^{k/n}$ となる．
+\end{proof}
+
+$n$ を固定したとき，上の $A$ は $w$ の像から一意である．
+降下の作用を $v$ を固定するように選ぶと $M$ も一意であり，
+符号まで考慮すれば偶数 $n$ ではさらに $-M$ をとれる．
+実際，$T^k$ と可換なので符号を調整でき，\eqref{eq:flag} と
+$Y(\xi t)-Y(t)=k/n$ により，標識を固定すれば $a$ も決まる．
+他の底座標を許しても，商の座標を変更する自由度が加わるだけである．
+
+\subsection{分岐を除いたデータ}
+
+$t^D$ を新しい変数 $s$ として
+\[
+     z(t)=z_0(s),\qquad K=k/D,\qquad m=d/D,\qquad N=e/D
+\]
+とおく．$D$ は，パラメータ付きの平面曲線 $(t^k,z(t))$ からその像の
+正規化への次数でもある．実際，第一成分を保つ回転のうち第二成分も
+保つものがちょうど $D$ 個ある．
+定理~\ref{thm:contact} から，$m,K$ は無標識の周期像の芽から決まる．
+すなわち \eqref{eq:contact} の一致は二つの平面曲線を各軸の回転で移すので，
+正規化での二座標の零の位数を保つ．特に，周回がユニポテントで
+消滅周期が単純零点をもつ変動が同じ周期像を与える条件は $m=1$ である．
+
+\begin{theorem}\label{thm:table}
+$N$ は $1,2,3,4,6$ のいずれかで $\gcd(m,N)=1$ である．
+この候補のうち $n>1$ について，$n\mid N$ が成り立つ条件は
+以下の三つを合わせたものである．
+\begin{enumerate}
+\item $\gcd(n,m)=1$ で，$R w=\exp(-2\pi\ii m/n)w$ となる
+$R\in\Sp(L)$ が存在する．
+\item $z_0$ の冪級数で非零係数の次数は全て $m\bmod n$ である．
+\item $[p]\in\ker(I-R:E_w\to E_w)$ で，次の表の条件を満たす．
+各合同は $n$ を法とする．
+\end{enumerate}
+\[
+ \begin{array}{c|c|c|c}
+ n & \#\ker(I-R) & [p]=0 & [p]\ne0\\ \hline
+ 2 &4 &K\equiv0 &K\equiv0\\
+ 3 &3 &K\equiv0 &K\equiv m\\
+ 4 &2 &K\equiv0 &K\equiv2\\
+ 6 &1 &K\equiv0 &\text{なし}
+ \end{array}
+\]
+$n=2$ は任意の $E_w$ でよい．$n=4$ では正方格子，$n=3,6$ では
+Eisenstein 格子と相似な格子を要する．
+\end{theorem}
+\begin{proof}
+$\G$ から $A$ への写像は準同型であり，その核は位数 $D$ である．
+従って $\G/\mu_D$ は楕円曲線の自己同型群に入る．
+$\mu_D$ は $D$ 乗して一になる数の群である．
+$s$ の原始 $N$ 次回転の生成元の作用は $w$ に対して
+$\exp(-2\pi\ii m/N)$ 倍なので，$m$ と $N$ は互いに素である．
+$n\mid N$ の判定は $s$ での回転 $\exp(2\pi\ii/n)$ に
+定理~\ref{thm:rot} を適用すればよい．このとき所要の合同式は
+\begin{equation}\label{eq:congruence}
+              K/n\equiv Q(p,Rp)\pmod{\Z}
+\end{equation}
+である．
+
+$R\ne I$ が有限位数なら $I-R$ は有理可逆であり，
+$(I-R)p=b\in L$ により固定点群は $L/(I-R)L$ と同型になる．
+$Q(p,Rp)=Q(b,p)$ であり，その剰余は代表によらない．
+\cite[第4節]{pg-roots} の表を使う．具体的には $-I$ では常に零で，
+その他では整シンプレクティック基底をとれば
+\[
+ R=R_n^\sigma,\qquad R_n=
+ \begin{pmatrix}0&-1\\1&c_n\end{pmatrix},
+ \qquad c_3=-1,\quad c_4=0,\quad c_6=1,\quad \sigma=\pm1 .
+\]
+実際，$L$ は Gaussian 整数環または Eisenstein 整数環の階数一の
+自由加群であり，生成元と $R$ または $R^{-1}$ によるその像が基底をなす．
+$R_n$ の $h$ が正の固有直線での固有値は $\exp(-2\pi\ii/n)$ である．
+従って $\sigma\equiv m\bmod n$ となる．
+$\det(I-R)=2-c_n$ であり，非零類があれば
+$b=\pm(1,0)^{\mathsf t}$ で代表でき，$Q(b,p)=\sigma/(2-c_n)$
+となる．これを \eqref{eq:congruence} に入れて表を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:odd}
+$\kappa=k/d$ が奇整数なら $N=1,3$ である．特に
+$\kappa\equiv2\bmod3$ なら $N=1$ で，さらに $d=1$ なら無標識の周期写像は
+十分小さい穿孔円板で単射である．
+$\kappa\equiv1\bmod3$ で $N=3$ なら $[p]$ は非零の三捩れ点である．
+\end{corollary}
+\begin{proof}
+$K=m\kappa$ であり，偶数の $N$ なら $m$ は奇数で $K$ は偶数となり矛盾する．
+$N=3$ の行で $m$ は法三で可逆である．
+\end{proof}
+
+\begin{remark}\label{rem:eta}
+無標識の周期像の正規化での消滅周期の位数を
+$\eta=d/e=m/N$ と書く．これは元のパラメータでの位数を
+周期像への次数で割ったもので，分母は有限回転の位数そのものとなる．
+例えば $\kappa=1$ でも，$\eta=2/3$ なら同じ周期像をもつ
+ユニポテントな横断変動は存在しない．$m$ を検出するために
+$\kappa$ だけでは足りない．
+\end{remark}
+
+\section{三捩れの例と有限位数部分の符号}\label{sec:example}
+
+\subsection{整行列と偏極付き変動}
+
+基底を $f,e_1,e_2,-v$ の順に並べ，
+$Q(f,-v)=Q(e_1,e_2)=1$ とする．
+$\tau=(1+\ii\sqrt3)/2$，$\zeta=\exp(2\pi\ii/3)$ とし，
+\[
+ w=\frac{e_1+\tau e_2}{\sqrt{2\operatorname{Im}\tau}},\qquad
+ p=(2/3,1/3)^{\mathsf t},\qquad k=d=1,\qquad z(t)=t
+\]
+とおく．$R=R_3$ は $Rw=\zeta^{-1}w$ を満たし，
+$(I-R)p=e_1,\ Q(p,Rp)=1/3$ である．このとき
+\[
+ P=\frac{t}{2\pi},\qquad J=-\frac{t^2}{4\pi},\qquad
+ \Om=\wh w+t u+\frac{t^2}{4\pi}\wh{\bar w}
+            +t\left(\frac{\log t}{2\pi\ii}+\frac{\ii}{2\pi}\right)v .
+\]
+定理~\ref{thm:normal} により偏極付き変動である．
+$t\mapsto\zeta t$ に付随する行列は \cite[第4節]{pg-roots} の
+\begin{equation}\label{eq:M}
+   M=\begin{pmatrix}
+     1&0&0&0\\
+     1&0&-1&0\\
+     0&1&-1&0\\
+     0&-1&1&1
+   \end{pmatrix},\qquad
+     M^{\mathsf t}QM=Q,\qquad M^3=I-E_{41}
+\end{equation}
+である．$E_{41}$ は第四行第一列の行列単位とする．実際
+$M\wh x=\wh{Rx},\ Mu=u+v/3,\ Mv=v$ なので，
+$\log t$ を $2\pi\ii/3$ 進めれば $M\Om(t)=\zeta^{-1}\Om(\zeta t)$
+である．従って $t^3$ を底とする準ユニポテントな整変動そのものが得られる．
+
+これに対し，$z=t+t^{3l+2}$，$l\ge0$ とすれば
+定理~\ref{thm:table} の級数の条件が成り立たず，$\G$ は自明となる．
+$l$ を大きくとれば，周回と極限混合 Hodge 構造のほか，対数を除いた
+旗の任意の指定次数までのジェットも二例で一致させられる．
+従って有限ジェットの次数に，対称性の有無を決める一様な上限はない．
+
+\subsection{公刊稿の式との照合}
+
+\cite[式(6.4)--(6.14)]{pg-BHS} では周回 $T_{\mathrm{tot}}=T_{\mathrm{ss}}T_{\mathrm{u}}$
+が整である条件から拡張データ $(\gamma,\delta)$ の制限を求めている．
+ここで同論文の $T$ を $T_{\mathrm{tot}}$ と書いた．
+式(6.4)の
+\[
+     (0,1,\tau,\delta-\gamma\tau)^{\mathsf t},
+       \qquad(1,\gamma,\delta,0)^{\mathsf t}
+\]
+はそれぞれ $\wh w$ の定数倍と $u$ である．
+式(6.14)は位数三，六に対して $\gamma,\delta\in\Z$ としている．
+このうち式(6.11)で扱う位数三の場合，この結論は整性からは従わない．
+式(6.13)で扱う位数六の場合は，同式直前の除外条件の下で結論は正しい．
+
+実際，\eqref{eq:M} で
+\[
+     S=M(I+E_{41}/3),\qquad
+     S^3=I,\qquad M=S(I-E_{41}/3)
+\]
+とすれば，$S$ は位数三の半単純部分である．下段左端以外の成分は全て
+整であり，下段左端の $1/3$ はユニポテント部分と合わせると消える．
+同論文の式(6.11)に合わせて $\tau$ を $(-1+\ii\sqrt3)/2$ にするには，
+中央の二座標に
+$\left(\begin{smallmatrix}1&0\\-1&1\end{smallmatrix}\right)$ を作用させればよい．
+このとき
+\[
+     R'=\begin{pmatrix}-1&-1\\1&0\end{pmatrix},\qquad
+     (\gamma,\delta)=(2/3,-1/3),\qquad
+     (I-R')\binom{\gamma}{\delta}
+         =\binom{2\gamma+\delta}{-\gamma+\delta}=\binom{1}{-1}
+\]
+である．二つの座標は整数移動では同時に零にできない．
+
+また $-M$ も整で，半単純部分 $-S$ は位数六である．
+これは原点を除く降下先で符号指標を掛けた変動を与える．
+その六乗は $I-2E_{41}$ で，元の基底での $-S$ は
+同論文の式(5.29)の行列そのものである．式(5.30)にも
+$(\gamma,\delta)=(2/3,1/3)$ が現れている．
+ここでの比較は半単純行列と拡張点に関するもので，同論文の幾何例の
+正則関数全体を \eqref{eq:M} の例で指定したわけではない．
+
+理由は，固定点条件が各座標の整性でなく $(I-R)p\in L$ だからである．
+消滅方向に作用する符号を $\epsilon$ とすると，$R$ は
+$\epsilon T_{\mathrm{ss}}$ が中央の商に誘導する作用である．
+式(6.13)では $R$ の位数が六で，実際に $[p]=0$ となる．
+$-S$ は $(-S)^3=-I$ であり，同論文が式(6.13)の直前で
+位数三の場合の符号変更として除いた場合に当たる．
+従って位数六で生じた例はちょうど位数三の例外から来る．
+残る下段左端は \eqref{eq:congruence} でちょうど判定される．
+
+\section{節点境界への応用}\label{sec:nodal}
+
+$M_b=\#_b(S^3\times S^3)$ とする．円板上の固有平坦正則族で，
+穿孔円板上では $M_2$ の複素構造，標準束は正則に自明で
+$\ddbar$ 補題を満たし，中心 $Z$ は正規で双対化層が自明，特異点は
+一個以上の通常二重点のみとする．このとき三次の整変動は
+\cite[命題8.3，定理8.4]{zr-main} により偏極され，本稿の条件を満たす．
+すなわち消滅球面の類は原始方向の非零倍 $m_i v$ で，各点の
+平滑化関数の位数は $d=\ord_0 z$ に等しく，
+$\kappa=k/d=\sum_i m_i^2$ である．ここで消滅周期の規格化の変更は
+正則単元倍なので位数を変えない．
+
+\subsection{原始一節点に必要な条件}
+
+\begin{proposition}\label{prop:primitive}
+与えた無標識の周期像の芽が，上記の節点境界で小解消が $M_1$ と
+微分同相かつ $\ddbar$ 補題を満たすものから生じるとする．
+このとき $\kappa=1,\ m=1$ であり，$\eta=1$ または $1/3$ である．
+$\eta=1/3$ の場合，小解消の周期格子は Eisenstein 格子と相似で，
+例外曲線の Abel--Jacobi 像は位数三の自己同型の非零固定点である．
+\end{proposition}
+\begin{proof}
+\cite[定理8.1，8.4]{zr-main} により，節点は一つで消滅球面は原始的，
+半普遍底は平滑化パラメータを座標とする滑らかな円板である．
+従って $\kappa=1$ である．与えられた族は半普遍族の有限引戻しであり，
+半普遍族での消滅周期は単純零点をもつから $m=1$ となる．
+ここで半普遍族の穿孔円板は与えられた族から全射で覆われる．
+定理~\ref{thm:table} と系~\ref{cor:odd} から残る数値条件を得る．
+
+小解消を $W$，例外曲線を $C$ とする．$H_2(W,\Z)=0$ なので
+$\partial\Gamma=C$ となる整三鎖をとれる．$W$ 上の零点のない三形式を
+$\omega$ とすれば，$\ddbar$ 補題と $b_3=2$ より
+$F^2H^3(W,\C)=\C\omega$ である．
+$W$ の外部の二周期を基底とし，その第一の周期を一にすれば，
+$\int_\Gamma\omega$ の周期格子での剰余が $[p]$ に符号を除き一致する．
+これは \cite[命題6.5の証明]{zr-main} の積分比較をそのまま使える．
+詳しくは，管状近傍の外の鎖の境界をリンクの二球面とし，平滑化側で
+相対三円板を付けると原始消滅球面に交叉数一の双対となる．
+局所方程式 $\sum x_j^2=s$ で，$s$ の一定の動径上の円板は
+$(y_1,y_2,y_3,\ii\sqrt{|y|^2+|s|})$ の位相倍にとれる．
+三形式の留数積分は定数倍の $d^3y/|y|$ で支配され，極限の錐を
+小解消に持ち上げると $C$ を境界とする鎖になる．境界の補正は $C$ 上で，
+外部での双対の変更は整周期で吸収される．この比較に射影性は使わない．
+最後の周期の極限が \eqref{eq:normal} で $-Q(p,w)$ の規格化に
+一致するので，点の主張も従う．
+\end{proof}
+
+これは周期像への必要条件であり，条件を満たす整変動から
+原始一節点の幾何的な中心を構成する主張は含まない．
+
+\subsection{滑らかな商と正則族の降下}
+
+有限写像は原点を保つ円板の非定数な写像の芽とする．
+次数 $r$ で底変換した族がさらに次数 $n$ の写像による引戻しである
+とき，これを次数 $n$ で降下できるという．穿孔円板上の族としての
+同型を用い，中心を指定しない．
+
+\begin{theorem}\label{thm:applications}
+\begin{enumerate}
+\item $\kappa=245,\ d=1$ の任意の節点境界で，次数 $r$ の底変換後，
+周期を次数 $n$ で降下できる条件は $n\mid r$ である．
+これに対し，第一 Pontryagin 類が捩れなら，元の円周上の
+滑らかな全空間は，基本群が無限巡回群となる三重商をちょうど一つもつ．
+\item \cite[定理1.1，1.2]{ib-ram} の幅 $735$ の $10\,304$ 型を実現する
+族を，同定理の三重引戻しとフロップによってとる．
+次数 $r$ の底変換の後に次数 $n$ で降下できる必要十分条件は次の通りである．
+\[
+ \begin{array}{c|cc}
+ &\text{整変動}&\text{正則族}\\ \hline
+  \text{三重引戻しの }3\,444\text{ 型}&n\mid3r&n\mid3r\\
+  \text{残りの }6\,860\text{ 型}&n\mid3r&n\mid r
+ \end{array}
+\]
+$r=1$ の第一行で，各型の五つの滑らかな三重商のうち，整変動の
+降下と三次の作用が両立するものは一つである．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+系~\ref{cor:odd} により最初の無標識周期写像は単射である．
+従ってその次数 $r$ の引戻しを $n$ で降下できれば，次数 $r$ の写像は
+次数 $n$ の写像の各ファイバーで一定となる．座標をとって後者を
+$n$ 乗とすれば $n\mid r$ が従う．逆は座標をとり直して写像を分解すればよい．
+滑らかな商については \cite[定理6.2]{pg-roots} を使う．
+
+第二の場合の整変動は全てこの単射な幅 $245$ の変動の三重引戻しである．
+従って同じ議論で整変動の列が従う．第一行の族自身も三重引戻しに
+選んであるから，正則族の列も従う．第二行で族が降下するなら，滑らかな
+周回 $\gamma$ について $\gamma^r$ が $n$ 乗となる．ところが
+\cite[定理1.1(3)，1.2]{ib-ram} より
+$\ord_3 n\le\ord_3 r$ である．従って $n\mid3r$ と合わせて $n\mid r$ となる．
+逆は元の族の底変換を分解すればよい．
+
+最後に，$r=1$ の第一行で周期の三重商はもとのユニポテントなものに
+限られる．実際，定理~\ref{thm:rot} の記号で $D=e=3$ であり，
+三は奇数である．\cite[定理6.3の証明]{pg-roots} によれば
+五つの三重商のうち，残る四つは消滅方向に直交する商平面上で
+位数三の作用をもつ．最初の一つは族自体の降下により実現されている．
+\end{proof}
+
+\subsection{点付き楕円曲線が同じ三つの端}
+
+\begin{corollary}\label{cor:schoen}
+Schoen の五次の同じ小解消から得られる
+\cite[定理6.10，系6.11，命題6.13，定理6.14]{zr-main} の
+幅 $26,32,2198$ の三つの横断的な端をとる．各端で $e=N=2$ であり，
+相異なる二つの端の幅を $k_1,k_2$ とすれば，ある $C_{12}>0$ について
+\[
+   \Delta(t_1)\sim C_{12}\sqrt{\log(1/|t_1|)}
+                         \,|t_1|^{\,k_1/\max(k_1,k_2)} .
+\]
+ここで $t_1$ は定理~\ref{thm:normal} の座標である．
+\end{corollary}
+\begin{proof}
+三つの端で $d=1$，楕円曲線は共通で $[p]=0$ である．
+同曲線の原点を保つ自己同型は符号だけで，実際に二次の対称性がある．
+従って定理~\ref{thm:rot} から $e=N=2$ を得る．
+系~\ref{cor:slope} で $c=1/\max(k_1,k_2)$ だから
+定理~\ref{thm:contact} に代入すればよい．
+\end{proof}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
