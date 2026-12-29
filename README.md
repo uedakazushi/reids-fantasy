@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.23　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.24　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [相対周期と留数](papers/period-residues.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -25,6 +25,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 一節点の対称性を小解消と平滑化に移し、固定曲線の法束を比べる | [一節点の平滑化と有限自己同型](papers/nodal-actions.tex)・[体積形式の文字と法束の検算](scripts/nodal_actions.py) |
 | $M_1$ を平滑化で得るときの障害を調べる | [ノート §5](research/NOTES.md#積を平滑化として得る方向)・[主稿 §7](papers/sections/rigid.tex)・[重複した枝と完全微分](papers/plane-smoothings.tex) |
 | 五次上で曲線を全次数同時に数え、稠密な整曲線を作る | [二十五本の直線を辿る経路](papers/quintic-walks.tex)・[有理数と有限列による検算](scripts/quintic_walks.py) |
+| 滑らかな群作用が不変な概複素構造をもつかを判定する | [不変概複素構造の空間](papers/invariant-structures.tex)・[軌道と重みの検算](scripts/invariant_structures.py) |
 | 有限群の固定曲線と三次コホモロジーへの作用を調べる | [固定曲線と有限回転群](papers/finite-rotations.tex)・[局所公式と置換の検算](scripts/finite_rotations.py) |
 | 端で周期像がどれだけ近づくか、どの巡回商で周期が降りるかを判定する | [周期の芽の接触と巡回商](papers/period-germs.tex)・[整性と接触の検算](scripts/period_germs.py) |
 | 整数シンプレクティック群の冪根と滑らかな巡回商を求める | [推移変換の冪根](papers/transvection-roots.tex)・[最小階数の構成と商の検算](scripts/transvection_roots.py) |
@@ -113,6 +114,12 @@ A の共通収縮先、B の周期と変形成分、C の存在問題を同じ�
 [独立稿「概複素六次元多様体の固定曲線と有限回転群」](papers/finite-rotations.tex) 定理 1.1–1.2。$g\ge2$ とし、$M_g$ と同じ整数ホモロジーをもつ閉六次元多様体で、概複素構造を保ち、三次に自明に作用する有効なコンパクト Lie 群は $\mathrm{SO}(3)$ の閉部分群と同型である。逆に $M_g$ 上で全て実現できる。非恒等な有限位数の元は種数 $g$ の曲線を一本固定し、その曲線を各点で固定する有限群は巡回群になる。Klein の四元群の固定点 $2g+2$ 個から法二での三次と交叉形式が復元できる。
 
 定理 8.1・系 8.6。正則標準束自明な $\partial\bar\partial$ 構造をもつ $M_2$ では、三次への作用を許しても各有限正則自己同型群は $\mathrm O(3)$ に埋め込める。指数 12 以下の巡回部分群があり、倉西底への像の位数は 1、2、3 のいずれかである。偏極のある階数一のユニポテント退化で最高の周期が非定数なら、端の近くではこの像は自明となる。可積分な構造での群の実現と自己同型群全体の有限性は未解決。
+
+## 不変概複素構造の空間
+
+[独立稿「六次元の有限群作用と不変概複素構造の空間」](papers/invariant-structures.tex) 定理 1.1–1.3。上と同じホモロジーをもち、三次に自明に作用する非巡回有限群の有効な滑らかな作用を固定する。各非恒等元について一点で、実接表現が自明な平面と同じ忠実な回転平面二つの和であることが、不変概複素構造の存在と同値になる。各連結成分の基本群は自由可換で、階数は固定曲面の軌道数と非巡回安定化群をもつ点の軌道数との和である。巡回群に対する法束の次数の条件は定理 7.1 にある。
+
+$A_5$ では位数五の元一つで判定できる。空間が空でなければ連結で、全群の固定点が $f$ 個なら基本群の階数は $6g+9-2f$ となる。$M_g$ 上で $0\le f\le 2g+2$ の全ての整数を実現する。系 6.2 は $S^6$ と $S^3\times S^3$ での実現を与える。可積分性は課していない。
 
 ## 端での周期像と計量
 
@@ -457,6 +464,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [circulation.py](scripts/circulation.py) | 命題 6.66・系 6.67 の整数閉路の指数と指標、定理 6.69 の七元部分和で残る四対の再検査 |
 | [periods.py](scripts/periods.py) | 命題 6.13 の整数基底の交叉数と留数周期比の有理区間評価。実部の等式には複素共役も用いる。定理 6.26 の第二の関係の Abel–Jacobi 像の虚部の比と二倍の非消滅 |
 | [nodal_actions.py](scripts/nodal_actions.py) | [一節点の対称性の稿](papers/nodal-actions.tex) §§2–3、5、7–9。正則 Lefschetz 数の平均 72 件、四点の符号、法束の合同とフロップの微分、局所作用の重み 442 組、半周の行列と三群の指標を検算。Python 3、SymPy |
+| [invariant_structures.py](scripts/invariant_structures.py) | [不変概複素構造の稿](papers/invariant-structures.tex) §§3、5–7。18 群の部分群・符号文字、$A_5$ の軌道数、位数 64 以下の忠実な法回転の組 |
 | [finite_rotations.py](scripts/finite_rotations.py) | [有限回転群の稿](papers/finite-rotations.tex) §§4–6、8。成分 60 以下の球面型、六点の全 720 置換、連結和の複素外積と正則 Lefschetz 数の局所寄与を検算。Python 3、SymPy |
 | [period_germs.py](scripts/period_germs.py) | [周期の芽の稿](papers/period-germs.tex) §§2–6。横断性、湯川結合、分数冪の接触、全回転型の固定点群と整数条件108件、位数三の偏極付き整変動の行列。 |
 | [five.py](scripts/five.py) | 定理 6.19–系 6.21 の辺長、トレースの不等式、法 11 の貼り合わせ、二つの積の直交補上の条件と交点数の整性。分割と交点数の論証は本文にある |
