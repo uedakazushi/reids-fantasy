@@ -1,0 +1,620 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\tr}{\operatorname{tr}}
+\hypersetup{pdftitle={一節点の平滑化と有限自己同型の固定曲線}}
+\title{一節点の平滑化と有限自己同型の固定曲線\\
+\large 三次元球面二つの積の体積形式とフロップ}
+\author{}
+\date{2026年12月30日\quad v1.22\quad 研究草稿}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+三次元球面二つの積と同じ整数ホモロジーをもつコンパクト複素三次元多様体で，
+標準束が自明で $\partial\bar\partial$ 補題が成り立つとする．
+体積形式を保たない有限位数の正則自己同型は位数八に限られ，
+四つの孤立固定点をもち，$(-1,-1)$ 曲線を保つことができない．
+この制約を原始一節点の小解消に適用し，節点のある中心の有限群作用が
+半普遍平滑化の底に自明に作用し，二つの小解消の両方に持ち上がることを示す．
+各非恒等元の固定曲線は，楕円曲線の二点を貼り合わせた曲線の平滑化となる．
+さらに位数三以上では，両小解消上の楕円曲線の法固有直線束の差を
+この二点の差として求める．これらは一節点の中心の存在に対する必要条件である．
+\end{abstract}
+
+\section{主結果}
+
+$M_g=\#_g(S^3\times S^3)$ とする．まず連結なコンパクト複素三次元多様体
+$W$ に次の条件を課す．
+\begin{equation}\label{eq:W}
+  K_W\simeq\OO_W,\qquad \ddbar\text{ 補題が成り立つ},\qquad
+  H^*(W,\Z)\simeq H^*(M_1,\Z).
+\end{equation}
+$W$ の存在は仮定である．自己同型は全て双正則とし，体積形式 $\omega$ をとり
+$s^*\omega=\lambda(s)\omega$ と書く．$W^s$ は固定集合を表す．
+
+\begin{theorem}\label{thm:sign}
+\eqref{eq:W} の下で，$s\ne1$ は有限位数とする．
+\begin{enumerate}
+\item $\lambda(s)=1$ なら $W^s$ は空か一本の楕円曲線である．
+\item $\lambda(s)\ne1$ なら $\lambda(s)=-1$ で $s$ は位数八である．
+$W^s$ は四点であり，$W^{s^2}=W^{s^4}$ はこの四点を含む楕円曲線である．
+その法束は同一の非自明な二捩れ直線束二つの直和である．
+この場合，$s$ は $(-1,-1)$ 曲線を集合として保てない．
+\end{enumerate}
+また $F\subset\Aut(W)$ は有限とし，全ての元がそれぞれ固定点をもつとする．
+$\lambda|_F$ が自明なら $F$ は $\SO(3)$ の部分群と同型であり，
+非自明なら $F$ は位数八の巡回群である．
+\end{theorem}
+
+次に $\mathcal M_2$ を $M_2$ 上の標準束自明な $\ddbar$ 構造の集合とし，
+その境界 \cite[定理8.1]{na-main} を扱う．具体的には，円板上の固有平坦な
+正則族で，穿孔円板上のファイバーは $\mathcal M_2$ に属し，中心 $Z$ は
+正規で $\omega_Z\simeq\OO_Z$ とする．次の三条件を仮定する．
+\begin{equation}\label{eq:Z}
+ \begin{gathered}
+  \text{特異点は通常二重点 $o$ 一つ，消滅球面は整三次ホモロジーで原始的，}\\
+            e(Z):=\dim_\C\operatorname{Ext}^1_Z(\Omega_Z^1,\OO_Z)=1 .
+ \end{gathered}
+\end{equation}
+このとき半普遍変形 $\mathcal Z\to\Delta$ は節点の平滑化パラメータを
+座標とする滑らかな円板を底とし，小解消 $W_\pm$ はともに $M_1$ と
+微分同相で \eqref{eq:W} を満たす．例外曲線を $C_\pm$ と書く．
+逆に $M_1$ 上で \eqref{eq:W} と $(-1,-1)$ 曲線があれば，その収縮は
+上の境界となる \cite[系8.6]{na-main}．
+
+\begin{theorem}\label{thm:node}
+\eqref{eq:Z} の下で $F\subset\Aut(Z)$ を有限群とする．
+\begin{enumerate}
+\item $F$ の作用は半普遍族に一意に延び，底に恒等的に作用する．
+二つの小解消をそれぞれ保ち，各 $C_\pm$ 上で忠実である．
+特に有限群として $F$ は巡回群，二面体群，$A_4,S_4,A_5$ のいずれかである．
+\item 節点の近くで半普遍族と作用は
+\[
+          \det A=t,\qquad A\in\operatorname{Mat}_2(\C),\qquad
+          A\longmapsto B_s A B_s^{-1}\quad(s\in F)
+\]
+と書ける．ここで $s\mapsto [B_s]$ は $F\hookrightarrow\PGL_2(\C)$ である．
+\item $s\in F\setminus\{1\}$ の固定集合は，滑らかなファイバーでは
+種数二の曲線，中心では一本の楕円曲線 $E$ の二点 $P,Q$ を貼り合わせた
+曲線である．$W_\pm$ ではそれぞれ固定集合が $E$ と同型になり，
+$C_\pm$ と $P,Q$ で異なる接線をもって交わる．
+\item $\ord(s)>2$ とする．$P$ での $C_+$ の接固有値を $\rho$ とし，
+$E$ の $W_\pm$ における法束の $\rho$ 固有直線束を $L_\pm$ とする．
+このとき
+\[
+      L_\pm\in\Pic^0(E),\qquad L_-\simeq L_+\otimes\OO_E(P-Q).
+\]
+従って少なくとも一方の小解消で $E$ の無限小埋込み変形は零である．
+\end{enumerate}
+\end{theorem}
+
+\paragraph{周期の対称性との関係}
+境界での三次の無標識周期の比較 \cite[定理5.2，命題7.1]{fa-germ}
+からは，\eqref{eq:Z} では，半普遍円板から周期像の正規化への局所次数は
+一または三となる．後者なら $W_\pm$ の三次の周期格子は Eisenstein 格子と
+相似で，例外曲線の Abel--Jacobi 像はある非零の三捩れ点である．
+周期の条件は三重の対称性を許し，同稿の第6節には抽象的な整 Hodge 構造の
+変動で実現した例がある．定理~\ref{thm:node} により，そのような対称性が
+幾何的な境界で生じても，中心の有限位数の自己同型に由来することはない．
+無限位数の自己同型についてはこの結論を仮定しない．
+
+\paragraph{証明の方法}
+正則 Lefschetz 数を位数の制限に用いる先行例に
+Favale \cite[命題2.1，2.3]{fa-Favale} がある．
+ここでは \cite[定理6.101]{na-main} の素数冪での平均の方法を
+第三 Betti 数二に適用する．Euler 数が零なので，体積形式を保つ元には
+固定点のない場合があり，保たない元でも位数八が計算に残る．
+固定点のある群の扱いでは，楕円曲線上の平行移動を
+初等可換群の同変コホモロジーで排除し，
+種数二以上での固定曲線の議論 \cite[第2--4節]{na-rot} を補う．
+最後に，節点の二つの母線族と正則三形式の変換則を用いる．
+
+\section{体積形式の文字と楕円曲線}\label{sec:volume}
+
+\eqref{eq:W} と Hodge 分解により $H^3(W,\C)$ は
+$H^{3,0}$ と $H^{0,3}$ の直和で，ほかに非零の Hodge 数は
+$h^{0,0}=h^{3,3}=1$ だけである．特に $\Pic(W)=0$ で有効因子はない．
+$s\ne1$ を有限位数とし，$\lambda=\lambda(s)$ と略す．
+$\lambda+\bar\lambda\in\Z$ より $\ord(\lambda)\in\{1,2,3,4,6\}$ である．
+固定成分は滑らかな曲線と孤立点で，接作用の行列式は $\lambda$ である．
+$\Omega_W^j$ への引戻しの交代トレースを $L_j(s)$ とすれば
+\begin{equation}\label{eq:index}
+   \chi(W^s)=2-2\operatorname{Re}\lambda,\qquad
+   L_0(s)=1-\bar\lambda,\qquad L_1(s)=0 .
+\end{equation}
+第一式では法作用が複素線形であることを用いた．
+正則 Lefschetz 公式 \cite[Theorem~4.6]{rf-ASIII}
+を \cite[定理6.101]{na-main} と同じ引戻しの規約で使う．
+不変な Hermite 計量での Dolbeault 作用素の記号に適用できる
+\cite[Theorem~1.1 および直後の pair groupoid の場合]{fa-Dirac}．
+孤立点の固有値を $\tau,v,w$ とすると，$L_0,L_1$ への寄与は
+\[
+    A=\frac1{(1-\tau)(1-v)(1-w)},\qquad (\tau+v+w)A
+\]
+である．種数 $b$ の曲線の法固有値が $v,w$ で，対応する次数が $d,e$ なら
+$d+e=2b-2$ で，$L_0$ への寄与は
+\begin{equation}\label{eq:curve}
+    \frac{1-b-vd/(1-v)-we/(1-w)}{(1-v)(1-w)}
+\end{equation}
+である．これは \cite[式(16)]{fa-Zhou} の分母の逆数と Todd 類の積の
+一次項であり，$v=w$ の場合は次数の和だけを使う．
+
+\begin{lemma}\label{lem:elliptic}
+$\lambda=1$ なら $W^s$ は空または一本の楕円曲線である．
+固定点があれば $s$ の非自明な冪全ての固定集合は同じである．
+さらに位数が三以上なら，この楕円曲線の二つの法固有直線束の次数は零である．
+\end{lemma}
+\begin{proof}
+素数位数なら Smith 不等式 \cite[補題2.1の証明]{na-rot} から
+固定集合の総 Betti 数は四以下である．Euler 数が零だから，
+空でなければちょうど一本の楕円曲線で尽きる．
+一般の位数で固定点があれば，素数位数の冪の固定楕円曲線に $s$ が作用する．
+非自明なら固定点が有限個となり Euler 数零に反する．
+よって同じ楕円曲線が固定される．この結論を各非自明な冪にも適用する．
+従って法固有値 $v,w=v^{-1}$ はともに原始根であり，
+位数三以上ならば異なる．\eqref{eq:curve} に $b=1,\ e=-d$ を代入し，
+$L_0=0$ より $d=0$ を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:minus}
+$\lambda=-1$ とする．このとき $s$ の位数は八である．
+$E=W^{s^2}$ は楕円曲線で，$s|_E$ は四点を固定する対合である．
+$\zeta=\exp(2\pi\ii/8)$ とすれば，四点の接固有値は二点ずつ
+\[
+            (-1,\zeta,\zeta^{-1}),\qquad(-1,-\zeta,-\zeta^{-1})
+\]
+である．$N_{E/W}\simeq L\oplus L$ で $L\in\Pic^0(E)$ は位数二である．
+\end{lemma}
+\begin{proof}
+$\chi(W^s)=4,\ L_0=2$ である．位数二なら固定曲線は行列式から存在せず，
+孤立四点は各 $1/8$ しか寄与しない．従って $s$ の位数 $n$ は四の倍数である．
+実際，$n$ が二の奇数倍なら奇数乗で同じ文字の対合が得られてしまう．
+
+補題~\ref{lem:elliptic} より $E=W^{s^2}$ は楕円曲線である．
+$W^s\subset E$ の Euler 数から $s|_E$ は四点を固定する対合である．
+各点で $E$ 方向は $-1$ で，法固有値は $v,v^{-1}$ となる．
+$v^2$ が原始 $n/2$ 乗根だから $v$ は原始 $n$ 乗根である．
+また $s^2$ の法固有値の組は $E$ 上一定である．
+一つの点での $c=\operatorname{Re}v$ をとれば，
+各点での実部は $c$ または $-c$ である．$c=0$ なら四点の寄与の和は
+一なので除外できる．それぞれの点数を $r_+,r_-$ とすると
+\[
+  2=\frac{r_+}{4(1-c)}+\frac{r_-}{4(1+c)},\qquad
+  8(1-c^2)=4+(r_+-r_-)c .
+\]
+$4\mid n$ なので $v\mapsto-v$ が円分体の自己同型を与える．
+従って $r_+=r_-=2$，$c^2=1/2$ となり，$n=8$ である．
+
+$s^2$ の法束の $\ii$ 固有直線束を $L$ とすればもう一方は随伴公式から
+$L^{-1}$ で，ともに次数零である．$s$ は $L$ を保つ．
+$E$ の固定点の一つを原点にすれば $s|_E$ は反転なので $L\simeq L^{-1}$
+となる．もし $L$ が自明なら，その自明化で $s$ の束写像は
+$E$ 上の零にならない正則関数によるから一定である．
+しかし四点での $L$ の固有値は $\zeta$ と $-\zeta$ が二つずつである．
+よって $L$ は非自明である．
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+$\lambda$ は原始三乗根にも原始四乗根にもならない．
+\end{lemma}
+\begin{proof}
+三の場合，必要なら三と互いに素な冪をとり，$s$ は位数 $3^k$，
+$\lambda=\exp(2\pi\ii/3)$ とできる．$k=1$ なら
+$\chi(W^s)=3$ で Smith 不等式より固定集合の総 Betti 数は四以下だから，
+孤立三点または孤立一点と有理曲線一本となる．
+行列式から孤立点の固有値は $\lambda,\lambda,\lambda^{-1}$，
+曲線の法固有値は $\lambda^{-1},\lambda^{-1}$ である．
+$L_0$ への寄与を $1-\bar\lambda$ で割るとそれぞれ $1/9,-1/9$
+となり，和が一にならない．
+
+四の場合は $s^2$ に補題~\ref{lem:minus} を用いて $s$ は位数十六，
+逆元に替えて $\lambda=\ii$ とできる．
+こうして残るのは $l=\ord(\lambda)=3,\ n=\ord(s)=3^k,\ k\ge2$
+または $(l,n)=(4,16)$ である．$q=n/l$ とすれば $l\mid q$ である．
+$E=W^{s^l}$ は補題~\ref{lem:elliptic} の楕円曲線である．
+$\chi(W^s)>0$ だから固定点は有限個で，
+各点で接固有値を $E$ 方向の $\tau$ と法方向の $v,w$ と書く．
+$\tau^l=1,\ \tau\ne1$ で，$vw=\lambda/\tau$ となる．
+$v,w$ は原始 $n$ 乗根である．実際，素数位数の冪にも
+固定曲線が同じという補題~\ref{lem:elliptic} を使えばよい．
+
+$j=1+la,\ 0\le a<q$ での平均を $\langle\ \rangle$ と書く．
+$s^j$ は同じ固定点と文字をもち，
+\[
+  \left\langle \frac1{1-v^j}+\frac1{1-w^j}\right\rangle
+       =\frac1{1-v^q}+\frac1{1-w^q}=1
+\]
+である．最初は根の和，最後は $(vw)^q=1$ による．
+$A_j=((1-\tau)(1-v^j)(1-w^j))^{-1}$ とすれば
+\[
+    (1-\tau)(1-vw)A_j=(1-v^j)^{-1}+(1-w^j)^{-1}-1 .
+\]
+従って $\tau\ne\lambda$ なら $\langle A_j\rangle=0$ で，常に
+\[
+ \langle(\tau+v^j+w^j)A_j\rangle
+                 =(\lambda+2)\langle A_j\rangle-\frac1{1-\tau}
+\]
+である．全固定点で足し合わせると \eqref{eq:index} より
+\[
+                 0=(\lambda+2)(1-\bar\lambda)
+                              -\sum_{P\in W^s}\frac1{1-\tau_P}
+\]
+となる．第一項の虚部は $l=3,4$ でそれぞれ $3\sqrt3/2,3$ である．
+和の虚部の絶対値は，三点で $\sqrt3/2$ 以下，二点で一以下であり矛盾する．
+\end{proof}
+
+原始六乗根も二乗により除かれる．これで文字と固定集合の可能性を得た．
+
+\section{有理曲線と有限群}
+
+\begin{proposition}\label{prop:rational}
+$\lambda(s)=-1$ で，$s$ が滑らかな有理曲線 $R$ を保つとする．
+法束を $\OO_R(a)\oplus\OO_R(-2-a)$，$a\ge-1$ と書けば
+\[
+                         a\equiv 0,3,6\bmod 8 .
+\]
+特に $(-1,-1)$ 曲線も $(1,-3)$ 曲線も保てない．
+これら二種類の曲線からなる連結な節点曲線で双対グラフが木となるものも
+保てない．
+\end{proposition}
+\begin{proof}
+$s^4$ は楕円曲線だけを固定するので，$R$ 上でも $s$ の位数は八である．
+二つの固定点 $P,Q$ で $R$ 方向の固有値は $\tau,\tau^{-1}$，
+$\tau$ は原始八乗根である．補題~\ref{lem:minus} より，法方向は
+それぞれ $\{-1,\tau^{-1}\},\{-1,\tau\}$ となる．
+
+$R$ 上の次数 $a$ の $s$ 不変な直線部分束を一つとれる．
+$a>-1$ なら最大次数の部分束は一意で，$a=-1$ なら
+$\OO_R(-1)$ に $s$ の線形化を一つ選んで，二次元の重複空間の
+固有直線をとればよい．次数 $a$ の直線束の $Q,P$ での固有値の比は
+$\tau^{-a}$ である．実際，$[x:y]\mapsto[x:\tau y]$ として
+$P=[1:0]$ ならば $\OO_R(-1)$ の比は $\tau$ で，線形化の差は
+両点で同じ文字である．上の二組から得られる比は
+$1,-\tau,\tau^2$ に限られるので主張を得る．
+
+木を保つなら頂点を固定するか，ある辺の両端を交換する．
+これは端の頂点を順に除けば分かる．後者なら節点で相異なる二本の接線を
+交換するので，その張る平面での固有値は互いに負になる．
+補題~\ref{lem:minus} の三つの固有値にはそのような組がない．
+\end{proof}
+
+体積形式を保つ有限群 $H$ に対し，各元が固定点をもつと仮定する．
+$E=W^s,\ 1\ne s\in H$ とし，$E$ を各点で固定する部分群を $K_E$ とする．
+どの非自明な $k\in K_E$ も $W^k=E$ となるので，
+$K_E$ は $W\setminus E$ で自由に作用する．
+
+\begin{lemma}\label{lem:abelian}
+$H$ の初等可換部分群 $B\simeq C_p\times C_p$，$p$ は素数，には
+共通固定点がある．
+\end{lemma}
+\begin{proof}
+$H^3(W,\Z)$ への作用は自明なので，整係数の Borel スペクトル系列で
+三次のファイバーから出る唯一の微分の候補は
+\[
+                  d_4:H^3(W,\Z)\longrightarrow H^4(B,\Z)
+\]
+である．$B$ の各位数 $p$ の部分群に制限すると固定点から切断があり，
+底側への微分は零となる．$H^4(B,\Z)$ は二つの文字の第一 Chern 類
+$x,y$ により $x^2,xy,y^2$ を基底とする $\F_p$ 空間である．
+これは二つの巡回群での Künneth 公式から従う．
+二次形式の $(1,0),(0,1),(1,1)$ への制限で全ての係数が分かるから，
+$p=2$ も含めて $d_4=0$ である．
+
+従って三次の整基底が同変コホモロジーに持ち上がる．その積と合わせて
+ファイバー基底の持上げとなるので，法 $p$ でも底からの写像は単射である．
+一方，共通固定点がなければ各安定化群は真部分群であり，
+非自明な全ての文字の第一 Chern 類の積は各安定化群上で零になる．
+有限個の不変な軌道管状近傍で $W$ を覆い，相対カップ積をとれば
+この積のある冪は同変コホモロジー上で零である．
+これは $x,y$ の還元が $\F_p$ 上代数的に独立なことに反する．
+実際，巡回群の正の偶数次の整生成元は全て法 $p$ で非零であり，
+積については再び Künneth 公式を使える．
+\end{proof}
+
+\begin{proposition}\label{prop:rot}
+$H$ は $\SO(3)$ の部分群と同型である．
+\end{proposition}
+\begin{proof}
+$K_E$ は巡回群である．実際，\cite[補題2.2]{na-rot} の証明で
+$g=1$ としてよい．そこでは，法三球面での自由性による四周期性と
+十分高い次数 $4j+1$ での制限同型
+\[
+               H_{K_E}^{4j+1}(W,\Z)\simeq H_{K_E}^{4j+1}(E,\Z)
+\]
+から $|K_E|^2\le |K_E^{\mathrm{ab}}|^2$ となる．
+可換で，法空間のどの文字も忠実なので巡回群となる．
+
+$K_E$ の生成元 $z$ の位数を $n$ とし，正規化元 $h$ に対して
+$hzh^{-1}=z^a$ と書く．\cite[命題3.1]{na-rot} の同じ比較は
+$g=1$ でも $H^3(W,\Z/n)\simeq H^1(E,\Z/n)$ を与え，
+$h^*|_{H^1(E,\Z/n)}=a^{-1}I$ となる．
+従って $h$ は $E$ の整一次に $\pm I$ で作用する．
+実際，スカラーの二乗が一で，$n\ge3$ なら法 $n$ で恒等な有限位数の
+整数行列は恒等である．$n=2$ なら二乗は法四で恒等となる
+\cite[補題3.2の証明]{na-rot}．固有値の積は一である．
+
+一次に $I$ で作用する場合，$h|_E$ は平行移動で，$h$ は $z$ と可換である．
+非自明な平行移動であれば $W^h$ と $E$ は交わらず，
+$\langle h\rangle$ と $\langle z\rangle$ の共通部分は自明である．
+位数が互いに素なら両者の生成する群は巡回群で，その生成元の固定点が
+共通固定点となる．共通素因子があれば両者の素数位数の冪に
+補題~\ref{lem:abelian} を使い，補題~\ref{lem:elliptic} よりやはり
+共通固定点を得る．いずれも矛盾する．
+
+従って $K_E$ を除く正規化元は，$E$ に四点を固定する反転として作用し，
+共役は $z$ を逆元に移す．固定点では $h$ は $E$ 方向に $-1$ で作用し，
+法方向に固定ベクトルをもつ．$h^2\in K_E$ なので自由性より $h^2=1$
+である．よって正規化群は $K_E$ 自身またはこれを回転部分とする二面体群である．
+各非自明な元はただ一つの $K_E$ に属するから，
+\cite[第4節，定理1.1の有限群の場合]{na-rot} の数え上げがそのまま適用できる．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:sign} の証明の結び]
+残るのは $\lambda(F)$ が位数二の場合である．核を $H$ とし，
+$s\in F\setminus H$ をとると，補題~\ref{lem:minus} から $s^2\in H$ は
+位数四である．従って命題~\ref{prop:rot} より $H$ は巡回群，
+二面体群 $D_m$（位数 $2m$），または $S_4$ である．
+$S_4$ では自己同型が全て内部自己同型で中心が自明だから
+$F=S_4\times C_2$ となり，外側の元が全て位数八という結論に反する．
+
+巡回群と二面体群では，位数四の元を全て含む特性巡回部分群
+$\langle z\rangle$ がある．$s^2$ はこれに属する．
+$W^z$ 上の二つの法文字は忠実で互いに逆なので，$s$ は $z$ に
+恒等か反転で作用する．$s^2$ が位数四なので恒等しかない．
+全ての外側の元が $z$ と可換であり，これらは $F$ を生成するから
+二面体群は除かれる．$H=\langle z\rangle$ では $s,zs$ が可換な位数八の
+元だから $z$ の位数は四か八である．八なら $s^2=z^{\pm2}$ となり
+$s z^{\mp1}$ が対合となって矛盾する．よって $F=\langle s\rangle$ である．
+\end{proof}
+
+\section{一節点の平滑化の底}\label{sec:base}
+
+\subsection{半普遍族への延長}
+
+\eqref{eq:Z} を仮定する．\cite[定理8.1，命題8.3とその証明]{na-main}
+により半普遍底は節点の平滑化パラメータ $t$ を座標とする円板で，
+$H^0(Z,T_Z)=0$ である．元の平滑化の円板からこの円板への写像は
+非定数で全射の芽となるので，半普遍族の滑らかなファイバーも
+$\mathcal M_2$ に属する．
+
+\begin{lemma}\label{lem:extend}
+$Z$ の自己同型は半普遍族の自己同型の芽に一意に延びる．
+有限群 $F$ の作用については共通の小円板をとり，底での作用を
+$t\mapsto\nu(s)t$ とできる．
+\end{lemma}
+\begin{proof}
+中心の同定を自己同型で変更し，半普遍性を使えば延長がある．
+誘導された底の写像は一次変形への可逆作用から微分が可逆である．
+次に中心で恒等である延長が恒等であることを示す．
+その引戻しと恒等との差が $t^j$ で割り切れるとする，$j\ge1$．
+$t^j$ で割り，$t=0$ に制限すると，$\OO_{\mathcal Z}$ から $\OO_Z$ への
+導分を得る．底の座標 $t$ の像は定数であるが，節点で $dt=0$ だから
+この定数は零である．従って導分は $T_Z$ の大域切断であり零となる．
+これで帰納的に差が任意の冪で割れ，正則性から恒等である．
+一意性から群作用となり，底の有限群作用は座標を平均して線形化できる．
+\end{proof}
+
+\subsection{二つの母線族と体積形式}
+
+節点での局所方程式を $q(x)=t$，$q$ は四変数の非退化二次形式とする．
+全空間は滑らかで，作用の微分を $D_s$ とすると
+\[
+            q(D_s x)=\nu(s)q(x),\qquad
+            \eps(s)=\det(D_s)/\nu(s)^2\in\{1,-1\}.
+\]
+$\eps=1$ は節点のブローアップの例外二次曲面で二つの母線族を
+それぞれ保つことに等しい．実際 $q=\det A$ と書けば，二つの母線族を
+保つ射影作用は左右からの可逆行列の積であり，交換するものは
+さらに転置を施したものである．前者は二つの $\PP^1$ 上の自己同型を
+持ち上げることで得られ，二次曲面上の作用から射影作用が決まる．
+スカラーも許して行列式を計算すると，転置の有無が上の符号を与える．
+従って $\eps(s)=1$ なら $s$ は両方の小解消に一意に持ち上がる．
+ブローアップから各母線を潰す写像のファイバーを保ち，
+小解消は正規なので正則写像が降りるためである．
+
+$Z$ の双対化層の生成元への作用は
+\begin{equation}\label{eq:res}
+            \lambda_Z(s)=\frac{\det D_s}{\nu(s)}=\eps(s)\nu(s).
+\end{equation}
+節点での留数 $\operatorname{Res}(dx_1\wedge\cdots\wedge dx_4/q)$ の
+変換則から従う．持上げがある場合は，節点の外での比較から
+$W_\pm$ の体積形式への作用も同じである．
+
+\begin{lemma}\label{lem:fibre}
+半普遍族の底への作用が自明な有限部分群は，各滑らかなファイバーで
+三次に自明に作用し，両小解消に持ち上がる．
+この主張には消滅球面の原始性は不要である．
+\end{lemma}
+\begin{proof}
+一節点，$e(Z)=1$ なら節点パラメータが座標となることも
+\cite[命題8.3，定理8.1の証明の結び]{na-main} から従う．
+滑らかな三次は交叉形式で偏極され，周回の対数の階数は一，
+消滅周期は単純零点をもつ \cite[命題8.3，定理8.4]{na-main}．
+従って \cite[系8.6]{na-rot} より原点の近くで三次への作用は自明である．
+特に各正則三形式は保たれる．相対双対化層を制限したときの大域切断の次元は各ファイバーで
+一なので，固有平坦族での基底変換により中心の生成元を相対的な切断に
+延長できる．従って $\lambda_Z=1$ となり，
+\eqref{eq:res} より $\eps=1$ である．
+\end{proof}
+
+\begin{lemma}\label{lem:parity}
+消滅球面の類を原始元 $\delta$ の $m$ 倍とする．
+$m$ が奇数なら，有限位数の自己同型が半普遍底に位数二の作用を
+誘導することはない．ここでも $e(Z)=1$ とする．
+\end{lemma}
+\begin{proof}
+そのような元 $s$ があれば $\nu(s)=-1$ で，
+$s^2$ は補題~\ref{lem:fibre} により滑らかな三次に自明に作用する．
+$t$ から $-t$ への正の半周での整三次ホモロジーの平行移動の後に
+$s^{-1}$ を施すと，交叉形式 $Q$ を保つ整自己同型 $B$ ができる．
+平行移動の自然性と $(s^2)_*=I$ により，$B^2$ は正の一周の変換
+\[
+               T=I\pm m^2\delta Q(\delta,-)
+\]
+である．$B$ は $T$ と可換なので符号を替えて $B\delta=\delta$ とできる．
+$Q(\delta,f)=1$ を満たす整元 $f$ を選ぶと
+\[
+ Q(f,Bf)=Q(Bf,B^2f)=Q(Bf,f)\mp m^2
+\]
+となり，$2Q(f,Bf)=\mp m^2$ は不可能である．
+これは \cite[定理1.1]{pg-roots} の偶奇の障害の直接の証明でもある．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:node} (1) の証明]
+$s\in F$ に対し $s^2$ は母線族をそれぞれ保ち，小解消上で
+$(-1,-1)$ 曲線を保つ．従って定理~\ref{thm:sign} と \eqref{eq:res} より
+$\nu(s)^2=1$ である．補題~\ref{lem:parity} より $\nu(s)=1$ となる．
+よって補題~\ref{lem:fibre} により $s$ 自身が小解消に持ち上がる．
+そこでは体積形式を保ち，例外曲線上に固定点をもつので，
+非自明なら補題~\ref{lem:elliptic} により固定集合は一本の楕円曲線である．
+従って例外曲線全体を固定することはない．群のリストは
+定理~\ref{thm:sign} から従う．
+\end{proof}
+
+\section{固定曲線の退化と二つの法束}
+
+\subsection{節点での同時線形化}
+
+\begin{proof}[定理~\ref{thm:node} (2) の証明]
+有限群 $F$ の固定点 $o$ の近くで，全空間の座標を平均して作用を
+線形化する．底での作用は自明なので不変関数 $t$ を
+$F$ 同変な座標変換で二次形式にできる．実際，Hesse 行列の動径積分で
+$t(x)=x^{\mathsf t}H(x)x$ と対称行列をとれば，$H(0)$ は可逆であり，
+$H(0)^{-1}H(x)$ は共役で変換する．その恒等に近い平方根を $x$ に
+掛けるのが所要の座標変換である．
+
+$q=\det A$ としたとき，二つの母線族を保ち $q$ を保つ線形作用は
+$A\mapsto B A D^{-1}$，$B,D\in\SL_2(\C)$ と書ける．
+実際，先の射影作用の記述で左右の行列式をそろえ，同時にスカラーを
+掛ければよい．核は共通の符号である．$F$ の逆像を $\widetilde F$ とする．
+$\widetilde F$ の各元の二つの二次元表示でのトレースは等しい．
+実際，$s\ne1$ なら小解消の固定楕円曲線は例外曲線と交わり，
+その像は節点を通る曲線だから，線形作用 $A\mapsto BAD^{-1}$ は
+固有値一をもつ．従って $B,D$ は一つの固有値を共有し，行列式一なので
+トレースが一致する．核の元でも同じである．
+
+有限群の複素表現は指標で決まるので，二つの表示を基底変換で一致させられる．
+基底変換の行列式は一に調整できる．よって作用は共役の形になる．
+節点での表現は忠実である．実際，微分が恒等なら近くで作用が恒等となり，
+中心が既約だから中心全体で恒等となる．
+\end{proof}
+
+\subsection{固定点の貼合せとフロップ}
+
+\begin{proof}[定理~\ref{thm:node} (3)，(4) の証明]
+$s\ne1$ について $B_s$ を対角化し，
+\[
+             A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+    \qquad s(A)=\begin{pmatrix}a&\rho^{-1}b\\\rho c&d\end{pmatrix}
+\]
+とする．$\rho$ は $\ord(s)$ 次の原始根である．固定部分の平滑化は
+$b=c=0,\ ad=t$ である．中心での二枝は小解消で例外曲線の
+相異なる二点に至る．実際，$A=x y^{\mathsf t}$ として
+$W_+$ は $[x]$，$W_-$ は $[y]$ を記録する小解消とする．
+$a$ 軸の点を $P$，$d$ 軸の点を $Q$ とすれば，
+両方の小解消でそれぞれ $[1:0],[0:1]$ に至る．
+$P$ の近くの $W_+$ では
+\[
+               (a,b,u),\qquad c=au,\quad d=bu
+\]
+が座標で，例外曲線は $a=b=0$，固定曲線は $b=u=0$ である．
+特に $P$ での例外曲線の接固有値は $\rho$ である．
+もう一方の点や小解消についても同様である．
+
+小解消上の固定集合は一本の楕円曲線であるから，中心の固定曲線の
+正規化がこの楕円曲線になり，二つの小解消で同じ $E$ を得る．
+局所の二枝以外には節点上での成分はない．滑らかなファイバーへの
+作用は非自明である．実際，局所で共役作用が非自明である．
+補題~\ref{lem:fibre} と \cite[定理6.101]{na-main} により，
+固定集合は一本の種数二曲線である．
+
+$\rho\ne\rho^{-1}$ とする．補題~\ref{lem:elliptic} より
+$L_\pm$ は次数零である．二つの束の間の同型は $P,Q$ の外で既にある．
+$P$ の近くで $W_-$ の座標を $(a,c,v)$，$b=av,\ d=cv$ とすれば，
+$a\ne0$ のとき
+\[
+                       c=au,\qquad v=b/a .
+\]
+従って $\rho$ 固有直線 $u$ 方向から $c$ 方向への微分は $a$ 倍であり，
+$P$ に単純零点をもつ．$Q$ の近くでは $W_+$ の座標は
+$(d,c,b/d)$，$W_-$ の座標は $(d,b,c/d)$ となる．
+$\rho$ 固有直線 $c$ 方向から $c/d$ 方向への微分は $1/d$ 倍であるから，
+$Q$ に単純極をもつ．これで
+$L_-\otimes L_+^{-1}\simeq\OO_E(P-Q)$ となる．
+$P\ne Q$ なのでこの差は非自明である．
+少なくとも一方の $L_\pm$ が非自明となり，その側では
+$N_{E/W_\pm}\simeq L_\pm\oplus L_\pm^{-1}$ の大域切断は零となる．
+\end{proof}
+
+\subsection{平滑化上の法直線束}
+
+\begin{corollary}\label{cor:normal}
+定理~\ref{thm:node} (4) の状況で，$\mathcal D=\mathcal Z^s$，
+$D_t=\mathcal D_t$ とする．$\mathcal D$ は滑らかな曲面であり，
+$N_{\mathcal D/\mathcal Z}$ の $\rho$ 固有直線束を $\mathcal L$ とすると，
+正規化 $\pi:E\to D_0$ 上で
+\[
+             \pi^*(\mathcal L|_{D_0})\simeq L_+(P)\simeq L_-(Q)
+\]
+となる．特に $E$ が一方の小解消で非零の無限小埋込み変形をもつなら，
+他方の小解消での $E$ および十分小さい全ての $t\ne0$ での $D_t$ は
+無限小埋込み変形をもたない．
+\end{corollary}
+\begin{proof}
+$\mathcal D$ は有限位数の元の固定集合なので滑らかである．
+節点以外では射影の微分が固定部分でも全射であり，
+節点では $ad=t$ である．$\rho$ 方向は節点の近くで $c$ 方向である．
+$W_+\to\mathcal Z$ の微分で $L_+$ からこの束の引戻しへの写像をとると，
+先ほどの座標より $P$ だけに単純零点をもつ．$W_-$ からは $Q$ だけに
+単純零点をもつ．これで式を得る．もう一つの固有直線束では
+$\rho$ と $\rho^{-1}$，$P$ と $Q$ を交換すればよい．
+
+例えば $E$ が $W_+$ 上で無限小埋込み変形をもてば $L_+=\OO_E$ である．
+このとき二つの直線束の引戻しは $\OO_E(P),\OO_E(Q)$ となる．
+どちらも切断の空間は一次元で，非零切断は $P,Q$ の一方だけで零になる．
+従って節点で両点の値を貼り合わせることができず，
+$H^0(D_0,N_{\mathcal D/\mathcal Z}|_{D_0})=0$ である．
+$\mathcal D\to\Delta$ は上の局所表示より平坦で，法束は局所自由だから，
+半連続性より近傍の $D_t$ でも同様である．その制限は
+$N_{D_t/\mathcal Z_t}$ に一致する．
+\end{proof}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.21　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.22　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [相対周期と留数](papers/period-residues.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -22,6 +22,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 局所の変分写像と幅を混合面積で計算する | [トーリック三次元特異点の変分写像と混合面積](papers/toric-variation.tex)・[面積と全域木の検算](scripts/toric_variation.py) |
 | 第三 Betti 数四の平滑化で節点を判別する | [第三 Betti 数四の平滑化と孤立完全交叉](papers/isolated-boundaries.tex)・[交叉形式と周期の検算](scripts/isolated_boundaries.py) |
 | 節点境界を小解消して $M_1$ に移る | [課題 5 の方針・ノート](research/tasks/conifold.md)・[主稿 §8](papers/sections/primitive-boundary.tex) |
+| 一節点の対称性を小解消と平滑化に移し、固定曲線の法束を比べる | [一節点の平滑化と有限自己同型](papers/nodal-actions.tex)・[体積形式の文字と法束の検算](scripts/nodal_actions.py) |
 | $M_1$ を平滑化で得るときの障害を調べる | [ノート §5](research/NOTES.md#積を平滑化として得る方向)・[主稿 §7](papers/sections/rigid.tex)・[重複した枝と完全微分](papers/plane-smoothings.tex) |
 | 五次上で曲線を全次数同時に数え、稠密な整曲線を作る | [二十五本の直線を辿る経路](papers/quintic-walks.tex)・[有理数と有限列による検算](scripts/quintic_walks.py) |
 | 有限群の固定曲線と三次コホモロジーへの作用を調べる | [固定曲線と有限回転群](papers/finite-rotations.tex)・[局所公式と置換の検算](scripts/finite_rotations.py) |
@@ -126,6 +127,12 @@ A の共通収縮先、B の周期と変形成分、C の存在問題を同じ�
 同稿定理 5.1、6.1 と系 6.3–6.4。節点族の精密第二 Chern 類の放物成分が型 $(2,2)$ となる必要十分条件は、各端で指定した低次項が消えること。球面で特異値九つなら中央の Higgs 写像のただ一つの零点で交点数が決まる。その値に九つの幅の積を掛けると整数の平方である。指定した $w=52$、幅245の端をもつなら、**残る八幅の積は245を法として平方**でなければならない。十端で位数二の平滑化があれば放物部分は負定値で、その端の一次係数が零なら精密類のスカラー関数は複素絶対周期を法として零になる。いずれも族の存在は仮定している。
 
 同稿定理 7.1、8.2、8.5。指定した幅245の周期の芽を含む節点族で、通常の周期曲線上に原始消滅方向を**正規化幅一の端まで運ぶ道**があるとする。道の自己交叉を許す。幅一の端で平滑化の位数と局所次数の比が整数なら、種数 $g$、特異値数 $s$ の底から通常の周期曲線の正規化への次数 $h$ は $31h\le20(2g+s-2)$。整数性を問わず球面で $s\le11$ なら $h\le s-8$。九端の球面で $w=52$ の指定した端をもち、単純弧で幅一に至るときは、放物格子の行列式は $60270$ に決まる。コンパクトな底への延長と道の存在はともに未解決である。
+
+## 一節点の対称性と固定曲線の法束
+
+[独立稿「一節点の平滑化と有限自己同型の固定曲線」](papers/nodal-actions.tex) 定理 1.1。$M_1$ と同じ整数ホモロジーをもち、標準束自明で $\partial\bar\partial$ 補題を満たすコンパクト複素三次元多様体を仮定する。体積形式を保たない有限位数の自己同型は、位数八で四点を固定する型に限られ、$(-1,-1)$ 曲線を保てない。この型の存在は未決である。
+
+定理 1.2・系 5.1。主稿定理 8.1 の原始一節点の中心の有限群作用は、両小解消に持ち上がり、半普遍平滑化の底に恒等的に作用する。したがって周期の三重対称性は中心の有限位数の自己同型からは来ない。各非恒等元は平滑化で種数二曲線を固定し、中心でその曲線は楕円曲線の二点を貼り合わせたものになる。位数三以上なら両小解消での法固有直線束の差がその二点の差であり、少なくとも一方では固定楕円曲線に無限小埋込み変形がない。
 
 ## M₂ の境界から M₁ を構成する
 
@@ -447,6 +454,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [support.py](scripts/support.py) ・ [support.cpp](scripts/support.cpp) ・ [six.cpp](scripts/six.cpp) | 命題 6.68 の整数格子と残り三例の照合、定理 6.69 の六元・七元部分和 |
 | [circulation.py](scripts/circulation.py) | 命題 6.66・系 6.67 の整数閉路の指数と指標、定理 6.69 の七元部分和で残る四対の再検査 |
 | [periods.py](scripts/periods.py) | 命題 6.13 の整数基底の交叉数と留数周期比の有理区間評価。実部の等式には複素共役も用いる。定理 6.26 の第二の関係の Abel–Jacobi 像の虚部の比と二倍の非消滅 |
+| [nodal_actions.py](scripts/nodal_actions.py) | [一節点の対称性の稿](papers/nodal-actions.tex) §§2–3、5。正則 Lefschetz 数の円分体での平均 72 件、四点の符号、法束の次数の合同、小解消間の二座標での微分を検算。Python 3、SymPy |
 | [finite_rotations.py](scripts/finite_rotations.py) | [有限回転群の稿](papers/finite-rotations.tex) §§4–6、8。成分 60 以下の球面型、六点の全 720 置換、連結和の複素外積と正則 Lefschetz 数の局所寄与を検算。Python 3、SymPy |
 | [period_germs.py](scripts/period_germs.py) | [周期の芽の稿](papers/period-germs.tex) §§2–6。横断性、湯川結合、分数冪の接触、全回転型の固定点群と整数条件108件、位数三の偏極付き整変動の行列。 |
 | [five.py](scripts/five.py) | 定理 6.19–系 6.21 の辺長、トレースの不等式、法 11 の貼り合わせ、二つの積の直交補上の条件と交点数の整性。分割と交点数の論証は本文にある |
