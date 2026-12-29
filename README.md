@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.17　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.18　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [相対周期と留数](papers/period-residues.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -110,7 +110,7 @@ A の共通収縮先、B の周期と変形成分、C の存在問題を同じ�
 
 同稿定理 5.1、6.1 と系 6.3–6.4。節点族の精密第二 Chern 類の放物成分が型 $(2,2)$ となる必要十分条件は、各端で指定した低次項が消えること。球面で特異値九つなら中央の Higgs 写像のただ一つの零点で交点数が決まる。その値に九つの幅の積を掛けると整数の平方である。指定した $w=52$、幅245の端をもつなら、**残る八幅の積は245を法として平方**でなければならない。十端で位数二の平滑化があれば放物部分は負定値で、その端の一次係数が零なら精密類のスカラー関数は複素絶対周期を法として零になる。いずれも族の存在は仮定している。
 
-同稿定理 7.1、8.2、8.5。指定した幅245の周期の芽を含む節点族で、通常の周期曲線上に原始消滅方向を**正規化幅一の端まで運ぶ道**があるとする。道の自己交叉を許す。種数 $g$、特異値数 $s$ の底から通常の周期曲線の正規化への次数 $h$ は $5h\le4(2g+s-2)$。球面で $s\le11$ なら $h\le s-8$。九端の球面で $w=52$ の指定した端をもち、単純弧で幅一に至るときは、放物格子の行列式は $60270$ に決まる。コンパクトな底への延長と道の存在はともに未解決である。
+同稿定理 7.1、8.2、8.5。指定した幅245の周期の芽を含む節点族で、通常の周期曲線上に原始消滅方向を**正規化幅一の端まで運ぶ道**があるとする。道の自己交叉を許す。幅一の端で平滑化の位数と局所次数の比が整数なら、種数 $g$、特異値数 $s$ の底から通常の周期曲線の正規化への次数 $h$ は $31h\le20(2g+s-2)$。整数性を問わず球面で $s\le11$ なら $h\le s-8$。九端の球面で $w=52$ の指定した端をもち、単純弧で幅一に至るときは、放物格子の行列式は $60270$ に決まる。コンパクトな底への延長と道の存在はともに未解決である。
 
 ## M₂ の境界から M₁ を構成する
 
@@ -161,7 +161,7 @@ $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則�
 
 同稿定理 1.4・5.1、系 5.3。幅 $245$ の端を含む節点族で、中央の Higgs 写像が標識を戻した周期曲線の内部で消えなければ、通常の周期曲線への次数は **$(2g+s-2)/2$ 以下**。また [§6 の十三の端](papers/sections/packing.tex) を含む指定局所型でモノドロミーが忠実なら、十三端ちょうどでは種数 $19$ 以上、球面では $57$ 端以上。全ての端で半周の商を用いなければ、それぞれ $21$ と $61$ に上がる。
 
-[独立稿「周期曲線の被覆とフロップの個数」](papers/period-covers.tex) 定理 1.1–1.2・系 4.3。幅245のこの芽を含む種数 $g$、特異値数 $s$ の節点族があるなら、通常の周期像の正規化への次数 $h$ は $6(2g+s-2)/7$ 以下。周期曲線が一端なら $s\le h\le12(g-1)$。[短い閉路と二次外積](papers/sections/period-short.tex)・[面積が $2\pi$ の場合](papers/sections/period-euclidean.tex)・[カスプから戻る二本目の弧](papers/sections/period-twists.tex)・[対合と二つの回転](papers/sections/period-fifths.tex) による。$2g+s-2\le T$ の族を含む変形成分に入るフロップは $2^{4T}T\,T!$ 通り以下。一つの族と同定を固定すると、全空間に延びるこの列の曲線の整数結合は階数 $6g-6+s-2a$（$a$ は体積形式の直線束の延長の次数）以下で、全ての台の和集合が有限である。族を変えても、フロップ後の変形成分に十一端以下の球面族がある選択は、全ての有限部分集合のうち高々 **40 通り**。列の末尾で36通り、初期モデルを一回のフロップまで選べば20通りとなる。
+[独立稿「周期曲線の被覆とフロップの個数」](papers/period-covers.tex) 定理 1.1–1.2、6.1・系 4.3。幅245のこの芽を含む種数 $g$、特異値数 $s$ の節点族があるなら、通常の周期像の正規化への次数 $h$ は $6(2g+s-2)/7$ 以下。[正規化に端が二つ以上あれば](papers/sections/period-two-cusps.tex)、**$17h\le12(2g+s-2)$**。第二の端の幅、消滅方向の一致、平滑化の横断性を問わない。周期曲線が一端なら $s\le h\le12(g-1)$。[短い閉路と二次外積](papers/sections/period-short.tex)・[面積が $2\pi$ の場合](papers/sections/period-euclidean.tex)・[カスプから戻る二本目の弧](papers/sections/period-twists.tex)・[対合と二つの回転](papers/sections/period-fifths.tex) による。$2g+s-2\le T$ の族を含む変形成分に入るフロップは $2^{4T}T\,T!$ 通り以下。一つの族と同定を固定すると、全空間に延びるこの列の曲線の整数結合は階数 $6g-6+s-2a$（$a$ は体積形式の直線束の延長の次数）以下で、全ての台の和集合が有限である。族を変えても、フロップ後の変形成分に十一端以下の球面族がある選択は、全ての有限部分集合のうち高々 **40 通り**。列の末尾で36通り、初期モデルを一回のフロップまで選べば20通りとなる。
 
 [多角形稿の定理 1.3・§7](papers/sections/polygon-continuation.tex) は $b=2$ で、この列の曲線を有限本選んだ和のうち、一つのコンパクトな節点族の全空間上の解析的サイクルに延びる選択が有限個であることを示す。また、精密第二 Chern 類を記録した周期曲線の芽の連結成分から通常の周期像の正規化への次数に上限を置くと、そのような節点族と同じ変形成分に入れるフロップの選択は、族を変えても有限個である。底の種数と特異値数に上限を置いてもよい。節点族の存在を仮定した制約である。
 
@@ -392,7 +392,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [period_residues.py](scripts/period_residues.py) | [相対周期と留数](papers/period-residues.tex) §§2–8。680組の局所指数、42通りの四階微分作用素と二階微分の式、捩れのある境界格子の例、245個の剰余、二端の回転の位数と小さい球面の分岐 |
 | [period_covers.py](scripts/period_covers.py) | [周期曲線の被覆稿](papers/period-covers.tex) §3・5。有限位数の固有値と中央の零点の候補、面積の等号条件、二本目の弧とトレースの上界、球面の分岐条件、8文字までの全置換による周期型の個数、定理 1.2 の被覆の二つの和の250入力を検算。標準ライブラリのみ |
 | [cusp_comparison.py](scripts/cusp_comparison.py) | [カスプ稿](papers/cusp-comparison.tex) §§2,4,5。重根を含む Hankel 行列式と Toda 方程式、階数四の最良上界、幅 245 と十三の端の有理区間、球面上の候補の列挙 |
-| [period_traces.py](scripts/period_traces.py) | [面積が境目の場合の排除](papers/sections/period-euclidean.tex) に使う三つの半回転、固定平面、[二回転への道の選択](papers/sections/period-twists.tex)、[相反四次多項式と Lagrange 平面](papers/sections/period-fifths.tex) の行列恒等式を記号計算。SymPy が必要 |
+| [period_traces.py](scripts/period_traces.py) | [二端での周回と弧の上界](papers/sections/period-two-cusps.tex)、 [面積が境目の場合の排除](papers/sections/period-euclidean.tex) に使う三つの半回転、固定平面、[二回転への道の選択](papers/sections/period-twists.tex)、[相反四次多項式と Lagrange 平面](papers/sections/period-fifths.tex) の行列恒等式を記号計算。SymPy が必要 |
 | [abel_jacobi.py](scripts/abel_jacobi.py) | [三鎖積分稿](papers/abel-jacobi.tex) 命題 4.1。有限体で二十方向につき一周の倍率とその逆の対数微分を算出。40 件の混合一次変形を五次式に戻して Laurent 係数を全て検算。標準ライブラリのみ |
 | [pfaffian_lattices.py](scripts/pfaffian_lattices.py) | [格子稿](papers/pfaffian-lattices.tex) §§1, 6–7。標識つきの木から作る整数行列54組で商、周回、行列式五と逆変分を検算。実際の消滅基底の解析的同定は検算の対象外。python3 scripts/pfaffian_lattices.py（NumPy、SymPy）。 |
 | [pfaffian_motives.py](scripts/pfaffian_motives.py) | [モチーフ稿](papers/pfaffian-motives.tex) §§2, 4。19個の奇数階数、129組の線形切断、旗の9個の小行列式、交点数3の例を整数上で検算。python3 scripts/pfaffian_motives.py（Python 3.8 以上、標準ライブラリ、最適化なし）。 |

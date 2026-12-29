@@ -1,0 +1,480 @@
+% !TeX root = ../period-covers.tex
+\section{端が二つ以上ある場合}\label{sec:more-cusps}
+
+\begin{theorem}\label{thm:two-cusps}
+定理~\ref{thm:degree} の仮定の下で，通常の周期曲線の正規化 $Y$ が
+二つ以上の端をもつならば
+\[
+                 \delta\ge\frac{17}{12},\qquad 17h\le12H .
+\]
+等号 $\delta=17/12$ では $\bar Y=\PP^1$，二端と二つの内部の回転があり，
+回転の位数の組は $(2,12),(3,4)$ のいずれかである．
+第二の端の幅と，二端を結ぶ道での消滅方向には条件を課さない．
+\end{theorem}
+
+第3節の議論にもう一つの端を入れるには，その周回に含まれる
+有限位数の部分を取り出す必要がある．また最初の接触が対合の点で起きるとき，
+残る二点のうち\emph{端の側を指定して}二本目の弧をとる．
+
+\subsection{第二の端の射影的モノドロミー}
+
+$\delta\le4/3$ と仮定する．第3節で示した $\delta\ge7/6$ と
+$\delta$ の定義から，$\bar Y=\PP^1$ で，二端 $y_0,y_1$ と二回転があり，回転の位数は
+$(3,3)$ または $(2,b_0)$，$b_0=3,4,5,6$ である．
+端 $y_0$ の幅は $k=245$ であり，$y_1$ では
+補題~\ref{lem:slopes} から $0<\eta_{y_1}<1$ である．
+$N_u=uQ(u,-)$ と書く．以下，大文字は整シンプレクティック行列とする．
+$y_0$ の作用を $T=I+kN_v$ とし，$y_1$ でも原始消滅ベクトル $u$ を
+固定する符号を選んで作用を $C$ と書く．
+
+\begin{lemma}\label{lem:second-end}
+有理シンプレクティック平面の直交和 $V\oplus W$ で
+\[
+ C=C_0+tN_u,\qquad C_0=I_V\oplus R,\qquad
+ u\in V,\quad c=\tr R\in\{-2,-1,0,1\},\quad t\ge1/6
+\]
+と書ける．$R$ は有限位数で，$c=-2$ なら $R=-I$ である．従って
+\begin{equation}\label{eq:second-end}
+ \tr C=2+c,\quad\tr(C^2)=c^2,\qquad
+ Q(v,C^2v)=cQ(v,Cv)-(2-c)tQ(u,v)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$x\mapsto y_1$ とし，正の周回の $e_x$ 乗は
+$C^{e_x}=I+k_x N_u$，ここで $k_x=d_x\kappa_x$ は実際の幅である．
+$u^\perp/\Q u$ では有限位数の整行列となる．その固有値は
+$\exp(\pm2\pi i\eta_{y_1})$ である．実際，$y_1$ の局所座標を
+$z^{e_x}$ とすれば，$z$ から $\exp(2\pi i/e_x)z$ へ動くときの
+体積形式の規格化の比は位数 $d_x$ の消滅周期で読める．
+周期ベクトルは商平面の複素化に非零の極限をもち，その直線での固有値が
+$\exp(-2\pi i d_x/e_x)$ となる
+\cite[定理8.4の証明]{zr-main}．
+従って商平面での位数 $n$ は $2,3,4,6$ のいずれかである．
+$C^n$ はユニポテントで，対数から $C^n=I+ntN_u$，
+$t=k_x/e_x=\kappa_x\eta_{y_1}$ となる．
+$nt$ は正整数である．$C_0=C(I-tN_u)$ の固定平面とその直交補をとる．
+$C_0^2-c C_0$ は両平面でスカラーなので最後の式を得る．
+\end{proof}
+
+\subsection{最初の接触からもう一方の端への弧}
+
+内部の二回転の作用を $A,B$ とする．位数の組が $(2,b_0)$ ならば，
+$A$ は補題~\ref{lem:cone-table} の正定値の $J$ か対合 $D$ である．
+$B$ の符号も同補題に従う．双曲平面での $A,B,C$ に対応する
+正の小周回のトレースを順に
+\[
+           0,\quad b=2\cos(\pi/b_0),\quad 2
+\]
+ととる．$1\le b<1.733$ である．位数の組が $(3,3)$ ならこれらを
+$1,1,2$ とする．
+
+補題~\ref{lem:length}，\ref{lem:trace-major}，
+\ref{lem:second-charge} の証明がこの場合も適用できる．
+実際，二回転の小周回をそれぞれ巡回群の直積の標準生成元へ送り，
+一つの端の像を恒等元，他の端の像を積の逆元にとって有限被覆を作れば，
+内部を埋めると標識付き周期ははめ込みとなる．必要ならさらに
+有限被覆で端のモノドロミーをユニポテントにする．端での計量の
+漸近式はもとの節点族との共通の有限被覆に引き戻して得られる．
+$y_0$ の消滅率と幅は変わらず，巡回群への制限には同じ評価を使える．
+要約すると，$y_0$ の正の小周回 $\tau$ を幅一の平行移動にとったとき，
+$\mu$ の左下成分の絶対値を $L_\mu$ として，
+\begin{equation}\label{eq:bounds-two}
+\begin{gathered}
+  |\tr M_\mu|\le X^3-2X,\qquad
+  |\lambda_2(M_\mu)|\le2+X^4+X^3,\qquad
+       X=\max(2,|\tr\mu|),\\
+  L_\mu\le11.61\ \Longrightarrow\ Q(v,M_\mu v)=0 .
+\end{gathered}
+\end{equation}
+ここで $\lambda_2$ は二次外積のトレースである．
+$L_\mu>0$ の最小値 $L$ は $y_0$ の最初の接触で実現され，
+$L\le6\delta\le8$ である．命題~\ref{prop:dihedral} の証明と同じく，
+最初の接触で得る単純な弧の片側に，一つだけ残る回転か端をとる．
+接点が位数二の点の場合は半回転を使う．
+
+\begin{lemma}\label{lem:chosen-turn}
+その一つの正の小周回を $\alpha$ として $L_\alpha=L$，
+$a=\tr\alpha$，$\sigma=\tau\alpha$，$x=L-a>2$ とおく．
+残る二点への小周回 $\beta,\gamma$ を積が $\sigma^{-1}$ となるようにとる．
+位数の組が $(2,b_0)$ ならば次のことができる．
+\begin{enumerate}
+\item $\alpha$ が位数二の点以外で $x\ge3.55$ ならば，
+位数二の点への小周回 $\mu$ について $L_\mu\le11.61$ とできる．
+\item $\alpha$ が位数二の点で $x\ge3.86$ ならば，
+$y_1$ への小周回 $\mu$ について $L_\mu\le11.61$ とできる．
+\item $\alpha$ が $B$ の点で $x\ge3.86$ ならば，
+同じく $y_1$ を選べる．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$\tau,\alpha,\beta,\gamma$ の生成系で，$\sigma$ は双曲型である．
+実際，二つの値ずつに分ける単純閉曲線で，二回転の位数がともに二と
+いう場合もない．補題~\ref{lem:turn} の証明ではトレース二の放物型でも
+非対角成分の積の式は同じである．$d=\tr\beta,\ e=\tr\gamma$ とし，
+$2\cosh l=x$ とおくと
+\begin{equation}\label{eq:chosen-turn}
+ L_\beta=\frac{x+a}{x^2-4}
+   \left(xd+2e+2\sqrt{x^2-4+d^2+e^2+xde}\cosh w\right).
+\end{equation}
+$\sigma$ の冪で同時に共役し $|w|\le l$ とでき，$\gamma$ には
+$d,e$ を交換して余弦の引数を $l-|w|$ とした式を使える．
+後者では隣接する二つの道から近い方を選ぶ．異なる選択を使うときも
+それぞれ小周回系を伴う．
+
+(1) では $d=0$ である．$a=2$ なら
+\[
+         L_\beta\le\frac{2b+x\sqrt{x^2-4+b^2}}{x-2}
+                  \le\frac{3.47+x^2}{x-2}\qquad(3.55\le x\le6).
+\]
+$a=b$ なら
+\[
+        L_\beta\le\frac{(x+b)(4+x^2)}{x^2-4}
+                    \qquad(3.55\le x\le7).
+\]
+いずれも凸な上界で，両端で $11.61$ 未満である．
+(2)，(3) では $d=2$ であり，$a,e$ は $0,b$ のいずれか一つずつ
+だから
+\[
+                  L_\beta\le\frac{x(x+b)}{x-2}.
+\]
+$3.86\le x\le6$ では $b$ を $1.733$ で置き換えても凸であり，
+両端で $11.61$ 未満になる．
+
+$6<x\le8$ とする．どちらの順でも，$L_\beta>11.61$ ならば
+\[
+        \cosh w>\frac{11.61(x^2-4)}{2x(x+b)}-1>3 .
+\]
+従って $\exp(l-|w|)<8/(3+\sqrt8)$，
+$\cosh(l-|w|)<1.06$ となる．$a=0$ なら
+\[
+   L_\gamma<\frac{x(b+2)}{x-2}+0.12\,\frac{x(x+b)}{x^2-4}<6 ,
+\]
+$a=b$ なら
+\[
+   L_\gamma<\frac{(x+b)(4+2.12x)}{x^2-4}<6 .
+\]
+ともに $L=x+a$ の最小性に反する．
+\end{proof}
+
+\subsection{位数三の二点}
+
+\begin{lemma}\label{lem:two-threes}
+位数の組 $(3,3)$ は生じない．
+\end{lemma}
+\begin{proof}
+$A^3=B^3=I$ となる符号を選ぶ．両方で $Q(v,Av)=0$ などの
+直交条件が成り立てば，補題~\ref{lem:order-three} の証明から
+両方が $v$ を固定し，残る $C$ もこの直線を保つので不変周期の矛盾を得る．
+三つのうち一つが $v$ を固定し，他の一つで直交すれば残る一つでも
+直交する．これは積が符号を除き $T^{-1}$ であることから分かる．
+
+最初の点の作用を $F$ とする．$x\ge3.55$ なら
+補題~\ref{lem:turn} の \eqref{eq:turn} で残る二点のどちらかの
+$L_\mu$ は $11.61$ 以下となる．実際，$F=A,B$ なら上界は
+\[
+       \frac{x+1}{x-2}\big(2+\sqrt{x+1/(x+2)}\big),
+                    \qquad 3.55\le x\le7 ,
+\]
+$F=C$ なら
+\[
+       \frac{x+2}{x-2}\big(1+\sqrt{x-1}\big),
+                    \qquad 3.55\le x\le6
+\]
+である．第一の根号を $\sqrt{x+0.19}$ で上から抑え，
+両根号にそれぞれ $x=3.55$ での接線を使えば，凸な上界が
+両端で $11.61$ 未満となる．よって二つの直交が得られ，少なくとも
+一つは位数三での固定を与えるから矛盾する．
+
+以下 $x<3.55$ として $P=TF$，$\beta$ の行列を $G$ とする．
+最初の点が位数三なら $Fv=v$ であり，残る位数三を $\beta$ に選ぶ．
+$P^3=I+3kN_v$ から
+\[
+          \tr(GP^2)-\tr(GP^{-1})=3kQ(v,Gv) .
+\]
+左辺の二つの語の双曲平面での絶対トレースは $2x+1,x+2$ なので
+\eqref{eq:bounds-two} の上界の和は $735$ 未満である．よって
+$Q(v,Gv)=0$ となり矛盾する．
+
+最初の点が第二の端なら $L_{\alpha^2}=2(x+2)<11.61$ なので
+\eqref{eq:second-end} より $Q(u,v)=0$ である．
+$c\ne-2$ なら $v=\pm u$ となる．
+$(C_0-I)(C_0^2-cC_0+I)=0$ と $P=C_0+(t+k)N_v$ から
+\[
+   \tr\big(G(P^2-(1+c)P+(1+c)I-P^{-1})\big)
+                     =(2-c)(t+k)Q(v,Gv).
+\]
+今度は上の二つの語での絶対トレースがともに $x+1<4.55$ で，
+$|\tr(GP)|,|\tr G|\le2$ だから左辺は絶対値で $245$ 未満となる．
+従って再び矛盾する．$c=-2$ なら $P^2=I+2tN_u+k(N_v+N_{Cv})$ である．
+位数三では $Q(-,G-)$ の二次形式が半定符号であり，
+$Q(v,Gv)=0$ なら前と同じ矛盾になるから，
+$|\tr(GP^2)-\tr G|\ge k$ である．これも \eqref{eq:bounds-two} に反する．
+\end{proof}
+
+\subsection{位数二の点と固定平面}
+
+以下，位数の組は $(2,b_0)$ とする．
+
+\begin{lemma}\label{lem:no-J-two}
+$A=J$ は不可能である．
+\end{lemma}
+\begin{proof}
+$Q(v,Jv)>0$ より最初の点は $B,C$ のいずれかである．
+補題~\ref{lem:chosen-turn} (1) から $x<3.55$ である．
+最初の点の行列を $F$ とする．$L_\alpha=x+a$，
+$L_{\alpha^2}=a(x+a)<11.61$ なので
+\[
+                 Q(v,Fv)=Q(v,F^2v)=0 .
+\]
+$F=B$ なら補題~\ref{lem:cone-table} により $Bv=v$ であり，
+固定平面をもつ $b_0=3,4,6$ の場合に限られる．$F=C$ では
+\eqref{eq:second-end} より $Q(u,v)=0$ である．
+$c\ne-2$ なら $W$ 上で $Q(-,R-)$ が定符号をもつので $v=\pm u$ となる．
+
+$P=TF$ として，残りの二点で $J$ を先に並べる．$\beta$ を $J$ の
+小周回として $\tr\beta=0$ だから
+$|\tr(\beta\sigma^2)|=x\tr\gamma$ である．
+$F=B$ ならば，固定平面の直交補でのトレースを $f=-1,0,1$ として
+\[
+              \tr(JP^2)-f\tr(JP)=(2-f)kQ(v,Jv).
+\]
+これは命題~\ref{prop:turn-cases} の計算である．
+実際にはこの場合 $x<3.14$ である．補題~\ref{lem:chosen-turn} (1)
+の証明で $a=b$ の上界は $x=3.14$ でも $11.61$ 未満だからである．
+よって $|\tr(JP)|\le4$，$x\tr\gamma<6.28$ と
+\eqref{eq:bounds-two} から矛盾する．
+$F=C,\ c\ne-2$ なら同じ計算で左辺の $f$ を $c$ に，右辺の
+$k$ を $k+t$ に替える．このとき $|\tr(JP)|\le3$，
+$x\tr\gamma<3.55\cdot1.733<6.16$ なのでやはり矛盾する．
+最後に $F=C,\ c=-2$ なら
+\[
+             P^2=I+2tN_u+k(N_v+N_{Cv})
+\]
+であり，$\tr(JP^2)\ge2k$ となって同じ上界に反する．
+\end{proof}
+
+以下 $A=D$，すなわち $D$ は自己共役でトレース零の対合とする．
+$B$ のうち次の二種類を区別する．
+\begin{enumerate}
+\item[(i)] 固定平面をもち，その直交補でのトレースが $b'=-1,0,1$．
+\item[(ii)] 特性多項式が $\Phi_8,\Phi_5,\Phi_3\Phi_6$ のいずれか．
+\end{enumerate}
+符号の選択は補題~\ref{lem:cone-table} に合わせる．
+
+\begin{lemma}\label{lem:DC}
+$c\ne-2$ で，$B$ は (i)，(ii) のいずれかである．
+(i) なら $c=-b'$ である．
+また $y_0$ から戻る単純弧で一つの点を囲むとき，次が成り立つ．
+\begin{enumerate}
+\item $y_1$ を囲むなら $Q(v,Cv)\ne0$．
+\item (i) で $B$ の点を囲むなら $Q(v,Bv)\ne0$．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+小周回は必要な順に選び，積は符号を除いて単位行列とする．
+$D$ の $V,W$ に沿う二つの対角ブロックを $d I,-d I$ と書くと，
+\eqref{eq:split-block} の計算と $Q(u,Du)=0$ から
+\begin{equation}\label{eq:DC}
+ \tr(DC)=(2-c)d,\qquad
+ \tr((DC)^2)=2c+(c^2-2c)d^2+2tQ(Du,C Du).
+\end{equation}
+$c=-2$ なら $C_0$ は自己共役で，最後の項は零である．従って
+$2\tr((DC)^2)+8=(\tr(DC))^2$．$T\equiv I\bmod k$ より
+$2\tr(B^2)+8\equiv(\tr B)^2\bmod k$ である．
+表から可能なのは $B^2+B+I=0$ の場合のみである．
+
+この場合は $c$ によらず $\tr(BD)=0$ なので $2+c\equiv0\bmod k$，
+すなわち $c=-2$ である．$B=-I/2\pm(\sqrt3/2)J'$，$J'$ は正定値の
+複素構造と書ける．すると
+\[
+          \tr((BD)^2)=1+\tfrac34\tr(J'DJ'D)\le-2 .
+\]
+実際，$J'$ と $DJ'D$ はともに正定値の複素構造である．
+一方，$TC$ が $BD$ の逆と符号を除き等しいように選べば
+$\tr(TC)=0$ より $Q(v,Cv)=0$，従って $Q(u,v)=0$ となる．
+よって $\tr((TC)^2)=4$ で矛盾する．
+
+以上で (i)，(ii) が残る．(i) なら \eqref{eq:split-block} と
+$\tr(C^2)=c^2$ より
+\[
+                (b'-2)(c^2-2b')\equiv b'(2+c)^2\pmod k.
+\]
+これは $2(c+b')^2\equiv0\bmod k$ であり，$c=-b'$ となる．
+
+\proofstep{第二の端を囲む場合．}
+$Q(v,Cv)=0$ と仮定する．$P=TC$ は符号と逆を除き $BD$ または
+$DB$ に等しい．従って
+\[
+     \tr(P^2)=c^2-2k(2-c)t Q(u,v)^2 .
+\]
+(ii) ならば補題~\ref{lem:no-orthogonal} の証明で示した通り
+$\tr(P^2)\ge-2$ なので $Q(u,v)=0$ となる．
+(i) でも $\tr P=2+c$ だから \eqref{eq:split-block} によって
+$\tr(P^2)=c^2$ が正確に成り立つ．よってどちらでも $v=\pm u$ である．
+
+このとき $P=C_0+(k+t)N_u$ なので \eqref{eq:DC} を $P$ に使って
+\begin{equation}\label{eq:large-nilpotent}
+  \tr(B^2)=2c+(c^2-2c)\frac{(\tr B)^2}{(2-c)^2}
+                            +2(k+t)Q(Du,C Du) .
+\end{equation}
+ここで $D$ は適宜 $C,T$ の反対側の二点の一方とする．
+左辺と右辺の最後の項を除いた部分の差は絶対値二十未満なので，
+整数 $Q(Du,C Du)$ は零である．$Q(u,Du)=0$ だから $Du=\pm u$ となり，
+全生成元がこの直線を保つ．補題~\ref{lem:three} の不変周期の議論に反する．
+
+\proofstep{固定平面をもつ回転を囲む場合．}
+$Q(v,Bv)=0$ とすると $Bv=v$ で，$B$ と $T$ は可換である．
+$DBT$ が符号と共役を除き $C^{-1}$ となるように選べば
+$\tr(DB)=\tr(DBT)$ となる．\eqref{eq:split-block} と $c=-b'$ より
+$\tr((DB)^2)=c^2=\tr((DBT)^2)$ なので，展開して
+$Q(Dv,B Dv)=0$ となる．従って $Dv$ も固定平面にあり，
+$Q(v,Dv)=0$ から $Dv=\pm v$ で，やはり全生成元が直線を保つ．
+\end{proof}
+
+\subsection{対合に沿う二つの短い閉路}
+
+\begin{proof}[定理~\ref{thm:two-cusps} の証明]
+まず最初の接触は $D$ の点に対応する．実際，
+補題~\ref{lem:DC} により他に可能なのは (ii) で $B$ の点が選ばれる場合だけである．
+このとき $-Q(v,B^2v)>0$ なので $bL>11.61$ である．
+$L\le8$ だから $b_0=5,6$ であり，
+\[
+             x=L-b>11.61/b-b>3.86 .
+\]
+補題~\ref{lem:chosen-turn} (3) で第二の端が選べて矛盾する．
+従って最初は $D$ であり，同補題 (2) により $x=L<3.86$ である．
+
+\proofstep{二次外積による制限．}
+命題~\ref{prop:five} の計算を使う．記号の衝突を避けるため，
+ここから $b$ は $2\cos(\pi/b_0)$ だけに用いる．
+$B D T C$ が符号を除いて単位行列となるように小周回系を選び，
+\[
+\begin{gathered}
+    S=DT,\quad w=Dv,\quad f=\tr B,\quad g=\lambda_2(B),
+       \quad z=\tr(BS),\quad j=\lambda_2(C),\\
+ M=\begin{pmatrix}p&q\\ r&s\end{pmatrix}=
+     \begin{pmatrix}Q(v,Bv)&Q(v,Bw)\\ Q(w,Bv)&Q(w,Bw)\end{pmatrix},
+ \quad n'=q+r,\quad U'=\sum_{\xi=v,w}Q(\xi,(fB-B^2)\xi).
+\end{gathered}
+\]
+ここで $|z|=2+c\le3,\ j=2+2c\in\{0,2,4\}$ である．
+双曲平面で $BS^{-1},BS^2$ に対応する元のトレースの絶対値は
+それぞれ
+\[
+           bx+2 <1.733\cdot3.86+2<8.7,\qquad
+           2x+b<9.5
+\]
+である．第一の上界を $X$ とすると $X^3-2X<650$ である．
+\eqref{eq:short-five} は $C$ の有限位数性を使わない恒等式であり，
+\[
+  \tr(BS^{-1})=z-kn',\qquad
+  \lambda_2(BS^{-1})=j+kU',\qquad
+  \lambda_2(BS^2)=g+kU'+k^2\det M .
+\]
+従って \eqref{eq:bounds-two} より
+\begin{equation}\label{eq:n-two}
+                 |n'|\le2,\qquad\det M=0,\qquad |U'|\le27 .
+\end{equation}
+実際，$650+3<3k$，$2(2+9.5^4+9.5^3)+8<k^2$，
+$2+8.7^4+8.7^3+4<27k$ である．
+
+ここで小周回の選び方について注意する．補題~\ref{lem:DC} の
+適用には，二つの小周回を並べた通常の生成系があればよい．
+連続する二元を $(X,Y)\mapsto(Y,Y^{-1}XY)$ で交換する操作と
+その逆はこの性質を保つ．従って (i) なら $p,s$ はともに零でない．
+実際，$B,D$ を $BDB^{-1},B$ に替えれば $p$，
+$D,D^{-1}BD$ に替えれば $s$ に適用できる．
+また $C$ は $v,w$ のいずれの直線も保たない．$v$ にはそのまま，
+$w$ には $C$ を $DT$ で共役して $DT$ の前に移し，$D,T$ を
+$T,T^{-1}DT$ に替えて適用する．ここで $DTw=v$ を使った．
+
+(i) では $M$ は $v,w$ の回転平面への射影での $Q(-,B-)$ の行列である．
+この平面上で $Q(-,B-)$ は非退化なので，$\det M=0$ なら二射影は従属で，
+$q=r$ である．
+従って $ps=q^2$ で $q\ne0$ となる．さらに $P=BD$ として
+\[
+        Q(v,P^2v)=p+s+(\tr P)q .
+\]
+実際，$Q(DB^{-1}v,Bw)$ で $B^{-1}v,v$ および $Bw,w$ の差を使って
+展開すると，交叉項は
+$Q(D(B^{-1}-I)v,(B-I)w)$ である．回転平面での $D$ の対角ブロックを
+$dI$ とすれば，これは $d(b'-2)q$ である．ここで回転平面への二射影が
+従属であることを使った．\eqref{eq:split-block} と
+$\tr P=z-kq,\ \tr((PT)^2)=c^2$ に代入すると
+\[
+                kq^2-2zq=(2-b')(p+s)
+\]
+を得る．実際，$\tr(P^2)=2b'+b'(\tr P)^2/(b'-2)$ であり，
+$\tr P$ に $z$ を入れた値は $c^2$ である．
+$|p+s|\le q^2+1$ は整数性と $ps=q^2$ によるから矛盾する．
+
+\proofstep{実固有値をもたない場合．}
+残る (ii) では $(f,g)=(0,0),(-1,1),(0,1)$ のいずれかとなる．
+まず $w=\pm v$ と仮定する．$x\ge3.4$ なら補題~\ref{lem:turn} の
+\eqref{eq:turn} の右辺は
+\[
+           \frac{3.4}{1.4}\big(2+\sqrt{3.86+2}\big)<11.61
+\]
+以下になる．従って $B,C$ のいずれかで直交する．$D$ が $v$ の直線を
+保つので，いずれでも $C$ で直交して補題~\ref{lem:DC} に反する．
+$x<3.4$ なら $X<1.733\cdot3.4+2$ より $X^3-2X<487$ となり，
+$2|p|=|n'|\le1$ から $p=0$ である．
+$Bv$ の $v$ と同符号の $D$ 固有平面への射影は，$p=0$ から
+$v$ の倍数である．よって
+\[
+            Q(v,(BD)^2v)=-Q(v,B^2v)>0 .
+\]
+しかし $z=\tr(BD)$ だから
+\[
+       c^2=\tr((BDT)^2)=\tr((BD)^2)+2kQ(v,(BD)^2v)\ge-2+2k
+\]
+であり，矛盾する．
+
+$v,w$ が独立ならば，命題~\ref{prop:five} の証明の後半の基底を使う．
+すなわち Lagrange 平面 $\langle v,w\rangle$ 上で $\xi,B\xi$ を最初の
+二本とし，$-Q(\xi,B^2\xi)=1$ とする．$v,w$ の座標をそれぞれ
+$(X,Y),(X',Y')$ とし，$D$ のこの平面での行列を
+$\left(\begin{smallmatrix}a_1&b_1\\ c_1&-a_1\end{smallmatrix}\right)$
+と書く．同証明と \eqref{eq:small-integer} より
+\begin{equation}\label{eq:compression-two}
+\begin{gathered}
+  p=-XY,\quad q=-XY',\quad r=-X'Y,\quad s=-X'Y',\qquad
+  \Delta=XY'-X'Y=r-q\in\Z\setminus\{0\},\\
+  U'=X^2+Y^2+X'^2+Y'^2,\qquad
+  (b_1+c_1)\Delta=X^2-X'^2+Y'^2-Y^2,\\
+  2\big(g+j+b_1^2+c_1^2-gb_1c_1-fa_1(b_1-c_1)-z(b_1+c_1)\big)
+                     =-k\big(U'+(b_1+c_1)n'\big).
+\end{gathered}
+\end{equation}
+左辺は $-12$ 以上である．実際，$t'=b_1+c_1,\ e'=b_1-c_1$ とおくと，
+括弧内は $g=0$ のとき $j-z^2/2$ 以上，$g=1$ のとき
+\[
+   1+j-z^2+(t'-2z)^2/4+3e'^2/4+a_1e'\ge j-z^2
+\]
+である．最後に $a_1^2\le1+e'^2/4$ を使った．$j-z^2\ge-5$ である．
+
+一方 $U'\ge2|\Delta|$，$|b_1+c_1|\le U'/|\Delta|$ である．
+$|n'|\le2$ で $n'\equiv\Delta\bmod2$ だから $|n'|\le|\Delta|$ となり，
+不等号が真なら右辺は $-245$ 以下である．
+$|n'|=|\Delta|$ ならば $q,r$ の一方は零で，他方は非零である．
+このとき
+\[
+ U'+(b_1+c_1)n'=
+ \begin{cases}
+       2(X^2+Y'^2)&(q=0),\\
+       2(X'^2+Y^2)&(r=0).
+ \end{cases}
+\]
+これが零なら $B$ が $v,w$ の一方を他方の倍数に移す．
+$BDT$ は従って $v$ または $w$ の直線を保ち，前に示したことに反する．
+零でなければ $p,s$ の少なくとも一つが非零整数となるから，
+右の和は $2/U'\ge2/27$ 以上である．
+従って \eqref{eq:compression-two} の最後の右辺は $-490/27<-12$
+以下となり，やはり矛盾する．
+
+以上で $\delta>4/3$ を得た．$4/3<\delta<3/2$ ならば球面上で
+二端と二回転に限られる．回転の位数 $2,3,4,5,6,12$ の二つで
+逆数和が $2/3$ 未満となる最大値は $7/12$ であり，これを与えるのは
+$(2,12),(3,4)$ である．よって $\delta\ge17/12$ で，次数の主張は
+\eqref{eq:rh} から従う．
+\end{proof}

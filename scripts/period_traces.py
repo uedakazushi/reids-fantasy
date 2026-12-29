@@ -1,4 +1,4 @@
-"""Symbolic checks of trace identities for period-covers.tex §3.
+"""Symbolic checks of trace identities for period-covers.tex §§3, 6.
 
 Requires SymPy. All identities are polynomial over Q. Geometric
 hypotheses such as definiteness and the order of a loop are used in
@@ -109,8 +109,13 @@ def short_traces():
 
     zero(Q(v, w))
     T = eye(4) + k*v*v.T*J
-    for f, g in ((0, 0), (-1, 1), (0, 1)):
-        B = cyclic(f, g)
+    models = [cyclic(f, g) for f, g in ((0, 0), (-1, 1), (0, 1))]
+    # Add finite rotations with a fixed symplectic plane.
+    for r in (-1, 0, 1):
+        models.append(Matrix([[1, 0, 0, 0], [0, 0, 0, -1],
+                              [0, 0, 1, 0], [0, 1, 0, r]]))
+    for B in models:
+        f, g = trace(B), wedge(B)
         zero(B.T*J*B-J)
         P = B*D
         U = P*T
@@ -124,7 +129,7 @@ def short_traces():
         invol(trace(minus)-trace(U)+k*(q+r))
         invol(wedge(minus)-wedge(U)-k*u)
         zero(wedge(plus)-g-k*u-k**2*(p*s-q*r))
-    print("All three spectra: both exterior traces and the determinant.")
+    print("All six spectra: both exterior traces and the determinant.")
 
 
 def compression():
@@ -164,6 +169,79 @@ def compression():
     print("General reciprocal quartic: compression and final identity.")
 
 
+def second_cusp():
+    from itertools import combinations_with_replacement
+    from fractions import Fraction as F
+    # Equation (6.1), the mixed trace and the fixed plane test.
+    a, b, c, d, e, r, t, h, k = symbols('a b c d e r t h k')
+    J = Matrix([[0, 1], [-1, 0]])
+    Q = diag(J, J)
+    u = Matrix([1, 0, 0, 0])
+    v = Matrix([a, b, c, e])
+    N = lambda x: x*x.T*Q
+    C = diag(eye(2), Matrix([[0, -1], [1, r]]))+t*N(u)
+    L = Matrix([[a, b], [c, e]])
+    D = Matrix.vstack(Matrix.hstack(d*eye(2), L),
+                      Matrix.hstack(L.adjugate(), -d*eye(2)))
+    zero(trace(C**2)-r**2)
+    zero((v.T*Q*(C**2-r*C)*v)[0]+(2-r)*t*(u.T*Q*v)[0]**2)
+    zero(trace(D*C)-(2-r)*d)
+    zero(trace((D*C)**2)-2*r*L.det()-r**2*d**2
+         -2*t*((D*u).T*Q*C*(D*u))[0])
+    z = 2-r
+    base = lambda tr: 2*r + r*tr**2/(r-2)
+    from sympy import cancel
+    zero(cancel(base(z)-r**2))
+    zero(cancel(base(z-k*h)-r**2 + 2*k*(a+b+(z-k*h)*h) + k**2*h**2
+                - 2*k*((a+b)+(k*h**2-2*z*h)/(r-2))))
+    for j in (-1, 0, 1):
+        for i in (-2, -1, 0, 1):
+            assert (((j-2)*(i*i-2*j)-j*(i+2)**2) % 245 == 0) == (j == -i)
+    orders = [2, 3, 4, 5, 6, 12]
+    area = {(i, j): 2-F(1, i)-F(1, j)
+            for i, j in combinations_with_replacement(orders, 2)}
+    assert [s for s, x in area.items() if F(7, 6) <= x <= F(4, 3)] == [
+        (2, 3), (2, 4), (2, 5), (2, 6), (3, 3)]
+    assert min(x for x in area.values() if x > F(4, 3)) == F(17, 12)
+    assert [s for s, x in area.items() if x == F(17, 12)] == [(2, 12), (3, 4)]
+    print("Second cusp: nilpotent terms, involution, area signatures.")
+
+
+def chosen_turn():
+    from fractions import Fraction as F
+    # The variable x is the absolute trace of the separating element.
+    b, cap = F("1.733"), F("11.61")
+    assert b*b > 3
+    for x in [F("3.55"), 6]:
+        assert (x*x+F("3.47"))/(x-2) < cap
+    for x in [F("3.14"), 7]:
+        assert (x+b)*(4+x*x)/(x*x-4) < cap
+    for x in [F("3.86"), 6]:
+        assert x*(x+b)/(x-2) < cap
+    assert cap*(6**2-4)/(12*(6+b))-1 > 3
+    ratio = 8/(3+F("2.82"))
+    assert F("2.82")**2 < 8 and (ratio+1/ratio)/2 < F("1.06")
+    assert 6*(b+2)/4+F("0.12")*6*(6+b)/32 < 6
+    assert (6+b)*(4+F("2.12")*6)/32 < 6
+    x0 = F("3.55")
+    for a, t, offset, root, top in [
+            (1, 2, F("0.19"), F("1.934"), 7),
+            (2, 1, -1, F("1.597"), 6)]:
+        for x in [x0, top]:
+            tangent = (root+(x+offset)/root)/2
+            assert F(x+a, x-2)*(t+tangent) < cap
+    tr = lambda X: X**3-2*X
+    assert 2*(x0+2) < cap and b*(x0+b) < cap
+    assert tr(2*x0+1)+tr(x0+2) < 735
+    assert 2*tr(x0+1)+8 < 245
+    assert tr(F("6.28"))+4 < 245 and tr(x0*b)+3 < 245
+    assert b*F("3.86")+2 < F("8.7") and 2*F("3.86")+b < F("9.5")
+    assert tr(F("8.7")) < 650 and tr(b*F("3.4")+2) < 487
+    assert 6+F("8.7")**4+F("8.7")**3 < 27*245
+    assert 2*(2+F("9.5")**4+F("9.5")**3)+8 < 245**2
+    print("Chosen turn and trace thresholds verified over Q.")
+
+
 if __name__ == '__main__':
     fricke()
     split()
@@ -171,3 +249,5 @@ if __name__ == '__main__':
     rotations()
     short_traces()
     compression()
+    second_cusp()
+    chosen_turn()
