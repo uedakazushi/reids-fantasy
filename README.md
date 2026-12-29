@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.05　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.06　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -21,6 +21,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | $M_1$ を平滑化で得るときの障害を調べる | [ノート §5](research/NOTES.md#積を平滑化として得る方向)・[主稿 §7](papers/sections/rigid.tex)・[重複した枝と完全微分](papers/plane-smoothings.tex) |
 | 五次上で曲線を全次数同時に数え、稠密な整曲線を作る | [二十五本の直線を辿る経路](papers/quintic-walks.tex)・[有理数と有限列による検算](scripts/quintic_walks.py) |
 | 同じ周期でも有限底変換後に節点で埋められない端を作る | [三周で閉じるフロップ](papers/ramified-ends.tex)・[全 10,304 型の検算](scripts/ramified_ends.py) |
+| カスプでの消滅率から Higgs 写像と消滅サイクルのノルムを評価する | [Hodge 計量の Schwarz 補題](papers/cusp-comparison.tex)・[行列式と区間計算](scripts/cusp_comparison.py) |
 | コンパクトな節点族に至るフロップの数を抑える | [周期曲線の被覆とフロップの個数](papers/period-covers.tex)・[被覆の検算](scripts/period_covers.py) |
 | 孤立有理曲線の Abel–Jacobi 像の稠密性と独立性を調べる | [一周の倍率の変化と三鎖積分](papers/abel-jacobi.tex)・[倍率の微分](scripts/abel_jacobi.py) |
 | 固定した周期で無限個のモデルを得る | [有理曲線の多角形と同一周期上の無限個の小解消](papers/rational-polygons.tex)・[有限計算](scripts/rational_polygons.py) |
@@ -98,6 +99,10 @@ $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則�
 [独立稿「有理曲線の多角形と同一周期上の無限個の小解消」](papers/rational-polygons.tex) 定理 1.1・系 1.2。各 $b\ge2$ で、$M_b$ の一つの半普遍な族の開集合を固定する。各点の上に互いに交わらない無限本の $(-1,-1)$ 曲線があり、どの有限部分集合をフロップするかによって、同じ偏極付き三次整 Hodge 構造をもつ双有理型モデルをすべて双正則同型まで区別できる。節点に収縮したままの選択も区別できる。$b=2$ では幅245の一つの十分小さい穿孔円板全体で成立する。異なる選択が同じ変形成分に入るかは未解決。
 
 [独立稿「長い有理曲線の Abel–Jacobi 像と一周の倍率」](papers/abel-jacobi.tex) 定理 1.1–1.3。各 $b\ge2$ で、この列を選び直すと、体積形式の三鎖積分の芽が絶対周期を法として複素数上一次独立になる。ほとんど全ての点ではどの非自明な整数結合の像一つも中間 Jacobian で稠密な巡回群を生成する。$b=2$ の小さい穿孔円板の全ての点では列の任意の末尾が稠密な部分群を生成する。非常に一般の五次三次元多様体では、一つの等差数列上の次数の交わらない有理曲線の二階差分で Griffiths 群に無限階数を得る。
+
+[独立稿「カスプでの消滅率を指定した Hodge 計量の Schwarz 補題」](papers/cusp-comparison.tex) 定理 1.1–1.3。穿孔円板上の偏極付き複素変動で、各 Higgs 写像の作用素ノルムにカスプでの指数的消滅率を使った最良の点別上界を与えた。Hodge 数は任意。指数多項式の Wronski 行列式で全ての上界を同時に達成し、等号なら普遍被覆上でこの模型が直和因子になる。垂直方向の平行移動と、中央だけ消滅率が零である実変動の階数一の周回の消滅ベクトルも評価した。
+
+同稿定理 1.4・5.1、系 5.3。幅 $245$ の端を含む節点族で、中央の Higgs 写像が標識を戻した周期曲線の内部で消えなければ、通常の周期曲線への次数は **$(2g+s-2)/2$ 以下**。また [§6 の十三の端](papers/sections/packing.tex) を含む指定局所型でモノドロミーが忠実なら、十三端ちょうどでは種数 $19$ 以上、球面では $57$ 端以上。全ての端で半周の商を用いなければ、それぞれ $21$ と $61$ に上がる。
 
 [独立稿「周期曲線の被覆とフロップの個数」](papers/period-covers.tex) 定理 1.1–1.2・系 4.3。幅245のこの芽を含む種数 $g$、特異値数 $s$ の節点族があるなら、通常の周期像の正規化への次数は $12(2g+s-2)/13$ 以下。[短い閉路と二次外積](papers/sections/period-short.tex)・[面積が $2\pi$ の場合](papers/sections/period-euclidean.tex)・[位数五の場合](papers/sections/period-fifths.tex) による。$2g+s-2\le T$ の族を含む変形成分に入るフロップは $2^{4T}T\,T!$ 通り以下。一つの族と同定を固定すると、全空間に延びるこの列の曲線の整数結合は階数 $6g-6+s-2a$（$a$ は体積形式の直線束の延長の次数）以下で、全ての台の和集合が有限である。族を変えても、フロップ後の変形成分に十一端以下の球面族がある選択は、全ての有限部分集合のうち高々 **40 通り**。列の末尾で36通り、初期モデルを一回のフロップまで選べば20通りとなる。
 
@@ -239,6 +244,7 @@ python3 scripts/quotient_nodes.py
 python3 scripts/mapping_tori.py
 python3 scripts/quintic_walks.py
 python3 scripts/period_covers.py
+python3 scripts/cusp_comparison.py
 python3 scripts/period_traces.py
 python3 scripts/abel_jacobi.py
 python3 scripts/toric_variation.py
@@ -316,6 +322,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [intervals.cpp](scripts/intervals.cpp) | 格子点の極を二度取って列挙、Hodge 数と補正項、格子不変量、特異集合の有限性を集計。系 5.21 と命題 5.22–5.23 |
 | [quintic_walks.py](scripts/quintic_walks.py) | [五次の整曲線稿](papers/quintic-walks.tex) の十五個の高さ、各辺の行列、平滑化量の下界、実符号と特性多項式を有理数で検算。閉路は左右五文字で次数 8 まで、三文字で 12 まで全列挙と比較。標準ライブラリのみ。収束と単射性は原稿で証明 |
 | [period_covers.py](scripts/period_covers.py) | [周期曲線の被覆稿](papers/period-covers.tex) §3・5。有限位数の固有値と中央の零点の候補、球面の分岐条件、8文字までの全置換による周期型の個数、定理 1.2 の被覆の二つの和の250入力を検算。標準ライブラリのみ |
+| [cusp_comparison.py](scripts/cusp_comparison.py) | [カスプ稿](papers/cusp-comparison.tex) §§2,4,5。重根を含む Hankel 行列式と Toda 方程式、階数四の最良上界、幅 245 と十三の端の有理区間、球面上の候補の列挙 |
 | [period_traces.py](scripts/period_traces.py) | [面積が境目の場合の排除](papers/sections/period-euclidean.tex) に使う三つの半回転、固定平面、原始八乗根と二つの短い閉路、[位数五の回転平面と整数の評価](papers/sections/period-fifths.tex) の行列恒等式を記号計算。SymPy が必要 |
 | [abel_jacobi.py](scripts/abel_jacobi.py) | [三鎖積分稿](papers/abel-jacobi.tex) 命題 4.1。有限体で二十方向につき一周の倍率とその逆の対数微分を算出。40 件の混合一次変形を五次式に戻して Laurent 係数を全て検算。標準ライブラリのみ |
 | [toric_variation.py](scripts/toric_variation.py) | [トーリック変分写像](papers/toric-variation.tex) §§1, 3–5。混合面積 438 組、対数項の係数、全域木と行列式、$A_4$ と幅の例を検算する。 |

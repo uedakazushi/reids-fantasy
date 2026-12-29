@@ -1,6 +1,6 @@
 # 課題 5　コニフォールド転移と Torelli モノドロミー
 
-2026-12-30 / v1.05　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
+2026-12-30 / v1.06　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
 
 ## 研究方針
 
@@ -28,6 +28,8 @@
 
 **一節点の物理的な比較。** [先行研究ノート §§3–5, 8](../string-theory.md) を参照。通常の IIB 型で独立な電荷一つと超多重項一つの零レベルの商は一点。Chuang–Kachru–Tomasiello (3.4) は同じ Betti 数の変化を RR フラックス下で提案するが、平滑側は Kähler である。この比較は原始性・幅・大域変形次元の検査を代替しない。
 
+**幅と面積。** [カスプ稿](../../papers/cusp-comparison.tex) の定理 1.3–1.4、5.1 では、幅 $245$ の端で面積 $11.61$ 以下のホロ円板の持ち上げが出会えば、二つの原始消滅方向の交点数が零になる。標識付き周期曲線の内部で中央の Higgs 写像が消えなければ、通常の周期曲線への次数 $h$ は $2h\le2g+s-2$ を満たす。九端の球面では中央に単純零点があるため、この無零性を仮定しない検査を続ける。
+
 **底の位相による一様な個数。** [被覆稿](../../papers/period-covers.tex) 定理 1.1–1.2・系 4.3、5.4。通常の周期の芽を共有するどの節点族でも、$H=2g+s-2$ とすると通常の周期曲線への次数は $12H/13$ 以下。$H\le T$ のいずれかの族を含む変形成分に入る選択は全ての有限部分集合を通じて $2^{4T}T\,T!$ 通り以下。三鎖積分稿の無限列のうち、フロップ後の変形成分に十一端以下の球面族を含むものは全ての有限部分集合を対象に高々40通り。列の末尾だけなら36通り、最初に一本を反転するか選べば20通り、九端なら順に二通り、二通り、一通り。全空間への延長は一つの族上で階数 $6g-6+s-2a$（$a$ は体積形式の直線束の延長の次数）以下。いずれも指定した節点境界や完備化の存在までは与えない。
 
 **特異値十一個までの比較。** [多角形稿 §8](../../papers/sections/polygon-sphere.tex) で、九端なら通常の周期像の正規化への有限写像は一枚または二点で完全分岐する次数 2, 3, 4 の巡回被覆となる。特異値十一個までは、全ての端に引戻しを仮定しない場合も、比較すべき精密類の芽を有理次元三以下の高々六つの空間に入れた。式 (8.1) の組の選択数についての定理 8.8 と、族と同定を動かして解析的サイクルを追う系 8.5 は使う対象が異なる。
@@ -51,6 +53,7 @@
 | 方針・残る障害・未収録の計算 | `research/tasks/conifold.md` の該当節を現在有効な内容に置き換える |
 | 節点数・局所交叉形式・厚化上の一形式 | [papers/sections/nodal-chern.tex](../../papers/sections/nodal-chern.tex) |
 | 球面上での通常・精密周期の比較とフロップの選択数 | [papers/sections/polygon-sphere.tex](../../papers/sections/polygon-sphere.tex)・[scripts/rational_polygons.py](../../scripts/rational_polygons.py) の `check_sphere` |
+| 消滅率を使う平行移動、幅とカスプの面積 | [papers/cusp-comparison.tex](../../papers/cusp-comparison.tex)・[scripts/cusp_comparison.py](../../scripts/cusp_comparison.py) |
 | 有理曲線族を運んだ曲面・有限被覆・短い格子ベクトル | [papers/sections/nodal-surfaces.tex](../../papers/sections/nodal-surfaces.tex)・[scripts/elliptic.py](../../scripts/elliptic.py) の `check_surface` |
 | 場の持ち上げ・節点での一次部・厚さ | [papers/sections/nodal-fields.tex](../../papers/sections/nodal-fields.tex)・[scripts/elliptic.py](../../scripts/elliptic.py) |
 | 商節点の個数・球面商の不変量 | [papers/quotient-nodes.tex](../../papers/quotient-nodes.tex)・[scripts/quotient_nodes.py](../../scripts/quotient_nodes.py) |

@@ -1,0 +1,843 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\D}{\Delta}
+\newcommand{\A}{\mathcal A}
+\newcommand{\fH}{\mathcal H}
+\newcommand{\V}{\mathbb V}
+\newcommand{\de}{\partial}
+\newcommand{\bd}{\overline\partial}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\title{カスプでの消滅率を指定した Hodge 計量の Schwarz 補題\\
+\large 指数多項式による等号例と階数一のモノドロミー}
+\author{}
+\date{2026年12月30日\quad v1.06\quad 研究草稿}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+穿孔円板上の偏極付き Hodge 構造の変動に対し，
+各 Higgs 写像の作用素ノルムのカスプでの指数的な消滅率から，
+全ての写像の点ごとの最良上界を与える．Hodge 成分の次元は任意でよい．
+比較解は指数多項式の Wronski 行列式であり，各成分が一次元の周期写像で
+同時に達成される．一つの写像で一点でも等号が成立すれば，
+普遍被覆上でこの変動が直和因子となる．同じ解はカスプからの
+垂直方向の平行移動を成分ごとに評価し，実変動の階数一の
+ユニポテント周回では消滅ベクトルの Hodge ノルムの最良上界を与える．
+階数四ではこれをホロ円板の面積に直し，
+二つの $S^3\times S^3$ の連結和上の節点族の周期曲線に応用する．
+\end{abstract}
+
+\section{主結果}
+
+\subsection{各 Higgs 写像の評価}
+$z=x+iy\in\HH$，$y>0$ とし，穿孔円板を $q=\exp(2\pi i z)$，
+計量を $|dz|^2/y^2$ で表示する．
+偏極付き複素 Hodge 構造の変動 $\V$ の Hodge 成分を上から
+$E_0,\ldots,E_{n-1}$ とする．添字の平行移動を許し，途中の零の成分も数える．
+$n\ge2$ とし，平坦接続を
+\[
+               \nabla=D+\theta+\theta^\dagger
+\]
+と書く．$D$ は各 Hodge 束の Chern 接続の直和であり，$\theta$ は
+$E_{i-1}$ を $E_i$ に下げる正則一形式 $\theta_i$ の和である．
+Hodge 計量での作用素ノルムを使い，
+\begin{equation}\label{eq:rates}
+ \phi_i=\theta_i(\de_z),\qquad
+ A_i=y^2\|\phi_i\|_{\op}^2,\qquad
+ \limsup_{y\to\infty}\ \frac{\sup_{x\in[0,1]}\log A_i(x+iy)}{2y}
+                          \le -\gamma_i,\quad \gamma_i\ge0
+\end{equation}
+とする．$\log 0=-\infty$，$A_0=A_n=0$ とする．例えば対数延長で
+$\theta_i$ が $dq/q$ の係数として $q^d$ で割れ，枠と双対枠のノルムが
+$y$ の冪で抑えられるときは $\gamma_i=2\pi d$ を使える．
+
+$\lambda_i-\lambda_{i+1}=\gamma_i$，$\sum_{i=1}^n\lambda_i=0$ とし，
+重複を許して $\lambda_1\ge\cdots\ge\lambda_n$ とする．
+$P(X)=\prod_{j=1}^n(X-\lambda_j)$ とおく．
+$V=\C[X]/P$ で $X^{n-1}$ の係数をとる線形形式を $\Lambda$ とする．
+以下は実変数 $s>0$ の関数である．
+\begin{equation}\label{eq:taus}
+  h(s)=\Lambda(e^{sX}),\qquad
+  \tau_i(s)=(-1)^{i(i-1)/2}\det\big(h^{(a+b)}(s)\big)_{0\le a,b<i},
+       \qquad \tau_0=1 .
+\end{equation}
+根が単純なら $h=\sum_j e^{s\lambda_j}/P'(\lambda_j)$ である．
+重根の場合にも $h$ は整関数である．
+
+\begin{theorem}\label{thm:main}
+穿孔円板上で \eqref{eq:rates} を仮定する．全ての $i=1,\ldots,n-1$ について
+$\tau_i>0$，$\tau_n=1$ であり，
+\begin{equation}\label{eq:model-A}
+               A_i(z)\le\A_i(y)
+              :=y^2\,\frac{\tau_{i-1}(2y)\tau_{i+1}(2y)}{\tau_i(2y)^2}.
+\end{equation}
+この上界は，$V$ 上で
+\begin{equation}\label{eq:osc}
+    \Omega(z)=e^{-izX},\qquad
+    \langle f,g\rangle=\Lambda(f\bar g)
+\end{equation}
+とし，$\Omega$ とその逐次微分の張る空間を旗とする偏極付き複素変動で
+全て同時に達成される．どれか一つで一点でも等号が成立すれば，
+$\HH$ 上でこの模型が偏極付き直和因子として現れる．
+$\gamma_i=\gamma_{n-i}$ のとき模型は実変動にとれる．
+\end{theorem}
+全ての $\gamma_i$ が零なら $\A_i=i(n-i)/4$ である．
+同じ上界が穿孔のない双曲円板でも成立する．
+一方，$\gamma_i>0$ の箇所では $\A_i$ 自身も指数的に零に近づく．
+
+\subsection{平行移動と階数一の周回}
+
+$\A_i$ を使い，対角成分が零で，隣り合う二成分 $i-1,i$ の間の
+二つの係数が $\sqrt{\A_i(y)}/y$ である実対称三重対角行列を $C(y)$ とする．
+\begin{theorem}\label{thm:vertical}
+$Y>y>0$ とし，$U(y,Y)$ を
+\[
+      \de_y U(y,Y)=-C(y)U(y,Y),\qquad U(Y,Y)=I
+\]
+の解とする．$x+iY$ から $x+iy$ への垂直な平行移動の，
+Hodge 分解に関する $(i,j)$ ブロックの作用素ノルムは $U(y,Y)_{ij}$ 以下である．
+これらの評価も \eqref{eq:osc} で同時に等号をとる．
+\end{theorem}
+
+実変動では重さを $n-1$，$E_j$ の型を $(n-1-j,j)$ とする．
+$n=2m$ は偶数とし，偏極 $Q$ の符号を $iQ(f,\bar f)>0$ が
+$0\ne f\in E_0$ に対して成立するようにとる．
+$\gamma_m=0$，他の $\gamma_i$ は正で左右対称とする．
+従って $\lambda_m=\lambda_{m+1}=0$ の他は単根である．
+$M$ は $z\mapsto z+1$ に伴う行列で，正整数 $p$，非零の実数 $\kappa$，
+実ベクトル $v\ne0$ により
+\begin{equation}\label{eq:trans}
+                   M^p=I+p\kappa\,vQ(v,-)
+\end{equation}
+とする．平行移動との間で逆行列をとる規約の違いは，
+以下のノルムの評価には影響しない．
+$V$ の実構造を $\sigma f(X)=\bar f(-X)$ とし，
+\[
+          D_0=\prod_{\lambda_j\ne0}(-\lambda_j),\qquad
+          v_*=\frac{i}{\sqrt{|D_0|}}\frac{P(X)}X\in V
+\]
+とする．添字 $j$ で Hodge 射影を表す．
+
+\begin{theorem}\label{thm:charge}
+上の仮定の下で，$0\le j<n$ について
+\[
+            |\kappa|\,\|v_j(z)\|^2
+                    \le \|(v_*)_j(iy)\|^2 .
+\]
+$\lambda_j$ が全て $2\pi$ の有理数倍なら
+\eqref{eq:osc} の実変動は \eqref{eq:trans} を満たし，全て等号となる．
+\end{theorem}
+これは例えば，カスプに近づくときの対数の主項を保ったまま，
+穿孔円板全体で平坦な消滅ベクトルを評価する．
+特に四成分で $\gamma_1=\gamma_3=2\pi\eta>0$ とおくと
+\begin{equation}\label{eq:W}
+ \begin{split}
+      t&=4\pi\eta y,\qquad H(t)=\sinh t-t,\qquad
+      D(t)=t\sinh t+2-2\cosh t,\\
+      |\kappa|\,\|v(z)\|^2
+       &\le \frac{4\pi\eta}{H(t)}
+                  \left(1+\frac{(\cosh t-1)^2}{D(t)}\right).
+ \end{split}
+\end{equation}
+$D(t)$ はここでは一変数の関数である．
+この上界は $y\to\infty$ で $1/y$，$y\to0$ で
+$3/(2\pi^2\eta^2y^3)$ と漸近的に等しい．
+
+\subsection{節点族への応用}
+$M_2=(S^3\times S^3)\#(S^3\times S^3)$ とする．
+\cite[定理1.1]{cp-covers} と同じく，種数 $g$ のコンパクト Riemann 面上の
+固有平坦正則族を考える．$s$ 個の特異値では正規で双対化層が自明な
+節点のみをもつファイバー，その外では $M_2$ 上の標準束自明で
+$\partial\bar\partial$ 補題を満たし三次のカップ積で偏極された
+滑らかなファイバーを仮定する．三次の偏極付き整周期像の正規化を $Y$，
+特異値を除いた底から $Y$ への次数を $h_Y$ とする．
+$Y$ の内部では局所的に整標識を戻した周期曲線上で Higgs 写像をとる．
+
+\begin{theorem}\label{thm:degree}
+通常の周期像の非定値な芽を \cite[定理6.78]{rf-073} の幅 $245$ の
+穿孔円板と共有するとする．中央の Higgs 写像に上記の意味で内部の零点が
+なければ
+\[
+                             2h_Y\le 2g+s-2 .
+\]
+\end{theorem}
+内部の零点についての仮定を外した場合の
+$13h_Y\le12(2g+s-2)$ は \cite[定理1.1]{cp-covers} による．
+族の存在は結論に含めない．
+
+\paragraph{先行する結果}
+Li \cite[Theorem~1.6]{cp-Li} は Hodge 数の分割を使って
+周期領域の水平な方向の正則断面曲率を評価した．
+Li--Mochizuki \cite[Theorems~1.3, 1.7, 1.8]{cp-LM} は
+非コンパクトな曲面で巡回 Higgs 束の Toda 方程式を扱い，
+完備解の一意性と実解の比較を示した．
+Dai--Li \cite[Theorems~1.2, 1.3]{cp-DL} は各成分が直線の
+複素変動に対する極大調和計量を与え，特に一様化から来る場合を決定した．
+本稿で比較するのは各成分間の写像の作用素ノルムである．
+一つのカスプで消滅率の下限を指定し，成分の次元にかかわらず，
+その点ごとの上界，平行移動，消滅ベクトルを同じ旗で比較する．
+\cite[定理6.16]{rf-073} の四成分での一様な移動評価が出発点である．
+
+\section{Wronski 行列式と周期写像}
+
+\begin{lemma}\label{lem:tau}
+$\tau_i$ は正の半直線で正で，$\tau_n=1$ である．
+$0<i<n$ に対し
+\begin{align}
+    (\log\tau_i)''&=-\tau_{i-1}\tau_{i+1}/\tau_i^2,\label{eq:toda}\\
+    \tau_i(s)&\sim c_i s^{i(n-i)}
+                           &&(s\to0),\label{eq:origin}\\
+    \tau_i(s)&\sim d_i s^{b_i}\exp\big(s\sum_{j\le i}\lambda_j\big)
+                           &&(s\to+\infty)\label{eq:infty}
+\end{align}
+となる．$c_i,d_i>0$．順に $i$ 個の根をとったとき，
+重複度 $l$ の根を $k$ 個だけとっている箇所があれば $b_i=k(l-k)$，
+重根を途中で切らなければ $b_i=0$ である．
+\end{lemma}
+
+\begin{proof}
+$h$ は $P(d/ds)h=0$ の解で，$s=0$ で $n-2$ 階までが零，$n-1$ 階が一である．
+従って $h,h',\ldots,h^{(i-1)}$ の最低次の単項式の次数は
+$n-1,n-2,\ldots,n-i$ で，その Wronski 行列式をとれば
+Vandermonde 行列式から最低次の項の符号は $(-1)^{i(i-1)/2}$ となる．
+次数は $i(n-i)$ で，\eqref{eq:origin} を得る．
+$n$ 次のときは $P$ の $n-1$ 次の係数が零なので行列式は定数である．
+零での反対角を使えば $\tau_n=1$ となる．
+
+実根だけをもつ $P$ について，実の非零解は重複を数えて実零点が高々
+$n-1$ 個である．実際，$e^{\lambda_1 s}$ で割って微分し，Rolle の定理と
+階数についての帰納法を使えばよい．$\tau_i(s)$ が正の $s$ で零なら，
+$h$ から $h^{(i-1)}$ までの非自明な実一次結合で，零で $n-i$ 重以上，
+$s$ で $i$ 重以上に消える解がある．これらの関数は最低次数から一次独立なので
+矛盾を得る．これで正値性が分かる．
+符号を付ける前の行列式を $W_i$ とすると，行番号，列番号の最後の二つで
+隣接小行列式の恒等式を用いて
+$W_i W_i''-(W_i')^2=W_{i-1}W_{i+1}$ である．実際，一階微分では
+最後の行だけを次の微分に替え，さらに最後の列で同じ操作をすればよい．
+これが \eqref{eq:toda} である．
+
+\proofstep{無限遠の主要項．}
+係数 $\Lambda(f)$ は各根での $f(X)dX/P(X)$ の留数の和である．
+これは多項式の剰余をとって無限遠の係数を比べれば従い，
+整関数でも根での有限ジェットで決まる．
+次数 $i$ 未満の多項式上の形式
+\[
+                     (f,g)\longmapsto\Lambda(e^{sX}fg)
+\]
+を各根 $\alpha$ での Taylor 係数で書く．重複度 $l$ の箇所の行列は
+$e^{s\alpha}$ 倍の $l$ 次行列で，添字 $a,b$ を零からとると
+$a+b\le l-1$ で次数 $l-1-a-b$ の多項式，主要項は
+\[
+             \frac{s^{l-1-a-b}}{(l-1-a-b)!\,P_\alpha(\alpha)},
+                 \qquad P_\alpha=P/(X-\alpha)^l
+\]
+である．$a+b>l-1$ では零である．
+
+このブロック対角行列の両側に Taylor 評価行列とその転置を掛けて
+行列式を展開する．指数が最大になるには大きい根から順に重複度までとり，
+最後の根だけ途中で切ってよい．一つのブロックで $k$ 行，$k$ 列をとるとき，
+多項式の次数の上限 $k(l-k)$ に達するには，行，列とも
+$0,\ldots,k-1$ をとる必要がある．その主要係数の行列式は零でない．
+実際，行 $a$ に $(l-1-a)!$ を掛けると，定数倍を除き列 $b$ は
+$l-1-a$ の次数 $b$ の下降階乗となる．評価行列の対応する小行列式も
+零でない．指定した次数未満のジェットが全て零なら
+次数 $i$ 未満で合計 $i$ 個の零点をもつからである．
+これで \eqref{eq:infty} が従う．
+\end{proof}
+
+\begin{proposition}\label{prop:example}
+\eqref{eq:osc} は穿孔円板上の偏極付き複素変動を定め，
+$A_i=\A_i$ で \eqref{eq:rates} の指数も等号になる．
+\end{proposition}
+\begin{proof}
+$\overline g$ は係数の複素共役を表す．実数 $x$ に対する
+$e^{-ixX}$ の乗法は $\langle\ ,\ \rangle$ に関して等長で，
+$x=1$ で変動を降ろせる．$e^{-izX}X^a$，$0\le a<i$ の
+Gram 行列は \eqref{eq:taus} の符号を付ける前の行列である．
+補題~\ref{lem:tau} から，旗の各段は非退化で，
+直交化した各直線の符号は上から $+,-,+,\ldots$ である．
+旗は正則で微分で一段しか下がらず，偏極付き複素変動が得られる．
+直交化で最高次の係数を一に保てば，$j$ 番目のベクトルの Hodge ノルムの
+二乗は $\tau_{j+1}/\tau_j$ となる．微分したとき一段下での係数は $-i$
+（ここで $i$ は虚数単位）なので \eqref{eq:model-A} が等号になる．
+\eqref{eq:infty} が指数の主張を与える．
+
+根が原点について対称なら $\sigma f(X)=\bar f(-X)$ は
+実構造を定める．$w=n-1$，$\epsilon=1$（$w$ 偶数），
+$\epsilon=\sqrt{-1}$（$w$ 奇数）として
+\[
+                   Q(f,g)=\epsilon^{-1}\Lambda(f(X)g(-X))
+\]
+をとると，実構造に関して実で $(-1)^w$ 対称，かつ
+$\epsilon Q(f,\sigma g)=\langle f,g\rangle$ である．
+二つの次数の和が $n-1$ 未満なら $\Lambda$ は積を消すので，
+旗の各段の $Q$ による直交補は相補的な次元の段である．
+このことと各段の Hermite 非退化性から，旗とその実共役が
+対向し，実 Hodge 構造の変動を得る．
+\end{proof}
+
+\section{作用素ノルムの比較と等号}\label{sec:compare}
+
+$\Delta_e=4\de_z\de_{\bar z}$ とする．
+\begin{lemma}\label{lem:support}
+$A_i(z)>0$ の点で $\log A_i$ には，そこで値が等しい滑らかな局所下界 $f_i$ があり，
+\begin{equation}\label{eq:curv}
+             y^2\Delta_e f_i
+                \ \ge\ 4(2 A_i-A_{i-1}-A_{i+1})-2
+\end{equation}
+がその点で成り立つ．成分が全て直線のときには正のところで
+$f_i=\log A_i$ として等号である．
+\end{lemma}
+\begin{proof}
+$a_i=\|\phi_i\|_{\op}$ とおき，最大特異値を与える単位ベクトル
+$u\in E_{i-1}$ を任意にとる．これを正則に延ばし，その点での
+$D_z u$ が零となるようにする．
+\[
+                    f_i=\log(y^2\|\phi_i u\|^2/\|u\|^2)
+\]
+とする．平坦性の対角部分から，$E_j$ の正則切断 $s$ に対し
+\[
+ \de_z\de_{\bar z}\log\|s\|^2
+   =\frac{\|\phi_j^\dagger s\|^2-\|\phi_{j+1}s\|^2}{\|s\|^2}
+                  +\frac{\| (D_zs)_{\perp s}\|^2}{\|s\|^2}.
+\]
+外に出る写像は零とする．分子側で $s=\phi_i u$，
+分母側で $s=u$ とし，$\phi_i^\dagger\phi_i u=a_i^2 u$ を使う．
+分子側の最後の非負項を落として \eqref{eq:curv} が得られる．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:main} の不等式の証明]
+\proofstep{双曲円板での一様評価．}
+任意の相対コンパクトな円板をとり，その曲率 $-1$ の完備計量を
+$\lambda^2|dz|^2$ とする．$A_i$ を $a_i^2/\lambda^2$ に替えても，
+左辺を $\lambda^{-2}\Delta_e f_i$ とすれば \eqref{eq:curv} は同じである．
+$c_i'=i(n-i)/4$ とし，$A_i/c_i'$ の点と添字の両方に関する最大値を
+$M$ とする．境界では零に近づく．$M>1$ なら最大点での
+\eqref{eq:curv} の右辺は
+\[
+               4M(2c_i'-c_{i-1}'-c_{i+1}')-2=2M-2>0
+\]
+以上となり，そこで下界も最大をとることに反する．
+円板を広げて $\HH$ 全体で $A_i\le c_i'$ を得る．
+
+\proofstep{穿孔円板での比較．}
+$u_i=\log(A_i/\A_i)$ とし，$A_i=0$ では $-\infty$ とする．
+$\A_i$ は \eqref{eq:curv} の等号を満たし，
+\eqref{eq:origin} と \eqref{eq:toda} から $\A_i(0+)=c_i'$ である．
+非負の連続な周期関数
+\[
+                            u=\sum_i\max(u_i,0)
+\]
+は劣調和である．実際，各点で $u_i>0$ の項だけを使い，
+補題~\ref{lem:support} の下界に置き換えた和をとる．
+この滑らかな局所下界の $y^2\Delta_e$ はその点で
+\[
+           4\sum_{i:u_i>0}
+              (2b_i'-b_{i-1}'-b_{i+1}'),\qquad b_j'=A_j-\A_j ,
+\]
+以上である．正の $b_j'$ は高々二回引かれ，他の $b_j'$ は
+足す向きにしか現れないので，和は非負である．
+この下界による劣調和性の判定は，円板で調和関数を引き，
+小さな正の倍数の $|z|^2$ を加えれば内部最大点がもてないことから従う．
+
+一様評価により $y\to0$ で $u\to0$，
+\eqref{eq:rates} と命題~\ref{prop:example} により $y\to\infty$ で
+$u=o(y)$ である．任意の $\epsilon>0$ について，円柱上で
+$u-\epsilon y$ に最大値原理を用いれば $u\le\epsilon y$ である．
+従って $u=0$ となる．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:main} の等号の証明]
+\proofstep{全ての点への伝播．}
+$u_i=0$ の点の近くで $u_i$ は有限かつ連続で，$u_i\le0$ である．
+隣の添字の不等式を使うと，滑らかな局所下界の意味で
+\[
+              \Delta_e u_i\ \ge\ 8y^{-2}\A_i(e^{u_i}-1)\ \ge\ C u_i
+\]
+となる．ここで $C>0$ は近傍での $8y^{-2}\A_i$ の上界とする．
+新しい実変数 $r$ に関して $u_i(z)\cos(\sqrt C r)$ は
+$r=0$ の近くで三次元の劣調和関数である．従って強い最大値原理により
+$u_i$ はこの近傍で零である．等号集合は閉じてもいるので全域で等号となる．
+\eqref{eq:curv} に戻れば隣の二項も等号となり，全ての添字で等号となる．
+
+\proofstep{最大特異空間．}
+$U_{i-1}\subset E_{i-1}$ を $\phi_i^\dagger\phi_i$ の最大固有空間とする．
+任意の $u\in U_{i-1}$ について，補題~\ref{lem:support} の証明の不等式は
+全て等号である．実際，滑らかな上界 $\log\A_i$ と値が一致する
+局所下界なので，その点での Laplace 作用素による値は上界の値以下である．
+従って $u\ne0$ のとき
+\[
+   \|\phi_{i-1}^\dagger u\|=a_{i-1}\|u\|,\qquad
+   \|\phi_{i+1}\phi_i u\|=a_{i+1}\|\phi_i u\|,\qquad
+   (D_z\phi_i)u=(\de_z\log a_i^2)\phi_i u .
+\]
+最後の式は直交成分の消滅と，一次微分も上界と等しいことによる．
+これにより $\phi_i U_{i-1}=U_i$ となる．実際，像への包含は
+二つ目の式，逆は次の写像に対する一つ目の式から従う．
+最後の $U_{n-1}$ はこの像で定める．
+
+双対の変動では $\phi_i$ の負の転置が逆順に現れ，上界も逆順である．
+後者は \eqref{eq:osc} の双対が逆順の根 $-\lambda_n,\ldots,-\lambda_1$
+の模型と同じ上界をもつことによる．これを直接見るには，
+$V$ を対合せずに $\Lambda(fg)$ によって双対と同一視する．
+旗の最初の $n-j$ 段目を消すのは
+$e^{izX}$ に次数 $j$ 未満の多項式を掛けた空間である．
+双対 Hermite 形式はこの同一視で同じ係数行列をもち，
+符号を $(-1)^{n-1}$ 倍し $X$ を $-X$ に替えると逆順の模型を得る．
+従って上の微分の式を双対にも使え，共役をとれば
+\[
+        (D_{\bar z}\phi_i^\dagger)w
+              =(\de_{\bar z}\log a_i^2)\phi_i^\dagger w
+               \qquad(w\in U_i)
+\]
+を得る．$\phi_i$ の正則性も使うと
+$D(\phi_i^\dagger\phi_i/a_i^2)$ は $U_{i-1}$ 上で零である．
+最大固有空間の次元が局所定数の開集合に制限し，
+固有ベクトルの方程式を微分すれば，これらの空間が $D$ で保たれると分かる．
+最後の $U_{n-1}$ には双対の同じ議論を使う．
+全ての最大固有空間の次元は等しく，最小となる空でない開集合がある．
+
+\proofstep{模型の分離．}
+この開集合内に小円板をとる．$U_j$ の直和とその直交補は
+$D,\theta,\theta^\dagger$ で保たれる．この直和を
+\eqref{eq:osc} と比較する．最初の束 $U_0$ は Chern 曲率が
+模型の最初の直線の曲率の単位行列倍である．実際，曲率に現れる積は
+$\phi_1^\dagger\phi_1=a_1^2 I$ である．よって最初の直線の双対を掛けると
+ユニタリ平坦となる．その平坦正規直交枠を使い，正則な同型
+$\phi_i|_{U_{i-1}}$ に沿って順に同一視を延長する．
+各段でノルムの倍率は模型と同じなので，これらは正則な等長同型であり，
+Chern 接続も保つ．従って平坦接続と旗を保つ模型の直和を得た．
+
+$\HH$ 上では平坦な同一視と直交射影を一意に平行移動できる．
+旗を保つ条件は正則なので小円板から全体に延びる．
+例えば各段への包含を移した射から商への正則写像の消滅として検査し，
+逆射と射影でも同じことを行えばよい．偏極も平坦なので保たれる．
+これで証明が終わる．
+\end{proof}
+
+\section{垂直な平行移動と消滅ベクトル}
+
+\begin{proof}[定理~\ref{thm:vertical} の証明]
+垂直な区間上の $D$ に関する平行枠で表せば，平行移動の微分方程式の
+係数は対角で零であり，非対角では隣接成分の間にしかなく，
+作用素ノルムは定理~\ref{thm:main} により対応する $C(y)$ の係数以下である．
+高い方から低い方へ積分した逐次積分級数を項ごとに比べればよい．
+特に $U(y,Y)$ の成分は全て正である．
+
+模型で $x=0$ とする．$e^{yX}X^j$ をこの順で直交化し，
+最高次の係数を正に保って Hodge ノルムを一にした枠を $e_j(y)$ とする．
+係数は実数である．微分は一つ下の段までしか進まず，対角成分は
+実でノルムの微分が零だから消える．Hermite 形式に関する
+直交性の微分から，二段以上離れた項は反対側でも消え，
+隣接する成分の符号が交互なので残る行列は実対称になる．
+一段先への係数は最高次の係数の比であり正である．
+従って枠の微分はちょうど $C(y)$ で与えられ，平坦切断の座標の微分は
+その負号倍になる．他の $x$ も $e^{-ixX}$ で移る．
+\end{proof}
+
+\subsection{無限遠での初期条件}
+
+\begin{lemma}\label{lem:limit}
+定理~\ref{thm:charge} の仮定の下で，
+$\sqrt{|\kappa|}\,\|v_j(x+iY)\|$ は $Y\to\infty$ で，
+$j=m-1,m$ では $(1+o(1))/\sqrt{2Y}$ 以下，
+その他では $o(Y^{-1/2})$ となる．
+\end{lemma}
+\begin{proof}
+\eqref{eq:infty} で $\tau_m$ だけに一次の因子が現れる．
+\eqref{eq:toda} を使い，指数多項式の主要部分を微分すると，
+ある $c>0$ で
+\begin{equation}\label{eq:asymp}
+       \sqrt{\A_m(Y)}/Y=1/(2Y)+O(Y^{-2}),\qquad
+       \sqrt{\A_i(Y)}/Y=O(e^{-cY})\quad(i\ne m)
+\end{equation}
+となる．高さ $Y$ の水平な長さ $p$ の区間を使う．
+$D$ の平行枠において係数のノルムは $C(Y)$ の作用素ノルム以下なので
+\[
+               \log\|M^p\|_{\op,x+iY}
+                    \le p/(2Y)+O(Y^{-2}).
+\]
+ここで終点の同一視は等長であり，逆行列にも同じ評価がある．
+一方，$Q$ は Hodge 計量に関して双対への等長写像である．
+従って $\log\|M^p\|_{\op}=\operatorname{arsinh}(p|\kappa|\|v\|^2/2)$ となる．
+実際，$v$ と $Q(v,-)$ の計量双対が直交し，その二平面での行列は
+せん断量の絶対値が $p|\kappa|\|v\|^2$ のせん断である．
+よって $|\kappa|\|v\|^2\le 1/Y+O(Y^{-2})$ を得る．
+中央の二成分は実性により同じノルムをもつ．
+他の各成分の垂直方向の $D$ 微分は
+\eqref{eq:asymp} より $O(e^{-cY}/\sqrt Y)$ で，成分自体が零に近づくから，
+無限遠から積分すれば主張を得る．
+\end{proof}
+
+\begin{lemma}\label{lem:model-v}
+定理~\ref{thm:vertical} の証明の模型の枠で，$v_*$ の座標は
+$i$ 倍の正の実数列である．その実数列を $b(y)$ と書くと
+\[
+               b(y)=U(y,Y)b(Y),\qquad
+               b(Y)=\frac{\mathbf e_{m-1}+\mathbf e_m}{\sqrt{2Y}}
+                                     +o(Y^{-1/2})
+\]
+となる．$\mathbf e_j$ は標準基底である．
+\end{lemma}
+
+\begin{proof}
+$P/X$ は奇多項式であり，$v_*$ は実構造に関して実である．
+$Xv_*=0$ と $\Lambda((P/X)f)=f(0)$ を使う．
+上記の $e_j(y)$ を
+\[
+             e_j(y)=e^{yX}p_j(X)\sqrt{\tau_j(2y)/\tau_{j+1}(2y)}
+\]
+と書けば，$p_j$ は $y$ に依存する実のモニック直交多項式であり，
+座標を $i$ で割った実数は
+\begin{equation}\label{eq:val}
+          b_j(y)=\frac{(-1)^j p_j(0)}{\sqrt{|D_0|}}
+                                 \sqrt{\tau_j(2y)/\tau_{j+1}(2y)}
+\end{equation}
+である．$j<m$ なら $y\to\infty$ で
+$p_j(X)\to\prod_{l=1}^j(X-\lambda_l)$ となる．
+実際，直交多項式は \eqref{eq:taus} の $j$ 次の符号なし行列式に
+次の列を加え，最後に $(1,X,\ldots,X^j)$ の行を加えた行列式を，
+元の行列式で割ったものである．補題~\ref{lem:tau} と同じ展開で，
+分子の主要項には最初の $j$ 個の異なる根での評価行とこの最後の行が現れる．
+従って極限は上のモニック多項式である．
+
+また $\tau_m(2y)/\tau_{m-1}(2y)\sim2y$ である．
+先の展開の絶対値で，新たな根零から $2y/|D_0|$，
+Vandermonde 行列式の平方の比から $\prod_{l<m}\lambda_l^2=|D_0|$ が入る．
+よって $b_{m-1}(Y)\sim1/\sqrt{2Y}$，それ以前の項は指数的に小さい．
+後半は絶対値が前半と対称である．$b_m$ の符号は
+$b'=-Cb$ の $m-1$ 成分から十分大きい $Y$ で正である．
+ここで $b_{m-1}'(Y)\sim-1/(2Y\sqrt{2Y})$ は，
+上で用いた指数多項式の比の展開から従う．
+
+最後に \eqref{eq:asymp} を積分すると，$y$ を固定して
+$\|U(y,Y)\|_{\op}=O_y(\sqrt Y)$ である．従って $b(Y)$ の
+$o(Y^{-1/2})$ を落として $U$ を掛けた極限も $b(y)$ である．
+各成分が非負となり，さらに任意の有限区間の $U$ の全成分が正であることと
+$b$ が零ベクトルでないことから全て正になる．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:charge} の証明]
+定理~\ref{thm:vertical} を $v$ に適用し，各成分のノルムの列に
+$\sqrt{|\kappa|}$ を掛ける．補題~\ref{lem:limit} と
+$\|U(y,Y)\|_{\op}=O_y(\sqrt Y)$ により，$Y\to\infty$ でその上界は
+補題~\ref{lem:model-v} の $b(y)$ にとれる．
+模型の $x$ 方向の移動は $v_*$ を固定する．
+根が全て $2\pi$ の有理数倍なら共通の分母 $p$ をとる．$V$ 上で
+\[
+   e^{-ipX}f=f-ip\frac{P(X)}{X}\frac{f(0)}{D_0}
+             = f+p(-1)^m v_*Q(v_*,f).
+\]
+実際，単根の部分では作用は恒等で，根零での一次の係数を合わせればよい．
+よって \eqref{eq:trans} の形で全ての等号を得る．
+\end{proof}
+
+\subsection{四成分の式と周期の先頭係数}
+$n=4$，$a=2\pi\eta$，$\lambda=(a,0,0,-a)$ とする．
+$t=2ay$ とおくと
+\[
+     \tau_1(2y)=H(t)/a^3,\qquad
+     \tau_2(2y)=D(t)/a^4,\qquad \tau_3(2y)=H(t)/a^3
+\]
+である．実際，$h(s)=(\sinh(as)-as)/a^3$ であり，
+$H'^2-HH''=D$，$D'^2-DD''=H^2$ を使った．従って
+\begin{equation}\label{eq:rank-four}
+        \A_1=\A_3=\frac{t^2D(t)}{4H(t)^2},\qquad
+        \A_2=\frac{t^2H(t)^2}{4D(t)^2}.
+\end{equation}
+\eqref{eq:val} で $p_0=1$，$p_1(0)=-h'(2y)/h(2y)$ より
+\[
+    b_0^2=\frac{a}{H(t)},\qquad
+    b_1^2=\frac{a(\cosh t-1)^2}{H(t)D(t)}
+\]
+である．実性から $b_3=b_0$，$b_2=b_1$ なので \eqref{eq:W} が従う．
+$H\sim t^3/6$，$D\sim t^4/12$ が零での展開を与える．
+
+\begin{corollary}\label{cor:lead}
+実変動の四成分で \eqref{eq:trans} と上の消滅率を仮定する．
+最初の成分に入る正則な切断 $\Omega_0$ が，$y\to\infty$ で
+\[
+            \|\Omega_0\|^2\to h_0>0,\qquad
+            Q(v,\Omega_0)=c e^{2\pi i\eta z}(1+o(1))
+\]
+を満たすなら
+\[
+                         \frac{|\kappa|\,|c|^2}{h_0}\le4\pi\eta .
+\]
+\end{corollary}
+\begin{proof}
+$Q$ で最初の成分と対になるのは最後の成分である．
+従って $|\kappa|\,|Q(v,\Omega_0)|^2/\|\Omega_0\|^2\le b_3^2$ に
+$e^{4\pi\eta y}$ を掛けて極限をとればよい．
+\end{proof}
+この評価は穿孔円板の外周を指定したときのものである．
+局所座標のスケールを自由に変えれば先頭係数も変わる．
+
+\section{カスプの面積}
+
+\subsection{消滅ベクトルが直交しない場合}
+$Y=\HH/\Gamma$ を有限面積の双曲軌道曲面とし，
+$\delta=\operatorname{area}(Y)/(2\pi)$ とする．
+$\HH$ 上で四成分の偏極付き実変動が与えられ，
+$\Gamma$ に関して符号を除き整シンプレクティック行列で同変とする．
+以下で用いる各カスプについて，安定化群の正の生成元が
+$z\mapsto z+1$ となる座標を使い，符号を適切にとれば
+\eqref{eq:trans} において $v$ を原始整ベクトルにできるとする．
+消滅率 \eqref{eq:rates} については $(2\pi\eta,0,2\pi\eta)$ を仮定する．
+\[
+        k=|\kappa|/\eta,\qquad
+        W(l)=\frac{4\pi}{H(4\pi/l)}
+                   \left(1+\frac{(\cosh(4\pi/l)-1)^2}{D(4\pi/l)}\right),
+          \qquad L(k)=W^{-1}(k).
+\]
+$W$ は零から無限大まで狭義単調増加である．
+実際，補題~\ref{lem:model-v} で $b'=-Cb$ の各成分が負である．
+\eqref{eq:W} は
+\begin{equation}\label{eq:length}
+                         k\,\|v\|^2\le W(1/(\eta y))
+\end{equation}
+となる．
+
+\begin{theorem}\label{thm:packing}
+指定したカスプの全ての持ち上げについて，相異なる持ち上げ二つに対応する
+原始消滅ベクトルの交点数が常に非零であると仮定する．このとき
+\[
+                       \sum_{\mathrm{cusp}}\eta L(k)\le6\delta .
+\]
+特に，有限指数部分群に制限すると射影的モノドロミーが忠実であれば，
+この非直交性の仮定は成立する．
+\end{theorem}
+
+\begin{proof}
+各持ち上げで $y>1/(\eta L(k))$ の開ホロ円板をとる．その上では
+$\|v\|<1$ である．二つの開ホロ円板が重なると，その点で
+$|Q(v,v')|\le\|v\|\,\|v'\|<1$ となるため，整数性から直交する．
+従って内部は全て交わらない．忠実性からの主張は，
+異なる固定点の二つの放物型元は正冪をとっても可換にならず，
+直交するベクトルのトランスベクションは可換になることから従う．
+
+\proofstep{面積の係数．}
+一つのホロ円板の商の面積は $\eta L(k)$ である．以下，互いに内部の
+交わらないホロ円板の和が全面積の $3/\pi$ 以下となることを直接確かめる．
+各ホロ円板の符号付き距離が最小となる領域をとる．
+内部では距離に負号を付ける．異なる領域の重なりは零面積である．
+一つの円板を $y>1$，その安定化群による周期を $l$ とする．
+他の円板の実軸との接点と Euclid 直径の組を $(x_j,r_j)$ とすれば
+\[
+              0<r_j\le1,\qquad |x_i-x_j|\ge\sqrt{r_i r_j}.
+\]
+選んだ領域の $x$ 上での面積密度は
+\[
+   \frac{1}{Y(x)},\qquad
+      Y(x)=\sup_j\sqrt{\max(0,r_j-(x-x_j)^2)} .
+\]
+実際，$y>1$ への符号付き距離 $-\log y$ を，他の円板への
+$\log(((x-x_j)^2+y^2)/(r_j y))$ と比べればよい．
+
+$r_j>9/10$ の点ごとに，中心 $x_j$，半幅 $a_j=r_j-1/2$ の区間をとる．
+二つの半幅の和は $r_i+r_j-1\le r_ir_j\le\sqrt{r_ir_j}$ なので
+内部は交わらない．この区間では $Y(x)^2=r_j-(x-x_j)^2$ である．
+実際，$r=r_j$，$u=|x-x_j|\le r-1/2$ とし，競合する直径を $s$ とする．
+$\sqrt{rs}<u$ なら $s\le u^2/r<r-u^2$ である．
+他の場合も
+\[
+           s-(\sqrt{rs}-u)^2
+                 \le 1-r+2\sqrt r\,u-u^2\le r-u^2
+\]
+である．この区間での密度の積分は $2\arcsin((r-1/2)/\sqrt r)$ であり，
+これは $2(r-1/2)\pi/3$ 以上である．実際，$r=1$ で等号となり，
+$9/10\le r\le1$ で $\arcsin((r-1/2)/\sqrt r)$ の導関数は
+$(2r+1)/(4r^{3/2}\sqrt{1-(r-1/2)^2/r})<\pi/3$ である．
+残る所では小さい直径からの高さの二乗は $9/10$ 以下，
+大きい直径からも $r-(r-1/2)^2\le3/4$ である．
+よって密度は $1/\sqrt{9/10}>\pi/3$ 以上となる．
+周期で積分して各領域の面積が $l\pi/3$ 以上となり，主張が従う．
+\end{proof}
+
+\subsection{幅二百四十五の端}
+
+\begin{lemma}\label{lem:bounds}
+\[
+  11.6100<L(245)<11.6101,\qquad L(1)>0.8,\qquad L(2)>1.5 .
+\]
+\end{lemma}
+\begin{proof}
+$W$ の式に代入すると，次の有理数の区間を得る．
+\[
+\begin{array}{c|cccc}
+ l&11.6100&11.6101&0.8&1.5\\\hline
+ W(l)&(244.99,245)&(245,245.01)&(0.90,0.93)&(1.97,2)
+\end{array}
+\]
+計算法を記す．$\pi=16\arctan(1/5)-4\arctan(1/239)$ で
+各交代級数の第20項と第21項までの和を使って挟む．
+$t=4\pi/l$ は正で $16$ より小さい．$e^t$ を第80次までの Taylor 和と，
+それに第81次の項の $1/(1-16/82)$ 倍を足したもので挟む．
+逆数から $e^{-t}$ を挟み，上の四則演算を区間で行えばよい．
+\path{scripts/cusp_comparison.py} はこの検算のほか，
+重根を含む旗，\eqref{eq:toda}，\eqref{eq:rank-four} と
+以下の面積の候補を調べる．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:degree} の証明]
+\proofstep{周期曲線上の変動．}
+\cite[第2節，特に補題2.1，2.2]{cp-covers} より，
+通常の周期像の正規化 $Y$ は有限型で，特異値を除いた底からの写像は
+有限全射である．内部の点で局所的に標識を戻したはめ込みの円板から
+$Y$ への次数を $n_j$ とし，一を超えるものだけを数える．
+$Y$ のコンパクト化の種数を $g_0$，端の数を $s_0$ とすると
+\[
+        \delta=2g_0+s_0-2+\sum_j(1-1/n_j)>0,\qquad
+        2g+s-2\ge h_Y\delta .
+\]
+各端に対し，その上の元の底での局所次数を $e$，
+全節点の共通の平滑化の位数を $d$ とすると，$\eta=d/e$ は
+その端だけで決まる．原始方向 $v$ に対する横断模型の幅
+$k$ は消滅球面の非零整数倍数の平方和である．
+元の族での周回の幅は $dk$ であり，$Y$ 上で \eqref{eq:trans} の
+$p=e$，$|\kappa|=\eta k$ が使える．
+外側の対数 Higgs 写像の消滅の位数は $d$ なので，
+$Y$ 上で \eqref{eq:rates} は $(2\pi\eta,0,2\pi\eta)$ について成り立つ．
+実際，有限引戻し上での消滅周期の位数が $d$，対数延長の枠と
+双対枠の評価は対数の冪である \cite[補題2.2，3.2の証明]{cp-covers}．
+指定した端では $\eta=1$，$k=245$ である．
+
+内部の位数を消し，各端のモノドロミーをユニポテントにする有限被覆は
+\cite[命題3.11の証明]{cp-covers} の通りにとれる．内部を埋めたこの被覆上で
+中央の Higgs 写像は対数延長で同型である．
+内部では仮定と，標識付き円板に関して不分岐なことによる．
+端では対数留数が非零である．よって
+Filip \cite[Definition~2.1.9, Theorem~5.1.4]{rf-Filip} により
+この被覆の基本群上で射影的モノドロミーは忠実である．
+実際，特異値の対数の差による軌道距離の評価から，核の元の
+双曲変位は有界であり，群の離散性と捩れがないことから核は自明である．
+従って定理~\ref{thm:packing} により
+\begin{equation}\label{eq:bound-area}
+                       6\delta\ge\sum_y\eta_y L(k_y)>11.61 .
+\end{equation}
+
+\proofstep{第二の端があること．}
+内部の正の小周回の位数は射影群で $2,3,4,5$ のいずれかである．
+実際，\cite[補題3.4]{cp-covers} の中央の零の位数を零とすると，
+固有値は符号を除いて $e^{\pi i l/n_j}$ の形で，整数 $l$ は
+$-3,-1,1,3$ である．
+原始 $2n_j$ 乗根の共役の数が四以下であることから
+$2,3,4,5,6$ だけが残り，六では原始十二乗根の全共役が現れない．
+
+二を法とする奇二次形式六個に対する置換の符号を使う．
+三，五の元は正で，二の元は正定値複素構造，四の元は
+原始八乗根をもつので，いずれも正である
+\cite[命題3.15，補題3.17の証明]{cp-covers}．
+具体的に二の場合は交叉形式と複素構造による正定値ユニモジュラー格子が
+正規直交整基底をもち，シンプレクティックな二平面での基底交換を二つ行う．
+四の場合は平面の交換と一つの平面での基底交換の積である．
+基底交換は奇二次形式の互換一つ，平面の交換は互換三つを与える．
+一方，指定した端では奇数幅のトランスベクションなので符号は負である．
+関係式の交換子は符号が正であり，従って $s_0\ge2$ である．
+
+\proofstep{他の端の寄与．}
+任意の端で $\eta L(k)>1/5$ を示す．周回 $M$ の符号を
+$Mv=v$ として，$v^\perp/\Z v$ 上の行列を $A$ とする．
+その位数 $n'$ は $1,2,3,4,6$ のいずれかである．
+$M^{n'}$ はユニポテントで，\eqref{eq:trans} により
+その対数は $n'\kappa v Q(v,-)$ となる．
+また $n'\eta$ は正の整数である．実際，この局所被覆では
+消滅周期を $v^\perp$ の平坦なサイクルで零でない極限の周期をもつものの
+周期で割れば一価であり，さらに元の局所族と共通の被覆で比較すれば
+零の位数が $n'\eta$ である．分母のサイクルは節点の極限で
+体積形式が $v^\perp/\C v$ に非零の像をもつことからとれる
+\cite[命題3.11の証明]{cp-covers}．
+
+$n'\le4$ なら補題~\ref{lem:bounds} と $k\ge1$ から従う．
+$n'=6$ でも $k\ge2$ なら同じである．
+$n'=6$ で $k=1$ なら $I-A$ が整係数で可逆である．
+$Q(v,w)=1$ の整ベクトル $w$ をとると，$Mw-w$ は $v^\perp$ にある．
+$w$ に $v^\perp$ の元を加えてこの差の商での像を消せば，
+$Mw=w+c v$，$c\in\Z$ となる．\eqref{eq:trans} から
+$\kappa=c$ なので，$\eta$ 自体が整数となる．
+
+\proofstep{面積の離散性．}
+以上から $6\delta>11.81$ である．もし $\delta<2$ なら，
+$g_0=0$ で，$s_0=3$ では内部の位数の個数が高々一なので
+$\delta\le1+4/5$ となり，$s_0\ge4$ でもあり得ない．
+$s_0=2$ では内部の位数はちょうど三つ必要で，
+その逆数和が一を超える．最大の $\delta$ は $(2,3,5)$ の
+$59/30$ で，$6\delta\le11.8$ となる．矛盾により $\delta\ge2$ を得る．
+\end{proof}
+
+\subsection{十三の端を一つの曲線に置く場合}
+
+\begin{corollary}\label{cor:thirteen}
+種数 $g$ のコンパクト Riemann 面から $s$ 点を除き，
+$2g+s-2>0$ とする．その上で \cite[命題6.34，系6.35]{rf-073} と同じ，
+階数四の重さ三の偏極付き整変動を考える．すなわち全ての端が
+同稿の $z$ 型か $q=z^2$ 型であり，同稿定理6.27の十三の芽を含むとする．
+その最初の三つは $q$ 型に降ろしてもよい．
+\begin{enumerate}
+\item $2g+s-2\le48$ なら，指定した十三の端の持ち上げの中に，
+消滅方向が直交する相異なる二点がある．
+\item モノドロミーが忠実なら，$s=13$ では $g\ge19$，
+$g=0$ では $s\ge57$ である．全ての端が $z$ 型なら
+それぞれ $g\ge21$，$s\ge61$ である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$z$ 型では $\eta=1$，$q$ 型では $\eta=1/2$ で，
+$k$ はどちらも $z$ 上の幅となる \cite[定理6.16の証明]{rf-073}．
+$k$ と，$\eta L(k)>b/1000$ を保証する整数 $b$ は次の通りである．
+最初の三つは $\eta=1/2$ で計算した．
+\[
+\begin{array}{r|rrrrrrr}
+ k&26&32&2198&4063&1383&6637&2006\\
+ b&2642&2852&12154&29856&20813&35177&23576\\ \hline
+ k&7143&1618&2818&1583&7573&1746&\\
+ b&36051&21938&26417&21778&36762&22505&
+\end{array}
+\]
+実際，補題~\ref{lem:bounds} の有理区間計算で
+$W(b/(1000\eta))<k$ となる．$b/1000$ の和は $292.521>6\cdot48$ なので，
+この十三のみに定理~\ref{thm:packing} を使って (1) を得る．
+
+忠実なら全ての端を使える．追加した各端は，$q$ 型では $k$ が偶数なので
+$L(2)/2>0.75$，$z$ 型では $L(1)>0.85$ 以上の寄与がある．
+従って
+\[
+          6(2g+s-2)>292.521+0.75(s-13).
+\]
+全て $z$ 型なら表の最初の三つを二倍して，右辺は
+$310.169+0.85(s-13)$ に替えられる．これで (2) が従う．
+\end{proof}
+内部で中央の Higgs 写像が零をもたない場合は，
+定理~\ref{thm:degree} の証明と同様に有限被覆で忠実性が従うので，
+同じ制約がある．この系では有限型の曲線上での変動の存在を仮定している．
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
