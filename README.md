@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.18　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.19　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [相対周期と留数](papers/period-residues.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -24,6 +24,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 節点境界を小解消して $M_1$ に移る | [課題 5 の方針・ノート](research/tasks/conifold.md)・[主稿 §8](papers/sections/primitive-boundary.tex) |
 | $M_1$ を平滑化で得るときの障害を調べる | [ノート §5](research/NOTES.md#積を平滑化として得る方向)・[主稿 §7](papers/sections/rigid.tex)・[重複した枝と完全微分](papers/plane-smoothings.tex) |
 | 五次上で曲線を全次数同時に数え、稠密な整曲線を作る | [二十五本の直線を辿る経路](papers/quintic-walks.tex)・[有理数と有限列による検算](scripts/quintic_walks.py) |
+| 整数シンプレクティック群の冪根と滑らかな巡回商を求める | [推移変換の冪根](papers/transvection-roots.tex)・[最小階数の構成と商の検算](scripts/transvection_roots.py) |
 | 同じ周期でも有限底変換後に節点で埋められない端を作る | [三周で閉じるフロップ](papers/ramified-ends.tex)・[全 10,304 型の検算](scripts/ramified_ends.py) |
 | カスプでの消滅率から Higgs 写像と消滅サイクルのノルムを評価する | [Hodge 計量の Schwarz 補題](papers/cusp-comparison.tex)・[行列式と区間計算](scripts/cusp_comparison.py) |
 | 相対周期から放物コホモロジーの交叉形式を計算する | [有限ジェットと留数](papers/period-residues.tex)・[局所計算と幅の積](scripts/period_residues.py) |
@@ -136,6 +137,7 @@ A の共通収縮先、B の周期と変形成分、C の存在問題を同じ�
 - [命題 8.23–8.24](papers/sections/transported-periods.tex)　原始方向を運ぶとき幅は外部周期の $2\pi i f''(0)$。幅245から一へ移るには別の枝が要る。$f$ が代数関数なら全ての節点型の端の消滅方向が一致し、幅の種類数は次数以下。
 - [定理 8.25・系 8.26–8.27](papers/sections/transported-periods.tex)　実際の正則部分の任意の有限ジェットを保ち、候補九組全てを別々の点で再交叉させる偏極付き整 Hodge 構造の変動を構成した。第26行には幅245と幅一の八点が共存する。幾何的な中心の構成、元の周期の芽全体の解析接続は未解決。[次の検査と証明の範囲](research/tasks/conifold.md#幅245の軸からの解析接続)。
 - **同じ周期上の全 $3\,444$ 型**　[独立稿「節点退化の写像トーラスと $G_2$ 構造」](papers/mapping-tori.tex) の定理 1.1・3.1・4.1。$M_N$ の正の階数一の作用、幅 $k$、写像トーラスの第一 Pontryagin 類が捩れという条件で、微分同相型は $28(\lfloor k/2\rfloor+1)$ 個。$N=2,k=245$ で全型を一つの偏極付き整周期の芽の上に実現する。滑らかな型ごとに、体積形式から定まる $G_2$ 構造を有限被覆を許しても無限に区別できる。ホロノミーの主張はしない。系 3.2 は同じ穿孔円板の二つの節点中心で、位数を重みにした節点数と第二 Chern 類の局所平方長の差が $(24j,248j)$ となることを示す。コンパクトな底は不要。系 4.6–4.7 は原始一節点の周回の冪を判定する。
+- **巡回商と被覆次数**　[独立稿「整数シンプレクティック群における推移変換の冪根」](papers/transvection-roots.tex) 定理 1.1–1.2、5.1、6.2–6.3、7.2。$T^k$ の $n$ 乗根に必要な最小階数を決定した。原始推移変換では $n$ は奇数、最小階数は $2+\sum_{p^a\Vert n}(p^a-1)$。写像トーラスの円への射影を忘れ、基本群が無限巡回群となる滑らかな有限商を数えた。幅245では全型にただ一つの三重商がある。幅735では3,444型が各五つの三重商をもち、残る6,860型には任意の $e$ 重被覆にも $3e$ 重商がない。正則族や周期の降下には別の条件がある。
 - [定理 8.28–8.33](papers/sections/transport-monodromy.tex)　実際の幅245の族で八本のフロップを選び、同一周期で円周上の全空間が有限被覆を許しても互いに微分同相にならない123例を得た。第二 Chern 類の剰余が単元の例では、同じ消滅方向で幅一に至るには無限位数の Torelli モノドロミーが必要。穴あき球面で全端が階数一の節点型なら少なくとも九端が必要で、九端をもち二端を単純弧で結べるなら他の幅の一つは41の倍数。
 - [命題 8.34–系 8.37](papers/sections/angular-continuation.tex)　相対三鎖の周回のずれは位数35。軸の絶対・相対周期を全次数で保つ抽象的な持ち上げと、二変数の芽そのものを運ぶ場合を分けた。後者の二直線型を外部周期の Hessian と経路積分で判定する。いずれも実際の芽の解析接続の存在は仮定する。
 - [定理 8.38–系 8.40](papers/sections/nodal-chern.tex)　コンパクトな底の全端が節点境界で全空間が滑らかな場合、構造層の第二高次直像の長さを含めて節点数を決定し、第二 Chern 類の局所寄与の和を抑えた。全端での $e=1$ は全端での正則一形式の消滅に同値。横断族の局所的な底変換には重み付きの式を使う。指定した $w=52$ の端を含む球面上の族では、九端なら長さ 25 以上、総節点数 635 以上、別の小解消上に非閉な正則一形式が必要。全端で $e=1$ なら特異値 58 個以上、重み付き節点数 610 以上となり、同方向で幅一の端があれば 59 個以上を要する。一本ずつのフロップで同じ周期を保っても局所寄与は四次で増える。証明の範囲と原資料は[課題ノート](research/tasks/conifold.md#コンパクトな底と第二-chern-類)を参照。
@@ -306,6 +308,7 @@ python3 scripts/periods.py
 python3 scripts/elliptic.py
 python3 scripts/quotient_nodes.py
 python3 scripts/mapping_tori.py
+python3 -B scripts/transvection_roots.py
 python3 scripts/quintic_walks.py
 python3 scripts/period_residues.py
 python3 scripts/period_covers.py
@@ -404,6 +407,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [rational_polygons.py](scripts/rational_polygons.py) | [多角形稿](papers/rational-polygons.tex) 命題 5.1・5.2。円分整数で倍率、有限体で各辺の非交差性・125点での五次式による補間・周期解の二十通りを検算。命題 4.1 の両端の寄与も辺数 5 から 101 の 17 例で確認。§8 の分岐次数、二種の刻み幅で各 59,048 個の符号付き差、128 通りの配置と百組の全 5,050 対の和を検算。標準ライブラリのみ |
 | [quotient_nodes.py](scripts/quotient_nodes.py) | [商節点稿](papers/quotient-nodes.tex) §§5–6。球面商の局所項、一点の候補の上界、巡回・非巡回の二点の排除、三点の数値例を有理数で検査 |
 | [mapping_tori.py](scripts/mapping_tori.py) | [写像トーラス稿](papers/mapping-tori.tex) 系 4.7・補題 5.1。125 行の交点数、16 本の全 65,536 選択を二通りに集計、3,444 型の各代表を二次小行列式でも照合。原始一節点の周回の 245 乗と滑らかな型が一致する 9 選択。SymPy を使う。幾何的な族と分類は原稿の証明による |
+| [transvection_roots.py](scripts/transvection_roots.py) | [冪根稿](papers/transvection-roots.tex) §§3–4、6–7。最小階数の行列と交代形式、幅245・735の商の個数、$n=12$ で符号別の一次方程式と四を法とする条件を整数標準形で照合。 |
 | [elliptic.py](scripts/elliptic.py) | 補題 6.75–定理 6.78。八点の共面条件、二十面の関係、二つの幅多項式、幅245の対数係数とノルム、定理 6.89 の27直線・幅・モノドロミー指数、系 8.8・命題 8.9 の351小行列式と単元九組、定理 8.17 の基底交換、定理 8.22 の二切断の関係と幅、系 8.26 の512通りの符号と $n=60$ の分岐点の分離。定理 8.28–8.31 の二通りの交点計算と245剰余、相対三鎖の位数、系 8.37 の傾きと三次の和、系 8.40 の局所平方長・全256通りの範囲・フロップ後の四次式・下界、系 8.44 に続く数値例、命題 8.46 の一次部の行列式と二次の跡、系 8.48 の厚さ、補題 8.52 の百一本の例外曲線・短いベクトルと二超平面、系 8.54 の曲面の四次式を検算。schoen.py を読み込む。定理 8.60 の101列の Gram 行列の慣性指数を特性多項式と合同変換で検算 |
 | [specialization.py](scripts/specialization.py) | 補題 6.82 の二つの交点、切断の乗法座標と公比を整数平方根と有理数で囲う。標準ライブラリのみ |
 | [cubic.py](scripts/cubic.py)・[入力](scripts/cubic.txt) | 補題 6.95。次数十一の切断と一次変形、階数55と三次係数691（法991）。分解前の五次式にも直接代入する |

@@ -1,0 +1,825 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lR}{\ell_R}
+\hypersetup{pdftitle={整数シンプレクティック群における推移変換の冪根}}
+\title{整数シンプレクティック群における推移変換の冪根\\
+\large 最小階数，交叉準同型と七次元写像トーラスの巡回商}
+\author{}
+\date{2026年12月30日\quad v1.19\quad 研究草稿}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+原始ベクトルに沿うシンプレクティック推移変換の $k$ 乗を
+整数行列の $n$ 乗と書ける最小階数を求める．答えは既約分数
+$k/n$ の分母の素数冪に関する和であり，二の冪の項だけが異なる．
+さらに一つの交叉準同型の値を指定すると分子と分母の共通の素因子も
+必要階数に寄与する．これを三次元球面二つの積の連結和に適用する．
+二個の連結和で幅が六と素，写像トーラスの第一 Pontryagin 類が捩れならば，
+向きを保つ写像類の三乗根が必ず存在し，中心化群の共役を除いて一意である．
+また任意の正の奇数幅で基本群が無限巡回群となる滑らかな有限商を
+次数別に数える．幅が三の倍数なら三重被覆の終域は零個か五個である．
+さらに偶数幅を含め，先に連結有限被覆をとってから商をとるときの
+二つの次数の比を全て求める．
+\end{abstract}
+
+\section{存在に必要な階数}
+
+ユニモジュラー交代格子 $(H,Q)$ の階数を $2g$ とし，原始元 $v$ に対して
+\[
+                  T x=x+Q(v,x)v
+\]
+を推移変換（transvection）と呼ぶ．$k,n$ は正整数とする．$p^a\Vert d$ は $p$ が素数で
+$p^a$ が $d$ を割る最大の $p$ 冪，$a\ge1$ であることを表す．
+\[
+          c(d)=\sum_{\substack{p^a\Vert d\\p\text{ 奇}}}(p^a-1)
+                          +2(2^{\ord_2 d}-1)
+\]
+と定める．空の和は零とする．
+
+\begin{theorem}\label{thm:linear}
+$\Sp(H)$ における方程式 $M^n=T^k$ の可解性は，次の二条件と同値である．
+\[
+        n\text{ が奇数または }k\text{ が偶数},\qquad
+        2g\ge 2+c\left(\frac{n}{\gcd(n,k)}\right).
+\]
+解があれば $Mv=v$ となる解を選べる．
+\end{theorem}
+
+\begin{theorem}\label{thm:affine}
+$h\in\Z,\ \gcd(h,k)=1$ とする．$\Sp(H)$ の元 $M$ と $z\in H$ に対して
+\begin{equation}\label{eq:affine}
+         M^n=T^k,\qquad Mv=v,\qquad
+         (I+M+\cdots+M^{n-1})z=hv
+\end{equation}
+が可解であるための必要十分条件は
+\[
+ \begin{split}
+ &n\text{ が奇数または }k\text{ が偶数},\\
+ &2g\ge 2+\sum_{\substack{p^a\Vert n\\p\nmid k}}(p^a-1)
+               +2\sum_{\substack{p^a\Vert n\\p\mid k}}(p^a-1) .
+ \end{split}
+\]
+最後の方程式の右辺を $k\Z v$ を法として指定しても同じ条件である．
+\end{theorem}
+
+例えば階数四では原始推移変換の非自明な根は三乗根だけである．
+$T^{245}$ の五乗根や七乗根には $T^{49}$ や $T^{35}$ があるが，
+$h$ が $245$ と素なら \eqref{eq:affine} に要する階数は
+それぞれ十，十四以上となる．
+奇素数冪 $n$ のとき，$T$ の $n$ 乗根に必要な種数 $g$ は
+$(n+1)/2$ 以上である．一方 $n=15$ なら種数四で足りる．
+
+\paragraph{既存の結果と本稿の方針}
+Margalit と Schleimer \cite[Roots of elementary matrices]{rt-MS} は
+非分離的 Dehn ツイストの根を構成し，ホモロジー作用で階数四の
+シンプレクティック推移変換の三乗根も与えた．
+向き付き閉曲面の写像類群では McCullough と Rajeevsarathy
+\cite[Theorem~1.1, Corollary~1.2]{rt-MR} の分類により，種数 $g$ で
+根の次数は奇数で $2g-1$ 以下である．
+Dehn ツイストの冪の根の分類には Rajeevsarathy
+\cite[Theorems~2.3, 3.3]{rt-R} がある．
+本稿の問題は $\Sp(H)$ 自身での可解性である．例えば種数四の
+十五乗根は，対応する曲面の Dehn ツイストの十五乗根からは得られない．
+
+消滅方向に直交する商の有限位数の作用 $R$ を固定し，その余不変群の
+捩れ部分に対を入れる．根を得るには所定の自己対を実現する必要がある．
+一方，交叉準同型の値を指定すると元の位数にも条件がつく．
+この差が定理~\ref{thm:linear} と定理~\ref{thm:affine} の二つの和に現れる．
+第\ref{sec:six}節で六次元多様体の写像類群に戻る．
+\cite[定理4.1，系4.7]{rf-tori-075} で幅 $245$ の七次元写像トーラスと
+$245$ の約数の次数の根を数えた．ここでは三乗根を持ち上げ，射影を
+指定せずに無限巡回基本群の商を調べる．最後に第\ref{sec:stable}節では，
+Krannich の非分裂定理 \cite[Theorem~A]{mt-Kr} から四を法とする
+交叉準同型の値を決め，偶数次数も含む被覆と商の関係を分類する．
+
+\section{余不変群の対と持上げ}\label{sec:pair}
+
+$Q(v,f)=1$ なる $f\in H$ をとり
+$H=\Z v\oplus L\oplus\Z f$ と直交補 $L$ を用いて書く．
+$M^n=T^k$ なら $M$ は $T^k$ と可換なので $Mv=\pm v$ である．
+負号なら $n$ は偶数であり，$-M$ を用いれば正号にできる．
+以下 $Mv=v$ とする．$v^\perp/\Z v=L$ に誘導される作用を $R$ とすれば
+$R^n=I$ である．
+
+\subsection{対称な有限群の対}
+
+$F=\ker(I-R)\subset L_\Q$，$V=F^\perp$ とする．
+有限位数なので $V=(I-R)L_\Q$ であり $L_\Q=F\oplus V$ となる．
+$V_\Z=L\cap V$ として
+\[
+       D_R=V_\Z/(I-R)L,\qquad
+       \lR([b],[b'])=Q\big(b,(I-R)^{-1}b'\big)\bmod\Z
+\]
+と定める．逆は $V$ でとる．$D_R$ は $L/(I-R)L$ の捩れ部分である．
+
+\begin{lemma}\label{lem:perfect}
+$\lR$ は $D_R$ 上の完全な対称双線形形式である．
+\end{lemma}
+\begin{proof}
+$Q$ に関する随伴を $*$ とすると $R^*=R^{-1}$ である．従って
+$(I-R^{-1})(I-R)^{-1}=-R^{-1}$ と
+$(I-R)^{-1}+(I-R^{-1})^{-1}=I$ から，代表の独立性と対称性を得る．
+全ての $b\in V_\Z$ と整に対をなす $(I-R)^{-1}b'$ をとる．
+$V_\Z\subset L$ は原始的で $L$ はユニモジュラーだから，その定める
+$V_\Z$ 上の汎関数を $L$ の元で表せる．両者の差は $F$ に属し，
+$b'\in(I-R)L$ となる．
+\end{proof}
+
+\begin{proposition}\label{prop:orbit}
+$R^n=I$ を固定する．$Mv=v$ で商への作用が $R$ の $n$ 乗根は，
+$v$ を固定し商に自明に作用する整変換による共役を除いて
+\[
+             \beta\in D_R,\qquad \lR(\beta,\beta)=k/n\bmod\Z
+\]
+で分類される．$T$ の中心化群全体による共役をとるには，
+$R$ について $\Sp(L)$ での共役類の代表をとり，$\beta$ について
+$R$ の中心化群の軌道をとればよい．
+さらに $\beta$ の位数を $r$ とすれば，この $M$ について
+\begin{equation}\label{eq:norm}
+           (I+M+\cdots+M^{n-1})H\ \cap\ \Z v=(n/r)\Z v .
+\end{equation}
+\end{proposition}
+\begin{proof}
+$M$ は $b\in L,\ a\in\Z$ を用いて
+\[
+           Mf=f+b+av,\qquad Mx=Rx+Q(b,Rx)v\quad (x\in L)
+\]
+と一意に書ける．$M^n$ の条件から $\sum_{j=0}^{n-1}R^jb=0$，すなわち
+$b\in V_\Z$ である．$p=(I-R)^{-1}b$ をとり
+\[
+       u=f+p,\qquad \widehat x=x+Q(p,x)v
+\]
+と書き直す．このとき
+\[
+ M\widehat x=\widehat{Rx},\qquad Mu=u+(a+Q(b,p))v .
+\]
+従って $M^n=T^k$ には $a=k/n-Q(b,p)$ が必要十分である．
+これが整数となる条件がちょうど自己対の条件である．
+商に自明に作用する整変換による共役は $b$ を $(I-R)L$ の元だけ動かし，
+その全てが実現できる．全中心化群については，$v$ の符号を変える元に
+中心の $-I$ を掛ければよい．
+
+最後に $z$ の像が $\Z v$ に入るには，$z$ の $f$ 係数と $L$ 成分の
+$F$ への射影がともに零であることが必要十分である．
+$z=jv+x,\ x\in V_\Z$ のとき像は $n(j-Q(p,x))v$ となる．
+補題~\ref{lem:perfect} により $Q(p,V_\Z)$ の $\Q/\Z$ での像は
+位数 $r$ である．$D_R$ は $n$ 倍で消える．実際，$V_\Z$ 上では
+$\sum_{i=0}^{n-1}R^i=0$ で，商では $R$ は恒等だからである．
+これで \eqref{eq:norm} を得る．
+\end{proof}
+
+\section{最小階数の証明}\label{sec:min}
+
+\subsection{各素数冪に必要な円分因子}
+
+$R|_V$ の最小多項式を $P$ とする．これは $1$ 以外の $n$ 乗根に
+対応する相異なる円分多項式 $\Phi_e$ の積である．$V=0$ なら $P=1$
+とする．$D_R$ は $P(1)$ 倍で消える．
+\[
+       P(1)=\prod_p p^{s_p},\qquad
+       s_p=\#\{i\ge1:\Phi_{p^i}\mid P\}
+\]
+である．実際，$m=\prod_{e\mid m,\ e>1}\Phi_e(1)$ に帰納法を用いれば
+$\Phi_{p^i}(1)=p$，他では一となる．
+
+\begin{lemma}\label{lem:two}
+$X+1$ が $P$ を割るとき，自己対 $\lR(\beta,\beta)$ は
+$P(1)/2$ 倍で消える．
+\end{lemma}
+\begin{proof}
+$P$ は相反多項式で，仮定から次数は奇数 $2l+1$ である．
+\[
+      A(X)=\frac{P(1)-X^{-l}P(X)}{1-X}\in\Z[X,X^{-1}]
+\]
+とおくと $A(X)+A(X^{-1})=P(1)$ である．従って正と負の同じ絶対値の
+次数の係数は逆符号である．
+$Q(b,R^{-j}b)=-Q(b,R^j b)$ だから $Q(b,A(R)b)$ は偶整数である．
+一方 $V$ で $A(R)=P(1)(I-R)^{-1}$ であり，結論を得る．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:linear} の必要性]
+$d=n/\gcd(n,k)$ とおく．命題~\ref{prop:orbit} から
+$p^a\Vert d$ なら $s_p\ge a$ となる．奇素数ではこれに
+$\sum_{i=1}^a\deg\Phi_{p^i}=p^a-1$ 以上の次元を要する．
+$2^a\Vert d$ のとき，$\Phi_2$ がなければ
+$\Phi_4,\ldots,\Phi_{2^{a+1}}$ を使う場合の次元 $2^{a+1}-2$ 以上を要する．
+$\Phi_2$ があれば補題~\ref{lem:two} により $s_2\ge a+1$ で，
+$2^{a+1}-1$ 以上を要する．どちらでも $2^{a+1}\mid n$ だから
+$n$ が偶数で $k$ が奇数の場合は不可能である．
+各素数で必要な因子は互いに異なるから，次元を足せばよい．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:affine} の必要性]
+$h$ は $k$ を法としてしか与えられていなくてもよい．
+$r=\ord\beta$ は $d$ の倍数であり，\eqref{eq:norm} より $n/r$ は
+$k$ と互いに素である．従って $r=n$ である．
+$p^a\Vert n$ について全ての $\Phi_{p^i}$，$1\le i\le a$ が必要となる．
+
+さらに $p\mid k$ とする．$D_R$ の $p$ 部分における $\beta$ の成分
+$\beta_p$ は位数 $p^a$ で自己対は $p^{a-1}$ 倍で消える．
+完全性から $\lR(\beta_p,y)$ の位数が $p^a$ となる $p$ 部分の元 $y$ がある．
+この二元上の対の行列を $\frac1{p^a}\Z/\Z=\Z/p^a$ で読めば，
+第一対角成分は $p$ の倍数，非対角成分は単元なので可逆である．
+従って $D_R$ は $(\Z/p^a)^2$ を含む．
+
+各 $\Phi_{p^i}$ の特性多項式での重複度を $m_i$ とする．
+$P_i=P/\Phi_{p^i}$ は $P_i(1)$ が $p$ でちょうど $a-1$ 回割れるから，
+$P_i(R)$ の $D_R$ 上の像は $(\Z/p)^2$ を含む．この像は
+$L_i=\ker\Phi_{p^i}(R)\cap L$ として $L_i/(I-R)L_i$ の像に入る．
+この群の位数は行列式から $p^{m_i}$ なので $m_i\ge2$ である．
+これで共有する素数ごとの係数二が従う．
+\end{proof}
+
+\subsection{等号次元での構成}
+
+\begin{lemma}\label{lem:cycle}
+$m\ge3$ とする．$m$ が奇数なら階数 $m-1$，偶数なら階数 $m-2$ の
+ユニモジュラー交代格子で，次の自己対をもつ元と位数 $m$ の作用 $R$ がある．
+\[
+                  \lR(\beta,\beta)=-2/m\bmod\Z .
+\]
+さらに $R$ を $R^u$，$\gcd(u,m)=1$ に取り替えると，
+同じ捩れ群に自己対が $-2u/m$ の元がある．
+\end{lemma}
+\begin{proof}
+$e_i$，$i\in\Z/m$ を基底とし，
+$Q(e_i,e_{i+1})=1$，逆順は $-1$，隣接しない対では零とする．
+根基は奇数なら全基底の和，偶数なら偶数番と奇数番の和で生成される．
+これらで割ると最初の $m-1$ 本または $m-2$ 本が基底となり，
+連続する偶数本の鎖の交代行列の行列式は端から二本ずつ展開すれば一である．
+巡回置換 $R e_i=e_{i+1}$ は原始 $m$ 乗根を固有値にもつ．
+\[
+           p=-\sum_{i=0}^{m-1}\frac{i}{m}e_i
+\]
+とすれば $(I-R)p=e_0$ が商で成立し，
+$Q(e_0,p)=(m-2)/m$ となる．また
+$(I-R^u)L=(I-R)L$ であり，
+$\beta_u=[(I-R^u)p]=u[e_0]$ に対して
+$Q((I-R^u)p,p)\equiv u Q(e_0,p)\bmod\Z$ である．実際，$R^ip-p$ は整なので
+$Q(R^ie_0,p)\equiv Q(e_0,p)\bmod\Z$ である．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:linear} の十分性]
+$\Q/\Z$ で $k/n$ の各素数成分を $h_q/q$，
+$q=p^a\Vert d$，$\gcd(h_q,q)=1$ と書く．
+奇数の $q$ には補題~\ref{lem:cycle} で $m=q$，
+$-2u\equiv h_q\bmod q$ とする．二の冪 $q$ には $m=2q$，
+$-u\equiv h_q\bmod q$ とする．仮定により $2q\mid n$ である．
+各作用の直交和をとり，必要なら自明な交代平面を足す．
+命題~\ref{prop:orbit} から所要の $M$ が得られる．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:affine} の十分性]
+今度は $q=p^a\Vert n$ とし，$k/n$ の $p$ 成分を $h_q/q$ とする．
+$p\nmid k$ なら $q$ は奇数で，前の構成により $\beta$ の $p$ 成分は
+位数 $q$ となる．$p\mid k$ のときは
+\[
+       A=\Z^q/\Z(1,\ldots,1),\qquad
+       L(q)=A\oplus A^\vee,\quad
+       Q((x,\xi),(y,\eta))=\eta(x)-\xi(y)
+\]
+を使う．$A$ 上の巡回置換 $S$ とその反傾作用の直和を $R$ とする．
+両側に固定空間はなく，$A/(I-S)A=\Z/q$ である．
+$D_R$ で両側は等方的で，完全性から両側の生成元 $x,y$ を
+$\lR(x,y)=1/q$ となるように選べる．$2l\equiv h_q\bmod q$ を解けば，
+$x+ly$ は位数 $q$ で自己対が $h_q/q$ である．ここで $p=2$ なら
+$k$ は偶数なので $h_q$ も偶数である．各素数成分を合わせると
+$\ord\beta=n$ だから，\eqref{eq:norm} で任意の $h$ を実現できる．
+\end{proof}
+
+\begin{corollary}
+$\Sp_{2g}(\Z)$ での原始推移変換の根の最大次数を $r(g)$ とすると，
+\[
+                 \log r(g)\sim\sqrt{2g\log(2g)} .
+\]
+\end{corollary}
+\begin{proof}
+$N=2g-2$ とし，$N$ 文字の置換の最大位数を $G(N)$ とする．
+Landau の公式 \cite[(1.1)--(1.6)]{rt-DNZ} により
+$G(N)$ は $\sum_{q=p^a\Vert m}q\le N$ となる最大の $m$ で，
+$\log G(N)\sim\sqrt{N\log N}$ である．
+$G(N)$ の奇数部分は定理~\ref{thm:linear} により根の次数となり，
+取り除く二の冪は高々 $N$ である．逆に $c(r(g))\le N$ で，
+その和に現れる相異なる奇素数冪は高々 $\sqrt N$ 個である．
+よって $G(N)/N\le r(g)\le G(N+\lfloor\sqrt N\rfloor)$ である．
+\end{proof}
+
+\section{階数四と三乗根}\label{sec:four}
+
+$L$ の階数が二の場合の命題~\ref{prop:orbit} を書き下す．
+$Q$ の行列を $L$ 上で
+$\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ とする．
+\[
+       R_j=\begin{pmatrix}0&-1\\1&c_j\end{pmatrix},
+              \qquad (c_3,c_4,c_6)=(-1,0,1).
+\]
+$\Sp_2(\Z)$ での共役を除き，有限位数の作用と自己対は次の通りである．
+$\sigma=\pm1$ とする．
+\begin{equation}\label{eq:table}
+\begin{array}{c|c|c}
+ R&D_R&\lR(\beta,\beta)\quad(\beta\ne0)\\ \hline
+ I&0&\text{---}\\
+ -I&(\Z/2)^2&0\\
+ R_3^\sigma&\Z/3&\sigma/3\\
+ R_4^\sigma&\Z/2&1/2\\
+ R_6^\sigma&0&\text{---}
+\end{array}
+\end{equation}
+実際 $\pm I$ 以外の有限位数ではトレースは $-1,0,1$ に限られる．
+$L$ は Gaussian 整数環または Eisenstein 整数環上の階数一の
+捩れのない加群である．両環は Euclid 整域なので生成元 $e$ をとれ，
+$e,Re$ は整基底となる．負の向きなら $e,R^{-1}e$ を用いる．
+$\det(I-R_j)=2-c_j$ および
+$Q(e,(I-R_j)^{-1}e)=1/(2-c_j)$ が表を与える．
+逆元では自己対が負になる．各行で非零元は中心化群の一軌道である．
+$-I$ の場合は全群，位数三の場合は $-I$ の作用を使えばよい．
+
+\begin{corollary}\label{cor:root-three}
+$3\nmid k$ ならば，$T^k$ の三乗根は $T$ の中心化群の一軌道であり，
+$v$ を固定する部分群だけでも推移的である．一つを $M$ として
+$S=I+M+M^2$ とおけば
+\[
+               S(v^\perp)=\Z v,\qquad
+               \ker(S:H\to H)=(I-M)v^\perp .
+\]
+ここで $v^\perp$ は整格子内でとる．
+\end{corollary}
+\begin{proof}
+\eqref{eq:table} で $\sigma\equiv k\bmod3$ を満たす
+$R_3^\sigma$ と非零の $\beta$ をとる．$R$ に固定空間はないので，
+$S(v^\perp)=\Z v$ は \eqref{eq:norm} から従う．$\ker S$ は
+$v^\perp$ に含まれ，$L$ に射影すると，命題~\ref{prop:orbit} の証明から
+$Q(p,x)$ が整数となる $x$ に一対一に移る．これは自己対が非零の
+位数三の群で $\beta$ と直交する条件である．従って $(I-R)L$ となり，
+$(I-M)v^\perp\subset\ker S$ の射影に一致する．
+\end{proof}
+
+例えば $k=1$ の場合，基底を $f,e_1,e_2,-v$ の順にして
+\[
+ M=\begin{pmatrix}
+  1&0&0&0\\
+  1&0&-1&0\\
+  0&1&-1&0\\
+  0&-1&1&1
+ \end{pmatrix},\qquad M^3=I-E_{41}
+\]
+ととれる．ここで $e_1,e_2$ は $L$ のシンプレクティック基底であり，
+$p=(2/3,1/3)$ となる．この分数は有限位数の部分を有理数上で分離した
+ときに現れ，積 $M$ 自体は整である．
+
+\section{六次元多様体の写像類群}\label{sec:six}
+
+$X_g=\#_g(S^3\times S^3)$ とし，
+$\Gamma_g=\pi_0\Diff^+(X_g)$，$H=H_3(X_g,\Z)$ とする．
+$Q$ は正の Picard--Lefschetz 変換が $T$ となる符号の交叉形式である．
+$\gamma\in\Gamma_g$ の写像トーラスを $P_\gamma$ と書く．
+Kreck の完全列の Krannich による記述
+\cite[Lemma~1.1, \S\S1.2--1.3, Table~3]{mt-Kr} と
+\cite[第4節，補題4.2--4.5]{rf-tori-075} の次の形を使う．
+\begin{enumerate}
+\item $\Gamma_g\to\Sp(H)$ は全射で，その核を $\T$ とする．
+$B(\gamma\rho)=B(\gamma)+\gamma_*B(\rho)$ を満たす
+$H$ 値の交叉準同型があり，
+\[
+              0\longrightarrow\Theta_7\longrightarrow\T
+                   \xrightarrow{B}4H\longrightarrow0
+\]
+は完全である．$\Theta_7\simeq\Z/28$ は $\Gamma_g$ の中心に入る．
+\item $B(\gamma)$ の $H/(\gamma_*-I)H$ への像は Wang 同型による
+$\operatorname{PD}p_1(TP_\gamma)$ である．特に $\gamma_*=T^k$ のとき，
+$p_1(TP_\gamma)$ が捩れであることは $B(\gamma)=h v$，
+$h\in\Z$ と同値である．
+\item 中心 $\Theta_7$ による変更は共役では消えない．
+実際 $\gamma_*=T^k$ で $B(\gamma)\in\Z v$ なら，全空間の
+Eells--Kuiper 不変量が $\Q/28\Z$ の中で相異なる整数だけ動く．
+\end{enumerate}
+
+\begin{theorem}\label{thm:diffeo}
+$\gamma_*=T^k$，$B(\gamma)=h v$ とする．
+\begin{enumerate}
+\item $k$ が奇数，$\gcd(h,k)=1$，$\gcd(n,7)=1$ なら，
+$\gamma$ が $\Gamma_g$ で $n$ 乗となるための必要十分条件は
+定理~\ref{thm:affine} の二条件である．$7\mid n$ でも同じ必要条件が
+成り立ち，$\Gamma_g/\Theta_7$ では十分でもある．
+\item $g=2$ で $\gcd(k,6)=1$ なら，$h$ によらず $\gamma$ の三乗根が
+$\Gamma_2$ に存在し，その全体に $\gamma$ の中心化群が共役で推移的に作用する．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$\rho^n=\gamma$ ならば $M=\rho_*, z=B(\rho)$ が
+\eqref{eq:affine} を満たす．実際 $k$ が奇数なので $n$ も奇数となり，
+$Mv=v$ である．中心で割った場合も同じである．
+
+\proofstep{持上げ．}
+逆に $n$ が奇数で \eqref{eq:affine} を満たすとする．
+$M$ の任意の持上げを $\rho_0$ とし，$S=\sum_{j=0}^{n-1}M^j$ とおく．
+$B(\gamma)-S B(\rho_0)=S(z-B(\rho_0))\in4H$ となる．
+$\im S$ は $H$ の中で二を法として飽和している．実際，
+$N_v=vQ(v,-)$ とおくと
+\[
+        S^2=(nI+k(n-1)N_v/2)S .
+\]
+これは命題~\ref{prop:orbit} の証明で用いた有理分解の上で，
+$R$ の動く部分では $S=0$，他では $M=I+(k/n)N_v$ であることによる．
+従って $\Z_{(2)}$ 上で括弧内は可逆で，その逆を左から $S$ に
+掛ければ射影を得る．特に $\im S\cap4H=4\im S$ である．
+そこで $\rho_0$ に左から $\T$ の元を掛けて $S B(\rho)=B(\gamma)$
+とできる．$\rho^n\gamma^{-1}\in\Theta_7$ であり，$n$ が七と素なら
+中心の元を掛けてこの差も消せる．定理~\ref{thm:affine} と合わせ (1) が従う．
+また系~\ref{cor:root-three} により (2) の存在も従う．
+
+\proofstep{三乗根の共役．}
+二つの根の三次への作用を $M,M'$ とする．系~\ref{cor:root-three} によって，
+ある $A\in\Sp(H)$ が $v$ を固定し $AMA^{-1}=M'$ とする．
+$A$ の持上げ $a$ をとると
+\[
+ B(a\gamma a^{-1})-B(\gamma)=(I-T^k)B(a)\in k\Z v\cap4H=4k\Z v .
+\]
+従って $\T$ による共役をさらに使って差を零にできる．
+これで $a\gamma a^{-1}$ と $\gamma$ は中心の元だけ異なる．
+両者は共役なので，上記の Eells--Kuiper 不変量により一致する．
+よって $\gamma$ の中心化群による共役で二つの根の作用を $M$ に合わせられる．
+
+その後の二つの根を $\rho_1,\rho_2$ とすると
+$B(\rho_2)-B(\rho_1)=4x$，$Sx=0$ である．
+系~\ref{cor:root-three} により $x=(I-M)y,\ y\in v^\perp$ と書ける．
+$B(t)=4y$ なる $t\in\T$ を用いて $\rho_1$ を共役すると $B$ が一致する．
+$t\gamma t^{-1}$ と $\gamma$ も $B$ が等しいので先と同じく一致する．
+最後の二つの根は中心の元だけ異なり，三乗は等しい．
+$\Theta_7$ に三捩れはないので同じ根である．
+\end{proof}
+
+\section{円への射影を指定しない有限商}
+
+$P_\gamma$ は向きの指定も忘れた滑らかな七次元多様体とする．
+ここで商とは，閉連結な滑らかな多様体 $Y$ への有限被覆
+$P_\gamma\to Y$ で，$\pi_1Y\simeq\Z$ となるものをいう．
+したがって被覆変換群は巡回群である．
+二つの被覆は始域と終域の微分同相で可換図式ができるとき同一視する．
+
+\begin{lemma}\label{lem:quotient}
+$\gamma_*=T^k$ とする．次数 $n$ の商は
+$\rho^n=\gamma$ を満たす $\rho\in\Gamma_g$ から得られる
+$P_\gamma\to P_\rho$ で尽くされる．
+\end{lemma}
+\begin{proof}
+$Y$ の普遍被覆は $X_g\times\mathbb R$ なので，その高次ホモトピー群は
+全て有限生成である．ここでは単連結な有限複体についての Serre の定理を
+使った．Browder--Levine \cite[Theorem~1.4]{rt-BL} により，
+$\pi_1 Y\to\Z$ の同型を表す滑らかな円周上の束がある．
+同型の符号は，$P_\gamma$ からの基本群の写像が正の $n$ 倍となるように選ぶ．
+ファイバー $F$ は連結かつ単連結である．普遍被覆の二つの積表示で
+$F$ の切片と，その上側の $X_g$ の切片の間は，両切片が円柱に
+ホモトピー同値で入り外部が積だから単連結な $h$ コボルディズムとなる．
+従って $F$ は $X_g$ と微分同相である．
+
+$Y$ のこの束の周回を $\rho$ とすると $P_\gamma$ はその $n$ 重引戻しとなる．
+\cite[補題4.4の証明]{rf-tori-075} の円柱での比較を使う．
+すなわち対応する切片の間で積による同一視をとり，十分離れた正の二つの
+連続するデック移動で比較する．用いる積は $h$ コボルディズム定理
+\cite{mt-hcob} により存在し，同一視は擬アイソトピーまで一意だから
+Cerf \cite[p.~8, Corollaire~1]{mt-Cerf} によりアイソトピーまで一意である．
+従って $F$ の同定を選び直して $\rho^n=\gamma$ となる．
+この段階では $\rho$ の向きは仮定していない．向きを逆転すれば
+$\rho_*$ は反シンプレクティックで，$T^k$ を負の幅の推移変換に
+移すので，可換性に反する．従って $\rho\in\Gamma_g$ である．
+逆は写像トーラスを作ればよい．次数が与えられれば被覆部分群は一意なので，
+終域の微分同相型が決まれば被覆の同値類も決まる．
+\end{proof}
+
+\begin{theorem}\label{thm:245}
+$g=2$，$\gamma_*=T^{245}$，$p_1(TP_\gamma)$ が捩れとする．
+\cite[定理1.1，4.1]{rf-tori-075} の $3\,444$ 個の微分同相型で，
+次数 $n$ の商が存在する始域の個数と，存在するときの一つの始域ごとの
+商の個数は次の通りである．各列で $n=m$ と $n=3m$ のどちらにも
+同じ数が適用される．
+\[
+\begin{array}{c|rrrrrr}
+ m&1&5&7&35&49&245\\\hline
+ \text{始域の個数}&3\,444&700&72&16&12&4\\
+ \text{各始域での商の個数}&1&1&7&7&7&7
+\end{array}
+\]
+他の次数の商は存在しない．特に $B(\gamma)=h v$ で $\gcd(h,245)=1$
+ならば，自明なものを除くと三重被覆がただ一つある．
+\end{theorem}
+\begin{proof}
+補題~\ref{lem:quotient} と定理~\ref{thm:linear} から
+$n/\gcd(n,245)=1,3$ に限られる．$m\mid245$ のとき，
+$\rho^m=\gamma$ なら $\rho_*=T^{245/m}$ である．
+実際，商格子の位数は $m$ を割るので一である．
+また $\sum_{i=0}^{m-1}\rho_*^i$ は有理可逆で $\Q v$ を保つから
+$B(\rho)\in\Z v$ である．
+
+ここで \cite[定理4.1，系4.7]{rf-tori-075} の数え上げを両側で使う．
+幅 $k'=245/m$ の型は $\Z/k'$ の符号軌道一つにつきちょうど $28$ 個あり，
+$\Theta_7$ の作用は自由かつ推移的である．また，写像トーラスの型と
+向きを保つ写像類の共役類は一対一に対応する．
+$m$ 乗で符号軌道は $m$ 倍により単射で移り，中心の変更も $m$ 倍となる．
+従って像の大きさとその各点の逆像の大きさは
+\[
+         \frac{k'+1}{2}\,\frac{28}{\gcd(m,28)},\qquad
+                        \gcd(m,28)
+\]
+である．これが $n=m$ の二行を与える．
+
+$3m$ 乗根の三乗は $m$ 乗根であり，各 $m$ 乗根は
+定理~\ref{thm:diffeo} (2) で三乗根をもち，それは共役を除いて一意である．
+また二つの三乗根の写像トーラスが微分同相ならば，三重被覆も微分同相であり，
+対応する $m$ 乗根の写像トーラスは同型である．これで二行とも同じと分かる．
+$h$ が単元の場合は定理~\ref{thm:affine} の階数条件から $n=1,3$ となる．
+\end{proof}
+
+幅 $245$ のこれらの型は，同じ三次の周期の芽をもつ節点族の円周上の
+全空間として全て実現される \cite[定理1.1]{rf-tori-075}．
+ここで得た商は滑らかな多様体についての主張である．
+円板上の正則族や Hodge 構造の変動の降下には別の条件を要する．
+
+\subsection{一般の奇数幅と幅三の倍数}
+
+$\gamma_*=T^k,\ B(\gamma)\in\Z v$ の型のうち，$l\mid k$ に対し，
+幅 $k/l$ の同様の型の $l$ 乗の像を $\mathcal I_l(k)$ と書く．
+この定義での「同様の型」は，作用が推移変換の正の冪で第一 Pontryagin
+類が捩れという意味である．たとえば $\mathcal I_1(k)$ は全体である．
+
+\begin{theorem}\label{thm:odd}
+$g=2$ で $k$ を任意の正の奇数とする．$d=n/\gcd(n,k)$，$l=n/d$ とおく．
+次数 $n$ の商がある必要十分条件は
+\[
+                  d\in\{1,3\},\qquad [\gamma]\in\mathcal I_l(k)
+\]
+である．$\mathcal I_l(k)$ の大きさと，その一つの元の上の商の個数は
+$d\in\{1,3\}$ のときそれぞれ
+\[
+ \frac{k/l+1}{2}\cdot\frac{28}{\gcd(l,28)},\qquad
+ \gcd(l,28)\times
+ \begin{cases}
+    5&3\mid n,\ d=1,\\
+    1&\text{それ以外}
+ \end{cases}
+\]
+となる．
+\end{theorem}
+
+\begin{proof}
+\proofstep{三で割れる幅での三乗根．}
+$\gamma_{0*}=T^K,\ B(\gamma_0)=h_0v$，$K$ が三で割れる奇数とする．
+$\rho^3=\gamma_0$ を考える．$M=\rho_*$ について \eqref{eq:table} で
+自己対は零なので $\beta=0$ となる．定理~\ref{thm:diffeo} の証明の通り，
+$v$ を固定するシンプレクティック変換は全て $\gamma_0$ の中心化群に
+持ち上がる．従って共役して
+\[
+       M=T^{K/3}|_{\Z v+\Z f}\oplus R,\qquad R=I,\ R_3,\ R_3^{-1}
+\]
+としてよい．いずれも \eqref{eq:norm} より $3\mid h_0$ が必要で，
+このとき三つとも $z=(h_0/3)v$ で \eqref{eq:affine} が解けるので，
+同じ持上げの議論から実現できる．$R=I$ なら和 $S=I+M+M^2$ は
+有理可逆で，$B(\rho)$ が一意となり，中心に三捩れがないので根も一意である．
+
+$R\ne I$ のとき，$M$ を固定すると二根の $B$ の差は $4\ker S=4L$ に入る．
+逆にこの変化は全て実現する．実際 $\T$ の元を左から掛け，三乗を
+$\Theta_7$ で補正すればよい．このとき
+\[
+             \alpha(\rho)=\operatorname{pr}_L B(\rho)
+                              \bmod (I-R)L\in\Z/3
+\]
+は全ての値をとる．二つの値が等しければ四が三と素なので，
+$B$ の差は $4(I-M)y$，$y\in L$ となる．$B(t)=4y$ なる $t\in\T$ での
+共役と中心に三捩れがないことにより二根は共役である．また $L$ に
+$-I$，他に恒等で作用する変換を $\gamma_0$ の中心化群に持ち上げて共役すれば，
+$\alpha$ の符号が変わる．実際，交叉準同型の共役による補正項は
+$(I-M)H$ に入る．これで各 $R\ne I$ に対して高々二通りとなる．
+
+\proofstep{向きを忘れた商の区別．}
+二つの終域が微分同相なら補題~\ref{lem:quotient} の円柱の議論で
+$\rho'=a\rho^\epsilon a^{-1}$，$\epsilon=\pm1$ と書ける．
+三乗で幅が正だから $\deg a=\epsilon$ である．$R=I$ かどうかは
+特性多項式で分かる．他の二つでは $L=\ker(I+M+M^2)$ は内在的で，
+$Q(x,Mx)$ の $L$ 上での定符号は保存される．逆元による符号と
+交叉形式の符号が相殺するからである．二つの $R$ はこの符号が異なる．
+さらに $L\oplus L^\perp$ の直交分解は整であり，$\alpha(\rho)$ は
+余不変商の $L$ 成分への $\operatorname{PD}p_1$ の射影である．
+零かどうかは上の共役と逆元で変わらない．実際，
+\cite[第4節]{rf-tori-075} の $B$ は向きを変える $a$ にも
+$(\deg a)a_*$ を係数への作用として延び，逆元では $B$ が
+$-M^{-1}B(\rho)$ となる．従って一つと二つずつの計五つは全て異なる．
+
+\proofstep{一般次数．}
+定理~\ref{thm:linear} より $d=1,3$ である．
+推移変換の冪の型だけに制限した $l$ 乗写像の像と逆像の個数は
+定理~\ref{thm:245} の証明と同じである．
+$3\nmid n$ なら全ての根がこの制限に入る．
+$3\mid n$ なら全ての根の三乗が推移変換の冪の型に入る．実際，
+$R^3=I$ であり，三乗から $n$ 乗への和は有理可逆で $\Q v$ を保つ．
+$d=3$ なら $3\nmid k/l$ なので，各 $l$ 乗根のうちこの型のものに
+定理~\ref{thm:diffeo} (2) を適用すればよい．
+
+残る $3\mid n,\ d=1$ では，まず $n/3$ 乗根のうち幅 $3k/n$ の
+推移変換の型のものをとる．これを $\gamma_0$ とすれば
+$B(\gamma)=(n/3)h_0v$ である．上の五つの根がある条件 $3\mid h_0$ は，
+この中に推移変換の型の三乗根がある条件と同値である．
+従って像はちょうど $\mathcal I_n(k)$ である．各 $\gamma_0$ に対して
+推移変換の型の根一つが五つのうちの一つを占め，異なる $\gamma_0$ は
+三重被覆で区別できる．これで示された．
+\end{proof}
+
+例えば幅 $735$ では \cite[定理1.2]{ib-ram} の $10\,304$ 型のうち，
+次数三と次数九のどちらでも同じ $3\,444$ 型が始域となる．
+各始域に対して次数三の商は五つ，次数九の商は一つである．
+
+特に，節点境界の三重引戻しから来ない残る $6\,860$ 型では，
+円への射影を忘れても三重商はない．
+
+\section{先に有限被覆をとる場合}\label{sec:stable}
+
+一般の正整数 $k$ で，$g=2,\ \gamma_*=T^k$，$p_1(TP_\gamma)$ が
+捩れの場合を考える．$P_\gamma$ の連結 $e$ 重被覆から次数 $n$ の商を
+とれるとき，比 $n/e$ を記録する．$e,n$ は同時に増やしてよい．
+この比の集合を $\mathcal D(\gamma)$ とする．
+$\rho^n=\gamma^e$ を $\Gamma_2/\Theta_7$ で解くだけで十分である．
+実際，両方を $28$ 乗すれば $\Gamma_2$ での等式となる．
+
+\subsection{四を法とする交叉準同型}
+
+$B$ は主交叉準同型 $(A-I)c$ を足す自由度をもち，四での剰余は
+\[
+ C:\Sp(H)\longrightarrow H/4H,\qquad C(A)=B(\rho)\bmod4H,\quad \rho_*=A
+\]
+を定める．$T_w=I+wQ(w,-)$ と書く．
+
+\begin{lemma}\label{lem:four}
+シンプレクティック基底 $v,f,e_1,e_2$ を選ぶ．
+各基底元 $x$ に対し $C(T_x)=0$ となるように $B$ を選べる．このとき
+\[
+       C(T_{v+e_1})=2(v+e_1),\qquad C(-I)=0 .
+\]
+\end{lemma}
+\begin{proof}
+原始元 $w$ で $C(T_w)$ は $w$ の倍数である．実際，$w,u$ が
+直和因子を張る直交する二元ならば，二つの推移変換の可換性から
+$Q(w,C(T_u))w=Q(u,C(T_w))u$ となり，両辺が零である．
+このような $u$ は $w^\perp$ を生成する．そこで各基底元の係数を
+$Q(x,c)$ で補正すれば最初の主張が従う．
+この規格化で二つの平面上の $\Sp_2(\Z)$ の直積には $C$ は零である．
+特に $C(-I)=0$ で，可換性から任意の $A$ で $2C(A)=0$ となる．
+
+上の直積と $T_{v+e_1}$ で $\Sp(H)$ は生成される．実際，異なる
+平面の原始元 $x,y$ に対して
+$T_{x+y}T_x^{-1}T_y^{-1}=I+xQ(y,-)+yQ(x,-)$ が使える．
+原始元を二平面それぞれの変換で $a v+b e_1$ にすれば，
+$(x,y)=(v,e_2),(f,e_1)$ によって一係数から他方を引ける．従って
+Euclid 互除法で $v$ に移せる．$v$ の固定群も
+命題~\ref{prop:orbit} の座標で $R$ と $T_v$，
+$(x,y)=(v,e_i)$ の変換により生成される．
+
+もし $C(T_{v+e_1})=0$ ならば $C$ は恒等的に零である．
+このとき各 $A$ に $B$ が零の持上げを選べ，そのような持上げは
+$\Theta_7$ を除き一意である．従って
+$\Gamma_2/\Theta_7\to\Sp(H)$ が分裂し，Krannich
+\cite[Theorem~A, $n=3,\ g=2$]{mt-Kr} に反する．
+\end{proof}
+
+以下このように規格化し，
+\[
+            B(\gamma)=4u v,\qquad
+            a=\gcd(k,u),\qquad K=k/a,\qquad U=u/a
+\]
+とおく．$u$ は整数である．$C(T_v)=0$ を保つ $B$ の変更は
+$u$ を $k$ の倍数だけ変える．また $Av=\pm v$ なら $A$ と $T_v$
+が可換なので $Q(v,C(A))=0$ であり，共役では $u\bmod k$ は
+符号を除き不変である．従って $a,K$ は型だけで決まる．
+$k$ が奇数のとき $a=\gcd(k,h)$ で，規格化前の $B(\gamma)=hv$ を使える．
+
+\subsection{次数の比の分類}
+
+\begin{theorem}\label{thm:stable}
+正の有理数 $r$ に対し，$a/r$ を既約分数で書いたときの分母を $b$ とする．
+$r\in\mathcal D(\gamma)$ の必要十分条件は次の表のいずれかに当てはまることである．
+\[
+\begin{array}{c|l}
+ b&K\text{ の条件}\\ \hline
+ 1&\text{全て}\\
+ 2& K\text{ が偶数または } K=1\\
+ 3& 3\nmid K\\
+ 4& K\equiv2\bmod4\\
+ 6& K=2
+\end{array}
+\]
+消滅方向の向きも保つ根に限るときは，$b=2$ の $K=1$ と
+$b=6$ の場合だけを除く．
+\end{theorem}
+\begin{proof}
+$r=n/e$，$s=a/r$ とする．$\rho^n=\gamma^e$ を中心で割った群で解くには
+$M=\rho_*$ と $z=B(\rho)$ について
+\begin{equation}\label{eq:stable}
+ M^n=T^{ke},\qquad z\bmod4=C(M),\qquad
+          S_n z=4ue v,\quad S_n=\sum_{i=0}^{n-1}M^i
+\end{equation}
+を解けば必要十分である．$M$ が決まれば $\T$ によって
+$C(M)$ の整持上げの全てを実現できるからである．$s$ を固定して
+$e,n$ を同時に増やせるので，以下では $n$ を十二の倍数としてよい．
+
+\proofstep{$Mv=v$ の場合．}
+表~\eqref{eq:table} の代表をとり，$\beta=0$ では
+$Mf=f+A v$，$\beta\ne0$ では $Mf=f+e_1+A v$ としてよい．
+この共役操作によって $u$ は $k$ の倍数だけ変わり得るが，
+以下の条件は $a,K$ だけによる．
+前者なら $Ks=ke/n$ は整数で，$C(M)=0$ である．
+$z$ の $f$ 係数は零だから $Us=ue/n$ も整数となり，$s$ は整数となる．
+逆に $s$ が整数なら $M=T^{Ks},\ z=4Us v$ でよい．
+
+後者では $p=(I-R)^{-1}e_1,\ l=Q(e_1,p)$ とおく．$A=Ks-l$ で，
+$R$ を両端に恒等で延ばすと
+$M=T_{v+e_1}T_{e_1}^{-1}T_v^{A-1}R$ である．
+補題~\ref{lem:four} により $C(M)=2(v+e_1)$ となる．
+$z$ に $f$ 成分はなく，$R$ に固定部分がないので，
+命題~\ref{prop:orbit} の計算を使えば，\eqref{eq:stable} はちょうど
+\[
+     Ks-l\in\Z,\qquad
+     4Us\in 2(1+l)+4\big(\Z+Q(p,L)\big)
+\]
+となる．具体的には次の通りである．
+\[
+\begin{array}{c|c|c|c}
+ R&l& Ks & 4Us\\ \hline
+ -I&0&\Z&2\Z\\
+ R_3^\sigma&\sigma/3&\Z+\sigma/3&(4/3)\Z\\
+ R_4^\sigma&\sigma/2&\Z+1/2&2\Z+1
+\end{array}
+\]
+$\gcd(K,U)=1$ なので，第一行は $s$ が整数または分母二で，
+後者なら $K$ が偶数の場合である．第二行は二つの符号を合わせ，
+分母三で $3\nmid K$ の場合となる．最終行では $4s$ は整数で，
+$4Us$ が奇数だから分母四，$Ks$ が半整数だから $K\equiv2\bmod4$
+となる．この逆も $U$ が奇数となることから従う．
+いずれも上記の代表を最初の基底でとれば十分性まで示されている．
+
+\proofstep{$Mv=-v$ の場合．}
+$-M$ が $v$ を固定する．$M$ と $T_v$ の可換性から
+$Q(v,z)\in4\Z$ である．また \eqref{eq:stable} の最後の式に $I-M$
+を掛けると
+\[
+                 8u=-kQ(v,z)
+\]
+となる．従って $K\mid2$ が必要である．このほか
+定理~\ref{thm:linear} により $Ks$ の分母は一，二，三のいずれかである．
+
+逆にこれらの条件を仮定する．$M_0^n=T^{ke}$ に対し，
+$M_0v=v$ で，$Ks$ の分母が一なら $R=I$，二なら $R_4$，
+三なら適切な $R_3^\sigma$ となるものを命題~\ref{prop:orbit} で選ぶ．
+$M=-M_0$ とする．$C(M)$ の $f$ 成分は零だから，
+$Q(v,z)=-8u/k\in4\Z$ として $z$ を選べる．
+$M$ は固有値一をもたないので $I-M$ は有理可逆である．
+従って $I-M$ を掛けた上記の等式から元の和の式が従う．
+$K=1$ なら $b=1,2,3$，$K=2$ なら $b=1,2,3,4,6$ が得られ，
+前の場合と合わせて表となる．
+\end{proof}
+
+\begin{corollary}\label{cor:stable}
+幅 $735$ で節点境界の三重引戻しから来ない上記の $6\,860$ 型では，
+$\mathcal D(\gamma)=\{a/j:j\ge1\}$ である．特に任意の正整数 $e$ で，
+連結 $e$ 重被覆は次数 $3e$ の商をもたない．
+幅 $245$ で $h$ が $245$ と素なら
+$\mathcal D(\gamma)=\{3/j:j\ge1\}$ である．
+\end{corollary}
+\begin{proof}
+前者では $3\nmid h$ である．実際，$3\mid h$ ならば
+定理~\ref{thm:odd} の証明により三乗根が存在する．
+よって $K$ は三の倍数の奇数で，$3\nmid a$ である．
+後者では $a=1$，$K=245$ である．どちらも表から従う．
+\end{proof}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

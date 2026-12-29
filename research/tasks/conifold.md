@@ -1,6 +1,6 @@
 # 課題 5　コニフォールド転移と Torelli モノドロミー
 
-2026-12-30 / v1.18　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
+2026-12-30 / v1.19　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
 
 ## 研究方針
 
@@ -73,6 +73,7 @@
 | 場の持ち上げ・節点での一次部・厚さ | [papers/sections/nodal-fields.tex](../../papers/sections/nodal-fields.tex)・[scripts/elliptic.py](../../scripts/elliptic.py) |
 | 商節点の個数・球面商の不変量 | [papers/quotient-nodes.tex](../../papers/quotient-nodes.tex)・[scripts/quotient_nodes.py](../../scripts/quotient_nodes.py) |
 | 写像トーラスの分類・局所平方長と体積形式 | [papers/mapping-tori.tex](../../papers/mapping-tori.tex)・[scripts/mapping_tori.py](../../scripts/mapping_tori.py) |
+| 整数行列の根・滑らかな商 | [冪根稿](../../papers/transvection-roots.tex) 定理 1.1–1.2、5.1、6.2–6.3、7.2 |
 | 実際の周回と位相的な必要条件 | [papers/sections/transport-monodromy.tex](../../papers/sections/transport-monodromy.tex) |
 | 外部周期の枝・有限ジェット・相対周期の接続 | [papers/sections/transported-periods.tex](../../papers/sections/transported-periods.tex)・[papers/sections/angular-continuation.tex](../../papers/sections/angular-continuation.tex) |
 | 小解消と一般の逆定理 | [papers/sections/primitive-boundary.tex](../../papers/sections/primitive-boundary.tex)・[papers/sections/maximal-boundary.tex](../../papers/sections/maximal-boundary.tex) |
@@ -85,6 +86,7 @@
 ```sh
 python3 scripts/elliptic.py
 python3 scripts/mapping_tori.py
+python3 -B scripts/transvection_roots.py
 python3 scripts/period_residues.py
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/mapping-tori.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/reids-fantasy.tex"
@@ -102,6 +104,8 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/reids-fantasy.tex"
 $2\xi=3q_D-31R+45$、$\nu=3-2R\bmod48$。全空間の体積形式を外法線で縮約した $\varphi_1$ と混同しない。分岐を許して同じ穿孔円板族を二通りに埋めると差は $(\Delta R,\Delta q_D)=(24j,248j)$。幅が $24$ 以下なら $j=0$。この結論はコンパクトな底も横断族からの引戻しも仮定しない。$j$ を構造層の長さの差と同定する部分には主稿のコンパクトな底を使う。
 
 幅 $245$ で第一 Pontryagin 類が捩れなら、全ての滑らかな共役類の完全不変量は $(\{\pm w\},(q_D-R+1)/8\bmod28)$。$245$ 乗であるものは四つあり、原始一節点の周回の $245$ 乗の型は $w=0,\ \mu=-244/8\bmod28$ の一つに限られる。$n\equiv0\bmod54880$ で十六本の全選択を[検算](../../scripts/mapping_tori.py)すると、この型を与える選択は九つ。上の例の $q_D(0)=5605$。いずれも $\nu=47$ で、原始一節点の位数 $245$ の $\nu=41$ と異なる。従って滑らかな共役だけで同じ芽を埋めることはできない。位相の回転を許す比較や一般の道には、両端の規格化を照合してから適用する。
+
+**円周への射影を指定しない商。** [冪根稿](../../papers/transvection-roots.tex) §§5–7。商の基本群を無限巡回群と仮定すれば、Browder–Levine 定理 1.4 と円柱の $h$ コボルディズムで写像類の冪根に帰着する。$w=52$ の例は幅245と $w$ が互いに素だから、非自明な商は三重商ただ一つ。先に任意の連結有限被覆をとる場合でも次数の比の最大値は三である。幅735で節点族の三重底変換から来ない6,860型では三重商がなく、先に $e$ 重被覆をとっても $3e$ 重商はない。商で周期や複素構造も降りるとは仮定しない。[検算](../../scripts/transvection_roots.py) は $n=12$、両符号で1,008件の整数方程式を調べる。一般の分母の排除は定理 7.2 の証明を使う。
 
 **先行研究と検証範囲。** [Crowley–Nordström §1.6 (9), (10), Lemma 4.1](https://msp.org/gt/2015/19-5/gt-v19-n5-p12-s.pdf)、[Krannich Lemma 1.1, (1.4)–(1.5), (2.2)](https://arxiv.org/pdf/1902.10097v2)、[Cerf p.8](https://www.numdam.org/item/PMIHES_1970__39__5_0.pdf) と照合した。交叉準同型の値域の四倍、射影を忘れた同一視、位相の一回転、分岐した節点における交叉 $1/d$ は独立稿中で扱った。計算は全数の二重集計と代表の再検算。外部査読・形式検証・新規性の確定は未了。
 
