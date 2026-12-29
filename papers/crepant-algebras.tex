@@ -1,0 +1,592 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\Delta}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\T}{\mathcal T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\KS}{\mathrm{KS}}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\coker}{Coker}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\PD}{PD}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Reg}{Reg}
+\newcommand{\M}{\mathcal M}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+
+\title{三次元特異点の平滑化と非可換クレパント解消\\
+\large 同時解消，行列式と三次サイクル}
+\author{}
+\date{2026年12月30日\quad v1.32\quad 研究草稿}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+三次元の孤立正規 Gorenstein 特異点の非可換クレパント解消は，
+可換な平滑化の上に底に関して平坦な有限代数として延びない．
+平滑化を固定すれば，ある有限次の厚化上ですでに延長できない．
+Artin 局所環上での代数の延長と安定表現による解消の変形を
+互いに復元し，交換子で割った空間に関する条件の下で，
+その可否を穿孔部の直線束の延長に帰着する．
+この条件は階数一加群の直和から来る解消で常に満たされる．
+このとき任意の平滑化について，Milnor ファイバーの三次交叉形式には
+非零の根基があり，その中の非零サイクルを行列式から得る．
+\end{abstract}
+
+\section{平滑化で失われる類}
+
+$(X,o)$ は複素三次元の孤立正規 Gorenstein 特異点とし，
+$o$ は実際に特異とする．$R=\OO_{X,o}$ は解析的局所環，
+$\fm$ はその極大イデアルである．零でない有限反射的 $R$ 加群 $M$ に対し
+\[
+            A=\End_R(M)
+\]
+が極大 Cohen--Macaulay（MCM）$R$ 加群で，有限の大域次元をもつとき，
+$A$ を非可換クレパント解消（NCCR）と呼ぶ
+\cite[定義4.1，補題4.2]{ca-vdb}．$M$ 自身の MCM 性は要求しない．
+
+平滑化 $f:(V,o)\to(\D,0)$ の全空間の局所環を $S$ とし，
+底座標を $t$ とする．$S/(t)=R$ である．
+$S$ 代数は構造写像の像が中心に入る単位的結合代数を指し，
+有限性は $S$ 加群としての有限性をいう．
+
+\begin{theorem}\label{thm:no}
+どの平滑化に対しても，$t$ が非零因子で
+$\cA/t\cA\simeq A$ が $R$ 代数の同型となる有限 $S$ 代数 $\cA$ は
+存在しない．さらに，平滑化と $A$ ごとにある整数 $N\ge2$ があり，
+$S/(t^N)$ 上でも $\C[t]/(t^N)$ 平坦な有限代数への延長はない．
+\end{theorem}
+
+従って例えば $M$ が MCM なら，$M$ も平坦には延びない．
+延びれば自己準同型環の制限を交換できるからである（系~\ref{cor:noM}）．
+定理は中心側の可換変形を指定したもので，非可換代数の抽象的な
+変形の剛性は主張しない．
+
+$M=\bigoplus_{i=1}^s M_i$ を直既約分解し，射影を $e_i$ とする．
+$\bar A=A/\fm A$ とし，$[A,A]$ は交換子の張る加群である．
+次の条件は有限次元の線形代数で検査できる．
+\begin{equation}\label{eq:trace}
+            \bar A/[\bar A,\bar A]=\sum_i\C\, [\bar e_i].
+\end{equation}
+Nakayama の補題により $A/[A,A]=\sum_i R[e_i]$ と同値である．
+各 $M_i$ が階数一なら，対角ブロックは全て $R$ で，非対角ブロックは
+射影との交換子であるから \eqref{eq:trace} が成り立つ．
+
+$L$ を $X$ のリンク，$F$ をコンパクトな Milnor ファイバーとし，
+$\partial F=L$ と標識する．$\det M_i$ は最上外冪の反射包である．
+\begin{theorem}\label{thm:cycle}
+\eqref{eq:trace} を仮定する．どの平滑化でも，少なくとも一つの $i$ で
+\[
+       H_3(F;\Z)\ \ni\ \gamma_i
+       =\big(L\hookrightarrow F\big)_*\,\PD_L\big(c_1(\det M_i)\big)
+            \ne0 .
+\]
+とくに $b_2(F)<b_2(L)$，$b_3(F)>0$ であり，
+$H_3(F;\Q)$ の交叉形式は退化する．
+\end{theorem}
+
+$k=b_2(L)-b_2(F)$ とし，$2q$ をこの交叉形式の階数とする．
+一般に $b_3(F)=k+2q$ である．孤立有理 Gorenstein 特異点で
+$q=0$ かつリンク上の体積形式の周期が消える平滑化の存在問題は，
+解析型を固定しなければ $b_3(F)=0$ の平滑化の存在問題と同値である
+\cite[系7.2]{lv-sc}．定理~\ref{thm:cycle} は後者の候補を狭める．
+ただし $\gamma_i$ の非零性だけでは，指定した体積形式に対する
+周期の非消滅までは従わない．
+
+\paragraph{解消の変形と代数の変形}
+Van den Bergh \cite[命題6.2.1，定理6.3.1，注意6.6.1]{ca-vdb} は，
+安定表現のモジュライの主成分 $Y$ からクレパント解消と導来同値を作った．
+Karmazyn \cite[定理3.4]{ca-kt} は射影的な変形に沿って
+tilting 束とその自己準同型環を持ち上げた．
+本稿では三次元で，指定した可換な変形上の代数から逆に
+解消の変形をとり出す．鍵は安定表現のモジュライが，中心の $Y$ に沿って
+底上平坦となることである．Artin 底では障害となる核が
+$\OO_Y$ の有限直和の中に入り，稠密開集合で消える．
+円板上では接空間の次元で同じことを確かめる．
+この方法により，他の表現の成分についての連結性定理を必要としない．
+
+$U=\Spec R\setminus\{\fm\}$ とする．Artin 局所 $\C$ 代数 $B$ の剰余体は
+$\C$ とし，$R_B$ を $R$ の $B$ 上の平坦な可換変形，$U_B$ をその穿孔部とする．
+以下の変形には特殊ファイバーの同一視を含める．
+
+\begin{theorem}\label{thm:inf}
+$R_B$ を固定すると，次の二種類の持上げの同型類は自然に一対一に対応する．
+\begin{enumerate}
+ \item $A$ の，有限 $R_B$ 代数で $B$ 平坦な持上げ．
+ \item $Y\to\Spec R$ の，射影的 $Y_B\to\Spec R_B$ で $Y_B$ が $B$ 平坦な持上げ．
+\end{enumerate}
+いずれかが存在すれば $U$ 上の全直線束が $U_B$ に延びる．
+\eqref{eq:trace} の下では，$\det M_i|_U$ が全て延びるだけで
+これらの持上げが存在する．
+\end{theorem}
+
+有限次の厚化ごとに使う点が大切であり，
+中心の一次変形だけで平滑化の可否を判定するものではない．
+第\ref{sec:examples}節では通常二重点の標準平滑化の任意の有限底変換で
+最初に持上げが失敗する次数を計算する．
+
+\section{主成分とその持上げ}\label{sec:moduli}
+
+\subsection{安定表現の選択}
+
+$r_i=\rk_R M_i$ とし，$r=(r_i)$ とおく．$R$ は Hensel 局所環で，
+有限代数 $A$ は半完全環だから，有限生成射影右 $A$ 加群は
+$e_i A$ の直和である．ここで直既約分解には重複を許している．
+実際，剰余体上で有限次元代数の直交冪等元を分解し，Hensel 性で
+持ち上げることができる．直既約因子の射影は原始冪等元である．
+
+\begin{lemma}\label{lem:rank}
+$\gcd_i r_i=1$ であり，$\det M_i$ の類は $\Cl(R)=\Pic(U)$ を生成する．
+\end{lemma}
+\begin{proof}
+$U$ 上の直線束を $R$ 上の階数一反射的加群 $N$ に延ばす．
+$\Hom_R(M,N)$ を有限生成射影右 $A$ 加群で有限分解し，
+$U$ に制限して $M|_U$ と $A$ 上テンソルする．
+$U$ は次元二以下の正則局所環の点からなるので，反射的加群は
+ここで局所自由である．従って行列代数の森田同値により，
+$N|_U$ の $M_i|_U$ の直和による有限分解を得る．階数と行列式をとる．
+\end{proof}
+
+$r\cdot\lambda=0$，$0\le b_i\le r_i$ で $b\notin\{0,r\}$ のとき
+$b\cdot\lambda\ne0$ となる整数重み $\lambda$ を一つ固定し，以下 $Y$ もこの選択に対してとる．
+補題~\ref{lem:rank} により有限個の真の超平面を避ければよい．
+次元ベクトル $r$ の右加群で，各非零真部分加群の次元ベクトル $b$ に対し
+$b\cdot\lambda>0$ となるものを用いる．
+
+\begin{lemma}\label{lem:mod}
+これらの安定表現のモジュライ $W$ は $\Spec R$ 上射影的で，
+$U$ の上では同型である．$U$ の閉包 $Y$ は $W$ の開かつ閉な
+正則な主成分で，$Y\to\Spec R$ はクレパント解消である．
+普遍右加群束 $\cU$ の $Y$ への制限の双対を $T$ とすると
+\[
+        A=\End_Y(T),\qquad
+        H^j(Y,\mathcal{E}\!nd(T))=H^j(Y,\OO_Y)=0\qquad(j>0).
+\]
+\end{lemma}
+\begin{proof}
+射影性，普遍束と底変換は \cite[命題6.2.1と補題6.2.2]{ca-vdb}，
+行列代数上の同型は同補題6.2.3による．
+同文献の定理6.3.1の条件は，閉点外では同型で，閉点の上では
+$\dim(Y\times_R Y)\le\max(3,2+2)=4$ だから満たされる．
+従って $Y$ は正則でクレパントであり，導来同値で正則右加群 $A$ が
+$T$ に対応する．これで自己準同型環の記述と高次消滅を得る．
+構造層の消滅にはトレースによる分裂を使う．また同注意6.6.1の通り，
+閉点 $y\in Y$ において $W$ の接空間は $\Ext_A^1(\cU_y,\cU_y)$ で，
+$\Ext_Y^1(\OO_y,\OO_y)$ と同型だから次元三である．
+よって $W$ は $Y$ に沿って正則で，$Y$ は開かつ閉である．
+\end{proof}
+
+\subsection{代数から解消へ}
+
+\begin{proof}[定理~\ref{thm:inf} の対応と必要条件の証明]
+$\cA_B$ が $A$ の持上げなら，完全直交冪等元系を冪零イデアルを越えて
+持ち上げ，同じ次元ベクトルと重みで $W_B$ を作る．
+二つの持上げ $e'_i,e''_i$ は $\sum_i e''_i e'_i$ による共役で移り合う．
+従って選択は同型類を変えない．$W_B$ の特殊ファイバーは
+スキームとして $W$ なので，$Y$ に対応する開閉部分 $Y_B$ をとれる．
+$U_B$ 上では局所的に行列代数となり，$W_B$ は $U_B$ と同型である．
+実際，行列代数の極小対角冪等元を局所的に持ち上げて一列をとると，
+$B$ 平坦性と特殊ファイバーの局所自由性からこの列も局所自由となり，
+左作用でその自己準同型環を得る．
+
+$\ker(B\to B_0)=I$ を小拡大とし，$Y_{B_0}$ は平坦と仮定する．
+底変換によって $Y_B\times_B B_0=Y_{B_0}$ である．平坦性の局所判定で
+必要なのは
+\[
+                  I\otimes_\C\OO_Y\longrightarrow \OO_{Y_B}
+\]
+の単射性である．これは $U$ 上単射で，左辺は整スキーム $Y$ 上で
+局所自由なので単射となる．帰納法により $Y_B$ は $B$ 平坦である．
+
+\proofstep{逆の構成．}
+与えられた $Y_B$ 上に $T$ を持ち上げる．小拡大ごとに
+障害は $H^2(Y,\mathcal{E}\!nd(T))\otimes I$，
+持上げの差は $H^1(Y,\mathcal{E}\!nd(T))\otimes I$ にあり，
+ともに零だから $T_B$ が同型を除き一意に定まる．
+この記述は局所枠の変換行列を持ち上げて得られる．
+$\End_{Y_B}(T_B)$ は射影性により有限 $R_B$ 代数であり，
+一次の消滅から小拡大ごとに
+\[
+       0\longrightarrow I\otimes_\C A\longrightarrow
+       \End_{Y_B}(T_B)\longrightarrow\End_{Y_{B_0}}(T_{B_0})
+       \longrightarrow0
+\]
+が完全である．従って $B$ 平坦である．これは \cite[定理3.4]{ca-kt}
+による持上げのうち必要な部分である．
+
+\proofstep{互いに逆であること．}
+代数から出発すると普遍束の双対が $T_B$ となり，
+その作用で得られる $\cA_B\to\End_{Y_B}(T_B)$ は平坦な両辺の
+特殊ファイバーで同型なので同型である．逆に解消から出発すると
+$T_B^\vee$ が安定表現族を与え，$Y_B$ は対応するモジュライの
+開閉部分に写る．特殊ファイバーではもとの同一視である．
+双方とも $B$ 平坦であり，台の位相は変わらないので，冪零イデアルの
+冪の次数商を比較すればこの写像は同型である．構成は Artin 底の
+変更と可換である．
+
+最後に $U$ 上の直線束は，因子の閉包をとれば正則な $Y$ 上に延びる．
+$H^2(Y,\OO_Y)=0$ なので $Y_B$ にも延びる．
+$Y_B$ の $U_B$ 上の部分は $U_B$ と同型であるから，必要条件が従う．
+\end{proof}
+
+\section{自己準同型を掛けたトレース}\label{sec:trace}
+
+この節の持上げには $A$ の大域次元の仮定は不要である．
+$\cE_i=M_i|_U$，$\cE=\bigoplus_i\cE_i$，$\mathcal{B}=\mathcal{E}\!nd(\cE)$
+とする．以下では $\mathcal{B}$ を $\widetilde A|_U$ と同一視する．
+
+\begin{lemma}\label{lem:inject}
+$A$ が MCM なら $H^1(U,\mathcal{B})=0$ であり，
+\[
+ H^2(U,\mathcal{B})\longrightarrow
+       \Hom_R(A,H^2(U,\OO_U)),\qquad
+        z\longmapsto \big(a\mapsto\tr(az)\big)
+\]
+は単射である．
+\end{lemma}
+\begin{proof}
+一次は深さ三で消える．トレース積は穿孔部で完全なので反射性から
+$A\simeq\Hom_R(A,R)$ を与える．$a_1,\dots,a_d$ を加群 $A$ の生成系とし，
+$R^d\to A$ の核を $P$ とする．$P$ は MCM で，Gorenstein 性により
+$P^\vee$ も MCM であり $\Ext_R^1(A,R)=0$ である．従って双対列
+\[
+       0\longrightarrow A\xrightarrow{(\tr(a_j\,\cdot))_j}
+              R^d\longrightarrow P^\vee\longrightarrow0
+\]
+を $U$ へ制限し，$H^1(U,\widetilde{P^\vee})=0$ を使えばよい．
+\end{proof}
+
+\begin{proposition}\label{prop:trace}
+$A$ が MCM で \eqref{eq:trace} が成り立つとする．
+$\cE_i$ の全てが $U_B$ に延びる必要十分条件は，
+その行列式が全て延びることである．そのとき
+$A$ は有限 $R_B$ 代数で $B$ 平坦なものに延びる．
+\end{proposition}
+\begin{proof}
+小拡大 $B\to B_0$ に沿って示す．核を $I$ とし，$U_{B_0}$ に直和分解を
+保つ持上げがあるとする．行列式の持上げを $U_B$ 上に選んでおく．
+$H^1(U,\OO_U)=0$ により，選んだものの $U_{B_0}$ への制限と
+既存の行列式とは同型である．
+
+各局所枠の変換行列をブロック対角のまま持ち上げ，三重交叉上での積の
+単位行列との差をとる．すると障害類
+\[
+              z\in H^2(U,\mathcal{B})\otimes_\C I
+\]
+を得る．これは対角ブロックの直和に属し，零ならば各ブロックの
+持上げが存在する．$\tr(e_i z)$ は行列式の障害であるから零である．
+ここでは $I^2=0$ のもとで $\det(1+u)=1+\tr(u)$ を用いた．
+
+\proofstep{交換子の消滅．}
+任意の $a\in A$ は，$H^1(U,\mathcal{B})=0$ により
+$U_{B_0}$ 上で既存の束の自己準同型に持ち上がる．この自己準同型を
+各開集合上でさらに $B$ へ持ち上げる．重なりでの差の余境界が
+$[z,a]$ を表すから，$za=az$ がコホモロジーで成り立つ．
+具体的に，持ち上げた変換行列を $g_{ij}$，自己準同型を $a_i$ とし，
+$c_{ij}=g_{ij}a_jg_{ij}^{-1}-a_i$ とすれば
+\[
+ c_{ij}+g_{ij}c_{jk}g_{ij}^{-1}-c_{ik}
+                  =[g_{ij}g_{jk}g_{ik}^{-1}-1,a_i]
+\]
+となる．両辺とも係数が $I$ に入ることを使った．
+従って $\tr([a,b]z)=0$ である．\eqref{eq:trace} と
+$\tr(e_i z)=0$ から全ての $a$ で $\tr(az)=0$ となり，
+補題~\ref{lem:inject} によって $z=0$ を得る．これで帰納法が閉じる．
+
+得られた直和束を $\cE_B$ とする．$\cA_B=\End_{U_B}(\cE_B)$ は
+各小拡大について
+\[
+           0\longrightarrow A\otimes_\C I\longrightarrow
+                 \cA_B\longrightarrow\cA_{B_0}\longrightarrow0
+\]
+を満たす．再び補題~\ref{lem:inject} の一次の消滅を使った．
+従って $R_B$ 有限で $B$ 平坦である．必要性は行列式をとればよい．
+\end{proof}
+
+これで定理~\ref{thm:inf} の十分性も示された．
+証明から，\eqref{eq:trace} を仮定しない場合でも，行列式の障害が
+零なら，残る障害は
+\begin{equation}\label{eq:remaining}
+    \Hom_R\left(A\Big/\Big([A,A]+\sum_i R e_i\Big),
+                           H^2(U,\OO_U)\right)\otimes_\C I
+\end{equation}
+で測れる．この商は閉点外では零である．行列代数の交換子商はトレースで
+測れ，単位行列のトレースは可逆だからである．従って商は有限長で，
+\eqref{eq:remaining} の次元は局所双対性により商の長さと $\dim I$ の積である．
+この評価は高階数の直和因子のある場合にも使える．
+
+\section{円板上の非延長}\label{sec:no}
+
+\begin{lemma}\label{lem:matrix}
+定理~\ref{thm:no} の $\cA$ があれば，$V$ の原点外で $\cA$ は局所的に
+行列代数である．また $A$ の完全直交冪等元系は $\cA$ に持ち上がる．
+\end{lemma}
+\begin{proof}
+平坦性と $A$ の深さ三から $\cA$ の深さは四である．
+全空間は原点外で正則なので，そこで $\cA$ はベクトル束となる．
+その上で
+\[
+             \cA\otimes_{\OO_V}\cA^{\mathrm{op}}
+                 \longrightarrow\mathcal{E}\!nd_{\OO_V}(\cA)
+\]
+は同じ階数の束の間の写像で，$X$ の穿孔部では同型である．
+退化集合は全空間上の連接層の台を使って閉解析的にとれる．
+原点外で空でなければ，原点を通る余次元一成分が生じ，
+$t=0$ と次元二以上で交わって矛盾する．従って原点外で
+Azumaya 代数であり，解析的に局所行列代数である．
+冪等元については，持上げの候補 $a$ に対し $a^2-a\in t\cA$ であり，
+\[
+           \frac{1+(2a-1)(1+4(a^2-a))^{-1/2}}{2}
+\]
+をとればよい．逆平方根は定数項一の級数であり，$a^2-a=t b$ と書いて
+$b$ の左乗法を有限生成系上の行列で表せば収束が分かる．
+一つ持ち上げたら補冪等元の隅環で繰り返す．
+\end{proof}
+
+\begin{proposition}\label{prop:simultaneous}
+$\cA$ があれば，$V$ の上に原点外では同型である射影的修正があり，
+$t$ への合成は中心に沿って滑らかで，中心は $Y$ の解析的代表である．
+\end{proposition}
+\begin{proof}
+補題~\ref{lem:matrix} の冪等元と第\ref{sec:moduli}節の重みで
+表現のモジュライ $\mathcal W$ を作る．
+$\Spec S$ 上射影的で，$t=0$ による切断はスキームとして $W$ に等しい．
+これは \cite[命題6.2.1，補題6.2.2]{ca-vdb} の底変換である．
+原点外では行列代数に対するモジュライなので同型である．
+各冪等元の階数は原点外で一定で，$X$ の穿孔部で $r_i$ と読める．
+この同型は Azumaya 代数をエタール局所的に分裂して確認すればよい．
+
+ここで射影的スキームを解析的な代表上で使う手順を補足する．
+射影空間内の有限個の方程式の係数を小近傍で代表し，
+解析的な射影射をとる．局所環の閉点の上ではアフィン座標を選ぶと，
+代数的な局所環と解析的な局所環の完備化は同じ形式冪級数による
+商である．従って次元，正則性，および $t$ で切った局所環をそこで
+比較できる．また $\Spec S$ 上で原点外の同型が必要な場合には，
+有限型射の同型となる開集合と逆射を有限個の基本開集合で表し，
+分母を払った有限個の等式を代表上で使える．これらの開集合の
+補集合は，原点以外を覆うなら極大イデアルの冪で切られているので，
+縮小後も同じ結論である．本件では原点外の行列代数の局所記述と
+モジュライの底変換からも従う．
+
+原点外の逆像の閉包を $\mathcal Y$ とする．
+その中心には $X$ の穿孔部の閉包 $Y$ が含まれる．実際，中心の
+$Y$ の解析的代表は原点上の各点で正則三次元であり，例外集合は
+高々二次元だから，穿孔部の逆像はそこで稠密である．
+$y\in Y$ を原点上の点とすると，補題~\ref{lem:mod} より
+$\mathcal W$ の $t=0$ での切断は $y$ で正則三次元である．従って
+\[
+       4\le\dim_y\mathcal W\le\dim T_y\mathcal W
+                           \le1+\dim T_y W=4 .
+\]
+左端は四次元の主成分が $y$ を通ることによる．
+よって $\mathcal W$ は $y$ で滑らかであり，そこで $\mathcal Y$ に等しく，
+$dt$ は消えない．主成分に $Y$ 以外の中心の点があるかについては，
+$Y$ を含む開閉部分に対応する近傍だけで考えればよい．実際，
+原点上で $Y$ の部分とその補集合は互いに素なコンパクト集合なので，
+互いに交わらない近傍に入る．射影性により底を縮めて逆像を
+この和に入れられる．原点を除く逆像は連結で $X$ の穿孔部の上で
+前者と交わるため，全て前者に入る．従ってその閉包も後者と交わらない．
+以上で主張を得る．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:no} の円板上の主張の証明]
+Milnor 球と十分小さい円板の積をとり，命題~\ref{prop:simultaneous} の
+修正に引き戻す．球面の近くでは修正は同型であるから，中心に沿って
+境界上でも沈め込みとなる．境界付きの固有な沈め込みの局所自明性で，
+$F$ は $Y$ をこの球で切ったものと微分同相になる．
+
+例外集合に曲面があれば，その基本類は切った $Y$ で非零である．
+実際，相対豊富な直線束の第一 Chern 類の平方と正に対をなす．
+これは $F$ の Stein 性による $H_4(F;\Z)=0$ に反する．
+例外集合が高々一次元なら解消は小さく，$X$ は terminal である．
+実際，$X$ と解消には共通の標準形式を使え，$X$ 上のどの例外素因子も
+滑らかな解消上でなお例外的なので食い違い係数が正である．
+従って $X$ は指数一の孤立 cDV 超曲面特異点である
+\cite[定理1.1]{rigid-reid}．
+任意の平滑化の Milnor ファイバーは三次元球面のブーケとホモトピー同値であり，
+$H_2(F;\Z)=0$ である \cite{Milnor}，\cite[p.~43]{rf-GreuelICIS}．
+ところが $o$ は特異であり，有限双有理射なら正規性から同型なので，
+例外曲線が少なくとも一本ある．相対豊富な類との交点からその
+二次ホモロジー類は非零であり，再び矛盾する．
+\end{proof}
+
+\section{有限次の障害と整数サイクル}\label{sec:finite}
+
+\begin{lemma}\label{lem:finite}
+$S$ を複素解析的局所環，$t$ を極大イデアル内の非零因子，
+$R=S/(t)$ とする．有限 $R$ 代数 $A$ が任意に大きな $n$ で
+$S/(t^n)$ 上の有限代数で $\C[t]/(t^n)$ 平坦なものに延びれば，
+$t$ が非零因子となる有限 $S$ 代数に延びる．
+異なる $n$ での延長の間に適合性は仮定しない．
+\end{lemma}
+\begin{proof}
+$A$ の有限階数の自由加群による分解の初めの部分を
+\[
+          R^c\xrightarrow{Q_0}R^b\xrightarrow{P_0} R^a
+                                     \longrightarrow A\longrightarrow0
+\]
+と書く．ここでは三つの自由加群の階数だけを有限にとる．
+積と単位を $R^a$ 上の双線形写像とベクトルで代表する．
+持上げは次の有限個の多項式条件として扱える．
+\begin{enumerate}
+ \item 行列 $P,Q$ が $P_0,Q_0$ を持ち上げ，$PQ=0$．
+ \item 積と単位の代表を持ち上げ，$P$ の各列と各基本ベクトルとの
+       左右の積が $\im P$ に入り，結合則と左右の単位元の式も
+       基本ベクトルで $\im P$ を法として成り立つ．
+\end{enumerate}
+持上げる各係数を固定した代表と $t$ 倍の未知数の和にする．
+$\im P$ への所属には列の線形結合の係数を未知数として加える．
+
+各有限次の平坦な延長から，この系の $t^n$ を法とする解を得る．
+実際，固定した生成系を持ち上げると全射になり，その核は底上平坦で
+特殊ファイバーが $\im P_0$ である．その生成系，次の関係も
+同じ方法で持ち上げられる．積と単位の代表をとるときは，
+剰余での差を $P$ の列で補正できる．
+
+$S$ を収束冪級数環の商で表示し，定義イデアルへの所属にも
+係数を追加すれば，収束冪級数環上の一定の有限の方程式系を得る．
+$t^n$ は極大イデアルの $n$ 乗に入るから，強 Artin 近似定理
+\cite[定理1.9]{ca-rond} により解析的な厳密解がある．
+ここで未知数については多項式であり，定数項の指定を要しない．
+あるいは同文献の定理1.13で形式解を得た後に，定理1.2で収束解を得てもよい．
+
+こうして得た $\cA=\coker P$ は代数で，$t$ は非零因子である．
+実際 $t v=P w$ なら $w\bmod t$ は $Q_0$ の像だから
+$w=Qu+t w'$ と書ける．$PQ=0$ により $v=P w'$ となる．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:no} の残りと定理~\ref{thm:cycle} の証明]
+補題~\ref{lem:finite} を既に示した円板上の非延長に適用すれば，
+有限次の非延長が従う．
+全ての $\gamma_i$ が零なら，局所類群の延長定理
+\cite[定理1.1]{ca-sd} で各 $\det M_i$ は全空間の階数一反射的加群に
+延びる．原点外では全空間は正則だから直線束となり，
+$\Spec(S/(t^n))$ の穿孔部でも各行列式が延びる．
+この議論では原点での制限が反射的である必要はない．
+定理~\ref{thm:inf} で全ての有限次に代数の延長を得るので矛盾する．
+$H_3(F;\Z)$ は自由であり，境界から来る類は交叉形式の根基に入る．
+また $H^2(F;\Q)\to H^2(L;\Q)$ は単射で，その余核の次元は根基の
+次元である．以上で全て従う．
+\end{proof}
+
+\begin{corollary}\label{cor:noM}
+$M$ 自身が MCM であれば，$M$ はどの平滑化でも $t$ 平坦な
+有限加群として延びない．これには \eqref{eq:trace} は不要である．
+\end{corollary}
+\begin{proof}
+延長を $\M$ とすれば深さ四なので原点外では局所自由である．
+$\End_S(\M)$ は反射的で，制限の反射包は $\End_R(M)$ と一致し，
+後者は MCM である．従って \cite[定理3.1]{ca-sd} より
+$\End_S(\M)/t=\End_R(M)$ となる．これは定理~\ref{thm:no} に反する．
+\end{proof}
+
+\begin{corollary}\label{cor:covered}
+$X$ が有理であるとする．$h$ 枚の連結有限 Galois 被覆 $\widehat L\to L$
+に対応する正規な被覆特異点が実際に特異で，
+\eqref{eq:trace} を満たす NCCR をもつとする．
+$b_3(F)=0$ なら
+\[
+             1+b_2(\widehat L)\ \ge\ h(1+b_2(L))+2 .
+\]
+\end{corollary}
+\begin{proof}
+平滑化はこの被覆に持ち上がる \cite[定理1.2]{ca-sd}．
+被覆の Milnor ファイバーにおいて $k\ge1$ となるから，
+同定理の差 $b_3(\widehat F)+k$ は二以上である．
+\end{proof}
+
+\section{通常二重点と底変換}\label{sec:examples}
+
+$R=\C\{x,y,z,w\}/(xy-zw)$，$J=(x,z)$ とし，
+$A=\End_R(R\oplus J)$ とする．このとき
+\eqref{eq:trace} は明らかである．また $A$ は NCCR である．
+実際，$J$ のブローアップは，$[x:z]$ を補って得られる小解消で，
+$[a:b]$ に対し $x=ua,z=ub,w=va,y=vb$ と表せる．
+相対的な $\OO(1)$ を $P$ とすると，解消上の切断加群は $J$ である．
+これは両者が原点外で一致し，解消では例外集合が余次元二，
+$J$ は $R/J$ が正則二次元なので MCM であることによる．
+$H^1(P^{-1})=0$ である．実際，零切断の余法束は
+$\OO(1)^{\oplus2}$ であるから，各厚化の次数商は $\OO(j-1)$
+の直和 ($j\ge0$) で，形式関数定理を使える．
+従って \cite[定理5.1の構成]{ca-vdb} で $P$ の拡大に用いる自明束の
+階数を零にでき，所要の代数を得る．
+
+\begin{proposition}\label{prop:node}
+$B$ を Artin 局所 $\C$ 代数とし，$s\in\fm_B$ に対し
+\[
+             R_B=B\{x,y,z,w\}/(xy-zw-s)
+\]
+とする．$A$ が $R_B$ 上に $B$ 平坦に延びることと $s=0$ は同値である．
+とくに $s=s(t)$ の零の位数が $m$ ならば，$t^m=0$ では延び，
+$t^{m+1}=0$ では延びない．
+\end{proposition}
+\begin{proof}
+$s=0$ なら定数族をとれる．$A$ が延びれば射影 $e$ による一列と
+他方の射影 $e'$ を使い，$e'Ae=J$ の $B$ 平坦な持上げ $J_B$ を得る．
+$J$ は行列
+\[
+          P_0=\begin{pmatrix}-z&y\\x&-w\end{pmatrix}
+\]
+で表示される．実際，$x,z$ の関係式を正則環に戻すと
+Koszul 関係と $xy-zw$ の関係で生成される．従って $J_B$ も
+$P_0$ を持ち上げた二次正方行列 $P$ で表示される．
+$J_B$ は穿孔部で階数一局所自由なので $\det P$ はそこで消える．
+$R_B$ に閉点に台をもつ元はないので，収束冪級数環上に行列を戻すと
+\[
+                 \det P=u(xy-zw-s)
+\]
+である．各成分は剰余体上で表示した一次式に等しいように選べ，
+$u$ は単元である．四成分を零にする $B$ 値の点が陰関数定理で存在する．
+そこで行列式とその全偏微分は零なので，右辺から
+$x=y=z=w=0$，さらに $s=0$ を得る．
+\end{proof}
+
+従って定理~\ref{thm:no} の $N$ は特異点と代数だけでは一様にとれない．
+他方，この例のリンクから来る三次サイクルの原始性は底変換で変わらない．
+実際，類群は $J$ で生成される．これは補題~\ref{lem:rank} からも分かる．
+$F$ は $S^3$ の余接円板束で，$H^2(F)=0$，
+$H_3(F)\to H_3(F,\partial F)$ は零である．
+従って \cite[定理1.1]{ca-sd} より $\gamma(J)$ は $H_3(F;\Z)$ の生成元である．
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

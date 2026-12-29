@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.31　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.32　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [相対周期と留数](papers/period-residues.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [平滑化に沿う因子と加群](papers/smoothing-divisors.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [相対周期と留数](papers/period-residues.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [平滑化に沿う因子と加群](papers/smoothing-divisors.tex) · [非可換クレパント解消](papers/crepant-algebras.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -16,6 +16,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | Rødland の対の整数係数の Chow モチーフを比較する | [旗対応と Tate 成分の消去](papers/pfaffian-motives.tex)・[Pieri 則と旗の検算](scripts/pfaffian_motives.py) |
 | 埋込み次元六の三次元単純 Gorenstein 特異点を分類する | [分類表と正規形](papers/simple-pfaffians.tex)・[54 個の行列](scripts/simple_pfaffians.py) |
 | 余次元三の孤立特異点を局所の交叉形式から制限する | [Pfaffian の独立稿](papers/pfaffian-boundaries.tex)・[三次元での応用](papers/sections/rigid.tex) |
+| 行列式から三次サイクルを求め、解消を変形する条件を調べる | [平滑化と非可換クレパント解消](papers/crepant-algebras.tex) |
 | 局所 Weil 因子類の延長と有限被覆による平滑化の障害を調べる | [因子と加群の延長](papers/smoothing-divisors.tex)・[主稿定理 7.1](papers/sections/rigid.tex) |
 | 孤立有理 Gorenstein 特異点の平滑化成分とリンク周期を求める | [平滑化成分の独立稿](papers/smoothing-components.tex)・[大域での下限](papers/sections/rigid.tex) |
 | 球面商の不変量で商節点の個数を制限する | [商節点の充填](papers/quotient-nodes.tex)・[二点の検査](papers/sections/quotient-count.tex) |
@@ -103,6 +104,12 @@ $$\dim S=b^{2,1}+\frac{b_3(F)-b_2(F)+b_2(L)}2.$$
 [独立稿「三次元特異点の平滑化に沿う因子と加群の延長」](papers/smoothing-divisors.tex) 定理 1.1、命題 2.3、定理 3.1。孤立正規 Cohen–Macaulay 特異点の局所因子類が全空間に延びるための必要十分条件は、第一 Chern 類の双対三次サイクルが Milnor ファイバーで整数係数で零になること。階数一の極大 Cohen–Macaulay 加群なら加群として延びる条件も同じである。命題 7.1 で次数六の del Pezzo 錐の二つの平滑化に沿って延びる類と制限の欠損を計算した。各平滑化で延びる階数一の極大 Cohen–Macaulay 加群はそれぞれ 13 類と 5 類である。
 
 有理 Gorenstein で $b_3(F)=0$ なら、リンクの任意の連結有限 Galois 被覆で $b_2(\widehat L)+1\ge |G|(1+b_2(L))$。同稿定理 1.2・系 4.1 は群の表現ごとの条件も与える。命題 5.1・定理 6.1 で変形の障害と対数的な接方向を比較した。特に [主稿定理 7.1](papers/sections/rigid.tex) の $b_3(X_t)=2$ の場合、孤立特異点の原点外で不分岐な連結有限正規被覆は、全て半普遍変形の底が特異でなければならない。
+
+## 非可換クレパント解消と行列式の障害
+
+[独立稿「三次元特異点の平滑化と非可換クレパント解消」](papers/crepant-algebras.tex) 定理 1.1–1.3。孤立正規 Gorenstein 特異点の非可換クレパント解消は、平滑化の全空間上の有限代数として底に関して平坦には延びない。固定した弧のある有限次で障害が生じる。Artin 底では代数の持上げと安定表現による解消の持上げが対応する。交換子で割った加群が直和因子への射影で生成されるなら、各行列式で持上げを判定できる。
+
+とくに階数一反射的加群の直和による非可換クレパント解消があれば、どの平滑化でも $b_2(F)<b_2(L)$ であり、局所三次の交叉形式に非零の根基がある。非零サイクルの存在と特定の体積形式の周期が非零になることは区別する。[主稿定理 7.1](papers/sections/rigid.tex) は、$b_3(X_t)=2$ の場合の孤立点自身か近くの特異点に、この形の解消をもたない点があることを示す。
 
 ## 平面曲線の平滑化と完全微分
 
