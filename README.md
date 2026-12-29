@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-29 / v0.74　日本語研究草稿・研究ノート・計算
+2026-12-29 / v0.75　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -42,6 +42,7 @@ A の共通収縮先、B の周期と変形成分、C の存在問題を同じ�
 - [定理 8.22](papers/sections/torsion-smoothing.tex)　26節点の単連結な平滑化で $H_2=\mathbb Z/m$、$b_3=4$。幅1600で全正偶数、2327で全正奇数の $m$ を実現する。各 $(m,u)$ で平滑化の微分同相型と幅を固定しても中心の位相型が無限個ある。
 - [命題 8.23–8.24](papers/sections/transported-periods.tex)　原始方向を運ぶとき幅は外部周期の $2\pi i f''(0)$。幅245から一へ移るには別の枝が要る。$f$ が代数関数なら全ての節点型の端の消滅方向が一致し、幅の種類数は次数以下。
 - [定理 8.25・系 8.26–8.27](papers/sections/transported-periods.tex)　実際の正則部分の任意の有限ジェットを保ち、候補九組全てを別々の点で再交叉させる偏極付き整 Hodge 構造の変動を構成した。第26行には幅245と幅一の八点が共存する。幾何的な中心の構成、元の周期の芽全体の解析接続は未解決。[次の検査と証明の範囲](research/tasks/conifold.md#幅245の軸からの解析接続)。
+- **同じ周期上の全 $3\,444$ 型**　[独立稿「節点退化の写像トーラスと $G_2$ 構造」](papers/mapping-tori.tex) の定理 1.1・3.1・4.1。$M_N$ の正の階数一の作用、幅 $k$、写像トーラスの第一 Pontryagin 類が捩れという条件で、微分同相型は $28(\lfloor k/2\rfloor+1)$ 個。$N=2,k=245$ で全型を一つの偏極付き整周期の芽の上に実現する。滑らかな型ごとに、体積形式から定まる $G_2$ 構造を有限被覆を許しても無限に区別できる。ホロノミーの主張はしない。系 3.2 は同じ穿孔円板の二つの節点中心で、位数を重みにした節点数と第二 Chern 類の局所平方長の差が $(24j,248j)$ となることを示す。コンパクトな底は不要。系 4.6–4.7 は原始一節点の周回の冪を判定する。
 - [定理 8.28–8.33](papers/sections/transport-monodromy.tex)　実際の幅245の族で八本のフロップを選び、同一周期で円周上の全空間が有限被覆を許しても互いに微分同相にならない123例を得た。第二 Chern 類の剰余が単元の例では、同じ消滅方向で幅一に至るには無限位数の Torelli モノドロミーが必要。穴あき球面で全端が階数一の節点型なら少なくとも九端が必要で、九端をもち二端を単純弧で結べるなら他の幅の一つは41の倍数。
 - [命題 8.34–系 8.37](papers/sections/angular-continuation.tex)　相対三鎖の周回のずれは位数35。軸の絶対・相対周期を全次数で保つ抽象的な持ち上げと、二変数の芽そのものを運ぶ場合を分けた。後者の二直線型を外部周期の Hessian と経路積分で判定する。いずれも実際の芽の解析接続の存在は仮定する。
 - [定理 8.38–系 8.40](papers/sections/nodal-chern.tex)　コンパクトな底の全端が節点境界で全空間が滑らかな場合、構造層の第二高次直像の長さを含めて節点数を決定し、第二 Chern 類の局所寄与の和を抑えた。全端での $e=1$ は全端での正則一形式の消滅に同値。横断族の局所的な底変換には重み付きの式を使う。指定した $w=52$ の端を含む球面上の族では、九端なら長さ 25 以上、総節点数 635 以上、別の小解消上に非閉な正則一形式が必要。全端で $e=1$ なら特異値 58 個以上、重み付き節点数 610 以上となり、同方向で幅一の端があれば 59 個以上を要する。一本ずつのフロップで同じ周期を保っても局所寄与は四次で増える。証明の範囲と原資料は[課題ノート](research/tasks/conifold.md#コンパクトな底と第二-chern-類)を参照。
@@ -145,6 +146,7 @@ python3 scripts/cubic_types.py
 OPENBLAS_NUM_THREADS=1 python3 scripts/moduli.py
 python3 scripts/periods.py
 python3 scripts/elliptic.py
+python3 scripts/mapping_tori.py
 python3 scripts/specialization.py
 python3 scripts/cubic.py
 python3 scripts/cyclotomic_sections.py
@@ -207,6 +209,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [common_ci.py](scripts/common_ci.py) | 補題 5.32・5.33 の固定点和を二組の重みで有理数計算し、定理 5.35 と系 5.37 の整数条件を列挙。定理 5.42・系 5.43 の符号領域、法 17, 19 の零点数と有理基底変換六つの恒等式を検算。Python 3.8 以上、標準ライブラリ。assert を有効にする |
 | [toric.py](scripts/toric.py)・[入力](scripts/toric-seeds.txt) | 59個の指数行列と境界の生成格子を整数上で、二直線の条件を有限体上で確認。下端での孤立性、命題 5.23 の三つの最大値を検算し、逆行列を出力 |
 | [intervals.cpp](scripts/intervals.cpp) | 格子点の極を二度取って列挙、Hodge 数と補正項、格子不変量、特異集合の有限性を集計。系 5.21 と命題 5.22–5.23 |
+| [mapping_tori.py](scripts/mapping_tori.py) | [写像トーラス稿](papers/mapping-tori.tex) 系 4.7・補題 5.1。125 行の交点数、16 本の全 65,536 選択を二通りに集計、3,444 型の各代表を二次小行列式でも照合。原始一節点の周回の 245 乗と滑らかな型が一致する 9 選択。SymPy を使う。幾何的な族と分類は原稿の証明による |
 | [elliptic.py](scripts/elliptic.py) | 補題 6.75–定理 6.78。八点の共面条件、二十面の関係、二つの幅多項式、幅245の対数係数とノルム、定理 6.89 の27直線・幅・モノドロミー指数、系 8.8・命題 8.9 の351小行列式と単元九組、定理 8.17 の基底交換、定理 8.22 の二切断の関係と幅、系 8.26 の512通りの符号と $n=60$ の分岐点の分離。定理 8.28–8.31 の二通りの交点計算と245剰余、相対三鎖の位数、系 8.37 の傾きと三次の和、系 8.40 の局所平方長・全256通りの範囲・フロップ後の四次式・下界。schoen.py を読み込む |
 | [specialization.py](scripts/specialization.py) | 補題 6.82 の二つの交点、切断の乗法座標と公比を整数平方根と有理数で囲う。標準ライブラリのみ |
 | [cubic.py](scripts/cubic.py)・[入力](scripts/cubic.txt) | 補題 6.95。次数十一の切断と一次変形、階数55と三次係数691（法991）。分解前の五次式にも直接代入する |

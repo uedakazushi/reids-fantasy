@@ -1,6 +1,6 @@
 # 課題 5　コニフォールド転移と Torelli モノドロミー
 
-2026-12-29 / v0.72　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
+2026-12-29 / v0.75　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
 
 ## 研究方針
 
@@ -15,6 +15,7 @@
 [research-hub](https://github.com/uedakazushi/research-hub) の該当項目、[AGENTS.md](../../AGENTS.md)、[研究方針](../PLAN.md) を確認し、この節から再開する。最初は [定理 6.89](../../papers/sections/elliptic-star.tex) の $n=60$、行番号は 0 始まり、第 26 行を残す。$H=H_3(M_2,\mathbf Z)$、$\delta$ をその軸での原始消滅サイクル、$U$ を $\delta$ に沿う正の Picard–Lefschetz 変換とする。
 
 1. **最初に検査する候補。** [定理 8.28–8.33](../../papers/sections/transport-monodromy.tex) の $w=52$ の小解消を固定する。穿孔円板の正周回 $g$ は $g_*=U^{245}$。実際の族の延長候補ごとに同じ標識で周回の絶対作用と、写像トーラスの第一 Pontryagin 類から得る交叉準同型 $A$ を計算する。$h_*=U$ があれば $\eta=gh^{-245}$ は Torelli 群に属し、$A(\eta)\equiv\pm104\delta\pmod{245H}$ が必要。絶対作用の核の像がこの剰余を含まなければ、その候補で同方向の横断的な接続は排除される。残った場合にも $h$ が実際の端の周回かを調べる。曲線を全経路で運ぶ仮定はここでは不要。
+   別の初期条件として、[写像トーラス稿 §5](../../papers/mapping-tori.tex) の $n=0,\ E=\{2,5,6,8,11,13,14\}$ を用いる。こちらは $w=0$ で滑らかな周回が原始一節点の周回の $245$ 乗と共役。両端の間の道を指定したら、共役を与える微分同相がその道の平行移動で実現するか、体積形式の位相と Torelli 元を再計算する。異なる端を結ぶ道で二つの周回が自由ホモトピックとは限らない。
 2. **底を穴あき球面に絞る場合。** [下記の数値と一形式の条件](#コンパクトな底と第二-chern-類) を先に課す。九端を実現できるなら、指定した出発点とは別の小解消に非閉な正則一形式 $\alpha$ とそれに付随する場が必要である。まず節点の局所環で $\alpha\wedge d\alpha=0$ を使い、$d\alpha=\iota_V\Omega$ の $V$ の一次部が小解消の両 ruling 上でどのように作用するか調べる。全中心で $\alpha$ を排除できれば定理 8.39 により全中心で $e=1$。九端での絶対モノドロミーと交叉準同型の整数条件は以下に残した。単純弧を仮定するのは幅を合併する検査だけである。
 3. **曲線を保つ候補。** $C_{60}$ を境界とする三鎖を運べるなら、[軸上の相対周期と二変数の検査](../../papers/sections/angular-continuation.tex)に進む。まず $2\pi i f''(0)=1$ となる別の枝を探し、同じ道で $\nu=\Phi_y(x,0)$ と $Y_{yyy}$ を追う。二つの積分が下記の剰余条件を満たせば、全角度での等式と Hessian を調べる。有限個の係数の一致から芽全体の接続を結論しない。
 4. **別の消滅方向・別の端。** [定理 8.4](../../papers/sections/primitive-boundary.tex) の最短長と正規化周期の比で幅を調べる。片方のサイクルを別経路で運ぶときは交点数と整数生成を再判定する。傾き 1 を検出したら、特異性が節点のみであること、平坦な中心の実現、$H^1(Z,T_Z)=0$ と $e(Z)=1$ の関係を検証する。[系 8.27](../../papers/sections/transported-periods.tex) の $M_3$ から始める場合は偏極付きの節点境界、$e=2$ と原始一節点層の実在を確認する。
@@ -27,6 +28,7 @@
 | --- | --- |
 | 方針・残る障害・未収録の計算 | `research/tasks/conifold.md` の該当節を現在有効な内容に置き換える |
 | 節点数・局所交叉形式・厚化上の一形式 | [papers/sections/nodal-chern.tex](../../papers/sections/nodal-chern.tex) |
+| 写像トーラスの分類・局所平方長と体積形式 | [papers/mapping-tori.tex](../../papers/mapping-tori.tex)・[scripts/mapping_tori.py](../../scripts/mapping_tori.py) |
 | 実際の周回と位相的な必要条件 | [papers/sections/transport-monodromy.tex](../../papers/sections/transport-monodromy.tex) |
 | 外部周期の枝・有限ジェット・相対周期の接続 | [papers/sections/transported-periods.tex](../../papers/sections/transported-periods.tex)・[papers/sections/angular-continuation.tex](../../papers/sections/angular-continuation.tex) |
 | 小解消と一般の逆定理 | [papers/sections/primitive-boundary.tex](../../papers/sections/primitive-boundary.tex)・[papers/sections/maximal-boundary.tex](../../papers/sections/maximal-boundary.tex) |
@@ -38,6 +40,8 @@
 
 ```sh
 python3 scripts/elliptic.py
+python3 scripts/mapping_tori.py
+latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/mapping-tori.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/reids-fantasy.tex"
 ```
 
@@ -46,6 +50,15 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/reids-fantasy.tex"
 保存は[全体方針の一般原則と保存許可](../PLAN.md#一般原則と保存許可)に従う。研究の区切りで本ファイルと該当原稿・検算を整え、全体の方針・ノート・README に必要な変更を反映する。並行変更を保持し、通常コミットと `main` への push は承諾不要。長時間なら 15〜30 分を目安に保存し、force push と Actions の追加・起動はしない。対象の反映を確認して [research-hub](https://github.com/uedakazushi/research-hub) の該当項目も更新する。組版・計算・証明点検・対象の保存・hub の反映を別々に報告する。
 
 ## 研究ノート
+
+### 局所的な埋め方と写像類群
+
+[写像トーラス稿](../../papers/mapping-tori.tex) の記号では、$M_2$ の節点境界で $R=\sum_j d_j$、$q_D=\min_c\sum_jd_j(v_j+cm_j)^2$。相対体積形式から来る $\varphi_0$ では
+$2\xi=3q_D-31R+45$、$\nu=3-2R\bmod48$。全空間の体積形式を外法線で縮約した $\varphi_1$ と混同しない。分岐を許して同じ穿孔円板族を二通りに埋めると差は $(\Delta R,\Delta q_D)=(24j,248j)$。幅が $24$ 以下なら $j=0$。この結論はコンパクトな底も横断族からの引戻しも仮定しない。$j$ を構造層の長さの差と同定する部分には主稿のコンパクトな底を使う。
+
+幅 $245$ で第一 Pontryagin 類が捩れなら、全ての滑らかな共役類の完全不変量は $(\{\pm w\},(q_D-R+1)/8\bmod28)$。$245$ 乗であるものは四つあり、原始一節点の周回の $245$ 乗の型は $w=0,\ \mu=-244/8\bmod28$ の一つに限られる。$n\equiv0\bmod54880$ で十六本の全選択を[検算](../../scripts/mapping_tori.py)すると、この型を与える選択は九つ。上の例の $q_D(0)=5605$。いずれも $\nu=47$ で、原始一節点の位数 $245$ の $\nu=41$ と異なる。従って滑らかな共役だけで同じ芽を埋めることはできない。位相の回転を許す比較や一般の道には、両端の規格化を照合してから適用する。
+
+**先行研究と検証範囲。** [Crowley–Nordström §1.6 (9), (10), Lemma 4.1](https://msp.org/gt/2015/19-5/gt-v19-n5-p12-s.pdf)、[Krannich Lemma 1.1, (1.4)–(1.5), (2.2)](https://arxiv.org/pdf/1902.10097v2)、[Cerf p.8](https://www.numdam.org/item/PMIHES_1970__39__5_0.pdf) と照合した。交叉準同型の値域の四倍、射影を忘れた同一視、位相の一回転、分岐した節点における交叉 $1/d$ は独立稿中で扱った。計算は全数の二重集計と代表の再検算。外部査読・形式検証・新規性の確定は未了。
 
 ### コンパクトな底と第二 Chern 類
 
