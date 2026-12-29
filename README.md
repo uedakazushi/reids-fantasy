@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-29 / v0.73　日本語研究草稿・研究ノート・計算
+2026-12-29 / v0.74　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -15,7 +15,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 節点境界を小解消して $M_1$ に移る | [課題 5 の方針・ノート](research/tasks/conifold.md)・[主稿 §8](papers/sections/primitive-boundary.tex) |
 | $M_1$ を平滑化で得るときの障害を調べる | [ノート §5](research/NOTES.md#積を平滑化として得る方向)・[主稿 §7](papers/sections/rigid.tex) |
 | $M_2$ の変形成分を区別する | [ノート §4](research/NOTES.md#同じ成分の三つのモデルを一周で入れ替える)・[主稿 §6](papers/sections/period.tex) |
-| 固定した $N$ で共通の既約族を作る | [完全交叉の候補](research/NOTES.md#四重二次超曲面を介する比較候補)・[五型の比較](papers/sections/common-ci.tex) |
+| 固定した $N$ で共通の既約族を作る | [曲線の交換による五型の共通族](papers/curve-exchange.tex)・[直接比較の下限](papers/sections/common-ci.tex) |
 | 数値を検算し論文を組版する | [再現手順とコード別の検証範囲](#再現) |
 
 ## 三つの問題を結ぶ方針
@@ -83,7 +83,9 @@ $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則�
 
 ## 共通の既約族に関する成果
 
-**五型を固定した位相で結ぶ**　[定理 5.30](papers/sections/common-ci.tex) は、各 $142\le N\le401$ に対し、射影空間内の Calabi–Yau 完全交叉三次元多様体の全五型を一つの既約解析族に入れる。各方程式空間のある Zariski 開稠密集合の全入力を扱う。型ごとに $N-h^{2,1}$ 本の直線を収縮し、得られる空間とその小変形を同時に含めた。底は滑らかな $N-1$ 次元、各点で半普遍、滑らかなファイバーは $M_N$。正則部分の単連結性と曲線配置の条件を満たす正規 canonical な特異入力も含む。特殊な全入力とモジュライ全体の既約性は未解決。
+**五型を固定した位相で結ぶ**　[独立稿の定理 1.1・系 1.2](papers/curve-exchange.tex) は、各 $103\le N\le401$ で射影空間内の Calabi–Yau 完全交叉三次元多様体の全五型を一つの既約解析族に入れる。$N=103$ では $(5),(2,4),(3,3),(2,2,3),(2,2,2,2)$ から順に 2, 14, 30, 30, 38 本の直線を収縮する。各型の方程式空間のある Zariski 開稠密集合の全点と、条件を満たす全配置を扱う。底は滑らかな $N-1$ 次元で各点で半普遍。滑らかな入力の比較では全ての滑らかなファイバーが $M_N$ で $\partial\bar\partial$ 補題と三次の偏極を保つ。正則部分の単連結性と配置条件を満たす正規 canonical な特異入力まで含めると、滑らかな部分の $E_1$ 退化と真の閉実解析部分集合の外での $\partial\bar\partial$ 補題が結論となる。
+
+**下限を下げる仕組み**　[主稿定理 5.30](papers/sections/common-ci.tex) の同時収縮に対し、[独立稿の定理 2.1・命題 4.1・補題 5.1](papers/curve-exchange.tex) は二つの射影の例外直線を交わらせ、二次数 $(1,1)$ の補助曲線を一本保って収縮対象を順次交換する。鎖の外の曲線が二次ホモロジーを張る場合の周期の評価を伴う。$103$ は滑らかな五次から互いに交わらない $(-1,-1)$ 曲線を収縮して平滑化する方法で最小。任意の双有理型モデルでの最小性、特殊な全入力、モジュライ全体の既約性は未解決。原稿中の証明と[検算](scripts/curve_exchange.py)の段階で、外部査読・形式検証・新規性の確定は未了。
 
 **直接比較の最小値と交わり**　[定理 5.35・系 5.36–5.37](papers/sections/common-ci.tex) では、五次と二次・四次完全交叉から同一空間を互いに交わらない $(-1,-1)$ 曲線の収縮で得るときの最小値が $142$ となる。例では $141$ 次元の一つの半普遍底の中で $101$ 次元と $89$ 次元の部分芽が $49$ 次元に沿って横断的に交わる。ほかの三型に対する下限の達成は未確認。
 
@@ -137,6 +139,7 @@ python3 scripts/quintics.py
 python3 scripts/mirror.py
 python3 scripts/ci_lines.py
 python3 scripts/common_ci.py
+python3 scripts/curve_exchange.py
 python3 scripts/small_resolutions.py
 python3 scripts/cubic_types.py
 OPENBLAS_NUM_THREADS=1 python3 scripts/moduli.py
@@ -182,7 +185,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 
 トーリックな列挙には符号なし128ビット整数を使える GCC / Clang が必要。GCC 14.2.0 で検算した。OpenMP がなければ `-fopenmp` を省ける。上の既定値ではメモリ数 GB を使う。第9行のみの全数検算は `build/intervals 9 9 0 < build/inverses.txt`。三引数は開始行・最終行・各行の上限で、0 は無制限。既定の上限は1–21行が各 $2^{24}$、22–59行が各 $2^{20}$。出力の `full` は全数、`prefix` は打ち切りを表す。各行で full または prefix の後の六列は、順序付き Hodge 数の組を、全体、多項式変形で尽くす側、両側で尽くす場合、一般の五次の特異集合が有限な側、両側で有限な場合、曲線に沿って特異な側で数えたもの。各列は該当する代表がある組の個数で、同じ組が複数列に現れる。第9行は `9 2528305 full 2562 2550 2523 1095 0 2520`、合計は `combined 179633819 2835 2816 2795 2036 1687 2761`、格子同型類の下界は `inequivalent >= 33058031`。
 
-上記の latexmk コマンドは主稿と別稿の両方を組版する。VS Code ではリポジトリをフォルダとして開き、LaTeX Workshop で各原稿を組版する。PDF と SyncTeX は `build/` に生成される。生成物は追跡しない。
+上記の latexmk コマンドは主稿と独立稿をすべて組版する。VS Code ではリポジトリをフォルダとして開き、LaTeX Workshop で各原稿を組版する。PDF と SyncTeX は `build/` に生成される。生成物は追跡しない。
 
 | コード | 検算の範囲 |
 | --- | --- |
@@ -195,6 +198,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [nine.py](scripts/nine.py) | (8,9) の双方向の階数評価。射影平面での全射性、階数二の点での一次変分、逆方向の核の指定 |
 | [eleven.py](scripts/eleven.py) | (7,11) の平面切片の評価と一次変分、階数二の点の接錐と法方向、直線の一次近傍、外積写像と行列束 |
 | [quintics.py](scripts/quintics.py) | 分解束の全候補と交点形式の判別式、平面を含む三型の節点数・Hodge 数を命題 5.12–5.13 の表と照合し、十八型で N=103 となることを確認 |
+| [curve_exchange.py](scripts/curve_exchange.py) | [曲線の交換](papers/curve-exchange.tex) の命題 4.1 の二枝と和の一次変形の行列を有理数上で検算し、全 $103\le N\le401$ の本数を確認。標準ライブラリのみ。一般性、周期の評価、マッチングの存在は原稿の証明による |
 | [period_cones.py](scripts/period_cones.py) | 別稿 §5。一般の五次の直線・二次曲線の最高 Chern 数と鏡五次の周期展開を別々に有理数で計算し、湯川結合の次数二までと逆変換を比較。Python 3.8 以上の標準ライブラリのみ |
 | [mirror.py](scripts/mirror.py) | 命題 5.15 の指数行列式と座標境界、法 7 で二直線の非交差性・五次式の消滅・制限のヤコビ行列式。標数零への移行はエタール性による |
 | [ci_lines.py](scripts/ci_lines.py) | 系 5.25–命題 5.28 の数値。Python 3.8 以上の標準ライブラリだけで Hilbert 級数・Grassmann 多様体とブローアップした旗多様体の積分を直接展開し、閉公式・本数・範囲を照合。局所長や一般性の証明は主稿による |
