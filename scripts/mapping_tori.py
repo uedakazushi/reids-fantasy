@@ -20,7 +20,7 @@ assert not set(J).intersection(T + on_quadric)
 assert len(T) == len(set(T)) == 24 and len(set(J)) == len(J) == 16
 
 
-def get_data():
+def get_data(indices=J):
     """Signed coefficients. Verify all 125 intersection rows before reduction."""
     desired = Matrix([-Q[0, j] if j in I else Q[0, j] for j in on_quadric])
     divisor = desired.T * Q[B, on_quadric].inv() * Q[B, :]
@@ -29,7 +29,7 @@ def get_data():
     other = [j for j in range(125) if j not in T]
     d = 20*ones(125, 1) + L1 + L2 - Q[:, other]*Matrix([signs[j] for j in other])
     f = translation([-20, 20, 107, -107, -87, 87, 0, 0], 6)
-    selected = Q[:, J] * Matrix.diag(*[signs[j] for j in J])
+    selected = Q[:, indices] * Matrix.diag(*[signs[j] for j in indices])
     mat = Q[B, T]
     assert mat.det(method='domain-ge') == -1
     rhs = Matrix.hstack(L1-L2, 52*L1-d, -f, -selected)
@@ -38,7 +38,7 @@ def get_data():
     a = Matrix([-1, 1]).col_join(c[:, 0])
     v = Matrix([-52, 0]).col_join(c[:, 1])
     b = Matrix([[0, 0, -77672], [0, 0, 0]]).col_join(c[:, 2:5])
-    z = zeros(2, len(J)).col_join(c[:, 5:])
+    z = zeros(2, len(indices)).col_join(c[:, 5:])
     assert a.dot(a) == K and a.dot(v) == 4952 and v.dot(v) == 106405
     assert all((u+t) % 2 == 1 for u, t in zip(v, a))
     assert list(a.T * b) == [-49, 0, 8213814]

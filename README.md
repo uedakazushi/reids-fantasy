@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-29 / v0.93　日本語研究草稿・研究ノート・計算
+2026-12-29 / v0.94　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -15,6 +15,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 節点境界を小解消して $M_1$ に移る | [課題 5 の方針・ノート](research/tasks/conifold.md)・[主稿 §8](papers/sections/primitive-boundary.tex) |
 | $M_1$ を平滑化で得るときの障害を調べる | [ノート §5](research/NOTES.md#積を平滑化として得る方向)・[主稿 §7](papers/sections/rigid.tex)・[重複した枝と完全微分](papers/plane-smoothings.tex) |
 | 五次上で曲線を全次数同時に数え、稠密な整曲線を作る | [二十五本の直線を辿る経路](papers/quintic-walks.tex)・[有理数と有限列による検算](scripts/quintic_walks.py) |
+| 同じ周期でも有限底変換後に節点で埋められない端を作る | [三周で閉じるフロップ](papers/ramified-ends.tex)・[全 10,304 型の検算](scripts/ramified_ends.py) |
 | コンパクトな節点族に至るフロップの数を抑える | [周期曲線の被覆とフロップの個数](papers/period-covers.tex)・[被覆の検算](scripts/period_covers.py) |
 | 孤立有理曲線の Abel–Jacobi 像の稠密性と独立性を調べる | [一周の倍率の変化と三鎖積分](papers/abel-jacobi.tex)・[倍率の微分](scripts/abel_jacobi.py) |
 | 固定した周期で無限個のモデルを得る | [有理曲線の多角形と同一周期上の無限個の小解消](papers/rational-polygons.tex)・[有限計算](scripts/rational_polygons.py) |
@@ -68,6 +69,8 @@ A の共通収縮先、B の周期と変形成分、C の存在問題を同じ�
 $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則同型で割る。全同型類を覆う族と同型判定、貼り合わせと成分を決定するのが目標。三次の偏極をもつ部分の明示例から始める。これまでの十三の退化における周期による同型判定は、指定した小解消の範囲で成り立つ。
 
 ### 固定した周期上にちょうど可算無限個の同型類
+
+[独立稿「三周で閉じるフロップと節点で埋められない端」](papers/ramified-ends.tex) 定理 1.1–1.3。幅 245 の周期の上で三本の曲線が一周で入れ替わる。三本全部をフロップすると再び節点境界を得る。一本または二本を替えた三重被覆は、どの有限底変換の後も節点だけで埋まらず、その変形成分にはコンパクトな節点族の滑らかな点が一つもない。三次ホモロジー上では三乗根があり、滑らかな写像類では存在しない。幅 735 の同一の変動上で、第一 Pontryagin 類が捩れの写像トーラスの全 10,304 型を実現した。三本の部分集合と多角形の無限列の有限選択の全組合せも、一つの穿孔円板の各点で区別できる。各 $b\ge2$ で内部が変形同値な三つ組が同じ周期の上に無限個ある。三つ組の間の変形同値は未決定。
 
 [独立稿「有理曲線の多角形と同一周期上の無限個の小解消」](papers/rational-polygons.tex) 定理 1.1・系 1.2。各 $b\ge2$ で、$M_b$ の一つの半普遍な族の開集合を固定する。各点の上に互いに交わらない無限本の $(-1,-1)$ 曲線があり、どの有限部分集合をフロップするかによって、同じ偏極付き三次整 Hodge 構造をもつ双有理型モデルをすべて双正則同型まで区別できる。節点に収縮したままの選択も区別できる。$b=2$ では幅245の一つの十分小さい穿孔円板全体で成立する。異なる選択が同じ変形成分に入るかは未解決。
 
@@ -201,6 +204,7 @@ python3 scripts/quintic_walks.py
 python3 scripts/period_covers.py
 python3 scripts/period_traces.py
 python3 scripts/abel_jacobi.py
+python3 scripts/ramified_ends.py
 python3 scripts/rational_polygons.py
 python3 scripts/specialization.py
 python3 scripts/cubic.py
@@ -272,6 +276,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [period_covers.py](scripts/period_covers.py) | [周期曲線の被覆稿](papers/period-covers.tex) §3・5。有限位数の固有値と中央の零点の候補、球面の分岐条件、8文字までの全置換による周期型の個数、定理 1.2 の被覆の二つの和の250入力を検算。標準ライブラリのみ |
 | [period_traces.py](scripts/period_traces.py) | [面積が境目の場合の排除](papers/sections/period-euclidean.tex) に使う三つの半回転、固定平面、原始八乗根と二つの短い閉路、[位数五の回転平面と整数の評価](papers/sections/period-fifths.tex) の行列恒等式を記号計算。SymPy が必要 |
 | [abel_jacobi.py](scripts/abel_jacobi.py) | [三鎖積分稿](papers/abel-jacobi.tex) 命題 4.1。有限体で二十方向につき一周の倍率とその逆の対数微分を算出。40 件の混合一次変形を五次式に戻して Laurent 係数を全て検算。標準ライブラリのみ |
+| [ramified_ends.py](scripts/ramified_ends.py) | [分岐したフロップ](papers/ramified-ends.tex) §§4–7。節点での引戻しに使う係数列を 125 行で検算。補助曲線の全 131,072 選択を二次式の増分と Gray 符号順の内積で二重に調べ、二十通りの六角形の全 120 辺が次数十一の切断を避けることも確認する。 |
 | [rational_polygons.py](scripts/rational_polygons.py) | [多角形稿](papers/rational-polygons.tex) 命題 5.1・5.2。円分整数で倍率、有限体で各辺の非交差性・125点での五次式による補間・周期解の二十通りを検算。命題 4.1 の両端の寄与も辺数 5 から 101 の 17 例で確認。§8 の分岐次数、二種の刻み幅で各 59,048 個の符号付き差、128 通りの配置と百組の全 5,050 対の和を検算。標準ライブラリのみ |
 | [mapping_tori.py](scripts/mapping_tori.py) | [写像トーラス稿](papers/mapping-tori.tex) 系 4.7・補題 5.1。125 行の交点数、16 本の全 65,536 選択を二通りに集計、3,444 型の各代表を二次小行列式でも照合。原始一節点の周回の 245 乗と滑らかな型が一致する 9 選択。SymPy を使う。幾何的な族と分類は原稿の証明による |
 | [elliptic.py](scripts/elliptic.py) | 補題 6.75–定理 6.78。八点の共面条件、二十面の関係、二つの幅多項式、幅245の対数係数とノルム、定理 6.89 の27直線・幅・モノドロミー指数、系 8.8・命題 8.9 の351小行列式と単元九組、定理 8.17 の基底交換、定理 8.22 の二切断の関係と幅、系 8.26 の512通りの符号と $n=60$ の分岐点の分離。定理 8.28–8.31 の二通りの交点計算と245剰余、相対三鎖の位数、系 8.37 の傾きと三次の和、系 8.40 の局所平方長・全256通りの範囲・フロップ後の四次式・下界、系 8.44 に続く数値例、命題 8.46 の一次部の行列式と二次の跡、系 8.48 の厚さ、補題 8.52 の百一本の例外曲線・短いベクトルと二超平面、系 8.54 の曲面の四次式を検算。schoen.py を読み込む。定理 8.60 の101列の Gram 行列の慣性指数を特性多項式と合同変換で検算 |
