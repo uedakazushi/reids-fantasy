@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-29 / v1.01　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.02　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -33,7 +33,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 
 $$\dim S=b^{2,1}+\frac{b_3(F)-b_2(F)+b_2(L)}2.$$
 
-局所三次の交叉形式の階数は $2b^{1,1}$ 以下。$b^{1,1}=0$ なら平滑化成分は被約構造でリンク周期座標内の有理線形部分空間となる。$b^{2,1}=0$ なら、[主稿定理 7.1](papers/sections/rigid.tex) の仮定で $M_1$ への平滑化は不可能。全空間の滑らかさや局所の完全交叉性は仮定しない。交叉形式が零で $b^{2,1}>0$ のとき、リンク周期の零ファイバーが平滑化を含むかは未決。
+局所三次の交叉形式の階数は $2b^{1,1}$ 以下。$b^{1,1}=0$ なら平滑化成分は被約構造でリンク周期座標内の有理線形部分空間となる。[同稿 §6](papers/sections/smoothing-adjacency.tex) により、平滑化成分上の近くの特異点での $b^{1,1}$ の和は元の値を超えない。元の値が零なら各成分の判別集合は有限個の有理超平面の和で、共通部分は原点だけである。$b^{2,1}=0$ なら、[主稿定理 7.1](papers/sections/rigid.tex) の仮定で $M_1$ への平滑化は不可能。全空間の滑らかさや局所の完全交叉性は仮定しない。[同稿定理 7.1・系 7.2](papers/sections/smoothing-adjacency.tex) により、交叉形式が零でリンク周期が恒等的に消える局所平滑化の存在は、特異点の型を固定しなければ $b_3(F)=0$ の平滑化の存在と同値。後者は未決で、大域化も別の問題である。
 
 ## 平面曲線の平滑化と完全微分
 
