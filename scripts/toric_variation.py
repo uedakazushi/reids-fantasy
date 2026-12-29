@@ -1,4 +1,4 @@
-"""Finite checks for papers/toric-variation.tex, sections 1, 3 and 4.
+"""Finite checks for papers/toric-variation.tex, sections 1 and 3 through 5.
 
 Compute mixed areas by convex hulls and compare the lattice formula.
 Sum over actual trees independently of the Laplacian determinant.
@@ -7,7 +7,7 @@ The local variation and global degeneration arguments are in the paper.
 from itertools import combinations, product
 from math import gcd, prod
 
-from sympy import Matrix, Symbol, diff, log, pi, simplify
+from sympy import Matrix, Symbol, diff, log, pi, simplify, symbols
 
 
 def det(u, v):
@@ -158,7 +158,36 @@ def log_term():
     assert 8*(2*pi)**2*pi/2 == (2*pi)**4/pi
 
 
+def degree_five():
+    plane = Matrix.eye(5)
+    prod_form = Matrix.diag(1, -1, -1, -1, -1)
+    exceptional = plane[:, 1:]
+    h = 3*plane[:, 0]-exceptional*Matrix.ones(4, 1)
+    pencils = Matrix.hstack(*(plane[:, 0]-plane[:, i] for i in range(1, 5)),
+                            h-plane[:, 0])
+    assert pencils*Matrix.ones(5, 1) == 2*h
+    assert pencils.T*prod_form*pencils == Matrix.ones(5)-plane
+    roots = Matrix.vstack(Matrix.eye(4), -Matrix.ones(1, 4))
+    gram = roots.T*roots
+    realized = pencils*roots
+    assert realized.T*prod_form*h == Matrix.zeros(4, 1)
+    assert -realized.T*prod_form*realized == gram and gram.det() == 5
+    # The restrictions of the five coordinate functionals to the root lattice.
+    assert roots*gram.inv()*roots.T == plane-Matrix.ones(5)/5
+    n = symbols('n1:6')
+    variation = roots.T*Matrix.diag(*n)*roots
+    assert (variation.det()-sum(prod(n[:i]+n[i+1:]) for i in range(5))).expand() == 0
+    assert variation.subs(dict.fromkeys(n, 1)) == gram
+    assert variation[0, 1] == n[4]
+    assert all(variation[i, i]-variation[0, 1] == n[i] for i in range(4))
+    # Each coordinate of a vector of squared norm at most 8 has absolute value <= 2.
+    nonzero = (-2, -1, 1, 2)
+    norm = lambda m: sum(x*x for x in m)
+    assert min(norm(m) for m in product(nonzero, repeat=5) if sum(m) == 0) == 8
+
+
 if __name__ == '__main__':
+    degree_five()
     log_term()
     examples()
-    print(f"OK: {pairs()} mixed area pairs; trees through 6 vertices; integral constant")
+    print(f"OK: {pairs()} mixed area pairs; trees through 6 vertices; integral constant; A4 lattice, determinant and minimum")
