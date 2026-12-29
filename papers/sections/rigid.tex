@@ -15,10 +15,10 @@ $\partial\bar\partial$ 補題を仮定せずに成り立つ．
 \begin{theorem}\label{thm:rigid}
 複素円板上の固有平坦な正則写像
 $\pi\colon\mathcal X\to\Delta$ のファイバーは連結で純三次元とする．
-中心ファイバー $Y$ は正規で高々 canonical 特異点をもち，
-$\omega_Y\simeq\mathcal O_Y$ とする．
+中心ファイバー $Y$ は正規で高々 canonical 特異点をもつとする．
 $t\ne 0$ で $X_t=\pi^{-1}(t)$ は滑らかで
 $K_{X_t}\simeq\mathcal O_{X_t}$ とする．
+このとき $\omega_Y\simeq\mathcal O_Y$ である．
 $Y$ の孤立完全交叉特異点のうち通常二重点でないものの個数を $a$，
 孤立 Gorenstein トーリック特異点または次数五の滑らかな del Pezzo 曲面の
 反標準錐が一つでもあれば $\epsilon=1$，なければ $\epsilon=0$ とおく．
@@ -50,7 +50,15 @@ $b_p^{i,j}$ を各点の Du Bois 不変量とし，
 この場合，$b_3(F_p)>0$ なら $S_p$ の被約構造は余次元一で特異で，
 その特異集合のある余次元一成分の一般点には
 第三 Betti 数零の Milnor ファイバーをもつ局所平滑化が現れる．
+
+$b_3(X_t)=2$ の場合，$Y$ には正規性だけを仮定しても，全ての特異点が
+孤立し，各点で埋込み次元六以下，完全交叉，トーリックのいずれかで
+あれば，$Y$ は滑らかである．
 \end{theorem}
+
+双対化層についての主張は別稿 \texttt{pfaffian-boundaries.tex}
+定理1.3 (1) から従う．高々 canonical という仮定はこの主張には不要であり，
+正則部分から非退化な二次元を得る次の補題で用いる．
 
 \subsection{正則部分から来る交叉形式}
 
@@ -243,6 +251,10 @@ $b_3(X_t)=2$ のときの結論には $b_p^{2,1}\le b_p^{1,1}$ も使う
 最後に，この場合は全ての局所サイクルが大域のホモロジーで零なので，
 相対生成元のリンク周期は恒等的に零となる．
 別稿 \texttt{smoothing-components.tex} の定理7.1を適用する．
+最後の仮定を弱めた主張では，別稿 \texttt{pfaffian-boundaries.tex}
+定理1.3の証明により，正規性から双対化層自明が従い，
+局所交叉形式の階数の上界から各点は canonical となる．
+従ってここまでの結論が適用できる．
 \end{proof}
 
 \begin{corollary}\label{cor:rigid-terminal}

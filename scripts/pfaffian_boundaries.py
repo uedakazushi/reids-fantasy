@@ -171,9 +171,48 @@ def lattice():
     print("Integral actions: ranks, shear and braid relations for n = 2,...,25.")
 
 
+def collision():
+    # A flat degeneration of C[y]/(y^5) to the length-five planar section.
+    s, x, y = sp.symbols("s x y")
+    p = y**2/s+y**3/s**3+y**4/s**5
+    y4, xy, x2 = s**5*x-s**4*y**2-s**2*y**3, s**2*x-s*y**2, s**3*x-s**2*y**2-y**3
+    assert all(sp.rem(sp.expand(f.subs(x, p)), y**5, y) == 0
+               for f in [y**4-y4, x*y-xy, x**2-x2])
+    A = sp.Matrix([[sp.expand(v).coeff(y, j) for v in (1, y, y**2, y**3, p)]
+                   for j in range(5)])
+    assert A.det() == s**(-5)
+    assert sp.groebner([x*y, x**2+y**3], x, y) == sp.groebner(
+        [(y**4-y4).subs(s, 0), (x*y-xy).subs(s, 0), (x**2-x2).subs(s, 0)], x, y)
+    # Smooth conic ac-b^2=0 and tangent a=0. An extra point is [0:0:0:1].
+    eq = pfaffians(alternating({45: d, 23: a, 13: -b, 12: c, 15: c, 25: -b, 14: a}))
+    ideal(eq, c, [a-b**2, b**4, d+a*b])
+    ideal(eq, d, [a, b, c])
+    print("Collisions: length-five local algebra and conic to (4,1).")
+
+
+def pencil():
+    # R_i have the single relation R_21+R_32=0.
+    x, y, z, u, v = sp.symbols("x y z u v")
+    variables = sp.Matrix([x, y, z, u, v])
+    U = sp.Matrix([x, y, a*z+b*v, a*u-b*z]).jacobian(variables)
+    k = sp.Matrix([(-1)**i*U[:, [j for j in range(5) if j != i]].det()
+                   for i in range(5)])
+    assert U*k == sp.zeros(4, 1)
+    J = sp.hessian(2*(x*u-y*z), [x, y, z, u])
+    Q = U.T*J*U
+    cov = Q.adjugate()
+    assert sp.simplify(cov-J.det()*k*k.T) == sp.zeros(5)
+    polys = [sp.Poly(c*f*g, a, b) for c in (a, b) for f in k for g in k]
+    coeffs = sp.Matrix([[p.coeff_monomial(a**i*b**(5-i)) for p in polys] for i in range(6)])
+    assert coeffs.rank() == 6 and J.det() != 0
+    print("Pencil: adjugate and all six quintic coefficients.")
+
+
 if __name__ == "__main__":
     sections()
     example()
     residue()
     deformation()
     lattice()
+    collision()
+    pencil()
