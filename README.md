@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-29 / v1.00　日本語研究草稿・研究ノート・計算
+2026-12-29 / v1.01　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -12,6 +12,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | --- | --- |
 | 弦理論との関係と一次文献を調べる | [弦理論と Reid の構想](research/string-theory.md)・[主稿 §1.1](papers/reids-fantasy.tex) |
 | 普遍的な B 模型の周期錐を定義し、鏡での交換を判定する | [別稿](papers/period-cones.tex) の命題2.3・定理3.1・定義4.4。局所の縮約と線形な交換には証明がある。正則項までの復元には追加条件を課し、大域的な交換は未解決 |
+| 孤立有理 Gorenstein 特異点の平滑化成分とリンク周期を求める | [平滑化成分の独立稿](papers/smoothing-components.tex)・[大域での下限](papers/sections/rigid.tex) |
 | 局所の変分写像と幅を混合面積で計算する | [トーリック三次元特異点の変分写像と混合面積](papers/toric-variation.tex)・[面積と全域木の検算](scripts/toric_variation.py) |
 | 第三 Betti 数四の平滑化で節点を判別する | [第三 Betti 数四の平滑化と孤立完全交叉](papers/isolated-boundaries.tex)・[交叉形式と周期の検算](scripts/isolated_boundaries.py) |
 | 節点境界を小解消して $M_1$ に移る | [課題 5 の方針・ノート](research/tasks/conifold.md)・[主稿 §8](papers/sections/primitive-boundary.tex) |
@@ -25,6 +26,14 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 三次までの全配置と三つの対称群を調べる | [ねじれ三次曲線](papers/twisted-cubics.tex)・[検算](scripts/twisted_cubics.py) |
 | 固定した $N$ で共通の既約族を作る | [曲線の交換による五型の共通族](papers/curve-exchange.tex)・[直接比較の下限](papers/sections/common-ci.tex) |
 | 数値を検算し論文を組版する | [再現手順とコード別の検証範囲](#再現) |
+
+## 三次元孤立有理 Gorenstein 特異点の平滑化成分
+
+[独立稿「三次元孤立有理 Gorenstein 特異点の平滑化成分」](papers/smoothing-components.tex) の定理 1.1–1.2 は、各平滑化成分 $S$ の次元を局所の Du Bois 不変量、Milnor ファイバー $F$、リンク $L$ で表し、極限接空間のうち対数二形式で表せる部分を決める。
+
+$$\dim S=b^{2,1}+\frac{b_3(F)-b_2(F)+b_2(L)}2.$$
+
+局所三次の交叉形式の階数は $2b^{1,1}$ 以下。$b^{1,1}=0$ なら平滑化成分は被約構造でリンク周期座標内の有理線形部分空間となる。$b^{2,1}=0$ なら、[主稿定理 7.1](papers/sections/rigid.tex) の仮定で $M_1$ への平滑化は不可能。全空間の滑らかさや局所の完全交叉性は仮定しない。交叉形式が零で $b^{2,1}>0$ のとき、リンク周期の零ファイバーが平滑化を含むかは未決。
 
 ## 平面曲線の平滑化と完全微分
 

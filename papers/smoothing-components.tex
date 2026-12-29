@@ -1,0 +1,712 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\Delta}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\T}{\mathcal T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\KS}{\mathrm{KS}}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\coker}{Coker}
+\DeclareMathOperator{\Ext}{Ext}
+\title{三次元孤立有理 Gorenstein 特異点の平滑化成分\\
+\large 次元，極限接空間とリンク周期}
+\author{}
+\date{2026年12月29日\quad v1.01\quad 研究草稿}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+三次元孤立有理 Gorenstein 特異点の各平滑化成分の次元を，
+Du Bois 不変量 $b^{2,1}$，リンクの第二 Betti 数，Milnor ファイバーの
+第二，第三 Betti 数で表す．局所三次の交叉形式の階数は
+$2b^{1,1}$ 以下であり，その半分は極限接空間のうち対数的な二形式で
+表せない部分の次元に等しい．$b^{1,1}=0$ ならば，半普遍底の全ての
+平滑化成分は被約構造でリンク周期座標内の有理線形部分空間となる．
+$b^{2,1}=0$ だけでも，標準束自明かつ第三 Betti 数二のコンパクトな
+三次元多様体への平滑化の障害を得る．全空間の滑らかさや中心の完全交叉性は
+仮定しない．
+\end{abstract}
+
+\section{次元公式と二つの消滅条件}
+
+$(X,o)$ を複素三次元の孤立有理 Gorenstein 特異点とし，
+$U=X\setminus\{o\}$，$L$ をリンクとする．Stein 代表は必要に応じて縮める．
+$\rho:Z\to X$ を $U$ 上で同型な対数的特異点解消，
+$D$ を被約例外因子とし，
+\[
+  b^{p,q}=\dim H^q(Z,\Omega_Z^p(\log D)(-D))\quad(q>0),
+  \qquad \sigma=b_2(L),\quad \tau=\dim T^1_X
+\]
+とする．$T^1_X$ は半普遍変形の底 $B=\Def(X,o)$ の Zariski 接空間である．
+一般点で特異点が全て消える $B$ の既約成分 $S$ を平滑化成分と呼ぶ．
+この成分のコンパクトな Milnor ファイバーを $F$ とし，境界を $L$ と同一視する．
+とくに断らなければコホモロジーの係数は $\C$ とする．
+\[
+ A_S=\im(H^3(F)\to H^3(L)),\qquad k=\dim A_S,\qquad
+ 2q=\rk\bigl(H_3(F)\times H_3(F)\xrightarrow{\ \cdot\ }\C\bigr).
+\]
+$A_S$ は境界の標識の下で一定である．実際，特異点から離れた襟は
+$B$ 上で自明化でき，$S$ の滑らかな一般ファイバーの軌跡は連結である．
+\begin{theorem}\label{thm:dimension}
+各平滑化成分について，$k=\sigma-b_2(F)$，$b_3(F)=2q+k$ であり，
+\begin{equation}\label{eq:dimension}
+ \boxed{\displaystyle
+  \dim S=b^{2,1}+k+q
+        = b^{2,1}+\frac{b_3(F)-b_2(F)+\sigma}{2}.}
+\end{equation}
+さらに
+\begin{equation}\label{eq:bounds}
+       q\le b^{1,1},\qquad
+       \tau-\dim S=b_2(F)+b^{1,1}-q .
+\end{equation}
+特に半普遍底が滑らかなら $b_2(F)=0$，$q=b^{1,1}$ である．
+\end{theorem}
+
+この公式のうち $k$ と $q$ は異なる接方向を数える．
+$\omega_X$ の局所生成元を半普遍変形の相対双対化層の生成元 $\Omega$ に
+延ばす．襟上の三次周期により
+\[
+                       P:(B,0)\longrightarrow(H^3(L),0)
+\]
+を定める．$\Omega_0$ との縮約で $T^1_X=H^1(U,\Omega^2_U)$ と同一視し，
+\[
+ \begin{split}
+ R&=\im\bigl(H^1(Z,\Omega^2_Z(\log D)(-D))\longrightarrow T^1_X\bigr),\\
+ W&=\im\bigl(H^1(Z,\Omega^2_Z(\log D))\longrightarrow T^1_X\bigr)
+ \end{split}
+\]
+とする．$V$ を $S$ の一般点の接空間の原点での任意の極限とする．
+極限は $B$ を滑らかな空間に埋め込んでとり，$T^1_X$ の部分空間となる．
+
+\begin{theorem}\label{thm:tangent}
+$\dim R=b^{2,1}$ であり，$dP_0$ は $W/R\simeq H^3(L)$ を誘導する．
+全ての $V$ について
+\begin{equation}\label{eq:tangent}
+  R\subset V,\quad
+  V\cap W=(dP_0|_W)^{-1}(A_S),\quad
+  dP_0(V)=A_S,\quad \dim V/(V\cap W)=q .
+\end{equation}
+とくに局所の交叉形式が零なら極限接空間は一意である．
+\end{theorem}
+
+\begin{corollary}\label{cor:linear}
+$b^{1,1}=0$ とする．$P$ は半普遍底を閉埋込みし，平滑化成分は
+それぞれ被約構造で $A_S$ の芽に同型に写る．従って滑らかであり，
+相異なる平滑化成分には相異なる有理部分空間が対応する．
+いずれの平滑化でも $H^3(F)\to H^3(L)$ は単射で，
+$H^3(F)$ 上のモノドロミーは恒等である．
+\end{corollary}
+
+\begin{corollary}\label{cor:compact}
+円板上の固有平坦な正則族のファイバーを連結で純三次元とする．
+中心は正規で高々 canonical，双対化層は自明とし，
+近くの非中心ファイバーは滑らかで標準束が自明とする．
+その第三 Betti 数が二なら，中心のどの孤立特異点でも
+\[
+             b^{1,1}\ge b^{2,1}\ge1,\qquad
+             \dim S=b^{2,1}+\sigma-b_2(F)
+\]
+であり，局所平滑化の最初の非零の変形方向は $R$ に属する．
+ほかに非孤立特異点があってもよい．
+\end{corollary}
+
+\paragraph{既知の次元計算と証明の方法}
+Greuel--Looijenga の公式 \cite[定理2.31，2.41]{rf-GreuelICIS} は，
+相対ベクトル場の中心への制限の余核で平滑化成分の次元を計算する．
+一方，Friedman--Laza \cite[定理2.1]{rf-FL} は三次元の場合に
+\[
+                         \tau=b^{2,1}+\sigma+b^{1,1}
+\]
+を示し，$R\subset W\subset T^1_X$ を解消上の層で記述した．
+孤立完全交叉では，さらに同定理 (iv) の証明の
+$\mu-\tau=b^{1,1}-b^{2,1}$ を使えば，
+$b_3(F)=2b^{1,1}+\sigma$ を得る．
+一般には半普遍底が可約であることもあり，$\tau$ から個々の成分の
+次元は直接には読めない．Imagi \cite[定理1.7，1.8]{sm-Imagi} は
+コンパクトな空間の変形における $b^{1,1}$ やリンク不変量の消滅を扱う．
+また Wuebben \cite[\S3.1]{tv-W3} は del Pezzo 錐でリンク周期の微分を
+局所変形と比較し，\cite[局所定理，第2節]{tv-W2} はトーリック特異点で
+非被約な底も含め周期座標を記述している．
+
+本稿では局所の任意の平滑化弧ごとに半安定化し，
+相対ベクトル場の代わりに相対対数二形式を使う．
+その制限の余核の次元は中心ファイバーの一次コホモロジーに等しい．
+中心の狭義変換からは $b^{2,1}$，残りの成分からは $k+q$ が出る．
+さらに後者を狭義変換との交わりに制限すると $k$ だけが残る．
+この制限を極限接空間の中で実現し，リンク周期の微分と比較する．
+局所族には固有性を仮定できないので，必要な対数複体の比較を
+第\ref{sec:local-hodge}節で証明する．係数体は特記した実構造を除き
+全て $\C$ である．
+
+\section{リンク上の三形式と変形}
+
+リンクの $H^2$ と $H^3$ はそれぞれ純粋な型 $(1,1)$，$(2,2)$ である．
+実際，\cite[(1.1)--(1.5)，補題1.1，定義1.4，定理1.6]{rf-FL} により
+$H^2(D)\to H^2(L)$ は全射である．$H^i(D,\OO_D)=0$ ($i>0$) だから
+$H^2(D)$ で $\Gr_F^0=0$，重さが二以下であることと共役対称性から
+型 $(1,1)$ だけが残る．$H^3(L)$ にはリンクの双対性を使う．
+ここで Hodge フィルトレーションは
+$\Omega_Z^\bullet(\log D)|_D$ の次数によるものである．
+$H^1(L)=0$ も同じ完全列と $H^1(D)=0$ から従う．
+
+\begin{lemma}\label{lem:FL}
+上記の $R,W$ は対数的特異点解消の選択によらず，次の列が完全である．
+\[
+ \begin{gathered}
+ 0\longrightarrow R\longrightarrow W
+           \xrightarrow{\ \lambda\ } H^3(L)\longrightarrow0,\\
+ 0\longrightarrow W\longrightarrow T^1_X
+      \longrightarrow H^1(Z,\Omega_Z^1(\log D)(-D))^\vee\longrightarrow0 .
+ \end{gathered}
+\]
+$\lambda$ は $D$ への制限であり，
+$\dim R=b^{2,1}\le b^{1,1}$ である．
+\end{lemma}
+\begin{proof}
+$X$ は有理 Gorenstein であるから canonical である．
+$T^1_X=H^1(U,T_U)$ に縮約を使い，
+\cite[定理2.1 (i)，(ii)，(iv)]{rf-FL} と局所双対性を適用する．
+ここで $H^2_D(Z,\Omega_Z^2(\log D))$ は第二列末尾の空間であり，
+$H^1(D,\Omega_Z^2(\log D)|_D)=\Gr_F^2 H^3(L)=H^3(L)$ である．
+同文献の $b^{1,1}=b^{2,1}+a$，$a\ge0$ から不等式が従う．
+これらの消滅と完全列は同文献の証明の通り任意の良い解消で使える．
+また支配する解消に引き戻すと二つの像はそれぞれ含まれ，
+引戻した被約因子は新しい被約因子以上である．
+両次元が不変なので共通解消を介して一致する．
+\end{proof}
+
+\begin{proposition}\label{prop:DP}
+任意の相対生成元 $\Omega$ に対して，$P$ は $B$ の非被約構造も含め
+正則に定義され，縮約の符号をそろえると $dP_0|_W=\lambda$ である．
+\end{proposition}
+\begin{proof}
+Gorenstein 性と平坦性により，縮めた代表で相対双対化層は可逆で，
+生成元を選べる．中心の特異点から離れたコンパクトなリンクの襟では，
+変形は部分射である．その上で正則な相対 de Rham 複体は底の構造層の
+逆像を解消する．局所積座標での Poincar\'e の補題が係数を底の正則関数に
+とっても成り立つからである．従って相対閉形式を襟上の固定されたサイクルに
+積分すると底の正則関数を得る．より詳しくは，襟を少し縮め，埋込み空間の
+管状近傍からの射影を使って台を実微分可能に自明化する．
+リンク上の良い被覆と上の解消で相対コホモロジーを計算すれば，
+底の構造層を係数とする定数コホモロジー束になる．
+中心の任意の正則三形式は解消に延び，そのリンク上の類は
+$F^3 H^3(L)=0$ に入る．従って $P(0)=0$ である．
+
+一次変形の $U$ 上の積表示をとり，座標変換の微分を $\theta_{ij}$ とおく．
+微分した三形式と $\alpha_{ij}=\iota_{\theta_{ij}}\Omega_0$ が
+\v{C}ech--de Rham 複体で周期の微分を表す．実際，各表示で三形式の
+微分の差は $\mathcal L_{\theta_{ij}}\Omega_0=d\alpha_{ij}$ である．
+この計算は \cite[補題3.3の後の周期の計算]{tv-W3} と同じである．
+今は斉次性を仮定しない．$\alpha$ の類が $W$ に入るならば，
+余境界を加えて解消上の対数二形式のコサイクルに取り替える．
+これと組にする三形式の局所列は解消上で選べる．実際，
+\[
+                        H^1(Z,\Omega_Z^3(\log D))=0
+\]
+である．これは $H^1(Z,\Omega_Z^3)=0$ と
+$H^1(D,\Omega_Z^3(\log D)|_D)=\Gr_F^3 H^4(L)=0$ による．
+後者には $H^1(L)=0$ を使った．もとの代表との差は余境界を除くと
+$U$ 上の大域三形式であり，その周期は先に見た通り零である．
+従って $D$ への制限の $\Gr_F^2$，すなわち $\lambda$ が微分そのものである．
+\end{proof}
+
+\section{局所平滑化の対数複体}\label{sec:local-hodge}
+
+\subsection{半安定化と二つのコンパクトな集合}
+
+$S$ の平滑化弧をとり，必要なら変数を冪で替えた後の族を
+$f:\mathcal X\to\D$，底座標を $t$ とする．Milnor ファイバーの
+位相も極限接空間もこの操作では変わらない．
+$\mathcal X$ は四次元の正規 Gorenstein 空間で，原点外で滑らかである．
+射影的な解消 $\pi:\mathcal Y\to\mathcal X$ で，原点外で同型，
+\[
+            Y=(t=0)=Z+E,\qquad D=Z\cap E
+\]
+が被約単純正規交叉となるものを使う．$Z$ は $X$ の狭義変換，
+$E$ は原点上の被約因子である．記号 $Z,D$ はこの解消にとり直す．
+
+ここで使う半安定化は局所で行える．まず底変換前に原点のイデアルと
+中心を同時に解消し，中心を重複つきの単純正規交叉にする．
+有限個の層の錐複体から底の半直線への写像は，中心の重複度による
+整線形形式で与えられる．\cite[定理4.6]{sm-EH} の多面体の定理をこの写像に
+適用する．半直線の格子の変更が上の冪による底変換となる．
+実際，局所で単元の根をとると $t^m=\prod x_i^{a_i}$ を正規化する操作であり，
+各枝の格子は $\sum a_i v_i\in m\Z$ で与えられる．
+従って同定理の射影的細分を各枝で引き戻せばよい
+\cite[補題2.14，2.18，2.21，命題2.25]{sm-EH}．
+元の狭義変換の一般点での重複度は一で，その一本の半直線には
+細分を要しない．この構成では $f$ 自体の固有性は使わない．
+
+$\mathcal X$ は有理特異点をもつ．実際，
+\[
+ 0\longrightarrow\omega_{\mathcal Y}\longrightarrow\omega_{\mathcal Y}(Z)
+              \longrightarrow\omega_Z\longrightarrow0
+\]
+を押し出すと，Grauert--Riemenschneider 消滅と
+$\rho_*\omega_Z=\omega_X$ により最後は全射となる．
+$\pi_*\omega_{\mathcal Y}(Z)$ は $\omega_{\mathcal X}(X)$ の部分層で，
+$\omega_X$ への写像は留数である．これは原点外で確かめればよい．
+従って $\omega_{\mathcal X}(X)$ の局所生成元が持ち上がり，
+$t$ を掛ければ $\pi_*\omega_{\mathcal Y}=\omega_{\mathcal X}$ を得る．
+有理性は Cohen--Macaulay 性と \cite[(1.7.2)]{rigid-ks} から従う．
+
+$\mathcal Y$ 上で
+\[
+   \G^p=\Omega_{\mathcal Y}^p(\log Y)/
+                 \bigl(d\log t\wedge\Omega_{\mathcal Y}^{p-1}(\log Y)\bigr)
+\]
+とする．局所的に $t=x_1\cdots x_l$ であり，$\G^1$ は階数三の
+局所自由層，$\G^p=\bigwedge^p\G^1$ である．特に
+\begin{equation}\label{eq:G}
+                  \G^p|_Z=\Omega_Z^p(\log D),\qquad
+                  \G^3|_E=\omega_E(D).
+\end{equation}
+後者には随伴と $Y$ が主因子であることを使う．
+以下の比較は，次元公式に使う次数のフィルトレーションまでを述べる．
+
+\begin{proposition}\label{prop:comparison}
+$\G^\bullet|_E$ と $\G^\bullet|_D$ の超コホモロジーはそれぞれ
+$H^*(F)$ と $H^*(L)$ であり，両者間の制限は境界への制限に対応する．
+いずれも次数によるスペクトル系列は $E_1$ で退化し，
+この制限は得られるフィルトレーションに関して狭義である．
+$D$ 側では第2節のリンクのフィルトレーションに一致する．
+\end{proposition}
+
+\subsection{絶対複体に一変数を加える}
+
+\begin{proof}
+\proofstep{有限段の複体．}
+$C$ を $Y$ のいくつかの成分の交わりのコンパクトな連結成分とする．
+まず絶対複体
+\[
+           K_C=\Omega_{\mathcal Y}^\bullet(\log Y)\otimes\OO_C
+\]
+を使う．対数微分では $C$ のイデアルが保たれるので微分が定まる．
+$W$ は対数因子の個数，$F$ は次数によるフィルトレーションとし，
+いずれも商に誘導する．$j:\mathcal Y\setminus Y\hookrightarrow\mathcal Y$
+とおく．Steenbrink \cite[補題1，定理1，系2]{sm-S} の剰余計算で，
+$W$ 付きの複体は $i_C^{-1}Rj_*\C$ に標準切断のフィルトレーションを
+付けたものに一致し，
+\[
+          \Gr^W_h K_C=
+                 \bigoplus_{|I|=h}\Omega^\bullet_{C\cap Y_I}[-h]
+\]
+において $F$ は $h$ だけずれる．$Y_I$ は $I$ で指定した成分の交わりで，
+空の添字では $\mathcal Y$ とする．この比較は近傍での座標計算であり，
+純粋性に用いるのは各 $C\cap Y_I$ のコンパクト K\"ahler 性だけである．
+
+$\alpha=(2\pi i)^{-1}d\log t$ とし，$N\ge0$ に対し
+\begin{equation}\label{eq:adjoin}
+ \begin{split}
+ K_C[N]&=(K_C[u]_{\le N},d+\alpha\wedge\partial_u),\\
+ W_m K_C[N]&=\bigoplus_{a=0}^N u^a W_{m-2a} K_C,\qquad
+ F^p K_C[N]=\bigoplus_{a=0}^N u^a F^{p-a} K_C
+ \end{split}
+\end{equation}
+を使う．角括弧の $N$ はここでは多項式の次数の上限である．
+付加項は $W$ を一段下げ，$F$ を保つ．従って重さの次数商は
+上の剰余複体の直和で，$u^a$ によりさらに型が $(a,a)$ だけずれる．
+
+\proofstep{実構造．}
+これが実混合 Hodge 複体になることを，付加項との両立を含めて確認する．
+補集合の実滑らかな形式の複体の直像 $j_*\mathcal A^\bullet_{\R}$
+に，$\alpha$ の代わりに $\alpha_{\R}=d\arg t/(2\pi)$ を，
+$W_h$ の代わりに標準切断 $\tau_{\le h}$ を使って同じ操作をし，
+$C$ に逆像をとる．微分は
+$d+\alpha_{\R}\wedge\partial_u$ とする．
+実構造の複素化と $\alpha$ を使う滑らかな複体とは，補集合上で
+\[
+             \alpha-\alpha_{\R}=d\beta,\qquad
+             \beta=(2\pi i)^{-1}\log |t|
+\]
+により $u$ の平行移動で同型である．置換 $u\mapsto u+\beta$ は
+$\alpha$ 側から実構造の複素化への鎖写像になる．
+$u$ の次数を一下げる項は切断の上端を二上げるため，
+上端の閉形式の条件も含めて $W$ を保つ．
+
+対数複体との比較には，逆像をとる前の絶対対数複体で
+$W_h$ を $\tau_{\le h}W_h$ に替えた中間のフィルトレーションを使う．
+$\alpha$ の外積はこれを添字 $h+1$ のものに送る．
+中間の複体から絶対対数複体と滑らかな複素係数の直像複体への写像は
+$W$ 付き擬同型である．実際，対数 Poincar\'e の補題により
+$W_h$ は標準切断を計算する．$C$ に逆像をとった絶対対数複体から
+$K_C$ への商写像も上の Steenbrink の比較により $W$ 付き擬同型である．
+いずれの写像も多項式を加えた後に $W$ 付き擬同型になる．
+重さの次数商では付加項が消えるからである．
+そこでの実構造は剰余計算のものと同じであり，
+$u^a$ による重さ $2a$ と $F$ のずれ $a$ は純粋性を保つ．
+
+\proofstep{成分を合わせる．}
+$E$ の成分を添字づけ，$D$ には各成分と $Z$ との交わりで同じ添字を
+使う．空集合や非連結な交わりがあってもよい．
+$E$ と $D$ のそれぞれで，$s+1$ 個の成分の交わりを列 $s$ に置き，
+制限の交代和で全複体を作る．$F$ はそのまま，重さ $W_m$ は
+列 $s$ で $W_{m+s}$ を使う．これで列方向の微分は重さの次数商で
+消え，複体次数のずれ $s$ も含めて純粋性が成り立つ．
+各列で $Z$ との交わりに制限する写像はこれらの混合 Hodge 複体の射である．
+従って \cite[(8.1.7)，(8.1.9)]{sm-Del3} により，有限の各 $N$ で
+$F$ に関する $E_1$ 退化と制限の狭義性を得る．
+
+\proofstep{相対複体に移る．}
+$N$ の増加による合併をとる．有限個の列にコンパクトな台を使っており，
+超コホモロジーはこの濾過帰納極限と可換である．
+ここでは各段の複体は一様に有界であり，コンパクト Hausdorff 空間での
+台つきコホモロジーと濾過帰納極限の可換性を用いた．
+定数項を取り $\alpha$ の倍数を法とする射
+\[
+               (K_C[u],d+\alpha\wedge\partial_u)
+                          \longrightarrow \G^\bullet|_C
+\]
+は $F$ 付き擬同型である．実際，$\Gr_F^p$ の左辺は
+$h+a=p$ を満たす $u^a K_C^h$ と $a\alpha\wedge$ の複体である．
+$\alpha$ は局所自由層の基底の一つにとれるので，
+$u$ の次数が正のところで完全で，零のところに
+$\G^p|_C$ が残る．フィルトレーションなしでも擬同型であることは
+直接に確かめられる．局所で $\alpha$ とそれ以外の対数座標基底をとると，
+$\alpha$ の方向の微分の係数は $\partial_u+2\pi i x_i\partial_{x_i}$ となる．
+$C\subset(x_i=0)$ と選べば $C$ 上では $\partial_u$ だけとなり，
+多項式の微分は全射で核が定数である．
+列ごとのこの射を合わせると，標的は $\G^\bullet|_E$ または
+$\G^\bullet|_D$ を計算する．局所自由層の単純正規交叉への制限には
+各成分への制限による交代複体が解消を与えるからである．
+固定した $p$ では $\Gr_F^p$ は既に $N\ge p$ で安定している．
+$\Gr_F^p$ だけでなく $F^p$ そのものについても擬同型である．実際，
+$F^0$ での擬同型から，次数商を一つずつ除いて従う．
+従って $E_1$ 退化と狭義性は相対複体に引き継がれる．
+特に狭義性については，像に入りかつ $F^p$ に入る二つの表示の一致を
+十分大きい同じ有限段でとればよい．
+
+\proofstep{位相的な同一視．}
+実複体で使った多項式の局所系は，穿孔円板の普遍被覆の各ファイバー
+$\Z$ 上の多項式関数である．周回の向きに応じて平行移動の符号を選ぶ．
+その全ての関数への包含から，近接サイクル複体への写像を得る．
+これが $Y$ 上で擬同型であることを説明する．
+$t=x_1\cdots x_l$ の座標近傍の補集合は $l$ 次元の実トーラスに収縮し，
+基本群から $\Z$ への写像は総和で，直和に分裂する．
+$\Z$ の生成元から一を引いた差分は，多項式関数でも全ての関数でも
+全射で，核は定数である．残りの $l-1$ 個の生成元は自明に作用する．
+従って上の包含が茎の全てのコホモロジーで同型となる．
+ここでは多項式の次数に上限を置いてから帰納極限をとっても，
+有限個のセルで計算するため同じである．
+全ての関数の場合が普遍被覆で引き戻した補集合のコホモロジーを
+与えることは，被覆写像の直像から従う．よって $E$ 上で合わせた
+複体は近接サイクルの $E$ への制限を計算する．$\pi$ の固有底変換により，
+その超コホモロジーは原点の Milnor ファイバーのコホモロジーである．
+
+$D$ 上の同一視と制限の自然性を確認する．$Z$ 上では
+$\alpha$ を除く射の標的は \eqref{eq:G} により
+$\Omega_Z^\bullet(\log D)$ で，$U$ からの定数層の導来直像を計算する．
+実際，同じ構成を $Z$ に施すと，$Z$ 上の近接サイクルから $U$ への
+制限に伴う射がこの同型になる．これは $U$ 上で定数を保ち，
+対数複体の $U$ への制限に伴う射が擬同型だからである．
+$D$ へさらに制限し，$\rho$ の固有底変換を使えば，
+$U$ から $X$ への導来直像の原点での茎，すなわち $H^*(L)$ になる．
+合成は $X$ の近接サイクルからその $U$ 上の制限の導来直像への自然射で，
+位相的には小さい球から襟への制限である．
+最後に $D$ 側の複体は
+$\Omega_Z^\bullet(\log D)|_D$ なので，次数のフィルトレーションも
+主張通りである．
+\end{proof}
+
+\subsection{Milnor ファイバーから来る次元}
+
+\begin{lemma}\label{lem:hodge}
+次の次元と制限の像が得られる．
+\[
+ \begin{gathered}
+ H^0(E,\G^2|_E)=H^2(E,\G^2|_E)=0,\qquad
+        h^1(E,\G^2|_E)=k+q,\\
+ \im\bigl(H^1(E,\G^2|_E)\longrightarrow
+                H^1(D,\G^2|_D)=H^3(L)\bigr)=A_S .
+ \end{gathered}
+\]
+\end{lemma}
+\begin{proof}
+$F$ の内部は Stein であるから $H^i(F)=0$ ($i>3$) である．
+Poincar\'e--Lefschetz 双対性と対の完全列
+\[
+ 0\to H^2(F)\to H^2(L)\to H^3(F,L)
+ \to H^3(F)\to H^3(L)\to H^4(F,L)\to0
+\]
+より，$k=\sigma-b_2(F)$，$b_3(F)=2q+k$ となる．
+実際，中央の写像は双対性の下で交叉形式を表す．
+命題~\ref{prop:comparison} とリンクの Hodge 型から
+$H^2(F)$ の次数商は $p=1$ に限られ，$H^3(F)$ から $H^3(L)$ への像は
+$p=2$ の次数商で尽くされる．従って主張の消滅と像の等式が成り立つ．
+
+$H^3(F)$ の $p=0,3$ の次数商も零である．
+実際，$\mathcal X$ の有理性により $H^3(E,\OO_E)=0$ である
+\cite[補題1.1]{rf-FL}．また
+$H^0(E,\omega_E(D))=H^3(E,\OO_E(-D))^\vee=0$ である．
+最後には $H^2(D,\OO_D)=0$ を使った．$D$ は $E$ 上の有効 Cartier 因子で，
+$E$ はコンパクト Gorenstein である．
+
+$m=h^1(E,\G^2|_E)$，$n=h^2(E,\G^1|_E)$ とおけば
+$m+n=2q+k$ である．一方，制限の完全列より
+\[
+     m-k=h^1(E,\G^2|_E(-D))=n .
+\]
+実際，$H^0(D,\G^2|_D)=\Gr_F^2H^2(L)=0$ であり，
+後の等号は \eqref{eq:G} による $E$ 上の双対性である．
+よって $m=k+q$ となる．
+\end{proof}
+
+\section{相対ベクトル場と平滑化成分}\label{sec:dimension}
+
+$\mathcal U=\mathcal X\setminus\{o\}=\mathcal Y\setminus E$ とおく．
+$\mathcal X$ は必要に応じて Stein 代表に縮め，
+以下のコホモロジーはこの意味で芽をとる．
+$\mathcal X$ の相対双対化層の生成元を $\Omega$ とする．
+
+\begin{lemma}\label{lem:extension}
+$\Omega$ と $\Omega_0$ による縮約の下で，次の制限は同型である．
+\[
+ \begin{aligned}
+ H^0(\mathcal Y,\G^2)&\xrightarrow{\sim}
+   H^0(\mathcal U,\Omega^2_{\mathcal U/\D})
+            \simeq H^0(\mathcal X,T_{\mathcal X/\D}),\\
+ H^0(Y,\G^2|_Y)&\xrightarrow{\sim}
+   H^0(U,\Omega^2_U)\simeq H^0(X,T_X).
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+右側の同型は正規性により導分を延長できることから従う．
+第一の制限の全射性を示す．$\mathcal U$ 上の相対二形式 $\eta$ から
+$dt\wedge\eta$ という三形式を作る．これは $\mathcal X$ 上の反射的三形式で，
+$\mathcal X$ の有理性により \cite[定理1.6]{rigid-ks} から
+$\Omega_{\mathcal Y}^3(\log E)(-E)$ の切断に延びる．
+$Z$ の一般点ではもとから $dt$ で割り切れるので，延長は
+$\Omega_{\mathcal Y}^3(\log Y)(-Y)$ に入る．
+これは各既約因子の一般点での確認で十分である．
+$t$ で割った対数三形式は $d\log t$ を掛けると零であり，
+$d\log t$ は対数一形式の局所基底の一つなので，
+$d\log t\wedge\widetilde\eta$ と一意な相対切断
+$\widetilde\eta\in H^0(\mathcal Y,\G^2)$ で書ける．
+これが延長である．
+
+第二については
+\begin{equation}\label{eq:ZE}
+ 0\longrightarrow\Omega_Z^2(\log D)(-D)
+       \longrightarrow\G^2|_Y\longrightarrow\G^2|_E\longrightarrow0
+\end{equation}
+を使う．補題~\ref{lem:hodge} と，再び \cite[定理1.6]{rigid-ks} を
+今度は $X$ の二形式に適用して従う．
+\end{proof}
+
+\begin{lemma}\label{lem:GL}
+平滑化弧に沿って
+\[
+        M=H^1(\mathcal Y,\G^2),\qquad
+        M'=H^1(\mathcal U,\Omega^2_{\mathcal U/\D})
+\]
+とおく．これらは $\C\{t\}$ 上有限長であり，制限 $M\to M'$ は単射で
+$t$ で消える部分では同型である．さらに
+\begin{equation}\label{eq:modules}
+      M/tM=H^1(Y,\G^2|_Y),\qquad M'/tM'=V\subset T^1_X
+\end{equation}
+となる．後の $V$ はこの弧に沿う極限接空間である．
+\end{lemma}
+\begin{proof}
+$\pi$ の固有性と Stein 性から正次数の $H^i(\mathcal Y,\G^2)$ は
+原点で有限長である．\eqref{eq:ZE} で
+$H^2(Z,\Omega_Z^2(\log D)(-D))=0$ \cite[定理1.2]{rf-FL} と
+補題~\ref{lem:hodge} を使うと $H^2(Y,\G^2|_Y)=0$ となる．
+従って $H^2(\mathcal Y,\G^2)=t H^2(\mathcal Y,\G^2)=0$ であり，
+$t$ 倍の完全列で第一の等式を得る．
+
+次に $\mathcal X$ を円板上の滑らかな空間内に相対的に埋め込む．
+イデアルを $I$ とすると，$\mathcal U$ 上で相対接束の列
+\[
+ 0\to T_{\mathcal U/\D}\to\OO_{\mathcal U}^{\,m}
+              \to\mathcal Hom(I/I^2,\OO_{\mathcal U})\to0
+\]
+が完全である．ここで $m$ は周囲の相対次元である．
+$H^1(\mathcal U,\OO)=0$ は深さ四から従い，右の二層の切断は
+$\mathcal X$ へ延びる．従って縮約で
+$M'=T^1_{\mathcal X/\D,o}$ である．これは相対方程式の一次変形を
+相対座標変換で割ったものであり，原点外で零なので有限長である．
+同じ計算が中心で深さ三により使え，制限は
+$M'\to T^1_X$ の自然な写像である．$\mathcal U$ 上の $t$ 倍の列により，
+この写像の核は $tM'$ となる．
+
+この最後の写像の像が極限接空間であることは Greuel--Looijenga の
+比較 \cite[補題2.38，注意2.39，補題2.40]{rf-GreuelICIS} である．
+具体的には，弧 $\gamma:(\D,0)\to(B,0)$ に沿う導分の加群は
+$\gamma$ のまわりの一次変形を表し，半普遍性により
+$T^1_{\mathcal X/\D,o}$ に全射する．埋込み座標で見るとこの導分の加群は
+弧に沿うヤコビ行列の核なので飽和しており，原点で評価した像が接空間の極限である．
+一般点のファイバーが滑らかなため底もそこで滑らかである
+\cite[命題1.17，定理1.21，定理2.41]{rf-GreuelICIS}．
+従ってこの極限の次元は $\dim S$ である．
+
+最後に $\mathcal Y$ と $\mathcal U$ の二つの $t$ 倍の列を制限で比較する．
+補題~\ref{lem:extension} の二つの同型より，両列での零次切断の
+制限の余核が同型となる．これは $M[t]\to M'[t]$ の同型である．
+有限長なので $M\to M'$ も単射である．一般にこの単射を $t$ で割った
+写像は単射とは限らない．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:dimension} の次元公式と定理~\ref{thm:tangent} の証明]
+$\C\{t\}$ 上有限長の加群 $J$ では
+$\dim J[t]=\dim J/tJ$ である．補題~\ref{lem:GL} と \eqref{eq:ZE} により
+\[
+ \begin{split}
+  \dim S
+    &=\dim M'[t]=\dim M[t]=h^1(Y,\G^2|_Y)\\
+    &=h^1(Z,\Omega_Z^2(\log D)(-D))+h^1(E,\G^2|_E)
+      =b^{2,1}+k+q .
+ \end{split}
+\]
+これは \eqref{eq:dimension} を与える．
+
+次に $H^1(Y,\G^2|_Y)\to H^1(U,\Omega_U^2)$ の像を計算する．
+一方では \eqref{eq:modules} によって像は $V$ に入る．他方では
+$Z$ への制限を経由するので $W$ に入る．さらに $Z,E$ の和集合の完全列で
+\[
+ H^1(Y,\G^2|_Y)\longrightarrow
+ H^1(Z,\Omega_Z^2(\log D))\oplus H^1(E,\G^2|_E)
+                         \longrightarrow H^1(D,\G^2|_D)
+\]
+が完全である．最後の写像は二つの制限の差である．
+従って補題~\ref{lem:hodge} により，求める像は
+$\lambda^{-1}(A_S)\subset W$ に等しい．
+
+逆向きには，$P$ は $S$ の被約構造上で $A_S$ に値をとる．
+滑らかなファイバーでは相対体積形式は $F$ 全体で定義されるからである．
+従って $dP_0(V)\subset A_S$ となる．実際，埋込み空間で $P$ の成分を
+正則に延長し，一般点の接空間に制限してから極限をとればよい．
+命題~\ref{prop:DP} により
+\[
+                V\cap W=\lambda^{-1}(A_S),\qquad dP_0(V)=A_S
+\]
+を得る．この交わりの次元は $b^{2,1}+k$ なので
+$\dim V/(V\cap W)=q$ である．この議論は全ての極限に適用できる．
+実際，接空間のグラフを Grassmann 多様体との積で閉じ，
+指定された極限を通り一般点で元のグラフに入る解析曲線をとればよい．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:dimension} の残りの証明]
+$V/(V\cap W)$ は $T^1_X/W$ の部分空間であり，補題~\ref{lem:FL} から
+$q\le b^{1,1}$ となる．同補題の二つの完全列による $\tau$ の値と
+\eqref{eq:dimension} を比べると \eqref{eq:bounds} を得る．
+\end{proof}
+
+\section{周期写像の像と零点}
+
+\begin{proof}[系~\ref{cor:linear} の証明]
+$b^{1,1}=0$ なら $b^{2,1}=0$ である．従って $W=T^1_X$，$R=0$ で，
+$dP_0$ は同型である．半普遍底の最小埋込みで $P$ を延長して
+逆写像定理を使えば，$P$ は閉埋込みとなる．
+一方 $q=0$ だから $\dim S=k$ で，$S$ は $A_S$ に入っている．
+両次元が等しいので，被約な芽として一致する．
+$A_S$ は整数係数の制限の像を複素化した部分空間であり，有理的である．
+単射性とモノドロミーについては，$\dim H^3(F)=k$ と
+境界の自明化から従う．
+\end{proof}
+
+この結論では，平滑化成分以外の成分が存在しないことも，半普遍底全体が
+被約であることも主張しない．また，$P$ は生成元に依存するが，
+$A_S$ の配置は境界の標識だけで決まる．
+
+\begin{proposition}\label{prop:order}
+$q=0$ とする．$P$ の $S$ 上の零ファイバーは原点で次元 $b^{2,1}$ である．
+平滑化弧の最初の非零項を $t^e v$ とすると，弧の上で任意に選んだ
+相対生成元の境界周期の $e$ 次の係数は，その中心での値を使った
+$\lambda(v)$ であり，より低い項は全て零である．
+特に $b^{2,1}=0$ ならば，境界周期の消滅次数はちょうど $e$ である．
+\end{proposition}
+\begin{proof}
+$q=0$ なので，全ての極限接空間は一つの $V=\lambda^{-1}(A_S)$ に等しい．
+$S$ の接錐は $V$ に含まれる．実際，方向を実現する弧を
+一般点で滑らかな軌跡に入るようにとり，その速度の方向の極限をとればよい．
+このような弧は原点のブローアップの狭義変換で曲線をとって得られる．
+よって零ファイバーの接錐は $R$ に含まれ，次元は $b^{2,1}$ 以下となる．
+逆に $P|_S$ は $k$ 個の関数で与えられ，$\dim S=b^{2,1}+k$ だから
+この次元以上である．
+
+弧は最小埋込みの座標で書く．$v\in V$ であり，
+半普遍族から引き戻した生成元なら主張は命題~\ref{prop:DP} から従う．
+任意の生成元への変更は正則単元の乗法であり，この単元を
+半普遍族と $t$ 円板の積上の関数に持ち上げられる．
+実際，弧の引戻しはこの積に閉埋込みされている．
+二変数の周期は半普遍底の原点では全ての $t$ について零である．
+従って弧に制限したとき，$e$ 次までは $t=0$ とした生成元で
+底方向の一次項を計算すればよい．$b^{2,1}=0$ の場合は
+$\lambda|_V$ が単射なので，これが非零である．
+\end{proof}
+
+\begin{proof}[系~\ref{cor:compact} の証明]
+\cite[補題7.2]{rf-073} の交叉形式の評価を使う．
+中心の正則部分から少なくとも二次元の非退化部分が得られ，局所の
+三次サイクルはこれに直交する．従って第三 Betti 数二のときは
+どの局所平滑化の三次サイクルも大域的に零である．
+とくに $q=0$ である．また \cite[補題7.4の証明]{rf-073} により，
+底を縮めると，中心を含めて相対双対化層の生成元がとれる．
+各局所の境界周期は大域的な周期でもあるので恒等的に零となる．
+平滑化弧は非定数であるから，命題~\ref{prop:order} により
+最初の変形方向は $R$ の非零元である．
+あとは補題~\ref{lem:FL} と定理~\ref{thm:dimension} から従う．
+\end{proof}
+
+\subsection{次数と特別な場合}
+
+孤立完全交叉の平滑化では $\dim S=\tau$ なので，
+\eqref{eq:bounds} は等号で，$2b^{1,1}$ が局所交叉形式の階数である．
+通常二重点では $b^{1,1}=b^{2,1}=0$，$\sigma=1$ で，
+一次の周期座標は節点パラメータとなる．
+
+異なる次元の成分をもつ例として，次数六の滑らかな del Pezzo 曲面の
+反標準錐を考える．$\sigma=\tau=3$ であり，二つの Milnor ファイバーの
+$(b_2,b_3)$ は $(2,1),(1,2)$ である
+\cite[\S\S2.2--2.3，8.2]{tv-W1}．従って $b^{1,1}=b^{2,1}=0$ で，
+$k=1,2$ がそれぞれの成分の次元となる．
+これは二つの三角形による分解と三つの線分による分解を，
+成分の小さい方から比較した場合である．
+一般に二成分の Milnor ファイバーの Euler 標数の差は，
+\eqref{eq:dimension} により成分の次元の差の負二倍である．
+実際，$H^1(F)=0$ は $H^1(L)=0$ と対の完全列から従う．
+
+\begin{remark}
+系~\ref{cor:compact} の残る可能性では，正次元の零ファイバーの中で
+平滑化弧が存在するかを調べる必要がある．
+命題~\ref{prop:order} は零ファイバーの次元を決めるが，
+このファイバーが判別集合に含まれるかは決めない．また，
+$H^3(F)$ 上のモノドロミーが恒等であることから，相対ホモロジーから
+絶対ホモロジーへの変分写像が零であることは従わない．
+\end{remark}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
