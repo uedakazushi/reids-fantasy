@@ -41,6 +41,41 @@ def dihedral(n):
                      for v in range(n) for t, sign in enumerate((1, -1)))
 
 
+def binary_rank(rows):
+    pivots = {}
+    for x in rows:
+        while x:
+            j = x.bit_length()
+            if j not in pivots:
+                pivots[j] = x
+                break
+            x ^= pivots[j]
+    return len(pivots)
+
+
+def low_cohomology(G, e):
+    """Return dim H^i(G,F_2) for i = 1, 2 from normalized cochains."""
+    nonunit = sorted(G-{e})
+    one = {x: 1 << i for i,x in enumerate(nonunit)}
+    one[e] = 0
+    pairs = [(x,y) for x in nonunit for y in nonunit]
+    two = {p: 1 << i for i,p in enumerate(pairs)}
+    coboundaries = binary_rank(one[x] ^ one[y] ^ one[compose(x,y)] for x,y in pairs)
+    # Since d(df)=0, to test df=0 it suffices to use a generating set
+    # in the first slot. Induct on word length using d(df)(s,x,y,z)=0.
+    generators, H = [], {e}
+    for x in nonunit:
+        if x not in H:
+            generators.append(x)
+            H = closure(generators,e)
+    rank = binary_rank(
+        two[y,z] ^ two.get((compose(x,y),z),0)
+        ^ two.get((x,compose(y,z)),0) ^ two[x,y]
+        for x in generators for y,z in pairs
+    )
+    return len(nonunit)-coboundaries, len(pairs)-rank-coboundaries
+
+
 def check_group(G, c, components, ico=False):
     e = tuple(range(len(next(iter(G)))))
     trivial = frozenset([e])
@@ -88,12 +123,31 @@ def check_group(G, c, components, ico=False):
     for i,H in enumerate(surfaces):
         assert 1 <= mark(H,H) <= 2
         assert all(mark(H,K)==0 for K in surfaces[:i])
+    t,h2 = low_cohomology(G,e)
+    klein = int(any(len(H)==4 for H in noncyc))
+    assert h2 == t+klein
+    normal = {K: frozenset(x for x in G if conj(x,K)==K) for K in surfaces}
+    # A transposition on each N/K orbit has odd sign on G/K
+    # precisely when [G:N] is odd.
+    assert any(len(N)==2*len(K) and (len(G)//len(N))%2
+               for K,N in normal.items())
+
+    @lru_cache(None)
+    def incidence(K,H):
+        # Count N/K orbits in the K-fixed set of the transitive G-set G/H.
+        N = normal[K]
+        if N==K:
+            return mark(K,H)
+        total = mark(K,H)+mark(N,H)
+        assert total%2==0
+        return total//2
+
     proper = [H for H in special if H != G and not any(H < K < G for K in noncyc)]
     if ico:
         assert sorted(map(len,proper)) == [6,10,12]
         assert all(mark(H,H)==1 for H in proper)
     cases = 0
-    for g in range(2,13):
+    for g in range(0 if ico else 2,13):
         m = 2*g + 2
         for f in (range(m+1) if ico else [m]):
             data = Counter({G:f})
@@ -107,10 +161,24 @@ def check_group(G, c, components, ico=False):
                 assert c+q == 6*g+9-2*f
             else:
                 assert q == m
+            punctures = {K:sum(r*incidence(K,H) for H,r in data.items())
+                         for K in surfaces}
+            assert min(punctures.values())>=1
+            a = sum(r-1+(2*g if normal[K]==K else 0) for K,r in punctures.items())
+            b = a-q+1
+            if ico:
+                assert {len(K):r for K,r in punctures.items()} == {2:3*m-2*f,3:2*m-f,5:m}
+                assert (a,b)==(12*g+9-3*f,6*g+4-f)
+                assert (t,klein)==(0,1)
+                assert a+c+1+t+klein==12*g+14-3*f
+            elif c==2:
+                assert (a,b)==(6*g+2,4*g+1)
+            else:
+                assert (a,b)==(6*g+3,4*g+2)
             sizes = [len(G)//len(H) for H,r in data.items() if r]
             assert reduce(gcd,sizes) == 1
             cases += 1
-    return len(subgroups), cases
+    return len(subgroups), cases, t, h2
 
 
 def weights(nmax):
@@ -142,5 +210,6 @@ if __name__ == "__main__":
     data.append(check_group(alternating(4),2,1))
     data.append(check_group(frozenset(permutations(range(4))),3,1))
     data.append(check_group(alternating(5),3,1,True))
-    print("groups, subgroups, orbit counts:",len(data),*map(sum,zip(*data)))
+    print("groups, subgroups, orbit counts:",len(data),*list(map(sum,zip(*data)))[:2])
+    print("mod 2 cohomology dimensions (H1,H2):",sorted(Counter(item[2:] for item in data).items()))
     print("cyclic weight pairs through order 64:", weights(64))
