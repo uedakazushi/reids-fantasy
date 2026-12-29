@@ -95,7 +95,94 @@ def residues():
     print("Laurent check, all three residues and both values: OK")
 
 
+def cubic_identities():
+    y, x, t, e, a, b, c = sp.symbols("Y X T e A B C")
+    p, h, r, dp, dh, dr, da, db, dc = sp.symbols("p c r dp dc dr dA dB dC")
+    f = y**3 + a*y**2 + b*y + c
+    M = b**2 - 4*a*c
+    E = M*b + 8*c**2
+    zero(16*c**2*sp.discriminant(f, y) - b**3*E + 2*b**2*M**2
+         - M**3 + 72*b*M*c**2 + 432*c**4)
+    H = p*y + h*(y**2 + a*y + b/2) + r
+    def deriv(g):
+        return sum(g.diff(q)*v for q, v in
+                   zip([a, b, c, p, h, r], [da, db, dc, dp, dh, dr]))
+    rem = sp.rem((deriv(H)-y)*f.diff(y)-H.diff(y)*deriv(f), f, y)
+    zero(rem.subs(y, 0) - (M*dh/2 + deriv(M)*h/4 + b*dr - 3*c*(dp-1) - dc*p))
+    shifted = {a: -x-3*t, b: 2*x*t+3*t**2-e**2, c: -(x+t)*(t**2-e**2)}
+    zero(f.subs(shifted) - ((y-t)**2-e**2)*(y-x-t))
+    zero(M.subs(shifted) + 4*x*t**3 + 3*t**4 - (4*x**2+12*x*t+6*t**2)*e**2-e**4)
+    q = H.subs(shifted)
+    mean = (q.subs(y, t+e)+q.subs(y, t-e))/2
+    zero(mean - (p*t+h*(e**2-t**2)/2+r))
+    zero(q.subs(y, x+t)-mean - ((p-h*t)*x-h*e**2))
+    print("cubic discriminant, primitive and two jet identities: OK")
+
+
+def monomials(n):
+    return [(n-2*j-3*l, j, l) for l in range(n//3+1)
+            for j in range((n-3*l)//2+1)]
+
+
+def prime_rank(rows, prime):
+    pivots = {}
+    for row in rows:
+        row = [z % prime for z in row]
+        for i in range(len(row)):
+            if row[i] == 0:
+                continue
+            if i in pivots:
+                row = [(x-row[i]*y) % prime for x, y in zip(row, pivots[i])]
+            else:
+                inv = pow(row[i], -1, prime)
+                pivots[i] = [(x*inv) % prime for x in row]
+                break
+    return len(pivots)
+
+
+def cubic_jets(k):
+    # U and V at infinity, weighted variables u,v,w of weights 1,2,3.
+    prime = 101
+    variables = sp.symbols("u v w")
+
+    def poly(x):
+        return sp.Poly(x, *variables, modulus=prime)
+
+    def coeff(f, h, j):
+        return sum((f[i]*h[j-i] for i in range(max(0, j+1-len(h)),
+                                                  min(len(f), j+1))), poly(0))
+
+    a = pow(k+1, -1, prime)
+    l = -2-a
+    g = [poly(l-a)] + list(map(poly, variables))
+    U, V = [poly(1)], [poly(1)]
+    for j in range(1, k+3):
+        gu = [coeff(g, U, i) for i in range(j+1)]
+        # Omitted top coefficient on the right is moved to the left.
+        U.append(coeff(gu, U, j)*(1+j)*pow(2*(1+(1+j)*a), -1, prime))
+        gu[j] += g[0]*U[j]
+        V.append(-coeff(gu, V, j)*(k+1-j)*pow(1-(k+1-j)*a, -1, prime))
+        for f in [U[j], V[j]]:
+            assert f.eval(dict.fromkeys(variables, 0)) == 0
+    vu3 = V
+    for _ in range(3):
+        vu3 = [coeff(vu3, U, i) for i in range(k)]
+    basis = monomials(12)
+    rows = []
+    for j in range(k-5, k):
+        assert all(i+2*m+3*n == j for i, m, n in vu3[j].monoms())
+        for mon in monomials(12-j):
+            f = vu3[j]*poly(prod(z**e for z, e in zip(variables, mon)))
+            rows.append([int(f.coeff_monomial(m)) for m in basis])
+    rank = prime_rank(rows, prime)
+    print(f"k={k}, weight 12: {len(rows)} by {len(basis)}, rank {rank} mod {prime}")
+    assert len(basis) == rank == 19
+
+
 if __name__ == "__main__":
     interpolation()
     invariants()
     residues()
+    cubic_identities()
+    for contact in range(8, 12):
+        cubic_jets(contact)

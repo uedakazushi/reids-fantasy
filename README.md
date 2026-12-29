@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-29 / v0.91　日本語研究草稿・研究ノート・計算
+2026-12-29 / v0.92　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -13,7 +13,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 弦理論との関係と一次文献を調べる | [弦理論と Reid の構想](research/string-theory.md)・[主稿 §1.1](papers/reids-fantasy.tex) |
 | 普遍的な B 模型の周期錐を定義し、鏡での交換を判定する | [別稿](papers/period-cones.tex) の命題2.3・定理3.1・定義4.4。局所の縮約と線形な交換には証明がある。正則項までの復元には追加条件を課し、大域的な交換は未解決 |
 | 節点境界を小解消して $M_1$ に移る | [課題 5 の方針・ノート](research/tasks/conifold.md)・[主稿 §8](papers/sections/primitive-boundary.tex) |
-| $M_1$ を平滑化で得るときの障害を調べる | [ノート §5](research/NOTES.md#積を平滑化として得る方向)・[主稿 §7](papers/sections/rigid.tex)・[三重の枝と完全微分](papers/plane-smoothings.tex) |
+| $M_1$ を平滑化で得るときの障害を調べる | [ノート §5](research/NOTES.md#積を平滑化として得る方向)・[主稿 §7](papers/sections/rigid.tex)・[重複した枝と完全微分](papers/plane-smoothings.tex) |
 | 五次上で曲線を全次数同時に数え、稠密な整曲線を作る | [二十五本の直線を辿る経路](papers/quintic-walks.tex)・[有理数と有限列による検算](scripts/quintic_walks.py) |
 | コンパクトな節点族に至るフロップの数を抑える | [周期曲線の被覆とフロップの個数](papers/period-covers.tex)・[被覆の検算](scripts/period_covers.py) |
 | 孤立有理曲線の Abel–Jacobi 像の稠密性と独立性を調べる | [一周の倍率の変化と三鎖積分](papers/abel-jacobi.tex)・[倍率の微分](scripts/abel_jacobi.py) |
@@ -21,6 +21,13 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | $M_2$ の変形成分を区別する | [ノート §4](research/NOTES.md#同じ成分の三つのモデルを一周で入れ替える)・[主稿 §6](papers/sections/period.tex) |
 | 固定した $N$ で共通の既約族を作る | [曲線の交換による五型の共通族](papers/curve-exchange.tex)・[直接比較の下限](papers/sections/common-ci.tex) |
 | 数値を検算し論文を組版する | [再現手順とコード別の検証範囲](#再現) |
+
+## 平面曲線の平滑化と完全微分
+
+[独立稿「重複した枝をもつ平面曲線の平滑化と完全微分」](papers/plane-smoothings.tex) は主稿 §7 の局所問題を扱う。三枚以上の射影で中心の根の差の最小の位数を $\kappa$ とすると、[境界の組紐と原始関数の差商](papers/sections/plane-braids.tex) から総分岐次数は $R\ge1+\lceil\kappa\rceil$ となり、標準一形式 $Z\,dw$ が完全なら上界も得られる。
+
+- 三重の枝と単純な枝なら、接触次数 $k\ge2$ で完全性は $R\ge7$ と正の種数を強制する。
+- [二重の枝と単純な枝](papers/sections/plane-cubics.tex) では、どの $k\ge1$ でも $R=k+1$ の平滑化がある。完全性を課すと $k\ge2$ で $R$ は偶数、$3R\le4k+4$ が必要で、$2\le k\le9$ では種数によらず不可能である。
 
 ## 三つの問題を結ぶ方針
 
@@ -156,7 +163,7 @@ $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則�
 
 - **A　五次超曲面から共通の既約族へ**　[§3](papers/sections/chain.tex)・[§4](papers/sections/bridge.tex)・[定理 4.8](papers/sections/polar.tex)・[§5](papers/sections/degrees.tex)。滑らかな五次三次元超曲面上の交わらない二本の $(-1,-1)$ 曲線の次数を $a\le b$ とする。五次式の対への制限が全射なら $a+b\le24$ で、可能な 144 組すべてを実現した。二曲線の収縮の小平滑化の変形型は $\gcd(a,b)$ で分類される。$a\le6,\ b\le11$、$a=7,\ b\le10$、$a=8,\ b\le9$ の計 57 組では、全射を仮定せず任意のこのような配置を扱える。[次数 (8,9)](papers/sections/nine.tex) では両方向の線形関係を用いる。[命題 5.9](papers/sections/eleven.tex) は (7,11) でも制限の余核次元が五以下の配置を扱う。
 - **B　$M_2$ の境界の基礎結果**　[周期の正規形](papers/sections/period.tex)・[幾何的な三例](papers/sections/examples.tex)。一関係をもつ退化を調べ、Schoen の同一の射影的小解消から幅 26, 32, 2198 の三つの境界を得た。楕円曲線と Abel–Jacobi 像は共通。[定理 6.12–6.14](papers/sections/rankglobal.tex) では三つの境界の十分近くで、双正則同型と偏極付き整 Hodge 同型は同値であり、同じ円板の $z$ と $\pm z$ に限る。さらに [系 6.17・命題 6.18](papers/sections/fourpoints.tex) では、すべての境界が §6 の $q=z^2$ 型なら、幅 2198 の端を含む有理曲線には少なくとも五つの欠損点が必要となる。[定理 6.19](papers/sections/five.tex) により三例を含む五点の場合、モノドロミー表現は忠実でなく、中央の Higgs 写像の零点は重複度込みで二つとなる。[命題 6.20・系 6.21](papers/sections/five.tex) では幅 2198 の端を頂点とする分割の五辺のうち、少なくとも一辺で消滅方向の直交が起こることを示した。共通辺だけで直交するなら、その二方向は Lagrange 平面を張る。[定理 6.22–系 6.24](papers/sections/normalization.tex) では、三例の芽を含む五点の場合、底が無標識の周期像の正規化となり、一つの芽を共有する五点での延長が同型を除いて一意になる。[補題 6.25–定理 6.27](papers/sections/nested.tex) では、一般ファイバーが $M_3$ の族の判別式 14 直線のうち 11 本で一節点を小解消し、異なる幅の $M_2$ の退化を得た。追加十例では局所的な無標識周期が単射で、元の三例と合わせ十三例を双有理型同値まで分離する。$35\le N\le103$ では十三例を $N-2$ 本ずつの収縮を介して一つの既約族に収容できる。五点での実現も元の三例の滑らかな変形同値も未解決。
-- **C　$S^3\times S^3$ 上の標準束自明な ∂∂̄ 構造**　[§7](papers/sections/rigid.tex)・[解消上の障害](papers/sections/obstruction.tex)。特異な正規 canonical で双対化層自明な中心からの平滑化なら、任意の解消で非零の de Rham 完全な正則二形式が生じる。Frölicher スペクトル系列が $E_1$ 退化する解消や pluriclosed 計量をもつ解消は許されない。[定理 7.11–7.12](papers/sections/rigidmore.tex) は特異曲線の横断 ADE 格子から第三 Betti 数を評価し、特異集合の各連結成分に全正則ベクトル場の共通零点が必要なことを示す。[定理 7.14・命題 7.16](papers/sections/badpoints.tex) と [定理 7.17・系 7.18](papers/sections/plane.tex) では横断型が変わる点にも拡張した。例えば特異集合の一次元連結成分に沿って局所直積の破れる点が有限個で、各点で $xy=f(z,w)$、その被約平面曲線が正規交叉でない点では全空間が滑らかなら、$b_3\ge4$ となる。[定理 7.19–7.23](papers/sections/genuszero.tex) では全空間が特異な場合を調べた。特に $xy=z^2(z-w^k)^s$、$s=1,2$、$k\ge2$ の一点だけで $b_3\ge4$ を得る。[定理 7.25・系 7.26](papers/sections/powers.tex) では $xy=g^n$ で根が各段階で一様に等分されるときの局所種数を求めた。被約な $g=0$ が特異なら通常二重点も含めて同じ障害を得る。等分されない場合の十分条件と限界は命題 7.27・例 7.28 とその直後を参照。[定理 7.29](papers/sections/triple.tex) は $xy=z^3(z-w^k)$ の $k\ge2$ 全てで $b_3\ge4$ を与える。[独立稿「三重の枝をもつ平面曲線の平滑化と完全微分」](papers/plane-smoothings.tex) では平面曲線単独で総分岐次数 $R$ を $17R\ge12k+24$ と評価し、$Z\,dw$ が完全なら $R\ge7$ と示す。[定理 7.30–7.32](papers/sections/horizontal.tex) では水平持ち上げの極と絶対三形式の二乗可積分性を比較し、横断周期初項の有理型延長と第三 Betti 数二での完全性を示した。水平持ち上げが単純極なら全特異曲線の正規化は有理となる。系 7.33 でこのとき各連結成分の最小指数の枝の極は $xy=f$ 型には来ない。定理 7.19 の複合 Du Val 型への拡張により、最小指数が一以下ならその極は複合 Du Val 型でもない。存在問題は残る。
+- **C　$S^3\times S^3$ 上の標準束自明な ∂∂̄ 構造**　[§7](papers/sections/rigid.tex)・[解消上の障害](papers/sections/obstruction.tex)。特異な正規 canonical で双対化層自明な中心からの平滑化なら、任意の解消で非零の de Rham 完全な正則二形式が生じる。Frölicher スペクトル系列が $E_1$ 退化する解消や pluriclosed 計量をもつ解消は許されない。[定理 7.11–7.12](papers/sections/rigidmore.tex) は特異曲線の横断 ADE 格子から第三 Betti 数を評価し、特異集合の各連結成分に全正則ベクトル場の共通零点が必要なことを示す。[定理 7.14・命題 7.16](papers/sections/badpoints.tex) と [定理 7.17・系 7.18](papers/sections/plane.tex) では横断型が変わる点にも拡張した。例えば特異集合の一次元連結成分に沿って局所直積の破れる点が有限個で、各点で $xy=f(z,w)$、その被約平面曲線が正規交叉でない点では全空間が滑らかなら、$b_3\ge4$ となる。[定理 7.19–7.23](papers/sections/genuszero.tex) では全空間が特異な場合を調べた。特に $xy=z^2(z-w^k)^s$、$s=1,2$、$k\ge2$ の一点だけで $b_3\ge4$ を得る。[定理 7.25・系 7.26](papers/sections/powers.tex) では $xy=g^n$ で根が各段階で一様に等分されるときの局所種数を求めた。被約な $g=0$ が特異なら通常二重点も含めて同じ障害を得る。等分されない場合の十分条件と限界は命題 7.27・例 7.28 とその直後を参照。[定理 7.29](papers/sections/triple.tex) は $xy=z^3(z-w^k)$ の $k\ge2$ 全てで $b_3\ge2+2\max(1,\lceil(k-5)/2\rceil)$ を与える。[定理 7.30–7.32](papers/sections/horizontal.tex) では水平持ち上げの極と絶対三形式の二乗可積分性を比較し、横断周期初項の有理型延長と第三 Betti 数二での完全性を示した。水平持ち上げが単純極なら全特異曲線の正規化は有理となる。系 7.33 でこのとき各連結成分の最小指数の枝の極は $xy=f$ 型には来ない。定理 7.19 の複合 Du Val 型への拡張により、最小指数が一以下ならその極は複合 Du Val 型でもない。存在問題は残る。
 
 **A の既約性への帰結**　A の定理 5.8 は、最大公約数を固定して上の条件を満たす全収縮先を同時に含む固有平坦族を構成する。互いに素な 90 組には当初の二直線と直線・二次曲線が含まれ、幅は全部で 78 種類ある。滑らかなファイバーはすべて $M_{103}$ で、標準束の自明性、∂∂̄ 補題、三次の偏極を保つ。底は 102 次元の Hausdorff な既約複素多様体であり、節点のあるファイバーも含め全点で半普遍である。異なる底点が同型なファイバーをもつ可能性は残る。
 
@@ -239,7 +246,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 
 | コード | 検算の範囲 |
 | --- | --- |
-| [plane_smoothings.py](scripts/plane_smoothings.py) | [平面曲線稿](papers/plane-smoothings.tex) の根の補間、三・四次の判別式、逆数の平方完成、三つの留数と二つの関数値からなる拡大係数行列を検算。SymPy が必要 |
+| [plane_smoothings.py](scripts/plane_smoothings.py) | [平面曲線稿](papers/plane-smoothings.tex) の根の補間、三・四次の判別式、逆数の平方完成、三つの留数と二つの関数値の行列、三次式の原始関数、重み十二の係数の法 101 の階数を検算。SymPy が必要 |
 | [triple_scale.py](scripts/triple_scale.py) | 定理 7.29 の四次接触。十個の係数のイデアルを有理数上で計算し、非零定数の消滅を検算。SymPy が必要 |
 | [check.py](scripts/check.py) | 印付き判別式、接錐と Hessian、四次式の判別式、二例の幅、周期微分式、二を法とする二次形式の置換、四つの局所モノドロミーの法 8 での積、四点・五点での面積不等式と法 4 の指標、共通辺だけで直交するときの行列と交点数、§7 の四次式の恒等式と判別式の十四例、三重の枝の指数比 |
 | [chains.py](scripts/chains.py) | 96 個の鎖の有限体上の階数条件と 144 組への到達。標数零への持ち上げと滑らかさは §5 の証明による |
