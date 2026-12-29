@@ -1,7 +1,7 @@
 """Exact checks for the residue and discriminant formulas in period-residues.tex."""
 from fractions import Fraction as F
-from itertools import accumulate, product
-from math import prod
+from itertools import accumulate, combinations, combinations_with_replacement, product
+from math import gcd, lcm, prod
 import sympy as sp
 
 
@@ -108,6 +108,49 @@ def check_nine():
     return len(squares)
 
 
+
+def check_rotations():
+    # Complete Galois orbits of four distinct non-real roots of unity.
+    orders = [n for n in range(3, 13) if sp.totient(n) <= 4]
+    spectra = {}
+    for size in (1, 2):
+        for indices in combinations(orders, size):
+            if sum(sp.totient(n) for n in indices) != 4:
+                continue
+            angles = [F(j, n) for n in indices for j in range(1, n)
+                      if gcd(j, n) == 1]
+            spectra[indices] = lcm(*((x-angles[0]).denominator for x in angles))
+    assert set(spectra.values()) == {4, 5, 6, 12}
+    assert [u for u, n in spectra.items() if n == 4] == [(8,)]
+    delta = min(2-F(1, spectra[u])-F(1, spectra[v])
+                for u, v in combinations(spectra, 2) if not set(u) & set(v))
+    assert delta == F(31, 20)
+    other = [(i, j) for i, j in combinations_with_replacement(range(2, 13), 2)
+             if F(7, 6) <= 2-F(1, i)-F(1, j) <= F(5, 4)]
+    assert other == [(2, 3), (2, 4)]
+    assert 12+12//3-8 < 12 and 24+24//3-8 == 24
+    return delta
+
+
+def check_small_spheres():
+    # The defect one case has h*R=1, hence one internal point of order h.
+    # Count any remaining internal rotations and use Riemann-Hurwitz.
+    possible = set()
+    for h in range(2, 5):
+        costs = [h-h//n for n in range(2, h+1) if h % n == 0]
+        for length in range(3):
+            for extra in combinations_with_replacement(costs, length):
+                for s0 in range(2, 12):
+                    boundary = h*s0-11
+                    if 1 <= boundary == h-1-sum(extra):
+                        possible.add((h, boundary, extra))
+    assert possible == {(2, 1, ()), (4, 1, (2,))}
+    assert [r for r in range(3) if (11+2*r) % 3 == 0] == [2]
+    assert sp.factorint(246) == {2: 1, 3: 1, 41: 1}
+    assert 245*246 == 60270
+    return sorted(possible)
+
+
 if __name__ == "__main__":
     print(check_indicial(), "symmetric gap sequences and signed residue forms OK")
     check_weight_three()
@@ -115,3 +158,5 @@ if __name__ == "__main__":
     boundary_example()
     print("Discriminant example: product 54, torsion image 3, determinant 6")
     print(check_nine(), "residues modulo 245 pass the product test")
+    print("Disjoint spectra give minimum area factor", check_rotations())
+    print("Exceptional covers before the involution test:", check_small_spheres())

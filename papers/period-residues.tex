@@ -46,7 +46,7 @@
 \title{相対周期の有限ジェットと放物コホモロジーの交叉形式\\
 \large Hodge 数が一の変動と分岐した節点族}
 \author{}
-\date{2026年12月30日\quad v1.16\quad 研究草稿}
+\date{2026年12月30日\quad v1.17\quad 研究草稿}
 \begin{document}
 \maketitle
 
@@ -60,6 +60,8 @@
 重さ三では二階微分だけで留数を計算できる．
 非 Kähler 三次元多様体の節点族では，精密第二 Chern 類の低次の
 係数が交叉形式の負の成分を検出する．
+また，異なる端を結ぶ道に沿って原始消滅方向が移り合うとき，
+判別群の生成元数から通常の周期曲線への次数を抑える．
 \end{abstract}
 
 \section{放物コホモロジーを局所で読む}
@@ -180,6 +182,12 @@ Dettweiler と Wewers \cite[定理2.5]{zr-DW} は
 交叉形式を各点の留数の和として与える．
 第\ref{sec:rankfour}節で重さ三の式に直し，
 第\ref{sec:nodal}節で分岐した節点族に適用する．
+整数係数については，第\ref{sec:paths}節で消滅方向を運ぶ道を使う．
+道が自己交叉しても，二端の幅が互いに素ならば片方の幅に対応する
+判別群の直和因子が得られる．第\ref{sec:degree}節では
+\cite[定理8.41]{zr-main} と \cite[定理1.1]{zr-cover} の次数の問題に戻る．
+正規化幅 $245$ の指定された端から同方向の幅一の端へ至る場合，
+$7h\le6H$ を $5h\le4H$ に強め，十一端以下の球面で $h\le s-8$ を得る．
 
 \section{局所計算}
 
@@ -859,6 +867,8 @@ $\epsilon_i=1$ である．
 $P$ には $(3,1),(1,3)$ が一つずつある．従って負定値である．
 \eqref{eq:chern} と系~\ref{cor:low} を使えばよい．
 \end{proof}
+
+\input{sections/residue-paths}
 
 \bibliographystyle{plain}
 \bibliography{references}
