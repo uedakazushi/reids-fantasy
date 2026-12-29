@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-29 / v0.72　日本語研究草稿・研究ノート・計算
+2026-12-29 / v0.73　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -11,6 +11,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 目的 | 再開先 |
 | --- | --- |
 | 弦理論との関係と一次文献を調べる | [弦理論と Reid の構想](research/string-theory.md)・[主稿 §1.1](papers/reids-fantasy.tex) |
+| 普遍的な B 模型の周期錐を定義し、鏡での交換を判定する | [別稿](papers/period-cones.tex) の命題2.3・定理3.1・定義4.4。局所の縮約と線形な交換には証明がある。正則項までの復元には追加条件を課し、大域的な交換は未解決 |
 | 節点境界を小解消して $M_1$ に移る | [課題 5 の方針・ノート](research/tasks/conifold.md)・[主稿 §8](papers/sections/primitive-boundary.tex) |
 | $M_1$ を平滑化で得るときの障害を調べる | [ノート §5](research/NOTES.md#積を平滑化として得る方向)・[主稿 §7](papers/sections/rigid.tex) |
 | $M_2$ の変形成分を区別する | [ノート §4](research/NOTES.md#同じ成分の三つのモデルを一周で入れ替える)・[主稿 §6](papers/sections/period.tex) |
@@ -122,7 +123,8 @@ $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則�
 標準の TeX Live または MacTeX に LuaTeX-ja、原ノ味フォント、BibTeX、latexmk が必要。検算は Python 3 と NumPy 2.3.5、SymPy 1.14.0 で確認した。リポジトリ直下で実行する。
 
 ```sh
-latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/reids-fantasy.tex"
+latexmk -norc -r "$PWD/.latexmkrc"
+python3 scripts/period_cones.py
 python3 scripts/check.py
 python3 scripts/triple_scale.py
 python3 scripts/chains.py
@@ -180,7 +182,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 
 トーリックな列挙には符号なし128ビット整数を使える GCC / Clang が必要。GCC 14.2.0 で検算した。OpenMP がなければ `-fopenmp` を省ける。上の既定値ではメモリ数 GB を使う。第9行のみの全数検算は `build/intervals 9 9 0 < build/inverses.txt`。三引数は開始行・最終行・各行の上限で、0 は無制限。既定の上限は1–21行が各 $2^{24}$、22–59行が各 $2^{20}$。出力の `full` は全数、`prefix` は打ち切りを表す。各行で full または prefix の後の六列は、順序付き Hodge 数の組を、全体、多項式変形で尽くす側、両側で尽くす場合、一般の五次の特異集合が有限な側、両側で有限な場合、曲線に沿って特異な側で数えたもの。各列は該当する代表がある組の個数で、同じ組が複数列に現れる。第9行は `9 2528305 full 2562 2550 2523 1095 0 2520`、合計は `combined 179633819 2835 2816 2795 2036 1687 2761`、格子同型類の下界は `inequivalent >= 33058031`。
 
-VS Code ではリポジトリをフォルダとして開き、LaTeX Workshop で主稿を組版する。PDF と SyncTeX は `build/` に生成される。生成物は追跡しない。
+上記の latexmk コマンドは主稿と別稿の両方を組版する。VS Code ではリポジトリをフォルダとして開き、LaTeX Workshop で各原稿を組版する。PDF と SyncTeX は `build/` に生成される。生成物は追跡しない。
 
 | コード | 検算の範囲 |
 | --- | --- |
@@ -193,6 +195,7 @@ VS Code ではリポジトリをフォルダとして開き、LaTeX Workshop で
 | [nine.py](scripts/nine.py) | (8,9) の双方向の階数評価。射影平面での全射性、階数二の点での一次変分、逆方向の核の指定 |
 | [eleven.py](scripts/eleven.py) | (7,11) の平面切片の評価と一次変分、階数二の点の接錐と法方向、直線の一次近傍、外積写像と行列束 |
 | [quintics.py](scripts/quintics.py) | 分解束の全候補と交点形式の判別式、平面を含む三型の節点数・Hodge 数を命題 5.12–5.13 の表と照合し、十八型で N=103 となることを確認 |
+| [period_cones.py](scripts/period_cones.py) | 別稿 §5。一般の五次の直線・二次曲線の最高 Chern 数と鏡五次の周期展開を別々に有理数で計算し、湯川結合の次数二までと逆変換を比較。Python 3.8 以上の標準ライブラリのみ |
 | [mirror.py](scripts/mirror.py) | 命題 5.15 の指数行列式と座標境界、法 7 で二直線の非交差性・五次式の消滅・制限のヤコビ行列式。標数零への移行はエタール性による |
 | [ci_lines.py](scripts/ci_lines.py) | 系 5.25–命題 5.28 の数値。Python 3.8 以上の標準ライブラリだけで Hilbert 級数・Grassmann 多様体とブローアップした旗多様体の積分を直接展開し、閉公式・本数・範囲を照合。局所長や一般性の証明は主稿による |
 | [cubic_types.py](scripts/cubic_types.py) | 定理 5.45 の整数三重積の全同値。Python 3.8 以上、標準ライブラリと small_resolutions.py、最適化なし |

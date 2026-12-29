@@ -1,6 +1,6 @@
 # 弦理論と Reid の構想
 
-2026-12-29 / v0.72　[研究方針](PLAN.md)・[原文の射程](NOTES.md)・[主稿 §1](../papers/reids-fantasy.tex)・[課題5](tasks/conifold.md)
+2026-12-29 / v0.73　[研究方針](PLAN.md)・[原文の射程](NOTES.md)・[主稿 §1](../papers/reids-fantasy.tex)・[課題5](tasks/conifold.md)
 
 **弦理論が具体的に説明するのは、異なる位相型の大体積極限をもつ真空の枝が、なぜ同じ特異極限で出会えるかである。** Reid が求めた一つの既約解析族を得るには、さらに二つの問題が残る。収縮で全ての二次ホモロジーを消す場合に、何が大体積近似に代わるのか。局所的に構成した変形を、同じ一般ファイバーの微分同相型を保ってどう解析接続するのか。この二問はそれぞれ別の文献に手掛かりがある。
 
@@ -24,6 +24,7 @@ M. Reid, [The moduli space of 3-folds with K=0 may nevertheless be irreducible](
 - P. S. Green–T. Hübsch, [Connecting moduli spaces of Calabi–Yau threefolds](https://doi.org/10.1007/BF01218081), Commun. Math. Phys. **119** (1988), 431–441 は、ある族の一般元が別の族の節点特殊化の小解消になることを調べ、Reid と超弦模型の統一を明示的に結びつけた。同年の [Possible Phase Transitions Among Calabi–Yau Compactifications](https://doi.org/10.1103/PhysRevLett.61.1163) も参照。
 - P. Candelas–P. S. Green–T. Hübsch, [Finite distance between distinct Calabi–Yau manifolds](https://doi.org/10.1103/PhysRevLett.62.1956) (1989)、*Rolling Among Calabi–Yau Vacua*, Nucl. Phys. B **330** (1990), 49–102。節点までの有限距離が、低エネルギー理論の特異性の解釈に先行した。[Hübsch の回顧と原著目録](https://tristan.nfshost.com/Research/Conifolds.html) は研究の成立事情を区別している。
 - M. Kontsevich, [The moduli space of all Calabi–Yau threefolds](https://www.ihes.fr/~/maxim/TEXTS/ModuliCFT-AT1995.pdf), [Bonn Arbeitstagung 1995](https://archive.mpim-bonn.mpg.de/id/eprint/2058/1/preprint_1995_50.pdf)。この5頁の講演ノートが現在の研究と最も直接に交わる。p.2 に曲線類の関係空間と座標超平面による層別、p.3 に $H^{3,0}$ の直線の合併としての Lagrange 錐と A 模型の斉次化した prepotential の微分のグラフがある。普遍的な B 模型の錐を考え、層そのものの幾何と層を横断する特異性を鏡対称性が交換するという構想を述べる。著者自身が通常の弦模型の及ばない非 Kähler 型を意識している。普遍錐や大域的な貼り合わせの証明は書かれていない。[Morrison, Through the Looking Glass, §4 末尾](https://arxiv.org/pdf/alg-geom/9705028#page=17) もこの講演を引用する。
+- M. Kontsevich, [Mirror symmetry in dimension 3, §1.4, p.279](https://www.numdam.org/article/SB_1994-1995__37__275_0.pdf#page=6)。1995年6月の Bourbaki 講演、1996年刊。正規化した体積形式の消滅周期を節点の平滑化座標に選べば、座標ベクトルが例外曲線類への写像の核に入ることまで明記している。§3.2 では二つの錐を比較する。
 
 ## 2　節点の一つの関係空間を二方向から読む
 
@@ -160,6 +161,8 @@ $$
 
 ## 7　鏡対称性、D ブレーン、位相的弦
 
+**周期錐の交換。** [別稿](../papers/period-cones.tex)の定義3.3は、小解消の曲線類と鏡側の消滅球面の関係を比較する。同じ転移の内部での直交性とは区別する。[Wuebben, Theorem A, Proposition 3.5](https://bwuebben.github.io/papers/cy-conifold-relations/paper.pdf#page=16) は指定した Batyrev 族で admissibility、(U)、(Proj) と係数領域の条件を課し、整数関係の一致を主張するプレプリントである。正則項や全ての部分小解消の比較までを含む別稿定義4.4の図式全体についての主張はそこからは従わない。
+
 **離散データは経路を妨げ得る。** [Aspinwall–Morrison、付録 Gross, Stable Singularities in String Theory](https://arxiv.org/pdf/hep-th/9503208) は、幾何学的な平滑化が存在しても捩れにより相関関数の連続的変形が妨げられる模型を論じた。[Katz–Klemm–Schimannek–Sharpe §§3–5](https://arxiv.org/pdf/2212.08655) と [Schimannek (2025)](https://arxiv.org/pdf/2504.06115) は節点の非 Kähler 小解消で例外曲線が非零の捩れ類をもつ場合、平坦な分数 $B$ 場、非可換解消と捩れを区別する不変量を研究する。滑らかな $M_N$ では $H_2(M_N,\mathbb Z)=0$ なので、定数係数の $H^2(M_N;U(1))=0$。ここでの平坦な離散 $B$ 場は使えない。非零曲率の背景や特異中心上のデータは別である。
 
 **開弦と閉弦の比較には異なる精度の結果がある。** [Gopakumar–Vafa](https://arxiv.org/pdf/hep-th/9811131) と [Ooguri–Vafa](https://arxiv.org/pdf/hep-th/0205297) の大ランク双対性は、局所模型 $T^*S^3$ の零切断上の Chern–Simons 理論と解消 conifold 上の閉じた位相的 A 模型を結ぶ。ここでのランクは $M_N$ の $N$ と無関係である。コンパクト版では [Vafa §6](https://arxiv.org/pdf/hep-th/0008142) が全電荷の相殺を伴うブレーン・反ブレーンの機構を提案し、[Diaconescu–Florea](https://arxiv.org/pdf/hep-th/0302076) が種数零で具体例を検査した。[Diaconescu–Donagi–Pantev §§2–3](https://arxiv.org/pdf/hep-th/0506195) は射影的な crepant 解消をもつ状況で、閉弦側の prepotential の法線方向の一次変化と開弦側の鎖積分・Abel–Jacobi 写像の関係を混合 Hodge 理論で証明した。後者は本研究の相対周期を比較する有力な出発点だが、非 Kähler 両側への拡張は必要である。
@@ -170,7 +173,7 @@ $$
 
 以下は文献と [主稿](../papers/reids-fantasy.tex) の対応の整理である。主稿の各定理は研究草稿の主張として引用する。物理的な実現をその仮定や証明に用いていない。
 
-**A　共通の解析族。** [定理5.10](../papers/sections/arrangement.tex) で曲線類の関係空間 $R=\ker(\mathbb C^k\to H_2(Y,\mathbb C))$ への消滅周期写像を考えると、節点を残す条件は対応する座標が零になることである。Kontsevich p.2 に関係空間と層別の着想は既にある。先行研究との比較で焦点となるのは、部分集合ごとの同時小解消が**各部分収縮の半普遍変形を尽くす**ことと、それを使って異なる入力を一つの既約族に収容することにある。[定理5.30](../papers/sections/common-ci.tex) は $142\le N\le401$ で射影空間内の完全交叉五型について後者を主張する。これを全真空の統一や固定 $N$ の全モジュライの既約性と読み替えることはできない。
+**A　共通の解析族。** [定理5.10](../papers/sections/arrangement.tex) で曲線類の関係空間 $R=\ker(\mathbb C^k\to H_2(Y,\mathbb C))$ への消滅周期写像を考えると、節点を残す条件は対応する座標が零になることである。Kontsevich の Bonn 講演 p.2 に関係空間と層別があり、Bourbaki 講演 p.279 に消滅周期による線形化もある。先行研究との比較で焦点となるのは、部分集合ごとの同時小解消が**各部分収縮の半普遍変形を尽くす**ことと、それを使って異なる入力を一つの既約族に収容することにある。[定理5.30](../papers/sections/common-ci.tex) は $142\le N\le401$ で射影空間内の完全交叉五型について後者を主張する。これを全真空の統一や固定 $N$ の全モジュライの既約性と読み替えることはできない。
 
 **B　幅と電荷。** [主稿 (5.6)](../papers/sections/arrangement.tex) の周期の対数項は、消滅周期を $P_i=D_i z$ と書くと
 
@@ -205,7 +208,7 @@ $$
 
 ### 次に原稿と照らす箇所
 
-- 既約性の問題では Kontsevich p.2 の層別を先行する着想として扱う。各層上の半普遍性、原始格子、部分集合の包含との整合性のどこに追加の証明が要るかを明確にする。
+- 部分小解消の半普遍性と包含への両立は主稿定理5.10、正則化後の法方向の段階的縮約は別稿命題2.3を使う。鏡側の比較には飽和指数と商に移る前の境界周期も調べる。
 - [課題5](tasks/conifold.md) では対数項を差し引いた正則部分と、同じ道で運んだ相対周期を重点的に調べる。節点数や絶対周期だけを条件にした模型は $e(Z)$ や実際の中心を保証しない。物理からの示唆はこの比較に用いる。
 - [s3xs3 の代数次元零の課題](https://github.com/uedakazushi/s3xs3/blob/main/research/tasks/zero-dimension.md) では、balanced 計量の存在、束の HYM 条件、異常消去、物理的な摂動展開を順に分ける。C の定義にはどの計量条件も加えない。
 

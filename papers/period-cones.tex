@@ -1,0 +1,728 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+
+% 標準の TeX Live / MacTeX の LuaTeX-ja と和文フォントを使う。
+% 個人のホームディレクトリやOS固有のフォントパスは指定しない。
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
+
+\newtheorem{problem}[theorem]{問題}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\Nor}{\operatorname{Nor}}
+\newcommand{\Rec}{\operatorname{Rec}}
+\newcommand{\Sat}{\operatorname{Sat}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\red}{\mathbin{/\mkern-6mu/}}
+\title{節点転移で結ばれた周期錐と鏡対称性\\
+\large Kontsevich の層と横断特異性の交換の一つの定式化}
+\author{}
+\date{2026年12月29日\quad v0.73\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+正則三形式の周期錐を，階数の変化を許す整シンプレクティック格子と
+Lagrange 対応の図式として定義する．節点の消滅周期を標識して
+対数項を斉次に正則化すると，正則化後の錐の法方向の接空間も
+部分小解消に沿って段階的に縮約できる．節点の線形模型で層に沿う方向と
+横断方向が Gale 双対によって交換される範囲を決定する．さらに，
+一つの層に入射する全ての配置に共通の曲線を同定し，得られる関係格子，
+次数別の重複度と古典三次形式から別の層の周期錐を復元する予想を述べる．
+正規化した形式的な復元と逆変換を証明し，五次三次元多様体で次数二までの係数を検査する．
+幾何的な鏡の存在，無限級数の収束と大域的な解析接続は一般には仮定しない．
+\end{abstract}
+
+\section{何を交換するか}
+Bonn の講演 \cite[pp.~2--4]{phys-K} の第3頁には，個々の B 模型の錐を
+普遍的な錐の層とみなし，鏡対称性が層の形と法方向の特異性を交換するという提案がある．
+同年の Bourbaki 講演 \cite[\S1.4, p.~279, \S3.2]{cones-KB} は消滅周期による
+平滑化座標，曲線類の関係，多重被覆の寄与と二つの錐を明記している．
+Morrison \cite[\S4, p.~17]{cones-M} は無限次元の周囲空間に触れ，
+鏡での転移の向きの反転を論じている．本稿は図式による一つの精密化である．
+以下の仮定や復元則を講演者に帰属させるものではない．
+
+まず二種類の問題を分ける．一つの節点転移の近くでは，節点の標識を保った
+線形模型の上で，層に沿う平滑化と法方向の平滑化を比較できる．
+しかし同じ三次元多様体上で収縮する曲線を増やすと法方向の次元が変わる．
+従って一層の鏡を決めるには，その層に沿う多数の転移を同時に扱う必要がある．
+本稿ではこれらの転移の共通の標識を用いて有限階数の格子を復元する．
+さらに三次交叉形式と有効方向を指定し，得られる積分可能な三次テンソルから
+鏡の周期錐を予測する．この予測は大複素構造極限での周期展開によって反証可能である．
+
+\subsection*{先行研究との境界}
+Kontsevich--Soibelman \cite[\S\S9.1--9.2]{cones-KS} のように体積形式付きの変形を
+周期写像の定義域に保つ．Diaconescu--Donagi--Pantev \cite[(7)--(8)]{cones-DDP}
+は射影的小解消をもつ場合に生成関数の境界値と法微分を小解消の周期と三鎖積分に結び付けた．
+Lee--Lin--Wang \cite[Theorems 1.14, 4.1, Proposition 3.16, \S0.2]{LLW} は射影的な転移で
+二つの関係行列の直交性，周期の対数項と量子接続の対数部分の関係を示し，
+大域的な交換を問題にした．Iritani--Xiao \cite[Theorem 3.5]{cones-IX} は
+例外変数を $1$ に特殊化した量子コホモロジーの部分商を扱う．
+Casta\~no-Bernard--Matessi \cite{cones-CM} はアフィン幾何による転移を調べた．
+Wuebben のプレプリント \cite[Theorem A, Proposition 3.5]{cones-W} は
+指定された Batyrev 族で，admissibility，(U)，(Proj) と係数領域の仮定の下，
+例外曲線と鏡側の消滅球面の整数関係の一致を主張する．
+この結果の一般化や証明を仮定して局所命題を導くことはしない．
+
+主稿 \texttt{reids-fantasy.tex} の定理5.10と式 (5.6) は本稿で使う局所入力を与える．
+本稿の焦点は，斉次な正則化と面に沿う縮約の両立，標識付きの交換の定義，
+複数の配置からの復元にある．独立に検査できるように局所仮定を明示する．
+非 K\"ahler の小平滑化についての Hodge 理論には Li \cite{Li} を参照されたい．
+
+\section{B 模型の普遍的な周期錐}\label{sec:diagram}
+\subsection{層の形}
+$H$ を階数 $2n$ のユニモジュラーな交代格子，$Q$ をその形式とする．
+層の形 $\Sh$ は，複素次元 $n-1$ の滑らかな底 $B$，
+その上のこの種の局所系 $\mathbb H$，正則直線部分束 $F^3\subset\mathbb H_\C\otimes\mathcal O_B$，
+および局所的な平坦標識で書いた写像
+\[
+ \Phi:\widehat B=(F^3)^\times\longrightarrow H_\C,\qquad
+ (b,\Omega)\longmapsto[\Omega]
+\]
+である．ここで角括弧はコホモロジー類で，零切断だけを除く．
+$\Phi$ は $\C^\times$ 同変な正則 Lagrange はめ込みとする．
+同型は底の双正則写像と，このデータを運ぶ平坦な整シンプレクティック同型である．
+局所標識の変更を許し，周期の一致だけで二点を同一視しない．
+
+幾何的な例では $K_X\simeq\mathcal O_X$ である単連結コンパクト複素三次元多様体の
+局所半普遍族で $H=H^3(X,\Z)/\mathrm{tors}$ とする．
+$\partial\bar\partial$ 補題，底の滑らかさ，Kodaira--Spencer 同型を仮定すると，
+$d\Phi$ の像は体積形式による縮約と横断性から $F^2=H^{3,0}\oplus H^{2,1}$ である．
+これは $Q$ に関して等方で次元 $n$ だから，条件を満たす．
+偏極を課す版ではさらに Hodge--Riemann の符号を要求する．
+
+\subsection{許容する節点近傍}
+小解消を $Y$，節点中心を $Z$，平滑側を $X$ とする．
+有限の節点集合 $S$ と向きを選ぶ．$H$ には平滑側の格子をとり，
+交叉形式で同一視した消滅類 $\delta_i\in H$ は互いに直交するとする．
+$p_i(v)=Q(v,\delta_i)$，$c=(2\pi\ii)^{-1}$ とおく．
+周回の符号は $v\mapsto v-p_i(v)\delta_i$ とする．
+\begin{definition}\label{def:chart}
+節点近傍を与えるデータは次の通りとする．
+\begin{enumerate}
+\item 滑らかな底上の直線束の零でない部分 $\widehat U$ とその開部分
+$\widehat U^\circ$ 上の上記の周期錐をとる．全節点が残る点の近傍を考え，
+$p=(p_i(\Phi))$ は一価に延びて
+\[
+ R_\C,\qquad R=\{(Q(v,\delta_i))_{i\in S}:v\in H_\Q\}\subset\Q^S
+\]
+への沈め込みとする．$\widehat U^\circ$ は全成分非零の軌跡で稠密とする．
+各 $p_i$ の零点が第 $i$ 節点の残る条件である．
+\item 平坦標識の下，分枝を合わせると
+$\Phi+c\sum_i p_i\log p_i\,\delta_i$ は局所的に一価正則に延びる．
+これは対数部分のみを指定し，残りの正則関数は入力に含む．
+同じ超平面上での慣性は該当する変換の積であり，各ラベルは付加情報である．
+\item $I_J=\Sat_H\langle\delta_j:j\in J\rangle$，
+$H_J=H\red I_J:=I_J^\perp/I_J$ とする．正確に $J$ の座標が消える
+空でない層に沿い，それらの対数項を外した値 $h$ は $I_{J,\C}^\perp$ に入り，
+その射影 $\bar h$ は零でなく，層上で正則なはめ込みとする．幾何的な層では指定した部分小解消への
+比較も記録する．
+\end{enumerate}
+\end{definition}
+正則な部分の異なる錐を任意の非線形シンプレクティック座標変換によって
+同一視しない．向きや対数の分枝を変えるときは元の平坦標識と正則化の変更を区別する．
+$S=\varnothing$ も許す．
+
+\begin{lemma}\label{lem:surgery}
+節点手術から来る近傍では，$H_J$ は $J$ の節点を小解消した滑らかな空間の
+自由三次格子であり，$\bar h$ はその体積形式の周期である．
+また $J=S$ のとき，向きを合わせると
+\[
+ R=\ker\bigl(\Q^S\longrightarrow H_2(Y,\Q),\ e_i\longmapsto[C_i]\bigr).
+\]
+\end{lemma}
+\begin{proof}
+$J$ の手術の共通外部を $W$，局所的な平滑側と解消側を $X',Y'$ とする．
+Thom 同型で $H_4(X',W)=0$，$H_3(X',W)=\Z^J$ であり，
+$H_3(W)$ は $H_3(X')$ で全消滅球との交点が零の部分群となる．
+他方 $H_4(Y',W)=\Z^J$，$H_3(Y',W)=0$．従って $H_3(Y')$ は
+$H_3(W)$ をリンクの三次生成元で割ったものになる．この生成元は平滑側で
+$\pm\delta_j$ に移る．捩れを除くと飽和による商となり，交叉は外部で計算できる．
+外部の固定サイクルでの積分は小解消の対応する積分に収束する．
+最後に $H_2(W)\simeq H_2(Y')$ の下，対 $(X',W)$ の完全列の
+$\Z^J\to H_2(W)$ は例外曲線類を与えるので $J=S$ の結論を得る．
+\end{proof}
+
+\subsection{横断特異性と斉次な正則化}
+$\widehat U_J=\{p_j=0\ (j\in J)\}$ とし，ちょうど $J$ が消える層を
+$\widehat U_J^\circ$ と書く．横断特異性の完全なデータ $\Nor_J$ には
+この層に沿う対 $(\widehat U,\widehat U_J^\circ)$ の解析的な芽，
+判別集合とその各標識，平坦局所系，周期写像と正則化の全ての係数を残す．
+同型は層を保つ同変な底の芽の同型と，元の周期を保つ平坦な格子同型とする．
+これは層に沿って変動する芽である．法切片の高次項を分裂の選択なしに取り出す
+操作は用いない．次の命題でその内在的な一次のデータを抽出する．
+
+\begin{proposition}[斉次正則化と段階的縮約]\label{prop:reduction}
+定義\ref{def:chart}の近傍で $\widehat U_K^\circ$ の一点を固定する．
+$\eta\in I_K^\perp$ を $a=Q(\Phi,\eta)$ が零にならないように選び，
+$D_K=\sum_{i\in K}p_i^2$ とする．このとき
+\begin{equation}\label{eq:shear}
+ \Psi_{K,\eta}=\Phi+c\left\{
+ \sum_{i\in K}p_i\log(p_i/a)\delta_i-\frac{D_K}{2a}\eta\right\}
+\end{equation}
+はその点を越えて正則な斉次 Lagrange はめ込みとなる．
+$h=\Psi_{K,\eta}|_{\widehat U_K^\circ}$，$E=\operatorname{im}dh$，
+$L=\operatorname{im}d\Psi_{K,\eta}$ とおくと
+\[
+ \mathbb N_K=E^\perp/E,\qquad L_K^{\mathrm{reg}}=L/E\subset\mathbb N_K
+\]
+はそれぞれ次元 $2\rk I_K$ のシンプレクティック空間と，
+その中の $I_{K,\C}$ に横断的な Lagrange 部分空間である．
+$E$ は正則化の選択に依存せず，$L_K^{\mathrm{reg}}$ は選んだ表示の下での値である．
+
+$J\subset K$ が空でない層を与えるとする．$J$ を先に小解消し，その後に残る
+$K\setminus J$ のデータを上添字 $J$ で表す．同じ $\eta$ の像を使えば
+\begin{equation}\label{eq:stages}
+ \begin{aligned}
+ H_J\red (I_K/I_J)&\simeq H_K,\\
+ \mathbb N^J_{K\setminus J}&\simeq\mathbb N_K\red I_{J,\C},\\
+ L^{\mathrm{reg},J}_{K\setminus J}
+ &=\pr\bigl(L_K^{\mathrm{reg}}\cap I_{J,\C}^{\perp_{\mathbb N_K}}\bigr).
+ \end{aligned}
+\end{equation}
+最後の $\pr$ は第二式の縮約への射影である．これらは任意の旗で両立する．
+\end{proposition}
+\begin{proof}
+$a$ は対数項と直交し正則である．$\bar h\ne0$ と商格子の非退化性から
+$\eta$ を選べる．$K$ 以外の対数の枝を局所的に固定すれば
+\eqref{eq:shear} の延長性は仮定から従う．
+$p_i,a$ は互いに Poisson 可換な線形関数である．括弧内は
+\[
+ G(p,a)=\tfrac12\sum_{i\in K}p_i^2\bigl(\log(p_i/a)-\tfrac12\bigr)
+\]
+の $p_i,a$ 微分をそれぞれ $\delta_i,\eta$ 方向に掛けたベクトルである．
+実際 $\partial_a G=-D_K/(2a)$ となる．等方性により変換前後で $p_i,a$ は同じであり，
+$Q$ の引き戻しの交叉項は Hessian の対称性で相殺する．これは $p_i$ が従属でもよい．
+ゆえに開集合でシンプレクティックな斉次変換であり，延長後も接像は等方である．
+
+$P_K=(p_i)_{i\in K}$ の微分の階数は $r=\rk I_K$ である．
+接ベクトルが $d\Psi_{K,\eta}$ で消えれば，まず $dP_K$ で消えるから
+層に接する．層上の還元周期は定義\ref{def:chart}によりはめ込みである．
+従って接ベクトルは零で，$L$ は Lagrange である．
+$E\subset I_{K,\C}^\perp$，$E\cap I_{K,\C}=0$ かつ $\dim E=n-r$．
+ゆえに $E+I_{K,\C}$ は Lagrange で，$I_{K,\C}$ は $\mathbb N_K$ に単射に入る．
+$L\cap I_{K,\C}^\perp=E$ は $dP_K$ の核の記述にほかならず，横断性が従う．
+
+$J$ の座標を零にすると，$I_J^\perp/I_J$ 上で $p_i$ は $\delta_i$ の像に
+関する周期となる．$\Psi_{K,\eta}$ を $\widehat U_J$ に制限し射影したものは，
+残りの座標に \eqref{eq:shear} を施したものと一致する．実際，正確に $J$ のみが
+消えるところで $J$ の各項が消え，他の項は射影と可換であり，正則延長の一意性を使える．
+$E^J$ は $E$ の射影，$L^J$ は $L\cap I_{J,\C}^\perp$ の射影である．
+双方の法空間の縮約は $(E+I_{J,\C})^\perp/(E+I_{J,\C})$ となる．
+格子についても飽和した $I_J\subset I_K$ に同じ商の計算を用いる．
+いずれも代表元をそのまま送るので旗について結合的である．
+\end{proof}
+
+\begin{remark}[選択の変更]
+$\eta$ を $\eta'$ に替える．$a'=Q(\Phi,\eta')$ は
+$Q(\Psi_{K,\eta},\eta')+cD_KQ(\eta,\eta')/(2a)$ と書け，
+二つの表示の差は
+\[
+ c\sum_{i\in K}p_i\log(a/a')\delta_i
+ -\frac{cD_K}{2}\left(\frac{\eta'}{a'}-\frac{\eta}{a}\right).
+\]
+従って単元の対数だけで表示を変換できる．逆変換も正則で，枝を揃えれば
+稠密開集合上の合成則が延長する．この変換は層上で恒等である．
+正則化に使う対数の枝を単独で変えると整数の剪断が加わる．向きの反転では
+$\log(-p_i)$ に由来する半整数もあり得るため，元の格子と混同しない．
+\end{remark}
+
+\subsection{図式とその普遍性}
+シンプレクティック空間 $H_\C$ から $H_{J,\C}$ への矢を
+\[
+ \Gamma_J=\{(v,[v]):v\in I_{J,\C}^\perp\}
+ \subset (H_\C,-Q)\oplus(H_{J,\C},Q_J)
+\]
+とする．形式の差が消え次元が半分だから Lagrange 対応である．
+$\Gamma_{K\setminus J}^{J}\circ\Gamma_J=\Gamma_K$ となる．
+これは下位格子を上位格子へ埋め込む分裂を一切使わない．
+上位の境界値 $h$ も残す．例えば $\xi\in I_J^*=\operatorname{Hom}(I_J,\Z)$
+の持ち上げ $\widetilde\xi\in H$ に対し
+\[
+  Q(h,\widetilde\xi)\bmod Q_J(\bar h,H_J)
+\]
+は持ち上げによらない．ユニモジュラー性と飽和性から持ち上げが存在し，
+その差は $I_J^\perp$ に入る．分母は一般には離散でなく，加法群の商として読む．
+階数二の偏極された商では楕円曲線値となり，外部の三鎖を使うと
+主稿第6節の Abel--Jacobi 類になる．
+
+\begin{definition}[相対的な普遍錐]\label{def:uni}
+一つの宇宙を固定し，定義\ref{def:chart}を満たす幾何的近傍の小さい集まりをとる．
+開制限，同型，標識変更，部分小解消後の面で閉じる．面には
+$\widehat U_J^\circ\ne\varnothing$ のものを使う．他の $J$ では
+$\widehat U_J$ 上で恒等的に消える全ラベルを加えて同じ閉集合の添字をとり直す．
+近傍の底の写像として
+開制限の包含，同型，および $\widehat U_J\to\widehat U$ をとり，
+指定された幾何的比較を区別したまま合成，制限，旗の関係で生成する圏を
+$\mathcal C$ とする．双有理型を扱う版は，指定したフロップ等について
+体積形式と格子を保つ比較があるときだけその矢を加える．
+\emph{普遍的な B 模型の周期錐} $\mathfrak L_B(\mathcal C)$ は
+次のデータを備えた図式とする．
+\begin{enumerate}
+\item 各近傍の体積形式付きの底と全ての層の $\Sh$，入射に沿う $\Nor$，
+下位の層から上位の近傍への面写像，逆向きの縮約対応 $\Gamma$．
+\item その底の貼り合わせ
+$\mathfrak U=\operatorname*{2-colim}_{D\in\mathcal C}\widehat U_D$
+を複素解析空間の開被覆位相上の亜群値スタックでとったもの．
+\end{enumerate}
+すべての許容近傍をとる版では，同型類の代表と全比較を使う．
+この定義では図式を保持し，$\mathfrak U$ の一点に階数一定の一つの格子を要求しない．
+\end{definition}
+具体的には試験空間から各底への写像を対象，図式の矢による比較を可逆な生成射とし，
+合成の関係を入れた前スタックをスタック化する．従って任意のスタック $\mathfrak T$ に対し
+\[
+ \operatorname{Hom}(\mathfrak U,\mathfrak T)
+ \simeq\operatorname*{2-lim}_{D\in\mathcal C^{\mathrm{op}}}
+        \operatorname{Hom}(\widehat U_D,\mathfrak T).
+\]
+右辺の対象は各底からの写像と矢ごとの同型で，合成に関するコサイクル条件を満たす．
+これは生成射と降下の普遍性である．格子の縮約は可逆化しない．
+したがってこの構成から，単一の無限次元シンプレクティック空間への埋め込み，
+解析空間による表現可能性，連結性や既約性は出ない．
+
+\subsection{共通の無限次元空間での局所表示}
+一近傍内では，各層を同じ空間で表せる．まず
+\[
+ \widetilde{\mathcal L}_J
+ =\{(b,v)\in\widehat U_J^\circ\times I_{J,\C}^\perp : [v]=\bar h(b)\}
+ \longrightarrow H_\C,\qquad(b,v)\longmapsto v
+\]
+をとる．これは $\Gamma_J$ による逆像で，ファイバーは $h(b)+I_{J,\C}$ である．
+微分が消えれば，商に射影して $b$ 方向が零，従って垂直方向も零である．
+接像は商での等方性により等方で，次元は $(n-\rk I_J)+\rk I_J=n$ となる．
+従って斉次 Lagrange はめ込みを得る．旗に沿う逆像も一度にとった逆像と一致する．
+下位の錐そのものはこの逆像の $I_{J,\C}$ による商であり，境界値 $h$ は
+区別された持ち上げである．逆像全体を上位の多価周期の極限集合とはみなさない．
+
+$D=\C^{(\mathbb N)}$ を有限台の列，$D^*=\C^{\mathbb N}$ とする．
+$H_\C\oplus D\oplus D^*$ に $Q$ と評価の交代化の直和を入れる．この空間で
+$\widetilde{\mathcal L}_J\times\{0\}\times D^*$ の各接像はその直交補に等しい．
+ここでは線形代数的な意味で Lagrange と呼び，無限次元解析空間の構造は用いない．
+$H$ の階数が異なっても有限個の標準対を列の初めに移せば周囲空間は非標準的に同型となる．
+面の比較には，下位の安定化方向 $D^*$ を上位の $I_{J,\C}\oplus D^*$ に移し，
+そのシンプレクティック縮約に所定の比較を誘導する同型を使える．
+実際，$I_{J,\C}$ の基底をシンプレクティック基底に拡張して対応する対を移せばよい．
+こうした同型を全ての重なりで持ち上げや旗と両立するよう選び，さらに
+大域的に一つの標識をとれるかどうかは別の実現問題である．
+
+\section{有限個の節点で交換されるもの}\label{sec:gale}
+ここでは体を $\Q$ とし，必要なら複素化する．$A\subset\Q^D$ に対し
+$A^!$ を座標の標準内積についての直交補とする．標識付き空間とは
+$A$ と全ての $x_i|_A$ の組であり，比例する形式をまとめない．
+$!$ はこの表示に対する Gale 双対である．
+変形方向のうち最深層の接空間と体積形式のスケールを除き，$J\subset S$，
+$T=S\setminus J$ に対して
+\begin{equation}\label{eq:TN}
+ A_J(R)=R\cap\Q^T,\qquad B_J(R)=\pr_J R,\qquad
+ 0\to A_J(R)\to R\to B_J(R)\to0
+\end{equation}
+をとる．$A_J$ は $J$ を残す層に沿う相対的な接方向で，$B_J$ は横断方向である．
+実際 $dp$ は全射で，前者は $T\widehat U_J/\ker dp$，後者は
+$T\widehat U/T\widehat U_J$ と複素化後に同一視される．
+後者はさらに $\mathbb N_J/I_{J,\C}\simeq I_{J,\C}^*$ の表示である．
+
+\begin{theorem}[相対的な交換]\label{thm:gale}
+全ての $J$ で
+\[
+ \boxed{\quad A_J(R)^!=B_T(R^!),\qquad B_J(R)^!=A_T(R^!) .\quad}
+\]
+右辺の層の添字は $T$ である．各辺はそれぞれ $\Q^T,\Q^J$ の標識付き部分空間として
+等しい．より一般に $J\subset K\subset S$ に対し
+\[
+ \big(\pr_{K\setminus J}(R\cap\Q^{S\setminus J})\big)^!
+ =
+ \pr_{K\setminus J}(R^!\cap\Q^K).
+\]
+従って任意の旗で順序を逆にし補集合をとると，各区間で同じ双対性を得る．
+\end{theorem}
+\begin{proof}
+$\Q^{K\setminus J}$ の元を零で拡張する．左辺に属する条件は
+$R\cap\Q^{S\setminus J}$ を消すこと，すなわち拡張した元が
+$R^!+\Q^J$ に入ることである．$K$ の外で零なので，これは右辺の条件と同値である．
+$K=S$ または最小の集合を空にすると初めの二式を得る．
+\end{proof}
+
+\begin{remark}
+正確に $J$ のみ消える開層がある条件は $A_J(R)$ が $T$ の全座標で非零の元を含むこと，
+鏡側の条件は $A_T(R^!)$ が $J$ の全座標で非零の元を含むことである．
+座標形式のマトロイドでは，前者は $J$ が平坦集合であること，後者は
+$J$ 内のどの形式も他の形式の張る空間に入ることを意味する．
+実際，後者は各 $j\in J$ の係数が非零である $J$ 上の関係の存在を
+各 $j$ で要求し，有限個の真の超平面を避ければ一度に実現できる．
+両条件を満たすものが cyclic flat である．例えば $R=\{\sum_{i=1}^3x_i=0\}$ では
+$J=\{1\}$ の層があっても双対の対角直線に対応する開層はない．
+従って全ての開層の反同型を要求すべきではない．
+整数版では直交補を飽和格子でとり，射影像の有限指数を別に保つ．
+例えば $R_\Z=\Z(1,2)$ では $R_\Z^!$ の第一座標への射影は $2\Z$ である．
+\end{remark}
+
+\subsection{対数特異性と幾何的な鏡}
+$A\subset\Q^D$ の座標形式を $\ell_i$ とする．恒等的に零の形式は式から除き，
+標識には残す．非斉次座標で生成関数の特異部とその三階微分を
+\begin{equation}\label{eq:log}
+ [F_A^{\log}]=\left[-\frac{1}{4\pi\ii}\sum_{i\in D}\ell_i^2\log\ell_i\right],
+ \qquad
+ \mathcal Y_A^{\log}=-c\sum_{i\in D}\frac{d\ell_i^{\otimes3}}{\ell_i}
+\end{equation}
+とする．前者は一価正則な芽を法とし，後者はその極部分の代表である．
+記号 $d\ell_i^{\otimes3}$ は $(d\ell_i)^{\otimes3}$ を表す．
+これを周期から読むには，\eqref{eq:shear} の $p_i$ の一次独立な組と $a$ を
+位置座標の一部にとる．これらの微分は $L$ 上で独立である．実際 $dp$ は全射で，
+動径方向で $dp=0$，$da\ne0$ である．従って対応する等方部分空間は $L$ と交わらず，
+シンプレクティック基底の延長により $L$ に横断的な Lagrange 補空間に拡大できる．
+この表示では正則化した錐は局所的に正則関数の微分のグラフである．
+元の錐に戻すと生成関数には $-cG$ が加わり，$a=1$ の切片で \eqref{eq:log} を得る．
+例えば双対周期の対数部分は $-c\sum_i\ell_i\log\ell_i\,d\ell_i$ となる．
+$J$ に横断する特異部には $B_J(R)$ を用いる．
+$J$ の小解消後に最深層へ向かう特異部には $A_J(R)$ を用いる．
+後者は $J$ を残す開層の一般点で発散する項ではない．
+定理\ref{thm:gale}は標識から $!$ をとった後に \eqref{eq:log} を作り直す操作が
+この二つを交換することを示す．極テンソル単独に $!$ を施すことはできない．
+
+$L=\langle[C_i]\rangle_\Q$，$D(e_i)=[C_i]$ とすれば
+$R^!=D^*L^*$ であり，その座標は $t\mapsto t([C_i])$ となる．
+従って元の転移の内部で，平滑側の B 模型と解消側の例外曲線による A 模型の
+対数項は相補的な配置から生じる．実際
+\[
+ \frac{d^2}{dx^2}\left((2\pi\ii)^{-3}\Li_3(e^{2\pi\ii x})\right)
+ =-c\log(1-e^{2\pi\ii x}),
+\]
+よって $x=0$ での特異部は \eqref{eq:log} と一致する．
+これは \cite[Theorem 4.1]{LLW} の対数接続の比較と整合する．
+
+\begin{definition}[節点の鏡条件]\label{def:node}
+$X$ から $Y$ への平滑側から小解消側への転移と，逆向きの候補
+$Y^\vee$ から $X^\vee$ への転移を独立に与える．共通の節点標識があるとき，
+向きと順序を合わせて
+\[
+ R_{\mathrm{mirror}}=R^!
+ \quad\Longleftrightarrow\quad
+ \operatorname{Rel}_\Q(\delta_i^{\mathrm{mirror}})
+      =\operatorname{Rel}_\Q([C_i])
+\]
+となることを有理係数の節点の鏡条件と呼ぶ．右辺との同値は
+$\operatorname{Rel}(\delta_i)=R^\perp$ による．
+整数関係の一致，周囲格子での飽和指数および局所モノドロミーの比較は
+それぞれ明記して強める．
+\end{definition}
+定理\ref{thm:gale}だけで鏡の幾何的な転移が存在するという結論は出ない．
+例えば，平面を含む五次の十六節点の例 \cite{phys-GMS} では
+$\dim R=15$，$\dim R^!=1$ である一方，小解消の $h^{1,1}$ は $2$ である．
+従って $R^!$ が検出するのも期待される鏡の複素変形のうちの一方向にとどまる．
+
+\section{一層に入射する配置の全体からの復元}\label{sec:total}
+\subsection{何を入力するか}
+滑らかな層の一般の標識付きメンバー $Y$ を固定する．
+$Y$ を小解消としてもつ全ての許容近傍の標識を集める．
+同じ $Y$ 上の同じ曲線に対応するラベルを一つにまとめ，得られる集合を $D_Y$ とする．
+近傍の個数を数えず，同じ類の異なる曲線は区別する．
+曲線の向きは複素構造による有効方向を選ぶ．小解消を替えた場合は別の有効領域として扱う．
+局所系を動かす場合は一般点の枝でこれを行い，平行移動でラベルの置換を許す．
+$S\subset D_Y$ を実際に現れる有限配置にわたらせ，
+\begin{equation}\label{eq:univ}
+ \Lambda_Y=\Z^{(D_Y)}
+   \big/\Sat\left(\sum_S (R_S\cap\Z^S)\right),\qquad \beta_i=[e_i]\in\Lambda_Y
+\end{equation}
+とする．上の直接和では有限台だけを使う．これは全配置の有理関係を殺す
+捩れなしのラベルの受け皿として普遍的である．任意の捩れなしアーベル群への
+ラベルの割当てが全関係を満たせば，飽和部分も殺すからである．
+
+\begin{lemma}[有限配置からの格子の復元]\label{lem:lattice}
+$D_Y$ の類が $H_2(Y,\Z)/\mathrm{tors}$ を整数上生成し，
+全ての有限台の有理関係が許容配置の関係の和なら，
+$\beta_i\mapsto[C_i]$ は $\Lambda_Y\simeq H_2(Y,\Z)/\mathrm{tors}$ を与える．
+第二条件には，各有限部分集合が一つの許容配置に含まれることが十分である．
+また，ある有理基底となるラベル集合 $B$ があり，
+各 $i\notin B$ について $B\cup\{i\}$ を含む配置があれば十分である．
+\end{lemma}
+\begin{proof}
+類への準同型の核は飽和しており，仮定から有理化後の核は \eqref{eq:univ} の分母の
+有理化である．最後の十分条件では各 $e_i$ を $B$ の線形結合に帰着すると
+$B$ 自身には関係が残らない．
+\end{proof}
+
+ここから先は，この格子が有限生成自由で，関係の不足や指数があるときは
+必要な修正を独立に与えるとする．次の追加データと仮定を明記する．
+\begin{enumerate}
+\item $\Lambda=\Lambda_Y$ 上に正の次数を与える $d\in\Lambda^*$ と，
+$\beta_i$ を含む加法モノイド $P\subset\Lambda$ を選ぶ．
+$d$ は $P\setminus0$ で正，各次数以下の元は有限個とする．
+各ラベルは非零で，次数有界なラベルは有限個とする．
+\item $V=\operatorname{Hom}(\Lambda,\C)$ に古典三次形式
+$C_Y\in\operatorname{Sym}^3 V^*$ を与える．通常は $H^2(Y)$ 上の三重交叉である．
+これは対数部分から復元した量ではない．
+\item \emph{節点だけの版}では $n_\beta=\#\{i:\beta_i=\beta\}$ とする．
+\emph{重み付きの版}では，節点の寄与に加え，退化した曲線の仮想的な寄与などを
+鏡の周期から独立に指定する．例えば種数零の Gromov--Witten 数を用いるなら，
+$N_\gamma=\sum_{k\beta=\gamma}n_\beta/k^3$ によって総重みを定め，
+節点で既に数えた寄与は重ねて足さない．
+\end{enumerate}
+以上を $\mathcal D_Y=(\Lambda,P,d,C_Y,(n_\beta)_\beta)$ と書く．
+節点だけの版が種数零を尽くすことは一般には仮定できない．
+関係だけを記録したい場合は条件の成否にかかわらず第\ref{sec:gale}節で止められる．
+
+\subsection{対数部分からの正規化}
+有限個のラベルをとっても，原点での対数項は任意の正則関数を足しても変わらない．
+さらに同じ直線上の $m\beta$ は原点では $m^2$ 倍の極しか与えない．
+そこで次の\emph{整数周期による延長規則}を追加する．
+標識 $\beta$ ごとに $\beta(t)\in\Z$ の全平行移動上で
+\eqref{eq:log} と同じ極を指定する．有限打切りについてこの条件を
+有理関数の問題として解く．この規則は一つの解析的な芽からの必然的帰結ではない．
+
+\begin{theorem}[有限次数での一意性と逆変換]\label{thm:reconstruct}
+$T=\operatorname{Hom}(\Lambda,\C^\times)$，$q^\beta=\exp(2\pi\ii\beta(t))$ とする．
+$0<d(\beta)\le m$ に限り，対数接束の自明化 $T_T=T\times V$ に関して次を課す．
+\begin{enumerate}
+\item $T$ 上の有理対称三次テンソルで，$\beta(t)=k\in\Z$ に沿う主部は
+$-c\,n_\beta\,\beta^{\otimes3}/(\beta(t)-k)$ の和，それ以外に極因子はない．
+\item 任意の一径数部分群の一般の平行移動に沿い両端で有界とし，
+$q^\beta=q_0^\beta s^{d(\beta)}$，$s\to0$ の極限を $C_Y$ とする．
+\end{enumerate}
+解はただ一つで，
+\begin{equation}\label{eq:Y}
+ \mathcal Y_m=C_Y+\sum_{0<d(\beta)\le m}
+ n_\beta\,\beta^{\otimes3}\frac{q^\beta}{1-q^\beta}.
+\end{equation}
+次数ごとの極限 $\mathcal Y$ は $P$ の完備モノイド環上の形式級数で，
+独立な平坦変数 $t$ に関する三階微分として
+\begin{equation}\label{eq:F}
+ F_{\mathcal D_Y}(t)=\tfrac16 C_Y(t,t,t)
+     + c^3\sum_{\beta\ne0} n_\beta\Li_3(q^\beta),
+ \qquad \Li_3(u)=\sum_{j\ge1}u^j/j^3
+\end{equation}
+から得られる．規格化した $\mathcal Y$ から $C_Y$ と全ての重みを一意に回収できる．
+\end{theorem}
+\begin{proof}
+$\exp(2\pi\ii x)/(1-\exp(2\pi\ii x))=-c/x+O(1)$ を用いれば
+\eqref{eq:Y} は極条件を満たす．各項は一般の平行移動上で両端に有限極限をもち，
+指定した端で消える．二解の差の各成分は滑らかな代数トーラスで余次元一の極を
+もたず，Laurent 多項式である．有限台の異なる指標を分離し，非零指標の重みが
+非零になる一径数部分群を選ぶと，有界性から定数以外の成分はすべて消える．
+その定数も端の条件で零である．
+
+正の次数により $q^\gamma$ の係数は $m\ge d(\gamma)$ で安定する．
+$\partial_v q^\gamma=2\pi\ii\gamma(v)q^\gamma$ を三回使うと
+\eqref{eq:F} の三階微分が得られる．定数項は $C_Y$ であり，
+\begin{equation}\label{eq:inverse}
+ [q^\gamma]\mathcal Y=A_\gamma\gamma^{\otimes3},\qquad
+ A_\gamma=\sum_{k\beta=\gamma}\frac{n_\beta}{k^3},\qquad
+ n_\gamma=\sum_{k\beta=\gamma}\frac{\mu(k)}{k^3} A_\beta .
+\end{equation}
+$\mu$ は M\"obius 関数である．最後は約数和の反転で従う．
+\end{proof}
+
+\begin{remark}
+極は有限打切りごとに指定した．無限和の解析接続の極がその和集合に等しいという
+主張は含まない．逆変換が戻すのは類ごとの総重みであり，
+同じ類のどの二曲線が交わるか，どの収縮が同時に実現するかは戻らない．
+\end{remark}
+
+\subsection{鏡条件の定式化}
+$\Rec(\mathcal D_Y)$ を，$W=\C\oplus V$ に対して
+\begin{equation}\label{eq:rec}
+  \operatorname{Graph}d\bigl((X^0)^2 F_{\mathcal D_Y}(X/X^0)\bigr)
+  \subset W\oplus W^*,\qquad X^0\ne0
+\end{equation}
+と定める．まずは $t=X/X^0$ と指数変数 $q$ を用いた大体積端での形式的な式である．
+係数環を $\sum_{\gamma\in P} f_\gamma(t)q^\gamma$，$f_\gamma\in\C[V]$ とし，
+次数で完備化する．形式微分は多項式の微分と定理\ref{thm:reconstruct}の
+指数変数の微分の和とする．収束時は開領域での
+斉次 Lagrange はめ込みとして読む．三階微分で消える二次以下の多項式は
+斉次化すると定数係数の対称行列による線形シンプレクティック剪断になる．
+以下の基本版はこの曖昧さを許す．整構造を比較する版では格子と二次項の規格化も
+別に固定し，格子を保つ変換だけを許す．
+
+\begin{definition}[層の幾何と横断特異性の交換]\label{def:mirror}
+幾何的に独立に指定した二層 $Y,Y^\vee$ の各々に
+$\mathcal D$ と，比較に使う B 模型の境界点，平坦標識，非零の基準周期，
+対数周期比による特殊座標を指定する．後者は大複素構造極限の側で使う．
+整数平行移動のモノドロミーと，指数変数の先頭係数を比較の前に固定する．
+座標の同定は格子の同定から誘導する．係数を合わせるための任意の座標変換は許さない．
+\begin{enumerate}
+\item \emph{形式的な交換}とは，これらの端で
+\begin{equation}\label{eq:mirror}
+ \boxed{\qquad
+ \Sh(Y^\vee)\simeq\Rec(\mathcal D_Y),\qquad
+ \Sh(Y)\simeq\Rec(\mathcal D_{Y^\vee})\qquad}
+\end{equation}
+が平坦線形シンプレクティック同型の下で成立することとする．
+具体的には特殊座標での B 模型の生成関数を $f_B$ と書く．
+その三階微分が相手側の \eqref{eq:Y} の形式極限と一致することを両方で課す．
+ここで生成関数は斉次周期を $(X^I,F_I)$ として
+$d\mathcal F=\sum F_I dX^I$，$f_B=\mathcal F(1,t)$ で定める．
+この規約では $Q(\Pi,\partial^3\Pi)=-\partial^3 f_B$ である．
+\item \emph{解析的な交換}では両辺の収束と，指定された解析接続領域の普遍被覆上での
+周期写像の同値を求める．底の同型と平坦な同型が指定したデッキ変換および
+モノドロミーを絡めることも課す．
+\item \emph{図式での交換}では，指定した転移の系と逆向きの転移の系の間で
+標識を含む対応を与える．各辺で定義\ref{def:node}を課し，両側に存在する
+旗では補集合を逆順にとる．加えて，$\Rec$ 側にも該当する境界で
+定義\ref{def:chart}の延長と縮約が存在し，下位の $\Rec$ になることを課す．
+具体的に，B 側の一つの上位層と下位層を $U,V$，各々に対応する鏡側から復元した錐への
+比較を $m_U,m_V$ とする．消滅格子 $I$ を復元側の指定格子 $I'$ に送って
+\[
+       (m_U\red I)\circ b_{UV}=b'_{UV}\circ m_V
+\]
+を要求する．ここで $b_{UV}:H_V\to H_U\red I$ と $b'_{UV}$ は指定した境界同型，
+$m_U\red I$ は商への誘導写像である．底の面写像も可換とし，
+縮約前の周期の芽を対応させる．すなわち平坦標識を移した後に
+\eqref{eq:shear} の正則化の全 Taylor 係数が一致することを求める．
+同じ条件を両方向で全ての旗に課し，二度の対応は元の標識に戻るものとする．
+\end{enumerate}
+\end{definition}
+
+\paragraph{形式的な交換の判定法．}
+両側の $f_B$ が上記の係数環に入るとする．固定した特殊座標で，
+$\partial^3 f_B$ の定数項が相手の $C$ で，各非零指標 $\gamma$ の係数が
+定数倍 $A_\gamma\gamma^{\otimes3}$ であり，\eqref{eq:inverse} による重みが
+相手の重みと全て一致することが必要十分である．実際，これで三階微分は一致する．
+差の定数指標は二次以下である．$\gamma\ne0$ に対して $\gamma(v)\ne0$ を選ぶと
+$\partial_v+2\pi\ii\gamma(v)$ は多項式上で可逆である．多項式の各有限次数で
+微分は冪零だからである．従って差の正の次数の係数は零であり，
+残る自由度は既述の線形剪断だけである．これは複素係数での判定である．
+
+従って $(\Lambda,P,d)$ を固定し，$C$ と複素数の総重みだけを残したデータと，
+上の係数条件を満たす形式錐の二次以下を法とした類の間で
+$\Rec$ は全単射である．逆を $\operatorname{Inv}$ と書けば
+\[
+ (L,\mathcal D)\longmapsto
+ \bigl(\Rec(\mathcal D),\operatorname{Inv}(L)\bigr)
+\]
+は二側の固定した格子を入れ替える対合になる．これが層の形と横断データを
+交換する最も小さい形式的な模型である．その定義域のうち幾何的に実現する組が
+この対合で閉じるか，さらに失われた入射や持ち上げを復元できるかは別の問いである．
+
+\begin{conjecture}[節点のデータからの復元，限定版]\label{conj:mirror}
+正整数 $m$ を固定する．次の範囲で \eqref{eq:mirror} の一方の等式を
+次数 $m$ まで予想する．両方の仮定があれば二方向で課す．
+両側が滑らかな射影的 Calabi--Yau 三次元多様体である Batyrev の双対な
+四次元反射的多面体の反標準超曲面族をとり，滑らかな極大射影的クレパント
+細分による模型と対応する大複素構造端を固定する．
+両側でトーリック因子が二次コホモロジーを張り，多項式変形が全複素変形を与えるとする．
+標識はトーリックな関係格子と単項式・因子対応により選び，
+基本周期の定数項を $1$，鏡座標の先頭単項式の係数を $1$ に規格化する．
+入力側 $Y$ の非常に一般のメンバーで次数 $m$ までのラベルに補題\ref{lem:lattice}の仮定と次数有限性を課す．
+次数 $m$ 以下の全ての既約有理曲線が許容配置に入る埋め込まれた $(-1,-1)$ 曲線で，
+異なる二曲線の次数の和が $m$ 以下なら互いに交わらないとする．
+このとき節点だけの重みを使う．
+\end{conjecture}
+この限定版は，対応する種数零の鏡定理（例えば \cite{cones-G} の超幾何級数と B 周期の同定を含めたもの）と通常の孤立曲線の多重被覆公式が
+その規格化で適用できれば従う．実際，次数 $m$ 以下の連結な非定数種数零安定写像の像は
+一本の曲線に入り，次数 $k$ の寄与は $1/k^3$ となる．
+従って新しい鏡定理の主張ではない．一般の五次では下記の通り次数五で曲線仮定が破れる．
+より広い族では，例外的な曲線を含む総重みの独立な構成を要する．
+その上で逆向きの節点転移の実現と定義\ref{def:mirror}の図式での交換を
+要求するのが強い問題である．幾何的な鏡対は外から指定し，二つの級数が一致することを
+鏡対の選別条件にはしない．
+
+\section{二つの検査と残る問題}
+\subsection{五次の次数二までの交換}
+一般の五次三次元多様体 $Y$ と標準的な鏡五次をとる．
+直線と滑らかな二次曲線の本数はそれぞれ $2875$ と $609250$ である
+\cite[\S3]{cones-Katz}．これらの曲線は剛で法束は $\mathcal O(-1)^{\oplus2}$，
+この範囲で交わる二本はない \cite[Theorem 4.1]{cones-JK}．
+直線の類を $\beta$ とすると二次曲線の類は $2\beta$ である．
+一本の直線を固定し，他の直線または二次曲線と組にする．
+曲線類は整数生成し，関係 $(1,-1)$ または $(2,-1)$ は両成分非零である．
+従って主稿定理5.10の状況で各対が許容近傍を与え，補題\ref{lem:lattice}が適用できる．
+比較の要点は，同一の直線を多数の対のそれぞれで数えないこと，及び
+$2\beta$ の標識が対の関係式から読めることである．
+古典三次形式を $5$ に固定すると，\eqref{eq:Y} は
+\[
+ 5+2875\,\frac{q}{1-q}+8\cdot609250\,\frac{q^2}{1-q^2}
+ \equiv 5+2875q+4876875q^2\pmod{q^3}.
+\]
+
+比較のために，曲線数と独立に鏡五次の Picard--Fuchs 周期を用いる
+\cite[\S3.3]{cones-KB}, \cite[(1)--(10)]{cones-AV}．
+$h_j=\sum_{k=1}^j1/k$，$a_j=(5j)!/(j!)^5$ とし，
+\[
+ I_0=\sum_{j\ge0}a_j x^j,\quad
+ \log(q/x)=\frac{5\sum_{j\ge1}a_j(h_{5j}-h_j)x^j}{I_0},\quad
+ \mathcal Y_B=\frac{5}{(1-5^5x)I_0^2(x\,d\log q/dx)^3}
+\]
+と規格化する．定数項と $q/x\to1$ は比較の前に固定した．
+$I_0=1+120x+113400x^2+O(x^3)$，
+$\log(q/x)=770x+717825x^2+O(x^3)$ を代入し，
+$x=q-770q^2+O(q^3)$ に戻すと上の二係数を得る．
+逆に $(4876875-2875)/8=609250$ である．
+これは既知の鏡計算を標識の復元の検査に使ったものである．
+
+\texttt{scripts/period\_cones.py} は両側を有理数で計算する．
+幾何側は $\operatorname{Gr}(2,5)$ の $\operatorname{Sym}^5 U^*$ と
+$\operatorname{Gr}(3,5)$ 上の $\mathbb P(\operatorname{Sym}^2 U^*)$ における
+\[
+ \operatorname{Sym}^5 U^*/(\mathcal O(-1)\otimes\operatorname{Sym}^3 U^*)
+\]
+の最高 Chern 数である．$U$ は各普遍部分束，射影化は直線をとる．
+五次式を各直線，または各平面上の二次曲線に制限する束なので，零点が該当する曲線を表す．
+どちらも大域生成され階数は底の次元に等しい．特異二次曲線の軌跡は真の閉集合なので
+一般の切断の零点を含まない．固定点公式で $U^*$ の重み集合を $A$，
+五つの重み全体を $B$ とし，次数 $d$ の単項式の重みの多重集合を $M_d(A)$ とする．
+各 $A$ で分子は $\prod M_5(A)$，分母は $\prod_{x\in A,y\in B\setminus A}(x-y)$．
+二次曲線ではさらに各 $a\in M_2(A)$ ごとに分母を
+$\prod_{b\in M_2(A),b\ne a}(b-a)\prod_{b\in M_3(A)}(a+b)$ 倍して足す．
+計算では $M_2(A)$ に重複がない二組の重みを使った．
+
+なお Johnsen--Kleiman \cite{cones-JK} が紹介した Vainsencher の計算によれば，一般の五次には
+六節点をもつ平面五次有理曲線が $17\,601\,000$ 本存在する．
+曲線上の節点と三次元空間の節点は別物である．これらは定義\ref{def:chart}の
+小解消の例外直線としては数えられない．従って滑らかな埋め込み曲線だけで
+全次数を尽くすという仮定は，この例でも成立しない．
+
+\subsection{階数四と非 K\"ahler 境界}
+主稿定理6.1の $\delta_i=m_i\delta$ で $\delta$ を原始とする．
+$p_i=m_i z$ とすれば $\kappa=\sum_i m_i^2$ に対し，特殊座標で
+\[
+ [F^{\log}]=[-\kappa z^2\log z/(4\pi\ii)].
+\]
+幅 $245$ の例は $(|m_i|=1,2,3,4,5,6)$ の重複度が順に
+$(8,7,2,5,3,1)$ で，標識は $26$ 個，$R$ は一次元，$R^!$ は $25$ 次元である．
+幅だけからは標識は復元できない．例えば $245$ 個の係数 $1$ でも同じ特異部となる．
+この例示は線形模型についてであり，後者の幾何的実現を主張しない．
+また一次元の $F^{\log}$ に $\lambda z^3$ を加えれば，固定した標識で
+正則な三階微分は $6\lambda$ だけ変わる．対数項だけで錐全体は決まらない．
+
+主稿定理8.1が求める $M_2$ の原始一節点境界では $R=\Q$，$R^!=0$ である．
+双対側では必ず零となる座標を，平滑化できる節点として扱えない．
+小解消が $M_1$ なら例外曲線類は零で，正の次数を選ぶこともできない．
+従って図式にはこのような B 側の近傍を許しても，
+その逆向きの通常の鏡転移を要求する範囲からは外す．
+実際の中心の存在と $\dim\operatorname{Ext}^1_Z(\Omega_Z^1,\mathcal O_Z)=1$ は
+依然として別の問題である．
+
+\subsection{未解決の拡張}
+一つの課題は，特異な曲線像や交わる曲線に対応する新しい境界の標識と重みを
+相手の周期を使わずに定めることである．もう一つは
+\eqref{eq:mirror} に対して，転移の順序を替える閉路に沿い，
+正則部分や境界の持ち上げまで含めて同じ比較が得られるかを確かめることである．
+周期写像の像を同一視するだけでは，フロップで変わる複素構造や
+三次格子に自明に作用するモノドロミーを見落とす．
+また，本稿は種数零を扱い，Bonn 講演第4頁の Fourier 変換の方程式を仮定していない．
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
