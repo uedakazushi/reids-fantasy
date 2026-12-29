@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.02　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.03　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -13,6 +13,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 弦理論との関係と一次文献を調べる | [弦理論と Reid の構想](research/string-theory.md)・[主稿 §1.1](papers/reids-fantasy.tex) |
 | 普遍的な B 模型の周期錐を定義し、鏡での交換を判定する | [別稿](papers/period-cones.tex) の命題2.3・定理3.1・定義4.4。局所の縮約と線形な交換には証明がある。正則項までの復元には追加条件を課し、大域的な交換は未解決 |
 | 孤立有理 Gorenstein 特異点の平滑化成分とリンク周期を求める | [平滑化成分の独立稿](papers/smoothing-components.tex)・[大域での下限](papers/sections/rigid.tex) |
+| 局所の変分の符号、写像トーラスの第二 Chern 類を調べる | [変分形式と絡み数](papers/link-variation.tex)・[大域の公式](papers/sections/link-global.tex) |
 | 局所の変分写像と幅を混合面積で計算する | [トーリック三次元特異点の変分写像と混合面積](papers/toric-variation.tex)・[面積と全域木の検算](scripts/toric_variation.py) |
 | 第三 Betti 数四の平滑化で節点を判別する | [第三 Betti 数四の平滑化と孤立完全交叉](papers/isolated-boundaries.tex)・[交叉形式と周期の検算](scripts/isolated_boundaries.py) |
 | 節点境界を小解消して $M_1$ に移る | [課題 5 の方針・ノート](research/tasks/conifold.md)・[主稿 §8](papers/sections/primitive-boundary.tex) |
@@ -52,6 +53,8 @@ A の共通収縮先、B の周期と変形成分、C の存在問題を同じ�
 - [algebraic-specialization](https://github.com/uedakazushi/algebraic-specialization) で[一般の固有平坦族の代数次元と Moishezon 性の特殊化](https://github.com/uedakazushi/algebraic-specialization/blob/main/papers/algebraic-specialization.tex)を扱う。節点境界での次元差の計算と直接証明は本リポジトリの[定理 8.20・系 8.21](papers/sections/effective-limit.tex)にある。
 
 ## M₂ の境界から M₁ を構成する
+
+[独立稿「孤立三次元特異点の平滑化の変分形式」](papers/link-variation.tex) 定理 1.1・3.5。孤立有理 Gorenstein 三次元特異点の任意の平滑化で、三次交叉形式の根基に変分の逆像との交叉で正定値な形式を定めた。全空間のリンクでの絡み数を、二重交叉面上の原始的な $(1,1)$ 類の交叉数で計算する。三次交叉形式が零で被約平滑化成分が余次元一で正則なら、[定理 4.4](papers/sections/link-arrangement.tex) により変分は超平面の周回の和で、重みは横断変形の全空間のリンクの $H_3$ の位数。[定理 5.2・系 5.3–5.4](papers/sections/link-global.tex) で、幅と第二 Chern 類の可除性、三周で閉じるフロップの端と変形成分の障害をこの範囲に拡張した。$b^{1,1}=0$ はこの局所条件の十分条件である。
 
 [独立稿「トーリック三次元特異点の変分写像と混合面積」](papers/toric-variation.tex) 定理 1.1・4.1・5.1・5.4。孤立 Gorenstein トーリック三次元特異点の平滑化で、境界を固定した相対三次サイクルの変化は、Minkowski 分解の各対に混合面積と高さの差の回転数との積を置いたグラフの Laplace 形式である。標準束自明で $b_3=4$、$\partial\bar\partial$ 補題が成立する滑らかな側から、孤立完全交叉、このトーリック特異点、次数五の del Pezzo 錐を許す。最後の錐では[五つの消滅球面と周回](papers/sections/toric-five.tex)が $A_4$ の双対格子の最短ベクトルと、滑らかな写像類の自由アーベル部分群 $\mathbb Z^5$ を与える。三次の周回が無限位数なら特異点はトーリックまたはこの錐に限られ、幅を原始消滅周期の位数で割った値が 1 なら原始一節点に限る。三周で閉じるフロップの端と変形成分の障害もこの範囲に拡張した。[主稿定理 7.1](papers/sections/rigid.tex) の $b_3=2$ の障害では他の特異点の併存も許す。
 

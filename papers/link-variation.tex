@@ -1,0 +1,387 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\Delta}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\T}{\mathcal T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\KS}{\mathrm{KS}}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\coker}{Coker}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\PD}{PD}
+\DeclareMathOperator{\tors}{tors}
+\newcommand{\link}{\operatorname{lk}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\title{孤立三次元特異点の平滑化の変分形式\\
+\large 全空間のリンクと二重交叉面}
+\author{}
+\date{2026年12月30日\quad v1.03\quad 研究草稿}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+孤立有理 Gorenstein 三次元特異点の平滑化について，Milnor ファイバーの
+三次交叉形式の根基に正定値な有理対称形式を与える．これは
+相対サイクルを一周させる変分写像の逆像と絶対サイクルとの交叉である．
+全空間のリンクでの絡み数に移すと，任意の射影的な対数的解消の
+二重交叉面で，原始的な $(1,1)$ 類の負の交叉形式の重み付き和として計算できる．
+特に局所の三次交叉形式が零なら変分は正定値である．
+さらに被約平滑化成分が余次元一で正則なら，三次に寄与する判別因子の係数を
+局所全空間のリンクの三次ホモロジーの位数で与える．
+第三 Betti 数四のコンパクトな平滑化では，この記述から
+整モノドロミーの幅と円周上の第二 Chern 類に共通の可除性が従う．
+\end{abstract}
+
+\section{境界の三次サイクルと変分写像}
+
+$(X,o)$ を複素三次元の孤立有理 Gorenstein 特異点とする．
+円板上の任意の平滑化 $f:(\mathcal X,o)\to(\D,0)$ をとる．
+$F$ をコンパクトな Milnor ファイバー，$L$ を境界とする．
+$L$ は中心のリンクでもある．中心の特異点から離れた襟の族は円板上の
+束なので，境界を固定して正の向きに一周した写像 $g:F\to F$ をとれる．
+まず係数を有理数とし，
+\[
+  H=H_3(F),\qquad H'=H_3(F,L),\qquad
+  R=\rad H=\im(H_3(L)\longrightarrow H)
+\]
+とおく．$R$ は $H$ 上の三次交叉形式の根基である．
+完全対 $\pair{\ }{\ }:H\times H'\to\Q$ の符号は，
+一つの通常二重点の横断変形での変分が
+$c\mapsto\pair{\delta}{c}\delta$ となるように選ぶ．$\delta$ は消滅球面である．
+境界つき鎖を動かした差により
+\[
+               \Var:H'\longrightarrow H,\qquad
+                    c\longmapsto[g(c)-c]
+\]
+とする．絶対三次での周回が恒等であっても，この変分が零とは限らない．
+
+\begin{theorem}\label{thm:positive}
+$R\subset\im\Var$ であり，次の式は $R$ 上の正定値対称形式を定める．
+\begin{equation}\label{eq:inverse}
+        B(x,y)=\pair{x}{c_y},\qquad \Var(c_y)=y .
+\end{equation}
+特に $H=R$ なら $\Var$ は同型で，
+$(c,d)\mapsto\pair{\Var(c)}{d}$ は $H'$ 上の正定値対称形式である．
+\end{theorem}
+
+第\ref{sec:formula}節の式~\eqref{eq:formula} が $B$ の計算法を与える．
+全空間の滑らかさ，中心の完全交叉性，大域的な射影的退化への埋込みは不要である．
+より一般に第\ref{sec:formula}節までの証明に使う有理性は，中心と全空間の被約例外因子 $D,E$ についての
+$H^1(D,\OO_D)=H^2(D,\OO_D)=H^1(E,\OO_E)=0$ で足りる．
+ここでは正規で，両者とも原点外で滑らかであるとする．
+
+\paragraph{既知の計算との関係}
+節点では Picard--Lefschetz 公式により係数は一である．
+トーリック特異点の Minkowski 分解では，混合面積を辺の重みとする
+グラフの Laplace 形式が変分を与える \cite[定理1.1]{lv-tv}．
+また次数五の del Pezzo 錐では，Wuebben \cite[\S3.1]{tv-W3} の
+判別超平面に対応する周回を $A_4$ の格子で計算できる
+\cite[定理5.1]{lv-tv}．
+一般の平滑化では，リンクの半純粋性
+\cite[(1.4)，定理1.6]{rf-FL} と開本の完全列から
+$R\subset\im\Var$ が従う \cite[補題6.2]{lv-sc}．
+本稿ではこの開本に載せた二つのサイクルの絡み数を，
+解消上の相対交叉数で表す．二重交叉面で Hodge 指数定理を使うために，
+各面上の次数を同時に零とする必要がある．
+これを三重交叉曲線の類と双対複体の一次ホモロジーを使って行う．
+重複度を保ったまま計算するため，半安定化のための底変換を要しない．
+
+第\ref{sec:arrangement}節では絶対三次が全て境界から来て，
+さらに被約平滑化成分が余次元一で正則なときを扱う．
+\cite[定理1.2，6.3，7.1]{lv-sc} と組み合わせ，
+リンク周期座標での超平面ごとに整係数の変分を決める．
+$b^{1,1}=0$ はこの仮定を満たす十分条件である．
+第\ref{sec:global}節の大域の周回公式は，局所のリンクの余接束の
+第二 Chern 類から，写像トーラスの第二 Chern 類の取り得る値も制限する．
+これにより三周で閉じるフロップの例 \cite[定理1.1]{ib-ram} に対し，
+有限底変換後にも許されない特異点の範囲が広がる．
+
+\section{開本での絡み数}\label{sec:open}
+
+$M$ を全空間 $\mathcal X$ の七次元のリンクとする．
+以下では解消は全て射影的にとり，原点外では同型とする．
+\begin{lemma}\label{lem:binding}
+$H_3(L)\to H_3(M)$ は零である．従って $R\subset\im\Var$ である．
+\end{lemma}
+\begin{proof}
+中心と原点を同時に対数的に解消し，全空間の例外因子を $E$，
+中心の狭義変換を $Z$，$D=Z\cap E$ とする．
+$E$ は被約とし，中心の全変換の台は単純正規交叉とする．
+全空間が滑らかでも原点をブローアップしておく．
+$H^3(E)\to H^3(M)$ は四次元の半純粋性により全射である．
+$H^3(L)$ への合成は $H^3(D)$ を通り，後者の重さは三以下である．
+一方，三次元の半純粋性により $H^2(D)\to H^2(L)$ は全射であり，
+$H^2(D,\OO_D)=0$ により $H^2(D)$ は純粋な型 $(1,1)$ である．
+従って $H^3(L)$ は双対性から純粋な型 $(2,2)$ であり，
+$H^3(D)\to H^3(L)$ は零である \cite[(1.1)--(1.5)，定理1.6]{rf-FL}．
+これで第一の主張が従う．中心の有理性から $D$ に関する消滅が従い，
+全空間の有理性と $H^1(E,\OO_E)=0$ も
+\cite[第3節]{lv-sc} の随伴の証明と \cite[補題1.1]{rf-FL} による．
+
+Milnor 球と十分小さい閉円板の積で切った全空間の境界は，$g$ の
+写像トーラスに $L\times\D$ を貼った開本であり，$M$ を与える．
+このモデルの詳細は \cite[補題6.2]{lv-sc} を参照．
+一ページで割ると $F/L$ の被約懸垂になるから，向きをそろえて
+\begin{equation}\label{eq:open}
+ H_4(M,F)=H_3(F,L)\xrightarrow{\ \Var\ }H_3(F)
+             \longrightarrow H_3(M)\longrightarrow H_2(F,L)=0
+\end{equation}
+が完全である．変分との同一視は区間に沿って掃いた鎖の境界による．
+最後の消滅は Poincar\'e--Lefschetz 双対性と $F$ の内部が Stein であることによる．
+第一の主張を使えば第二の主張が従う．
+\end{proof}
+
+$u,v\in H^2(L)$ に対し，$L$ 内の双対三次サイクルを $a,b$，
+その $F$ での類を $x,y$ とする．$a$ を一つのページの内部に少し押したものを
+$a^+$ と書く．この押出しは底の正の実半径方向を使う．
+補題~\ref{lem:binding} により $a^+$ と $b$ の $M$ における
+有理絡み数が定義される．
+
+\begin{lemma}\label{lem:link}
+$\link_M(a^+,b)$ は，次元と向きの規約だけによる共通の符号を除き，
+$\pair{x}{c_y}$ に等しい．特に \eqref{eq:inverse} は $c_y$ によらない．
+\end{lemma}
+\begin{proof}
+$F$ を，$a^+$ を置いたページとは異なる角度のページにとる．
+$c_y$ をそこから一周させる．開本の綴じ目上で境界は固定されるから，
+掃いた四次鎖の境界は向きの符号を除き $\Var(c_y)$ の代表である．
+この代表と $b$ の差をもとのページ内の四次鎖で埋める．
+追加した鎖は $a^+$ と交わらない．掃いた鎖との交叉数は押出し先の
+ページで $a^+$ と移動した $c_y$ の交叉数であり，これが所要の対である．
+境界をもつ鎖の掃引は \eqref{eq:open} と同じく，境界上の区間を一点に
+潰すモデルでよい．
+\end{proof}
+
+\section{解消上の交叉数}\label{sec:formula}
+
+解消 $\pi:\mathcal Y\to\mathcal X$ 上で
+\[
+   \operatorname{div}(f\circ\pi)=\sum_{i=0}^n m_iY_i,\qquad
+        Y_0=Z,\quad m_0=1,\quad E=\bigcup_{i=1}^nY_i
+\]
+と書く．$Y_{ij}=Y_i\cap Y_j$ は空でないときコンパクトな滑らかな曲面の
+直和である．三重交叉以上も同様の添字で書く．
+$\mathcal Y$ をリンク $M$ の内側で切って得る八次元多様体を $W$ とする．
+角を丸める操作は略記する．$W$ のホモロジーは $E$ の，
+$Z\cap W$ のホモロジーは $D$ のものである．
+実際，球を十分小さくとれば解消前の原点外は対 $(M,L)$ と区間との積である．
+その襟を取り除いても同じことと，例外集合の管状近傍への縮約を使えばよい．
+$Y_0$ とその $W$ 内の部分を同じ記号で表す．
+
+$i$ 番目の成分に二次類 $a_i$ を置いた組を $a_\bullet$ と書く．
+その双対を各成分から押し出した四次鎖の和を $A(a_\bullet)$ とする．
+$i=0$ の双対は $L$ を境界に許す．二組に対し
+\[
+ \begin{split}
+   (\partial a)_{ij}&=a_j|_{Y_{ij}}-a_i|_{Y_{ij}},\\
+   Q(a_\bullet,b_\bullet)
+     &=\sum_{i<j}m_i m_j
+               \int_{Y_{ij}}(\partial a)_{ij}(\partial b)_{ij}
+ \end{split}
+\]
+とおく．ここで $\partial$ は成分間の差であり，複素微分ではない．
+重複度を掛けた鎖 $A((m_i a_i)_i)$ を $A_m(a_\bullet)$ と書く．
+
+\begin{lemma}\label{lem:intersection}
+二つの鎖 $A_m(a_\bullet),A_m(b_\bullet)$ のうち第一の境界を
+$f$ の正の半径方向に押してからとる交叉数は $-Q(a_\bullet,b_\bullet)$ である．
+\end{lemma}
+\begin{proof}
+相異なる成分の間では交叉数は
+$m_i m_j\int_{Y_{ij}}a_i b_j$ である．同じ成分からの二つの鎖の交叉には
+法線束の Euler 類を使う．主因子の関係を $Y_i$ に制限すると
+\[
+         m_i c_1(N_{Y_i/\mathcal Y})
+                    =-\sum_{j\ne i}m_j[Y_{ij}]
+\]
+である．$i=0$ のときは相対二次コホモロジーの関係を使う．実際，
+$f$ による主因子の自明化は $L$ で $df$ による法線の自明化を与える．
+他の成分の定義切断はそこで消えない．従って右辺はコンパクト台の因子類で，
+左辺は指定された押出しを境界条件にした Euler 類である．
+これらを対角項に代入すれば差の積の負を得る．
+\end{proof}
+
+以下 $u\in H^2(L)$ を指定する．$H^2(Y_0)\to H^2(L)$ は全射なので
+持上げ $a_0$ をとり，$a_i$ ($i>0$) を選んで
+\begin{equation}\label{eq:balance}
+    Q(a_\bullet,b_\bullet)=0
+                  \qquad\text{全ての $b_\bullet$，$b_0=0$ に対して}
+\end{equation}
+とする．
+
+\begin{lemma}\label{lem:correct}
+条件 \eqref{eq:balance} を満たす組があり，全ての $a_i$ を
+有理な $(1,1)$ 類にとれる．対応する $A_m(a_\bullet)$ は
+$H_4(W,M)$ で零である．
+\end{lemma}
+\begin{proof}
+半純粋性により
+\[
+            H^4_E(\mathcal Y)\longrightarrow H^4(E)
+\]
+は同型である \cite[定理1.6]{rf-FL}．これは $H_4(E)$ 上の
+交叉形式の非退化性である．また左辺は $H_4(E)$ の Tate 捻りであり，
+重さは四以上，右辺の重さは四以下なので，両辺は重さ四で純粋である．
+従って $H^4(E)\to\bigoplus_{i>0}H^4(Y_i)$ は単射であり，
+双対で $\bigoplus_{i>0}H_4(Y_i)\to H_4(E)$ は全射となる．
+ここでは単純正規交叉の交代制限複体で，正の列は全次数四で重さ三以下である
+ことを使った \cite[(8.1.9)]{sm-Del3}．
+
+最初 $i>0$ では零とする．$a_0$ は $H^2(D)$ から来るので型 $(1,1)$ である．
+$A_m$ の $H_4(E)$ との交叉を与える $H^4(E)$ の類は，
+各 $Y_i$ への制限で $Y_{0i}$ からの $a_0|_{Y_{0i}}$ の Gysin 像である．
+従って型 $(2,2)$ である．この類の負を上の同型で持ち上げ，
+さらに各 $Y_i$ の類に持ち上げると，有理 $(1,1)$ 類を使って補正できる．
+実際，後の持上げに使う写像は純粋な偏極可能有理 Hodge 構造の全射であり，
+核の直交補をとればよい．各 $m_i$ で割って $a_i$ を定める．
+補正した鎖は $H_4(W)$ の全ての類と直交するので，
+補題~\ref{lem:intersection} により \eqref{eq:balance} を満たし，
+双対性により $H_4(W,M)$ で零となる．
+\end{proof}
+
+$v$ に対する同様の組を $b_\bullet$ とする．補題~\ref{lem:correct} の
+鎖の交叉数は共通の符号を除けば $\link_M(a^+,b)$ である．
+実際，第二の鎖を，その境界を $M$ 内で張る鎖の襟への押込みに替えると，
+差は閉四次鎖なので第一の鎖との交叉数を変えない．第一の鎖を境界で積に
+とれば，この交叉は $M$ 内の絡み数になる．
+従って，補題~\ref{lem:link} と補題~\ref{lem:intersection} から，
+共通の符号を除き $B(x,y)=Q(a_\bullet,b_\bullet)$ である．
+この計算で延長の選び方や鎖の代表への依存も消える．
+
+\subsection{全ての二重交叉面で次数を同時に消す}
+
+$\mathcal Y$ の相対的に豊富な線束の第一 Chern 類を $h$ とする．
+目標は \eqref{eq:balance} を保ちつつ，$Y_{ij}$ の各連結成分 $S$ で
+\begin{equation}\label{eq:primitive}
+                \int_S h\,(\partial a)_{ij}=0
+\end{equation}
+とすることである．$h$ は全てのこのような面上で豊富である．
+
+被約中心の双対複体を $\Gamma$ とする．各交叉の連結成分を
+独立な単体として扱う．頂点を成分の番号で順序づけ，
+辺から頂点，三角形から辺への境界行列を $D_1,D_2$ とする．
+\begin{lemma}\label{lem:dual}
+$\ker D_1=\im D_2$ が有理係数で成り立つ．
+\end{lemma}
+\begin{proof}
+$E$ の双対複体の一次コホモロジーは $H^1(E)$ の重さ零の部分である．
+実際，交叉ごとの定数の交代複体が重さ零を計算する．
+$H^1(E,\OO_E)=0$ だからこの部分は零である．
+$\Gamma$ は $E$ の双対複体に，$D$ の双対複体の錐をその底面の自然な
+写像で貼ったものである．$D$ は正規な中心の原点の逆像で連結である．
+従って錐を貼っても一次ホモロジーは零である．
+この議論は底面の写像が単射でなくてもよい．
+\end{proof}
+
+辺 $e=(i,j;S)$ ごとに
+\[
+                 z_e=m_i m_j\int_S h\,(\partial a)_{ij}
+\]
+とおく．\eqref{eq:balance} に $i>0$ の一成分だけで $h$ を入れると，
+$D_1 z$ の $i$ 成分は零である．成分和も零なので $D_1z=0$ である．
+
+\begin{lemma}\label{lem:shift}
+任意の有理数の辺ベクトル $c$ に対し，$a_\bullet$ を次のように変える．
+各辺 $e=(i,j;S)$，$i<j$ で
+\[
+       a_i\longmapsto a_i-m_j c_e[S]_{Y_i},\qquad
+       a_j\longmapsto a_j+m_i c_e[S]_{Y_j}
+\]
+の補正を加算する．これは $A_m$ の相対類と $a_0|_L$ を変えず，
+\eqref{eq:balance} を保つ．このとき
+\begin{equation}\label{eq:triangle}
+         z\longmapsto z-D_2\,\operatorname{diag}(w_T)D_2^{\,t}c,\qquad
+         w_T=m_i m_j m_l\int_T h>0
+\end{equation}
+となる．$T$ は $Y_{ijl}$ の連結成分である．
+\end{lemma}
+\begin{proof}
+$A_m$ での変化は，同じ面の基本類を反対符号で二度足すことである．
+従って境界も閉四次鎖との交叉も変わらない．
+一つの辺 $e$ による $S$ 上の差の変化には
+\[
+ m_i c_1(N_{Y_i/\mathcal Y}|_S)+m_j c_1(N_{Y_j/\mathcal Y}|_S)
+             =-\sum_{l\ne i,j}m_l[Y_l\cap S]_S
+\]
+を使う．このため $e$ 自身の成分の変化は $-\sum_{T\supset e}w_T c_e$ である．
+他の辺には，共有する頂点に置いた面の類を制限するので，共通の三角形に
+対応する曲線の類が現れる．例えば $i<j<l$ のとき三辺を
+$(ij,il,jl)$ の順に並べると，この曲線からの変化は
+\[
+      -w_T(1,-1,1)^t(c_{ij}-c_{il}+c_{jl})
+\]
+である．和をとって \eqref{eq:triangle} を得る．
+\end{proof}
+
+$w_T>0$ なので \eqref{eq:triangle} の補正行列の像は $\im D_2$ である．
+補題~\ref{lem:dual} により $z$ を零にする $c$ が存在し，有理数で選べる．
+こうして \eqref{eq:primitive} を全ての面で実現できる．
+
+\begin{theorem}\label{thm:formula}
+条件 \eqref{eq:balance}，\eqref{eq:primitive} を満たす有理 $(1,1)$ 類で
+上の計算を行うと
+\begin{equation}\label{eq:formula}
+ \boxed{\displaystyle
+       B(x,y)=-\sum_{i<j}m_i m_j
+                 \int_{Y_{ij}}(\partial a)_{ij}(\partial b)_{ij}.}
+\end{equation}
+この式で $x\ne0$ なら，少なくとも一つの $(\partial a)_{ij}$ が非零である．
+\end{theorem}
+
+\begin{proof}[定理~\ref{thm:formula} と定理~\ref{thm:positive} の証明]
+各面で Hodge 指数定理により，右辺は $y=x$ で非負であり，
+零なら全ての差が零である．このとき組 $a_\bullet$ が
+$H^2(Z\cup E)$ の一つの類から来ることを示す．
+$Y_i$ ($i>0$) の上の類は互いに一致するので，$H^2(E)$ の類に持ち上がる．
+実際，単純正規交叉の交代制限複体のスペクトル系列は純粋性から
+$E_2$ で退化する．その $D$ への制限は $a_0|_D$ に等しい．
+$H^2(D)$ が純粋な重さ二なので，各成分への制限が単射だからである．
+よって Mayer--Vietoris により主張が従う．
+
+$W$ のコホモロジーは $E$ のものであり，$Z$ から $D$ への制限は同型なので，
+この類は $W$ に延びる．従って $u$ は $F$ に延び，$x=0$ である．
+最後は $H^2(F)\to H^2(L)\to H^3(F,L)$ の完全性と双対性を使った．
+従って右辺は $x\ne0$ で正である．左辺との符号は共通なので，
+通常二重点の横断変形で決まる．そこでは $R=H$ は一次元，
+変分の係数は規約により正の一だから，表示した符号となる．
+\end{proof}
+
+\input{sections/link-arrangement}
+\input{sections/link-global}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
