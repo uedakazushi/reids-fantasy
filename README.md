@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.15　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.16　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [相対周期と留数](papers/period-residues.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -26,6 +26,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | 五次上で曲線を全次数同時に数え、稠密な整曲線を作る | [二十五本の直線を辿る経路](papers/quintic-walks.tex)・[有理数と有限列による検算](scripts/quintic_walks.py) |
 | 同じ周期でも有限底変換後に節点で埋められない端を作る | [三周で閉じるフロップ](papers/ramified-ends.tex)・[全 10,304 型の検算](scripts/ramified_ends.py) |
 | カスプでの消滅率から Higgs 写像と消滅サイクルのノルムを評価する | [Hodge 計量の Schwarz 補題](papers/cusp-comparison.tex)・[行列式と区間計算](scripts/cusp_comparison.py) |
+| 相対周期から放物コホモロジーの交叉形式を計算する | [有限ジェットと留数](papers/period-residues.tex)・[局所計算と幅の積](scripts/period_residues.py) |
 | コンパクトな節点族に至るフロップの数を抑える | [周期曲線の被覆とフロップの個数](papers/period-covers.tex)・[被覆の検算](scripts/period_covers.py) |
 | 孤立有理曲線の Abel–Jacobi 像の稠密性と独立性を調べる | [一周の倍率の変化と三鎖積分](papers/abel-jacobi.tex)・[倍率の微分](scripts/abel_jacobi.py) |
 | 固定した周期で無限個のモデルを得る | [有理曲線の多角形と同一周期上の無限個の小解消](papers/rational-polygons.tex)・[有限計算](scripts/rational_polygons.py) |
@@ -102,6 +103,12 @@ A の共通収縮先、B の周期と変形成分、C の存在問題を同じ�
 
 - [s3xs3](https://github.com/uedakazushi/s3xs3) で $M_1$ 上の[正則体積形式の構成と変形](https://github.com/uedakazushi/s3xs3/blob/main/papers/s3xs3.tex)、[分類・接触形式・Reeb 流](https://github.com/uedakazushi/s3xs3/blob/main/papers/classification.tex)、[位相的 Brauer 群](https://github.com/uedakazushi/s3xs3/blob/main/papers/brauer-index.tex)を扱う。既知の代数次元一の構造には有効因子があるため、問題 C の $\partial\bar\partial$ 条件が残る。主稿 §8 の小解消の制約には分類論文の定理 9.22・9.28 が関わり、系 10.7 はその一般形を与える。
 - [algebraic-specialization](https://github.com/uedakazushi/algebraic-specialization) で[一般の固有平坦族の代数次元と Moishezon 性の特殊化](https://github.com/uedakazushi/algebraic-specialization/blob/main/papers/algebraic-specialization.tex)を扱う。節点境界での次元差の計算と直接証明は本リポジトリの[定理 8.20・系 8.21](papers/sections/effective-limit.tex)にある。
+
+## 相対周期の留数と整数格子
+
+[独立稿「相対周期の有限ジェットと放物コホモロジーの交叉形式」](papers/period-residues.tex) の定理 1.1。各 Hodge 数が一で隣接する Higgs 写像が全て一般点で非零、最高の束が正次数の偏極変動をコンパクト曲線の開集合上で扱う。ユニポテントな端を許し、任意の重さで放物コホモロジーの両端を除く空間を局所の Taylor 係数で記述した。フィルトレーションを零の位数で読み、交叉形式を留数の和で与える。重さ三では相対周期の二階微分だけで計算できる。
+
+同稿定理 5.1、6.1 と系 6.3–6.4。節点族の精密第二 Chern 類の放物成分が型 $(2,2)$ となる必要十分条件は、各端で指定した低次項が消えること。球面で特異値九つなら中央の Higgs 写像のただ一つの零点で交点数が決まる。その値に九つの幅の積を掛けると整数の平方である。指定した $w=52$、幅245の端をもつなら、**残る八幅の積は245を法として平方**でなければならない。十端で位数二の平滑化があれば放物部分は負定値で、その端の一次係数が零なら精密類のスカラー関数は複素絶対周期を法として零になる。いずれも族の存在は仮定している。
 
 ## M₂ の境界から M₁ を構成する
 
@@ -298,6 +305,7 @@ python3 scripts/elliptic.py
 python3 scripts/quotient_nodes.py
 python3 scripts/mapping_tori.py
 python3 scripts/quintic_walks.py
+python3 scripts/period_residues.py
 python3 scripts/period_covers.py
 python3 scripts/cusp_comparison.py
 python3 scripts/period_traces.py
@@ -379,6 +387,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [toric.py](scripts/toric.py)・[入力](scripts/toric-seeds.txt) | 59個の指数行列と境界の生成格子を整数上で、二直線の条件を有限体上で確認。下端での孤立性、命題 5.23 の三つの最大値を検算し、逆行列を出力 |
 | [intervals.cpp](scripts/intervals.cpp) | 格子点の極を二度取って列挙、Hodge 数と補正項、格子不変量、特異集合の有限性を集計。系 5.21 と命題 5.22–5.23 |
 | [quintic_walks.py](scripts/quintic_walks.py) | [五次の整曲線稿](papers/quintic-walks.tex) の十五個の高さ、各辺の行列、平滑化量の下界、実符号と特性多項式を有理数で検算。閉路は左右五文字で次数 8 まで、三文字で 12 まで全列挙と比較。標準ライブラリのみ。収束と単射性は原稿で証明 |
+| [period_residues.py](scripts/period_residues.py) | [相対周期と留数](papers/period-residues.tex) §§2–6。680組の局所指数、42通りの四階微分作用素と二階微分の式、捩れのある境界格子の例と245個の剰余 |
 | [period_covers.py](scripts/period_covers.py) | [周期曲線の被覆稿](papers/period-covers.tex) §3・5。有限位数の固有値と中央の零点の候補、面積の等号条件、二本目の弧とトレースの上界、球面の分岐条件、8文字までの全置換による周期型の個数、定理 1.2 の被覆の二つの和の250入力を検算。標準ライブラリのみ |
 | [cusp_comparison.py](scripts/cusp_comparison.py) | [カスプ稿](papers/cusp-comparison.tex) §§2,4,5。重根を含む Hankel 行列式と Toda 方程式、階数四の最良上界、幅 245 と十三の端の有理区間、球面上の候補の列挙 |
 | [period_traces.py](scripts/period_traces.py) | [面積が境目の場合の排除](papers/sections/period-euclidean.tex) に使う三つの半回転、固定平面、[二回転への道の選択](papers/sections/period-twists.tex)、[相反四次多項式と Lagrange 平面](papers/sections/period-fifths.tex) の行列恒等式を記号計算。SymPy が必要 |

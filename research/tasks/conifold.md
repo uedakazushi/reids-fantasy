@@ -1,10 +1,12 @@
 # 課題 5　コニフォールド転移と Torelli モノドロミー
 
-2026-12-30 / v1.13　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
+2026-12-30 / v1.16　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
 
 ## 研究方針
 
 **達成基準。** $M_N=\#_N(S^3\times S^3)$ とする。円板上の固有平坦な正則族で、穿孔円板上の全ファイバーが $M_2$ 上の標準束自明な $\partial\bar\partial$ 構造となるものを探す。中心 $Z$ は正規かつ双対化層自明で、特異点が通常二重点一つ、消滅球面が整数上原始的、$e(Z)=\dim\operatorname{Ext}^1_Z(\Omega_Z^1,\mathcal O_Z)=1$ を確認する。このとき小解消は $M_1$ 上の標準束自明な $\partial\bar\partial$ 構造を与える。$M_2$ と $M_1$ はこの転移の両側に位置する。$M_1$ が平滑な一般ファイバーになる場合の障害は[別の検討](../NOTES.md#積を平滑化として得る方向)である。
+
+**有限ジェットと幅。** [相対周期の留数稿](../../papers/period-residues.tex) の定理 5.1、6.1、系 6.3–6.4。放物成分の交叉形式を相対周期の二階微分の留数から復元し、低次項の消滅を型 $(2,2)$ の必要十分条件にした。$w=52$ の指定した端を含む九端の球面では残りの八幅の積が245を法として平方でなければならない。十端で位数二の平滑化があれば放物部分は負定値である。
 
 **固定した周期の扱い。** [多角形稿の定理 1.1](../../papers/rational-polygons.tex) により、幅 245 の滑らかな部分で、通常の周期を一点に固定しても無限個のモデルがある。これらは滑らかなファイバー上での有限本のフロップである。各モデルの節点中心の存在や中心での $e=1$ をこの結果から推論しない。定理 8.45 でなお問題になるのは固定した周期での変形成分の数である。
 
@@ -59,6 +61,7 @@
 | 用途 | リポジトリ直下からの編集先 |
 | --- | --- |
 | 方針・残る障害・未収録の計算 | `research/tasks/conifold.md` の該当節を現在有効な内容に置き換える |
+| 精密類の留数と幅の積 | [papers/period-residues.tex](../../papers/period-residues.tex)・[scripts/period_residues.py](../../scripts/period_residues.py) |
 | 節点数・局所交叉形式・厚化上の一形式 | [papers/sections/nodal-chern.tex](../../papers/sections/nodal-chern.tex) |
 | 球面上での通常・精密周期の比較とフロップの選択数 | [papers/sections/polygon-sphere.tex](../../papers/sections/polygon-sphere.tex)・[scripts/rational_polygons.py](../../scripts/rational_polygons.py) の `check_sphere` |
 | 消滅率を使う平行移動、幅とカスプの面積 | [papers/cusp-comparison.tex](../../papers/cusp-comparison.tex)・[scripts/cusp_comparison.py](../../scripts/cusp_comparison.py) |
@@ -78,6 +81,7 @@
 ```sh
 python3 scripts/elliptic.py
 python3 scripts/mapping_tori.py
+python3 scripts/period_residues.py
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/mapping-tori.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/reids-fantasy.tex"
 ```
@@ -111,7 +115,9 @@ $2\xi=3q_D-31R+45$、$\nu=3-2R\bmod48$。全空間の体積形式を外法線で
 - **節点を避けて全域で法束を保つ場合。** 各端が横断的またはその引戻しなら、任意の次数 $e$ の有限被覆で曲線を運ぶには重み付き局所平方長の総和が $ea$ 以下でなければならない。指定した $w=52$ の端で既約曲線の平方長は少なくとも2。等号でも第二 Chern 類との交点数が52なので $a\ge3$ となる。球面なら $s\ge12$。特に九端は他の端の分岐条件を仮定せずにこの移送を排除する。`check_surface` で次数零の最小値 $686/245$、次数一の二超平面、$C_n$ の四次式を検算。曲面の特異化も許す別の検査では、多角形稿の系 8.5 により、四本の符号付き差が整係数の解析的サイクルに延びる周回数は、九端の球面族を替えても高々一つ。
 - **横断族への還元を使わない部分。** [定理 8.55・補題 8.56–8.58](../../papers/sections/nodal-ramification.tex) の $h_i$ は余接完全列の連結写像の自由部分の零の位数。$\epsilon_i=d_i-1-h_i\ge0$、$M+D'+\epsilon=2L$。構造層と一形式の指数、局所平滑化を使った節点数の等式、全端での $e=1$ の判定には $\epsilon=0$ を仮定しない。厚さ $n$ が十分大きいとき、$t^{n-h_i}\partial_t$ を厚化上に持ち上げて原始形式の積分の微分を評価する。小さい厚さでも $\partial_t$ をそのまま持ち上げられるとは限らない。$R^3\pi_*\Omega^1$ の部分加群は小さい厚化への制限で単射が失われ得る。
 - **第二 Chern 類の型と移送。** $\epsilon=0$ なら $u_i'$ を $t^{d_i-1}$ で割れるため第二 Chern 類の不等式と系 8.59 を得る。そうでない場合も $u_i'$ の $h_i$ 次から $d_i-2$ 次までは合計 $\epsilon$ 個の複素係数。定理 8.60 でこの個数から負の方向を制御した。球面上で残りの101本の例外曲線を全て同時に、節点を避けて法束と非交差性を保ち運ぶならば、$s\ge28$、$\epsilon=0$ なら $s\ge398$。固有値数は check_surface で Descartes の符号則と対称行列のピボット消去を照合した。各曲線が常に $(-1,-1)$ なら延長は局所一意なので有限被覆は不分岐に落ち、球面なら不要である。特に $C_{60}$ では $\epsilon=0$ なら被覆を許しても $s\ge514856243649394096$。
-- **次の検査。** $\epsilon_i>0$ を生じる節点変形があるか。また、精密第二 Chern 類の芽と曲線の相対周期が、$t^{d_i}$ より低い次数で分岐するかを比べる。通常の周期だけにはこの低次の項は現れない。
+- **分岐を許す留数。** [留数稿の定理6.1](../../papers/period-residues.tex) では $\epsilon_i>0$ でも放物成分の平方を計算できる。$u$ を第二 Chern 類に対する相対周期とすれば、型 $(2,2)$ は全端で $[t^k]u=0$（$h_i<k<d_i$）と同値である。全空間で節点を避ける曲面も合わせた空間の次元は $2g-2+s-2b+2\epsilon$ 以下。十端の球面で平滑化の位数二の端があれば、$253+248\ell-\sum_i d_iq_i\le0$ で、負ならその端で $\epsilon_i=1$ と $[t]u\ne0$ が必要である。
+- **九端の平方条件。** 同稿系6.3で $K=\prod k_i$ に対し $K(251+248\ell-\sum q_i)=n^2$。幅245の最初の選択では $n^2\equiv9(K/245)\pmod{245}$ となり、$K/245$ の剰余は66種類。7で割れて49で割れないものは残らない。これは通常の幅だけの判定にはない、第二 Chern 類の局所係数による条件である。
+- **次の検査。** $\epsilon_i>0$ を生じる節点変形があるか。精密第二 Chern 類の芽と曲線の相対周期が $t^{d_i}$ より低い次数で分岐するかを留数と比較する。九端では放物格子の境界への制限、幅と消滅方向の指数から平方条件を強める。
 
 **先行研究と検証範囲。** [Green–Griffiths–Kerr, V.A.1](https://publications.ias.edu/sites/default/files/someenumerative.pdf) の節点公式、[Zucker](https://doi.org/10.2307/1971221) の曲線上の理論と[本人の解説 §1](https://www.numdam.org/article/AST_1983__101-102__365_0.pdf)、[del Angel ほか, §§2–3](https://arxiv.org/pdf/0911.0277)、[Brunella, Propositions 1, 3](https://ems.press/content/serial-article-files/42850) と比較した。非 Kähler の全空間での $c_2$ の型と局所交叉、厚化の相対三形式の点支持部分、端の分岐の貼合せを本文で直接扱った。原稿上の証明と整数検算であり、外部検証、形式検証、新規性の確定は未了。
 

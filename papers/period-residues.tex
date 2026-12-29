@@ -1,0 +1,865 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\D}{\Delta}
+\newcommand{\Om}{\Omega}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\PSp}{\operatorname{PSp}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\VV}{\mathbb V}
+\newcommand{\EV}{\mathcal V}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Op}{\mathcal D}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{Gr}}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\rank}{rank}
+\hypersetup{pdftitle={相対周期の有限ジェットと放物コホモロジーの交叉形式}}
+\title{相対周期の有限ジェットと放物コホモロジーの交叉形式\\
+\large Hodge 数が一の変動と分岐した節点族}
+\author{}
+\date{2026年12月30日\quad v1.16\quad 研究草稿}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+曲線上の偏極付き Hodge 構造の変動で，各 Hodge 数が一，
+隣接する全ての Higgs 写像が一般点で非零の場合を扱う．
+局所的な正則関数の差が絶対周期となるデータを考える．
+その差の定める放物コホモロジーの類について，両端の Hodge 成分を除いた
+空間と交叉形式を，有限個の点での Taylor 係数と留数で記述する．
+何次までの係数が絶対周期で消せるかによって Hodge フィルトレーションが分かる．
+重さ三では二階微分だけで留数を計算できる．
+非 Kähler 三次元多様体の節点族では，精密第二 Chern 類の低次の
+係数が交叉形式の負の成分を検出する．
+\end{abstract}
+
+\section{放物コホモロジーを局所で読む}
+
+\subsection{周期の差をもつ正則関数}
+
+$B$ をコンパクト連結 Riemann 面，$D$ をその有限部分集合，
+$j:U=B\setminus D\hookrightarrow B$ を包含とする．
+$U$ 上に重さ $w\ge1$ の偏極付き実 Hodge 構造の変動
+$(\VV_{\R},F,Q)$ をとる．$\VV=\VV_{\R}\otimes\C$ と書く．
+以下を仮定する．
+\begin{enumerate}
+\item $h^{w-i,i}=1$（$0\le i\le w$）で，他の Hodge 数は零である．
+\item 各端で局所モノドロミーはユニポテントである．
+\item Deligne 延長 $\EV$ 上で $E_i=F^{w-i}/F^{w-i+1}$ とおく．
+接続 $\nabla$ の誘導する Higgs 写像
+\[
+                   \theta_i:E_i\longrightarrow E_{i+1}\otimes K_B(D)
+                       \quad (0\le i<w)
+\]
+は全て恒等的には零でなく，$\LL=F^w$ は正の次数をもつ．
+\end{enumerate}
+$K_B$ は標準束である．放物コホモロジーとその双線形形式を
+\begin{equation}\label{eq:cup}
+     P=H^1(B,j_*\VV),\qquad
+     S(c,c')=(-1)^w\int_U Q(\alpha\wedge\alpha')
+\end{equation}
+とする．積分では一方の代表をコンパクト台にとる．$P$ の Hodge 構造は
+重さ $w+1$ である \cite{rf-Zucker}．
+
+局所的な $\LL$ の枠 $\Om$ をとる．平坦切断 $v$ による
+$Q(v,\Om)$ を\emph{絶対周期}と呼ぶ．端の近くで一価なものは端まで
+正則である．この写像は単射である．実際，一般点で
+$\Om,\nabla_{\partial_t}\Om,\ldots,\nabla_{\partial_t}^w\Om$ は基底になる．
+$\LL^\vee$ の局所切断の組で，その差が絶対周期となるものを
+各開集合上の一価な絶対周期の加法を法としてとる．すなわち
+\begin{equation}\label{eq:space}
+       \SSS=H^0\left(B,\LL^\vee/j_*\VV\right)
+\end{equation}
+とする．商は複素ベクトル空間の層の商である．
+その元を $u$，枠での値を同じ $u$ で表す．
+差のコサイクルが $c_u\in P$ を定める．三鎖積分は後でこの形で使う．
+定義には代数的サイクルの存在も，水平な正規関数への持ち上げも要求しない．
+
+\subsection{局所の指数と留数}
+
+$p\in B$ に局所座標 $t$ をとり，$\theta_i$ の係数を
+$dt/t$ で書く．その零の位数を $\delta_i$ とする．これは $p\notin D$
+なら通常の零の位数に一を加えたものである．
+\[
+        e_0=0,\qquad e_j=\sum_{i<j}\delta_i,\qquad M=e_w .
+\]
+偏極により $\delta_i=\delta_{w-1-i}$，従って $e_i+e_{w-i}=M$ である．
+一価な絶対周期の芽の空間を $\Pi_p$ とおいて
+\begin{equation}\label{eq:jet}
+    J_p=\C\{t\}/(\Pi_p+t^{M+1}\C\{t\}),\qquad
+    \JJ=\bigoplus_{p\in B}J_p
+\end{equation}
+とする．これもベクトル空間の商である．ほとんど全ての点で $J_p=0$ となる．
+枠を替えるときは関数と絶対周期を同じ単元倍する．
+
+次の微分作用素を使う．一般点で切断 $L(u)$ を
+\begin{equation}\label{eq:osculate}
+   Q(L(u),\nabla_{\partial_t}^k\Om)=\partial_t^k u
+                                   \qquad(0\le k\le w)
+\end{equation}
+によって決める．局所座標や枠によらず，$u$ に絶対周期を足すと
+$L(u)$ はその平坦切断だけ変わる．両辺を微分すると
+$\nabla L(u)$ は $F^1$ と直交するので
+\begin{equation}\label{eq:operator}
+                    \nabla L(u)=\Om\,\Op u
+\end{equation}
+と書ける．$\Op u$ はこの枠での有理型一形式で，絶対周期を消す．
+
+\begin{theorem}\label{thm:jets}
+上の仮定の下で次が成り立つ．
+\begin{enumerate}
+\item $u\mapsto c_u$ は $\SSS$ を $F^1P$ に同型に写す．
+局所ジェットをとる写像によりフィルトレーションと双線形形式を保つ同型
+\[
+                   F^1P/F^{w+1}P\xrightarrow{\ \sim\ }\JJ
+\]
+を得る．右辺の各 $J_p$ は $0\le k\le M$ から
+$e_0,\ldots,e_w$ を除いた $k$ に対する $t^k$ の類を基底にもつ．
+重複する指数は一度だけ除く．
+\item $1\le a\le w+1$ について $c_u\in F^a P$ となる必要十分条件は，
+各点で一価な絶対周期を引いて $u=O(t^{e_{a-1}+1})$ とできることである．
+従って $a$ 番目の次数商（$1\le a\le w$）は
+$e_{a-1}<k<e_a$ となる係数からなる．
+\item 交叉形式は
+\begin{equation}\label{eq:residue}
+            S(c_u,c_v)=(-1)^w\,2\pi i
+                    \sum_{p\in B}\Res_p(u\,\Op v)
+\end{equation}
+で与えられる．各項は $J_p$ の上で非退化であり，
+一価な絶対周期の選び方に依存しない．
+\end{enumerate}
+\end{theorem}
+
+特に $c_u$ が実なら，そのすべてのジェットが零のとき $c_u=0$ である．
+実際 $F^{w+1}P$ に非零の実類はない．
+本稿の同型は複素数上のもので，$\JJ$ の単項式の係数ごとに
+実構造や整数格子が分解するとは主張しない．
+
+\paragraph{関連する結果}
+Zucker の曲線上の $L^2$ 理論 \cite{rf-Zucker,zr-Zucker} により
+$P$ は純 Hodge 構造をもつ．del Angel，Müller-Stach，van Straten，Zuo
+\cite[定理2.1，3.2，第4節]{rf-DMSZ} は重さ三で各 Hodge 成分を
+Higgs 写像の余核などから求め，非斉次 Picard--Fuchs 方程式や
+サイクルの無限小不変量と比較した．
+局所指数の差と Higgs 写像の零については
+Eskin，Kontsevich，Möller，Zorich \cite[補題6.3]{zr-EKMZ}，
+Doran，Harder，Thompson \cite[定理2.7]{zr-DHT} を参照されたい．
+Dettweiler と Wewers \cite[定理2.5]{zr-DW} は
+穿孔球面で放物コホモロジーの双対性を群のコサイクルで計算した．
+本稿で用いる入力は絶対周期を差にもつ相対周期の局所展開である．
+一つのスカラー関数から複数の Hodge 成分を合わせた空間を扱い，
+交叉形式を各点の留数の和として与える．
+第\ref{sec:rankfour}節で重さ三の式に直し，
+第\ref{sec:nodal}節で分岐した節点族に適用する．
+
+\section{局所計算}
+
+\subsection{対数微分での消去}
+
+$\EV$ と $F$ にはユニポテントな場合の標準延長を使う．
+$t=0$ での接続の留数を $N$ とし，内点なら $N=0$ とする．
+Schmid \cite[定理4.9，6.16]{rf-Schmid} によりフィルトレーションは
+部分束として延び，$N$ の定数倍であるモノドロミーの対数は
+極限混合 Hodge 構造で型 $(-1,-1)$ の射である．従って $N^k$ は
+フィルトレーションを $k$ 段下げる写像として狭義である
+\cite[定理2.3.5]{adDel}．
+
+$F^{w-j}$ の枠を $v_0,\ldots,v_j$ とし，$v_0=\Om$ にとる．
+$T=t\partial_t$ と書くと，枠を選んで
+\begin{equation}\label{eq:triangular}
+ \nabla_T v_j=h_j v_{j+1}+\sum_{k=0}^j A_{kj}v_k,\qquad
+ h_j=t^{\delta_j}b_j,\quad b_j(0)\ne0,\quad A_{kj}(0)=0
+\end{equation}
+とできる．$j=w$ のときは最初の項を除く．
+実際，$\delta_j=0$ のところで $j$ と $j+1$ を結び，
+連結する添字を $i,\ldots,l$ とする．$N^{l-i+1}$ の次数商上の
+写像は $i$ のところで零なので，狭義性によって
+$v_i(0)$ を $N^{l-i+1}$ の核に選べる．
+$N^k v_i(0)$ を $k=1,\ldots,l-i$ に対して順に使えばよい．
+最初の区間では $F^{w+1}=0$ だから指定した $v_0$ をそのまま使える．
+この基底をフィルトレーションに沿って正則に延ばす．
+また
+\begin{equation}\label{eq:blocks}
+                   \dim\ker N=\#\{e_0,\ldots,e_w\}
+\end{equation}
+である．右辺は相異なる数の個数である．
+
+$l_j=Q(L(u),v_j)$ とおく．\eqref{eq:osculate} は $l_0=u$ と
+$t\ne0$ での次の漸化式に同値である．
+\begin{equation}\label{eq:rec}
+ l_{j+1}=\frac{Tl_j-\sum_{k\le j}A_{kj}l_k}{h_j},\qquad
+ \Op u=\frac{Tl_w-\sum_{k\le w}A_{kw}l_k}{Q(v_0,v_w)}\frac{dt}{t}.
+\end{equation}
+前半は $Q(\nabla_T L(u),v_j)=0$（$j<w$），後半は
+\eqref{eq:operator} による．$Q(v_0,v_w)$ は単元である．
+従って $L(u)$ は $\EV$ の有理型切断であり，
+$c=(Q(v_0,v_w)(0)\prod_{j<w}b_j(0))^{-1}\ne0$ として
+\begin{equation}\label{eq:indicial}
+              \Op(t^k)=t^{k-M}
+                  \left(c\prod_{j=0}^w(k-e_j)+O(t)\right)\frac{dt}{t}.
+\end{equation}
+実際，$l_j$ の位数は $k-e_j$ 以上であり，
+$e_0\le\cdots\le e_j$ と $A_{\nu j}(0)=0$ から，この次数の係数には
+$Tl_j$ だけが寄与する．
+
+一価な絶対周期は $\Op$ の解なので，非零なら零の位数は
+$e_j$ のどれかになる．一方，その空間の次元は \eqref{eq:blocks} の数である．
+零の位数を相異なるように掃き出せば，全ての相異なる指数に
+対応する基底を得る．これで定理~\ref{thm:jets} の $J_p$ の基底が分かり，
+\begin{equation}\label{eq:gap}
+                \dim J_p=\sum_{j=0}^{w-1}\max(\delta_j-1,0)
+\end{equation}
+も従う．
+
+\subsection{交叉積の局所化}
+
+$\Res_p(u\Op v)$ は $u,v$ のどちらに一価な絶対周期を足しても変わらない．
+第二変数については $\Op$ の定義から，第一変数については
+平坦切断 $a$ に対して
+\[
+                   Q(a,\Om)\Op v=d\,Q(a,L(v))
+\]
+が成り立つことから従う．\eqref{eq:indicial} により $t^{M+1}$ 以上の
+項も寄与しない．$J_p$ の基底の指数 $k,l$ で $k+l>M$ なら対は零，
+$k+l=M$ なら非零となる．指数の集合は $k\mapsto M-k$ で閉じているから，
+各点で非退化である．
+
+$u$ の局所代表に \eqref{eq:operator} を適用した
+$\alpha=\nabla L(u)$ は貼り合わさる．極のある点と $D$ を除けば，
+$L(u)$ が局所原始関数でその差は $u$ の差を与える平坦切断であるから，
+$\alpha$ は $c_u$ を表す．コサイクルから一次形式への同定では
+両変数で同じ符号を用いる．各除いた点の近くで局所代表を一つ選び，
+そこで一である切断関数 $\chi$ を用いて
+$\alpha$ から $\nabla(\chi L(u))$ を引く．これは点を越えて零で延び，
+$U$ でコンパクト台をもつ．内点を除いたときも元の類を表す．
+実際，一次コホモロジーの有限点を除く開集合への制限は単射である．
+
+$v$ に対する $\beta=\nabla L(v)$ についても同様にできる．
+上記のコンパクト台代表と積をとるとき，第二変数の補正は
+第一変数が既に零の領域に入れられる．$\alpha,\beta$ は
+$(1,0)$ 形式なので，残るのは
+$-d\,Q(\chi L(u),\beta)$ の積分である．
+小円を反時計回りにとれば，Stokes の定理で
+$\sum_p\oint Q(L(u),\beta)=2\pi i\sum_p\Res_p(u\,\Op v)$ となる．
+これが \eqref{eq:cup} の符号を入れて \eqref{eq:residue} を与える．
+
+\section{フィルトレーションとジェットの実現}
+
+\subsection{曲線上の二項複体}
+
+次の複体を次数零と一におく．
+\begin{equation}\label{eq:complex}
+ \KK=\left[\EV\xrightarrow{\nabla}
+       \{\eta\in K_B(D)\otimes\EV:\Res_p\eta\in\im N_p\quad
+                                            \text{ for }p\in D\}\right].
+\end{equation}
+ここで $N_p$ は $p$ での留数である．これは $j_*\VV$ を解消する．
+実際，標準延長の局所枠で対数微分は $T+N_p$ であり，
+正の整数 $k$ では $k+N_p$ が可逆で逆行列が一様有界である．
+定数項を解く条件がちょうど留数の条件である．
+
+$\FF^a\KK$ は第一項に $F^a$，第二項に $F^{a-1}$ という制限をかける．
+$a=w+1$ では次数一に $K_B\otimes\LL$ だけがあり，$a=0$ の
+次数商では次数零に $E_w=\LL^\vee$ だけがある．
+$1\le a\le w$ の次数商は $i=w-a$ として
+\begin{equation}\label{eq:graded}
+       [E_i\xrightarrow{\theta_i} E_{i+1}\otimes K_B(D_i)],\qquad
+          D_i=\sum_{\substack{p\in D\\\delta_i(p)=0}}p
+\end{equation}
+となる．実際，$\im N_p$ の次数商をとるときの狭義性，または
+\eqref{eq:triangular} の枠から，この点でだけ対数留数を許す．
+各写像は単射で，余核の $p$ での長さは
+$\max(\delta_i(p)-1,0)$ である．
+$\deg\LL>0$ より $H^0(\LL^\vee)=H^1(K_B\otimes\LL)=0$ だから，
+全ての次数商は一次以外の超コホモロジーが零である．従って
+$\HH^1(B,\FF^a\KK)$ は $P$ に入り，その次数商は
+上記の各複体の一次超コホモロジーである．
+
+\begin{lemma}\label{lem:filtration}
+このフィルトレーションは $P$ の Hodge フィルトレーションである．
+\end{lemma}
+\begin{proof}
+Zucker の定理 \cite{rf-Zucker} による $L^2$ 調和代表と型の分解を用いて，
+上記のフィルトレーションが Hodge フィルトレーションに入ることを確認する．
+各端の小円板で，$\FF^a\KK$ の次数一の項の局所代表から
+$F^a$ の正則切断の共変微分を引き，留数を零にできる．
+これは $N_p$ の狭義性による．
+Čech 代表の開集合の重なりでは $F^a$ の零形式を使い，
+一の分割によって全体の滑らかな閉一形式に移す．
+具体的には差を与える正則切断を，滑らかな $F^a$ の切断の差として書き，
+各局所一形式からその共変微分を引く．端の十分近くでは
+初めの留数を消した代表を保てる．この一形式は $(1,0)$ 部分が
+$F^{a-1}$，$(0,1)$ 部分が $F^a$ に値をとる．
+端での係数の Hodge ノルムは対数の冪で抑えられる
+\cite[定理6.6]{rf-Schmid}．標準延長の枠を有界偏角の扇形で平坦な枠の
+対数多項式として書けばよい．曲線の一形式の $L^2$ 条件は共形変換で
+変わらないので，この代表は $L^2$ である．調和射影では全体の型の
+第一添字が $a$ 以上という条件が保たれる．
+よって主張の包含を得る．
+
+両側で $a$ と $w+2-a$ の段の次元の和は $\dim P$ である．
+一方では \eqref{eq:graded} の対称性と Serre 双対性，他方では
+純 Hodge 構造の対称性による．従って全ての包含が等号である．
+\end{proof}
+
+\subsection{正則関数への射影}
+
+\begin{proof}[定理~\ref{thm:jets} の証明の結び]
+$\KK/\FF^1\KK=\LL^\vee[0]$ への射影は，
+$j_*\VV$ 上で $v\mapsto Q(v,\Om)$ である．
+$H^0(\LL^\vee)=0$ と \eqref{eq:space} の長完全列によって，
+$\SSS$ は $P\to H^1(\LL^\vee)$ の核に同型に写る．
+補題~\ref{lem:filtration} から，これが $F^1P$ である．
+
+$1\le a\le w+1$ とし，$F^aP$ の類をとる．
+$\FF^a\KK$ の Čech 代表の局所一形式を $\eta$ とする．
+一点 $p$ の近くで前の証明のように留数を消す．
+$\nabla L=\eta$ を $\EV$ で $L(p)=0$ として局所的に解ける．
+$Q(L,\Om)$ はその類に対応する $\SSS$ の局所代表となる．
+実際，二つの原始関数の差は Čech 代表の $F^a$ の切断を引くと平坦で，
+$F^a$ の切断と $\Om$ との対は零である．
+
+$l_j=Q(L,v_j)$ は全て $p$ で消える．$j<a-1$ に対しては
+$Q(\eta,v_j)=0$ だから
+\[
+             Tl_j=h_j l_{j+1}+\sum_{k\le j}A_{kj}l_k .
+\]
+従って $j\le a-1$ では $\ord l_j\ge1+e_{a-1}-e_j$ となる．
+詳しくは，この下界未満の正の次数を小さい順に見て，同じ次数では
+$j$ の大きい順に係数を消す．右辺の第一項には $j+1$ での
+同じ次数以下の係数，残りには $k\le j$ での厳密に低い次数しか
+入らない．$e_k\le e_j$ なのでいずれも既に零である．
+$j=0$ とすれば，求める位数の必要性が分かる．
+
+特に $F^{w+1}P$ は全ての $J_p$ で零に写る．逆に全てのジェットが
+零であれば，\eqref{eq:residue} によって $F^1P$ と直交する．
+純 Hodge 構造の非退化な対 \eqref{eq:cup} により
+$(F^1P)^\perp=F^{w+1}P$ である．
+従って商から $\JJ$ への単射を得る．両辺の次元は
+\eqref{eq:gap} と \eqref{eq:graded} によって一致する．
+各段についても，$i=w-a$ に対する
+$\delta_i=\delta_{a-1}$ により各次数商の次元が一致する．
+これで十分性と全射性を含む全ての主張を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:real}
+$c_u$ が実で $w=2m-1$ ならば，$c_u$ が型 $(m,m)$ であるための
+必要十分条件は，各点で一価な絶対周期を引いて
+$u=O(t^{e_{m-1}+1})$ とできることである．
+このとき交叉形式には $e_{m-1}<k<e_m$ の係数だけが寄与する．
+\end{corollary}
+\begin{proof}
+実類では $F^m$ に入ることが型 $(m,m)$ と同値である．
+また $F^m$ と $F^{m+1}$ は直交する．局所的にも
+$e_m+e_{m-1}=M$ と \eqref{eq:indicial} を使えばよい．
+\end{proof}
+
+\subsection{有限被覆と準ユニポテントな端}
+
+\begin{corollary}\label{cor:quotient}
+局所モノドロミーを準ユニポテントとして，$D$ の外で不分岐な
+有限 Galois 被覆 $\pi:B'\to B$ 上で定理~\ref{thm:jets} の仮定を
+満たすとする．上での空間とジェットを用い，Galois 群の不変部分を
+とれば，もとの $P$ の $F^1/F^{w+1}$ を得る．
+交叉形式には，上での留数の和を被覆の次数で割る．
+特に各軌道から一点ずつとって，その安定化群の不変ジェットを用い，
+各留数をその点の分岐指数で割って足せばよい．
+\end{corollary}
+\begin{proof}
+上の $j'_*\pi^*\VV$ の有限順像の不変部分は $j_*\VV$ である．
+有限写像の高次順像はなく，不変部分をとる操作は完全である．
+従って放物コホモロジーでもこの同一視を得る．調和一形式の引戻しでは
+型は変わらず，$L^2$ ノルムの平方は被覆次数倍となる．
+実際，曲線上での一形式の調和方程式とノルム積分は共形構造で決まり，
+端を除いて被覆は局所同型である．よって Hodge 構造も保たれる．
+残りは構成の自然性と \eqref{eq:cup} の積分による．
+\end{proof}
+
+この系での不変なスカラー関数の正則性は被覆上の枠で判定する．
+準ユニポテントな点で任意の下の有理型枠に対して同じ Taylor 展開の
+条件を課すわけではない．
+
+\section{重さ三では二階微分だけで足りる}\label{sec:rankfour}
+
+\subsection{周期座標}
+
+$w=3$ とする．交代形式は $Q((X,F),(Y,G))=X^{\mathsf t}G-F^{\mathsf t}Y$
+と書き，$iQ(\Om,\bar\Om)>0$ の符号を使う．
+局所的にシンプレクティック基底と規格化を選び，
+\[
+           \Om=(1,x,f,g),\qquad
+           \partial_x f=g-x\partial_x g,\qquad Y=\partial_x^2 g
+\]
+と書けるところを考える．二式目は $Q(\Om,\partial_x\Om)=0$ である．
+$\partial_x$ は $(dx/dt)^{-1}\partial_t$ として使う．
+$Y=Q(\partial_x\Om,\partial_x^2\Om)$ は恒等的には零でない．
+
+\begin{proposition}\label{prop:weight}
+内点では $x=t^d$ とできる．外側と中央の Higgs 写像の通常の零の
+位数をそれぞれ $d-1,z$ とすれば，
+\[
+   (e_0,e_1,e_2,e_3)=(0,d,d+1+z,2d+1+z),\qquad
+                 \ord_t Y=z-d+1 .
+\]
+端では次の形を仮定する．
+\begin{equation}\label{eq:trans}
+ x=t^d,\quad f\text{ は正則},\quad
+ g=\gamma(t)+c x\log x,\qquad
+ \gamma(t)=\gamma_0+\gamma_d t^d+O(t^{d+1}),\qquad c\ne0 .
+\end{equation}
+このとき $(e_0,e_1,e_2,e_3)=(0,d,d,2d)$，
+$Y=c/x+O(t^{1-d})$ である．
+これらの点のいずれでも \eqref{eq:residue} の $p$ における寄与は
+\begin{equation}\label{eq:second}
+                  2\pi i\,\Res_p
+                \left(\frac{(\partial_x^2u)(\partial_x^2v)}{Y}\,dx\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+内点では $F^2$ は Lagrange 平面である．$F^2$ 上で二つの
+$X$ 座標が独立になり，$X^0(\Om)\ne0,\ X^1(\Om)=0$ となる
+平坦な複素シンプレクティック座標を選ぶ．$X^0$ で割ったとき，
+$\nabla_{\partial_t}\Om$ は $F^2$ 内で $X^0=0$ の直線に属し，
+その $X^1$ 座標が $dx/dt$ である．従って $x$ の位数は $d$ である．
+$\Om,\partial_x\Om$ が $F^2$ の枠で，
+$Q(\partial_x\Om,\nabla_{\partial_t}\partial_x\Om)=Y\,dx/dt$
+が中央の写像を与える．端でも \eqref{eq:trans} の対数を標準延長の
+枠で取り除くと同じ二つが枠となり，$Y\,dx$ は留数 $dc$ の対数微分となる．
+ここで \eqref{eq:trans} の表示は平坦な座標であり，
+$x\log x$ の枝の差による変換が全モノドロミーを決める．
+四周期が一次独立だからである．
+
+$L(u)$ の初めの二成分を $A,B$ とする．
+$\partial_x^2 f=-xY$ なので，\eqref{eq:osculate} とその微分から
+\[
+                B-xA=\frac{\partial_x^2u}{Y},\qquad
+                \partial_x B=x\partial_x A,\qquad
+                A=-\partial_x\left(\frac{\partial_x^2u}{Y}\right).
+\]
+従って $\Op u=-\partial_x^2((\partial_x^2u)/Y)\,dx$ である．
+一価な有理型関数の全微分の留数は零だから，二度の部分積分で
+\eqref{eq:second} を得る．
+\end{proof}
+
+\subsection{分岐した端の項}
+
+内点の単純な中央の零で $d=1,z=1$ の場合，
+一つだけ残る係数は二次のものであり，\eqref{eq:second} は
+\begin{equation}\label{eq:middle}
+                 2\pi i\,\frac{u''(0)v''(0)}{Y'(0)}
+\end{equation}
+となる．ここでは $x$ で微分した．
+\eqref{eq:trans} の端では $1,\ldots,2d-1$ 次のうち
+$d$ 次を除く係数が残る．$u_k=[t^k]u$ とし，
+\[
+       R(t)=\frac{1}{t^dY},\qquad
+       A_k=\frac{k(k-d)}{d^2}
+\]
+とおく．\eqref{eq:second} を $2\pi i$ で割った値は
+\begin{equation}\label{eq:ram}
+              d\sum_{\substack{k,l>0\\k+l\le 2d}}
+               A_k A_l u_k v_l\,[t^{2d-k-l}] R(t)
+\end{equation}
+である．$R(0)=1/c$ である．例えば $d=2$ で
+$R_j=[t^j]R$ とすれば，値は
+\[
+              \frac{R_2 u_1v_1-3R_0(u_1v_3+u_3v_1)}8 .
+\]
+特に分岐すれば高次の係数と低次の係数が対になり得る．
+低次の消滅は端で $u$ 自体が正則であることからは従わない．
+
+\begin{corollary}\label{cor:low}
+全端で \eqref{eq:trans} を仮定する．$c_u$ が実類ならば，型 $(2,2)$
+となる必要十分条件は，全ての点で
+\[
+                          \partial_t u=O(t^{d-1})
+\]
+となることである．ここで $u$ は規格化した枠で読み，
+内点では $d-1$ は外側の Higgs 写像の通常の零の位数である．
+この条件の下で，実類は内点の $d+1,\ldots,d+z$ 次の係数だけで決まる．
+\end{corollary}
+\begin{proof}
+最初の主張は系~\ref{cor:real} である．
+$0,d$ 次の項は $1,x$ で引くことができ，これより先で初めて現れる
+内点の絶対周期の位数は $d+1+z$ である．従って二つの実類で
+指定した係数が一致すれば，差は $F^3P$ に入り，零である．
+\end{proof}
+
+\subsection{二箇所だけにジェットの残る例}
+
+上半平面の通常の重さ一の変動を主合同部分群 $\Gamma(3)$ で割り，
+その三次対称冪をとる．基底曲線の完備化は種数零で四つのカスプがある．
+実際，射影群での指数は $|\operatorname{PSL}_2(\mathbb F_3)|=12$，
+各幅は三であり，位数二，三の標準生成元の像は非自明なので
+楕円点はない．面積または Riemann--Hurwitz で種数を得る．
+重さ一の Higgs 写像は対数延長で同型である．上半平面の座標を
+$\tau$ とすれば $d\tau$ は内点で零にならず，カスプでは対数微分になる．
+従って重さ一の最高の直線束の次数は一である．
+三次対称冪では各対数 Higgs 写像が同型で，最高の次数は三となる．
+
+相異なる二内点で分岐する二重被覆に引き戻す．カスプは八，
+最高の次数は六で，二つの分岐点でだけ $\delta_i=2$（$0\le i\le2$）
+となる．カスプでは全ての $\delta_i$ が零である．
+従って $P$ の Hodge 数は $(5,2,2,2,5)$ となる．
+分岐点の近くで $x=\tau-\tau_0=t^2$ とし，複素平坦基底で
+\[
+                     \Om=(1,x,-x^3/3,x^2)
+\]
+とできる．実際，三次対称冪の不変交代形式は二点のベクトルの対が
+二座標の差の三乗の定数倍になるものであり，枠の定数倍を許せばよい．
+$Y=2$ なので各分岐点の \eqref{eq:second} を $2\pi i$ で割ると
+\[
+                  \frac{9u_3v_3-15(u_1v_5+u_5v_1)}{16}
+\]
+となる．三次の成分が中央の次数商で，一次と五次は互いに双対である．
+この例では節点族は使用しない．
+
+\section{整数係数の制約}\label{sec:integer}
+
+引き続き重さ三とする．さらに $\VV$ はユニモジュラー交代格子
+$\VV_\Z$ の複素化で，$D\ne\varnothing$，端 $i$ での正の一周を
+平坦な枠で読んだときの成分の変換が
+\begin{equation}\label{eq:transvection}
+          x\longmapsto x+k_i\delta_i Q(\delta_i,x),\qquad k_i>0
+\end{equation}
+であるとする．この節から $\delta_i$ は原始ベクトルであり，
+第1節の零の位数とは区別する．成分の変換は平行移動の逆である．
+$K=\prod_{i\in D} k_i$ とする．
+$B$ から端の小開円板を除いた曲面を $\Sigma$ とし，
+\[
+ A=H^1(\Sigma,\partial\Sigma;\VV_\Z),\quad
+ B_1=H^1(\Sigma;\VV_\Z),\quad C=H^1(\partial\Sigma;\VV_\Z)
+\]
+とおく．下付きの $\mathrm f,\mathrm t$ はそれぞれ捩れを除いた商と
+捩れ部分である．$C_{\mathrm t}=\bigoplus_i\Z/k_i$ の生成元には
+正の小周回に沿う余不変商での $\delta_i$ の像を使う．
+$T$ は $B_{1,\mathrm t}$ の $C_{\mathrm t}$ における像とする．
+$\Lambda=\im(A\to B_{1,\mathrm f})$ とおくと，その複素化は $P$ である．
+
+\begin{theorem}\label{thm:lattice}
+$S$ でとった双対格子は
+\[
+             \Lambda^\vee=B_{1,\mathrm f}\cap P,\qquad
+             |\det\Lambda|=K/|T|^2
+\]
+を満たす．$P$ に入る $B_1$ の二元の各端への制限を
+$m_i,n_i\in\Z/k_i$ とすると，その放物類の対は
+\begin{equation}\label{eq:modone}
+                    S(c,c')\equiv\sum_i\frac{m_i n_i}{k_i}
+                                                  \pmod{\Z}
+\end{equation}
+である．さらに $p=\dim P$ 個の $\Lambda^\vee$ の元を任意にとり，
+その Gram 行列を $G$ とすれば
+\begin{equation}\label{eq:square}
+                     K\det G\ \text{ は整数の平方である．}
+\end{equation}
+\end{theorem}
+\begin{proof}
+$A$ と $B_{1,\mathrm f}$ は Poincaré--Lefschetz 双対性と
+普遍係数定理で互いに双対の自由格子である．ここで境界付きの曲面は
+グラフと同じホモトピー型をもつ．写像 $A\to B_{1,\mathrm f}$ は
+この対によって対称である．従って $\Lambda^\vee$ はこの写像の核を
+消す $B_{1,\mathrm f}$ の元の全体となる．実際，核を消す有理汎関数が
+$\Lambda$ 上整であることは $A$ 上整であることと同じである．
+これが第一の等式を与える．
+
+対の完全列から
+\begin{equation}\label{eq:disc}
+     \Lambda^\vee/\Lambda=
+     \ker\big(C_{\mathrm t}\to H^2(\Sigma,\partial\Sigma;\VV_\Z)\big)/T
+\end{equation}
+である．境界からの矢印の捩れ部分での像の位数は $|T|$ である．
+実際，双対性によりこれは境界から内部への零次ホモロジーの写像であり，
+捩れ部分での $\Q/\Z$ 双対は普遍係数定理の自然性により
+$B_{1,\mathrm t}\to C_{\mathrm t}$ である．よって右辺の位数は
+$K/|T|^2$ である．
+
+次に二つの整数コサイクルを $\alpha,\beta$ とする．
+境界では有理係数で $\alpha=d l$ と書ける．
+$l$ の内部への任意の延長を $\tilde l$ とし，$\alpha-d\tilde l$ を
+相対代表にとる．\eqref{eq:cup} の符号は負だから，整数を法とすれば
+対は $\partial\Sigma$ 上の $Q(l\smile\beta)$ の値となる．
+境界の向きは正の小周回の逆である．各円周を一点と一辺で表し，
+正の小周回で二つのコサイクルの値が $m_i\delta_i,n_i\delta_i$ となるよう
+整数コバウンダリを引いておく．\eqref{eq:transvection} より
+$k_i Q(\delta_i,l)=m_i$ なので，寄与は
+$-Q(l,n_i\delta_i)=m_i n_i/k_i$ である．
+円周を細分しても，辺上で $l$ を始点から運んだ値との差は整なので
+この計算は変わらない．これで \eqref{eq:modone} を得る．
+
+$S$ は実部分で負の指数が偶数である．実際，調和代表による交叉積で
+$(4,0),(2,2),(0,4)$ の和の実部分は正定値，$(3,1),(1,3)$ の和の
+実部分は負定値である．局所的に $\alpha=v\,dt+\bar v\,d\bar t$ とすれば
+密度は $-2Q(v,\bar v)dt\wedge d\bar t$ である．従って
+$\det\Lambda=K/|T|^2$ であり，$\Lambda^\vee$ の基底では行列式が
+$|T|^2/K$ となる．$p$ 個の元の座標行列を $M_0$ とすると
+\[
+                         K\det G=(|T|\det M_0)^2
+\]
+である．
+\end{proof}
+
+\begin{remark}
+$T$ を落とすと格子の行列式は一般には求まらない．一方，
+\eqref{eq:square} には $T$ の計算を要しない．
+例えば $p=1$ のとき \eqref{eq:residue} の一つの平方に
+$K$ を掛けた値は，絶対周期の差が整数係数の組から来る限り，
+有理数上の平方という条件より強い整数の平方という条件を満たす．
+\end{remark}
+
+\section{分岐した節点族での計算}\label{sec:nodal}
+
+\subsection{第二 Chern 類と曲線}
+
+$M_2=(S^3\times S^3)\#(S^3\times S^3)$ とする．
+以下，\cite[定理8.38，8.55]{zr-main} の節点族
+$\pi:\mathcal X\to B$ を考える．すなわち，これはコンパクト連結
+Riemann 面上の固有平坦正則族で，$U$ 上のファイバーは $M_2$ 上の
+標準束自明で $\ddbar$ 補題を満たす複素構造である．
+$D\ne\varnothing$ の各点で中心は正規，双対化層自明で，
+特異点は一個以上あり全て通常二重点とする．全空間の滑らかさも
+Kähler 性も課さない．
+
+種数を $g_B$，端の数を $s$ とする．三次整コホモロジーの変動は
+重さ三，Hodge 数 $(1,1,1,1)$ であり，カップ積で偏極される．
+端 $i$ での節点の個数を $r_i$，消滅球面を原始元の何倍かで表した
+整数列を $m^{(i)}$，節点の平滑化関数の共通の位数を $d_i$ として
+\begin{equation}\label{eq:width}
+              \kappa_i=\|m^{(i)}\|^2,\quad k_i=d_i\kappa_i,\quad
+              c=-\kappa_i/(2\pi i)
+\end{equation}
+で \eqref{eq:trans}，\eqref{eq:transvection} が成り立つ
+\cite[命題8.3，定理8.4]{zr-main}．
+外側と中央の写像は従って一般点で非零である．
+\[
+ a=\deg\LL>0,\quad b=\deg E_1,\quad
+ \ell=\operatorname{length}R^2\pi_*\OO_{\mathcal X}
+\]
+とおく．外側の写像は $E_1\otimes K_B$ に値をとり，端 $i$ での
+通常の零の位数は $d_i-1$ である．
+実際，滑らかな点での族の分類写像が分岐すれば，その点で外側の
+写像が消え得るので，以下では内点の零も許し，その位数の和を $e$ とする．
+従って
+\begin{equation}\label{eq:dimension}
+ \begin{split}
+   h^{3,1}(P)&=b-a+2g_B-2=e+\sum_i(d_i-1),\\
+   h^{2,2}(P)&=2g_B-2+s-2b,\qquad \dim P=8g_B-8+s .
+ \end{split}
+\end{equation}
+これらは \eqref{eq:graded} と $\deg\LL>0$ からも従う．
+
+全空間の孤立特異点を小球で局所平滑化した八次元多様体を
+$\mathcal X^\#$ とする．端 $i$ の小解消 $W_i$ の例外曲線を
+$C_{ij}$ とし，向きの符号は $\sum_j m^{(i)}_j[C_{ij}]=0$ に合わせる．
+整数列 $v_i$ を
+\[
+       \operatorname{PD}_{W_i}c_2(W_i)+
+                \sum_j[C_{ij}]+\sum_j v_{ij}[C_{ij}]=0
+\]
+で定める．小解消の二次ホモロジーの整数表示
+\cite[補題8.2]{zr-main} によりこの選択ができる．
+$m^{(i)}$ の直交補空間への標準内積での射影を $\rho_i$ とし，
+$q_i=\|\rho_i v_i\|^2$ とおく．
+
+$\mathcal X^\#$ の第二 Chern 類，および全ての節点を避ける
+コンパクト解析的曲面の双対類の実線形結合を $A$ とする．
+第一添字二以上の閉四形式 $\Phi_A$ を全空間の正則部分上でとり，
+特異点の近くで零であって $A$ を表すようにする．
+$U$ の小円板と端の穿孔円板の逆像上で $d\Psi_A=\Phi_A$ とし
+\begin{equation}\label{eq:period}
+                  u_A(t)=\int_{X_t}\Psi_A\wedge\Om_t
+\end{equation}
+とおく．ここでの積分はファイバー上への制限を使う．
+
+\begin{theorem}\label{thm:application}
+上記の選択ができ，$u_A$ は $\SSS$ の元を与える．
+$\mathcal X^\#$ の連続な写像による底への射影を小球内で延長し，
+各端の小閉円板の逆像に由来する四次の局所空間への $A$ の直交射影を
+$A_i$ とする．
+\begin{equation}\label{eq:global}
+    A\cdot B'-\sum_i A_i\cdot B'_i
+       =2\pi i\sum_{p\in B}\Res_p
+          \frac{(\partial_x^2 u_A)(\partial_x^2 u_{B'})}{Y}\,dx .
+\end{equation}
+特に $u=u_{c_2}$ に対し
+\begin{equation}\label{eq:chern}
+        245a+2b+248\ell-\sum_i d_i q_i
+                = 2\pi i\sum_{p\in B}\Res_p\frac{(\partial_x^2 u)^2}{Y}\,dx .
+\end{equation}
+また端 $i$ において
+\[
+ \begin{split}
+ h_i&=\ord_i\left(
+ R^2\pi_*\Om^1_{\mathcal X/B}/(\text{捩れ})
+                \longrightarrow K_B\otimes R^3\pi_*\OO_{\mathcal X}
+                     \right),\qquad \epsilon_i=d_i-1-h_i
+ \end{split}
+\]
+とおく．矢印は余接完全列の連結写像である．
+$\epsilon_i\ge0$ であり，$A$ を全て動かして得る $u_A$ の
+複素線形包の次元は
+\begin{equation}\label{eq:bound}
+                    2g_B-2+s-2b+2\sum_i\epsilon_i
+\end{equation}
+以下である．放物成分が型 $(2,2)$ となる必要十分条件は
+各端の $u_A$ の $h_i+1,\ldots,d_i-1$ 次の係数が全て零となることである．
+\end{theorem}
+
+\begin{proof}
+\cite[定理8.38，命題8.49，補題8.58，定理8.55の証明]{zr-main} の結果を
+適用する．使う点を述べる．曲面の積分カレントは，型の第一添字を
+二以上に保ったまま滑らかな代表に替えられる．第二 Chern 類は孤立特異点の
+穿孔近傍で余接束の長さ一の分解を使い，Chern 接続と自明な接続の間の
+変分で代表を特異点の近くで零にできる．
+各局所空間の交叉形式が非退化で，滑らかなファイバーの二次と四次が
+零であるため，指定した部分での原始形式が存在する．
+$\Phi_A\wedge(\Om\wedge dt)=0$ で \eqref{eq:period} は正則となる．
+引用した補題8.58から，端でも正則に延び，この規格化で
+$\partial_t u_A$ が $t^{h_i}$ で割れる．内点で外側の写像が消えるときも，
+局所的に滑らかな半普遍族からの引戻しを使う．
+実際，半普遍底は一次元で，周期はそこで局所座標を与える
+\cite[第6節]{zr-main}．従って $x=t^d$ なら $\partial_t$ の
+滑らかな $(1,0)$ 持ち上げを，直積での底方向と
+$t^{d-1}$ 倍のファイバー方向の和にとれる．
+ファイバー積分を微分すると $\Psi_A$ の Lie 微分の完全形式は
+Stokes の定理で，$\Phi_A$ の縮約は型で消え，
+$\Om_t$ の Lie 微分には $t^{d-1}$ が掛かる．
+これで内点では $\partial_t u_A=O(t^{d-1})$ が従う．
+
+原始形式の差をファイバーに制限した三次の類が，
+$A$ の放物成分を与えるコサイクルである．
+局所空間の直交補空間と $P$ の同定は \eqref{eq:cup} を保つ
+\cite[定理8.38の証明]{zr-main}．従って差をとった
+\eqref{eq:period} の類は共通の符号を除いてこの成分であり，
+命題~\ref{prop:weight} から \eqref{eq:global} が従う．
+第二 Chern 類の全平方は $245a+2b+248\ell$，局所平方は $d_i q_i$
+である \cite[定理8.55とその証明]{zr-main}．これで
+\eqref{eq:chern} を得る．
+
+最後に $\epsilon_i\ge0$ も同定理による．
+系~\ref{cor:low} で実線形写像
+\[
+            c_{u_A}\longmapsto
+                     \left([t^k]u_A\right)_{i,\,h_i<k<d_i}
+\]
+の核は型 $(2,2)$ に入る．この写像は一価な絶対周期の選び方に
+依存しない．像の実次元は高々 $2\sum\epsilon_i$ であるから，
+\eqref{eq:dimension} と定理~\ref{thm:jets} (1) より主張を得る．
+\end{proof}
+
+\begin{corollary}\label{cor:curves}
+$U$ の一つの小円板に曲線の列をもち，その三鎖積分が
+複素絶対周期を法として複素数上一次独立であるとする．
+列の有限整数結合のうち，全空間で節点を避ける解析的曲面の
+整数結合に延びるものの群の階数は \eqref{eq:bound} 以下である．
+全ての $\epsilon_i$ が零なら $2g_B-2+s-2b$ 以下である．
+\end{corollary}
+\begin{proof}
+曲面の積分カレントを滑らかにするとき，差の原始カレントの第一添字は
+二以上にとれるので，$\Om_t$ との積分に寄与しない．
+従って曲面に対する \eqref{eq:period} は，符号を合わせて
+曲線の三鎖積分と複素絶対周期を法として一致する．
+実際，円板上で滑らかな自明化を使って三鎖を運べば，その掃く
+鎖の双対カレントを局所の原始カレントとして使える．
+定理~\ref{thm:application} と一次独立性を使えばよい．
+\end{proof}
+
+この仮定を満たす列は \cite[定理1.1]{pc-aj} にある．
+\cite[補題4.1，4.2，系4.3]{zr-cover} で扱う
+$8g_B-8+s-2(a+g_B-1)$ との差は
+$2(e+\sum_i h_i)$ である．ここでは節点を避けるという条件を加えた．
+
+\subsection{九つの端と幅の積}
+
+\begin{corollary}\label{cor:nine}
+$B=\PP^1,\ s=9$ とする．全ての端が横断的で，
+中央の Higgs 写像が消える点は内点 $p$ 一つ，位数は一である．
+$p$ で $x=0$ とし，\eqref{eq:period} での第二 Chern 類の関数を
+$u$ と書く．$Y,u$ は $x$ で微分する．$K=\prod_i k_i$ として
+\begin{equation}\label{eq:nine}
+        2\pi i K\,\frac{u''(0)^2}{Y'(0)}
+        =K\left(251+248\ell-\sum_i q_i\right)=n^2,\qquad n\in\Z .
+\end{equation}
+さらに $w_i=v_i^{\mathsf t}m^{(i)}$ とおくと
+\[
+                 n^2\equiv\sum_i (K/k_i) w_i^2\pmod K .
+\]
+特に一端が \cite[定理8.28，系8.40]{zr-main} の指定した
+$k_*=245,\ w_*\equiv52\bmod245$ の中心なら
+\begin{equation}\label{eq:mod245}
+      K'=\prod_{i\ne *}k_i,\qquad n^2\equiv9K'\pmod{245}.
+\end{equation}
+従って他の八つの幅の積は $245$ を法として平方である．
+この積が $5$ または $7$ の少なくとも一方で割り切れなければ
+$u''(0)\ne0$ である．
+\end{corollary}
+\begin{proof}
+\eqref{eq:dimension} より $1\le a,\ a+2\le b\le7/2$ なので
+$a=1,b=3$ となる．外側は零をもたず，中央の零は一つで，
+$P$ は一次元である．端の寄与はなく，\eqref{eq:middle} と
+\eqref{eq:chern} が最初の等式を与える．
+第二 Chern 類は整数類であり，$U$ 上の全空間では
+$H^2(M_2,\Z)=H^4(M_2,\Z)=0$ と Leray 系列によって
+$H^1(U,\VV_\Z)$ の元を与える．従って定理~\ref{thm:lattice} から
+$K$ 倍が整数の平方になる．
+$q_i=\|v_i\|^2-w_i^2/k_i$ を代入すると合同式が従う．
+指定した端では $52^2\equiv9\bmod245$ であり，$9$ は可逆な平方である．
+\end{proof}
+
+例えば $7$ が他の八幅の積をちょうど一度割る場合は
+\eqref{eq:mod245} だけで排除できる．また同じ中心の
+$q_*=1546921/245$ を使うと，既知の必要下界 $\ell\ge25$ での等号時に
+\[
+                  n^2+245K'\sum_{i\ne *}q_i=33574K'
+\]
+が必要になる．これらは全てコンパクトな底を仮定した制約であり，
+指定した端を含む族の存在は未解決である．
+
+\begin{corollary}\label{cor:ten}
+$B=\PP^1,\ s=10$ で位数二の平滑化の端があるとする．
+$u=u_{c_2}$ とすると
+\[
+      253+248\ell-\sum_i d_i q_i\le0 .
+\]
+等号はその端の $[t]u=0$ と同値であり，このとき $u=0$ が
+$\SSS$ で成り立つ．特に左辺が零でなければ，その端の
+$\epsilon_i=1$ である．
+\end{corollary}
+\begin{proof}
+\eqref{eq:dimension} より $a=1,b=4$，他は全て横断的で，
+$P$ には $(3,1),(1,3)$ が一つずつある．従って負定値である．
+\eqref{eq:chern} と系~\ref{cor:low} を使えばよい．
+\end{proof}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
