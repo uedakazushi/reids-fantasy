@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.06　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.07　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -104,7 +104,7 @@ $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則�
 
 同稿定理 1.4・5.1、系 5.3。幅 $245$ の端を含む節点族で、中央の Higgs 写像が標識を戻した周期曲線の内部で消えなければ、通常の周期曲線への次数は **$(2g+s-2)/2$ 以下**。また [§6 の十三の端](papers/sections/packing.tex) を含む指定局所型でモノドロミーが忠実なら、十三端ちょうどでは種数 $19$ 以上、球面では $57$ 端以上。全ての端で半周の商を用いなければ、それぞれ $21$ と $61$ に上がる。
 
-[独立稿「周期曲線の被覆とフロップの個数」](papers/period-covers.tex) 定理 1.1–1.2・系 4.3。幅245のこの芽を含む種数 $g$、特異値数 $s$ の節点族があるなら、通常の周期像の正規化への次数は $12(2g+s-2)/13$ 以下。[短い閉路と二次外積](papers/sections/period-short.tex)・[面積が $2\pi$ の場合](papers/sections/period-euclidean.tex)・[位数五の場合](papers/sections/period-fifths.tex) による。$2g+s-2\le T$ の族を含む変形成分に入るフロップは $2^{4T}T\,T!$ 通り以下。一つの族と同定を固定すると、全空間に延びるこの列の曲線の整数結合は階数 $6g-6+s-2a$（$a$ は体積形式の直線束の延長の次数）以下で、全ての台の和集合が有限である。族を変えても、フロップ後の変形成分に十一端以下の球面族がある選択は、全ての有限部分集合のうち高々 **40 通り**。列の末尾で36通り、初期モデルを一回のフロップまで選べば20通りとなる。
+[独立稿「周期曲線の被覆とフロップの個数」](papers/period-covers.tex) 定理 1.1–1.2・系 4.3。幅245のこの芽を含む種数 $g$、特異値数 $s$ の節点族があるなら、通常の周期像の正規化への次数 $h$ は $6(2g+s-2)/7$ 以下。周期曲線が一端なら $s\le h\le12(g-1)$。[短い閉路と二次外積](papers/sections/period-short.tex)・[面積が $2\pi$ の場合](papers/sections/period-euclidean.tex)・[カスプから戻る二本目の弧](papers/sections/period-twists.tex)・[対合と二つの回転](papers/sections/period-fifths.tex) による。$2g+s-2\le T$ の族を含む変形成分に入るフロップは $2^{4T}T\,T!$ 通り以下。一つの族と同定を固定すると、全空間に延びるこの列の曲線の整数結合は階数 $6g-6+s-2a$（$a$ は体積形式の直線束の延長の次数）以下で、全ての台の和集合が有限である。族を変えても、フロップ後の変形成分に十一端以下の球面族がある選択は、全ての有限部分集合のうち高々 **40 通り**。列の末尾で36通り、初期モデルを一回のフロップまで選べば20通りとなる。
 
 [多角形稿の定理 1.3・§7](papers/sections/polygon-continuation.tex) は $b=2$ で、この列の曲線を有限本選んだ和のうち、一つのコンパクトな節点族の全空間上の解析的サイクルに延びる選択が有限個であることを示す。また、精密第二 Chern 類を記録した周期曲線の芽の連結成分から通常の周期像の正規化への次数に上限を置くと、そのような節点族と同じ変形成分に入れるフロップの選択は、族を変えても有限個である。底の種数と特異値数に上限を置いてもよい。節点族の存在を仮定した制約である。
 
@@ -321,9 +321,9 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [toric.py](scripts/toric.py)・[入力](scripts/toric-seeds.txt) | 59個の指数行列と境界の生成格子を整数上で、二直線の条件を有限体上で確認。下端での孤立性、命題 5.23 の三つの最大値を検算し、逆行列を出力 |
 | [intervals.cpp](scripts/intervals.cpp) | 格子点の極を二度取って列挙、Hodge 数と補正項、格子不変量、特異集合の有限性を集計。系 5.21 と命題 5.22–5.23 |
 | [quintic_walks.py](scripts/quintic_walks.py) | [五次の整曲線稿](papers/quintic-walks.tex) の十五個の高さ、各辺の行列、平滑化量の下界、実符号と特性多項式を有理数で検算。閉路は左右五文字で次数 8 まで、三文字で 12 まで全列挙と比較。標準ライブラリのみ。収束と単射性は原稿で証明 |
-| [period_covers.py](scripts/period_covers.py) | [周期曲線の被覆稿](papers/period-covers.tex) §3・5。有限位数の固有値と中央の零点の候補、球面の分岐条件、8文字までの全置換による周期型の個数、定理 1.2 の被覆の二つの和の250入力を検算。標準ライブラリのみ |
+| [period_covers.py](scripts/period_covers.py) | [周期曲線の被覆稿](papers/period-covers.tex) §3・5。有限位数の固有値と中央の零点の候補、面積の等号条件、二本目の弧とトレースの上界、球面の分岐条件、8文字までの全置換による周期型の個数、定理 1.2 の被覆の二つの和の250入力を検算。標準ライブラリのみ |
 | [cusp_comparison.py](scripts/cusp_comparison.py) | [カスプ稿](papers/cusp-comparison.tex) §§2,4,5。重根を含む Hankel 行列式と Toda 方程式、階数四の最良上界、幅 245 と十三の端の有理区間、球面上の候補の列挙 |
-| [period_traces.py](scripts/period_traces.py) | [面積が境目の場合の排除](papers/sections/period-euclidean.tex) に使う三つの半回転、固定平面、原始八乗根と二つの短い閉路、[位数五の回転平面と整数の評価](papers/sections/period-fifths.tex) の行列恒等式を記号計算。SymPy が必要 |
+| [period_traces.py](scripts/period_traces.py) | [面積が境目の場合の排除](papers/sections/period-euclidean.tex) に使う三つの半回転、固定平面、[二回転への道の選択](papers/sections/period-twists.tex)、[相反四次多項式と Lagrange 平面](papers/sections/period-fifths.tex) の行列恒等式を記号計算。SymPy が必要 |
 | [abel_jacobi.py](scripts/abel_jacobi.py) | [三鎖積分稿](papers/abel-jacobi.tex) 命題 4.1。有限体で二十方向につき一周の倍率とその逆の対数微分を算出。40 件の混合一次変形を五次式に戻して Laurent 係数を全て検算。標準ライブラリのみ |
 | [toric_variation.py](scripts/toric_variation.py) | [トーリック変分写像](papers/toric-variation.tex) §§1, 3–5。混合面積 438 組、対数項の係数、全域木と行列式、$A_4$ と幅の例を検算する。 |
 | [isolated_boundaries.py](scripts/isolated_boundaries.py) | [孤立完全交叉の分類](papers/isolated-boundaries.tex) §§2–4。二次式の完全交叉の Euler 数、拡大した平面曲線での留数と特異点、交叉符号、位数の候補を検算する。 |

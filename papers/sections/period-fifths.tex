@@ -1,230 +1,183 @@
 % !TeX root = ../period-covers.tex
-\subsection{位数五と原始八乗根}
-\label{subsec:fifths}
-ここでは $\bar Y$ が球面，端が指定した一つで，内部の位数が
-$(2,4,5)$，従って $\delta=21/20$ と仮定する．順に正の小周回の
-代表を $A,B,C$ と書く．符号の規約は命題~\ref{prop:last-flat} と同じとし，
-$k=245$，$T=I+kvQ(v,-)$ とする．小周回の基点への道は，
-カスプの最初の接触を切り開いた順序でとる．
+\subsection{対合と位数四，五，六の回転}\label{subsec:fifths}
 
-\begin{lemma}\label{lem:cusp-five}
-安定化群で割った最初のホロ円板の面積は $L<6.33$ であり，
-最初に接する二つの持ち上げの消滅ベクトルは直交する．
+\begin{lemma}\label{lem:two-rotations}
+\eqref{eq:triples} で残る場合，三つの行列を $D,B,C$ とすれば，
+$B,C$ の特性多項式はそれぞれ $\Phi_8,\Phi_5,\Phi_3\Phi_6$
+のいずれかである．
 \end{lemma}
 \begin{proof}
-命題~\ref{prop:area-one} の七を法とする被覆の議論は同様に使える．
-位数 $n=4,5$ の点の周りで半径
-$r_n=-\log\sin(\pi/n)$ の開円板をとる．これらは商で埋め込まれ，
-互いに交わらず，カスプのホロ円板とも交わらない．
-実際，回転中心を $i$ として回転像とホロ円板の内部が交わらない条件から，
-上半平面で $\infty$ に接する境界の高さは $1/\sin(\pi/n)$ 以上になる．
-二つの相異なる持ち上げの中心に関しては，それらを中心とする正の回転の
-積は無限位数である．群が巡回群の自由積
-$\Z/2*\Z/4*\Z/5$ であり，異なる共役因子の二元の積は共役で簡約すれば
-巡回簡約長が二以上だからである．
-従って角度 $2a,2b$ の二回転の中心間の距離を $l$ とすると，
-トレースの半分 $\cos a\cos b-\cosh l\sin a\sin b$ は $-1$ 以下である．
-よって $l$ は二つの半径の和以上である．実際，
-$\cosh(-\log(\sin a\sin b))\le1/(\sin a\sin b)$ を使えばよい．
-従って
+$\delta=1$ の二組には補題~\ref{lem:split-mixed} を使う．
+$\delta>1$ の場合，$B$ に固定平面があると仮定し，
+直交補でのトレースを $b$ とする．$T\equiv I\bmod k$ なので，
+\eqref{eq:split-block} の初めの二式から
 \[
-           L\le 2\pi\left(\frac{21}{20}
-                     -\sum_{n=4,5}\frac{\cosh r_n-1}{n}\right)<6.33 .
+               (b-2)\big(\tr(C^2)-2b\big)\equiv b(\tr C)^2\pmod k .
 \]
-最後は $\sin(\pi/4)<0.708,\ \sin(\pi/5)<0.588,\ 2\pi<44/7$
-でも確認できる．$6.33^3-3\cdot6.33<245$ なので
-補題~\ref{lem:first} の証明から直交性が従う．
+左辺から右辺を引いた値を補題~\ref{lem:cone-table} で調べる．
+位数 $3,12$ の順なら $4$，$4,5$ なら $2$，
+$4,6$ なら $4$ または $-2$，$6,4$ なら $2$ または $-2$，
+$6,5$ なら $2$ で，いずれも矛盾する．
+また位数 $3,12$ の順で $B^2+B+I=0$ なら
+$\tr(BD)=\tr(DB^{-1})=-\tr(BD)$ となり，$\tr C=1$ と法 $k$ で矛盾する．
+従って主張を得る．
 \end{proof}
 
-以下，$\lambda_2(P)$ を四次元シンプレクティック行列 $P$ の
-二次外積のトレース $(\tr(P)^2-\tr(P^2))/2$ とする．
+\begin{lemma}\label{lem:no-orthogonal}
+前補題の状況では，カスプから戻る単純な弧が $B$ または $C$ の点一つを
+囲むとき，その二端に対応する消滅ベクトルは直交しない．
+従って最初の接触は $D$ に対応し，$L<3$ である．
+\end{lemma}
+\begin{proof}
+まず $P=BD$ とすると $\tr(P^2)\ge-2$ である．
+実際，$B$ の二つの実回転平面でシンプレクティック基底をとり，
+回転角の余弦，正弦を $c_i,s_i$ とする．$-Q(-,B^2-)$ が正定値で
+$c_1,c_2$ が逆符号だから $s_1s_2<0$ となる．
+対合 $D$ の対角ブロックは $dI,-dI$，非対角ブロックは
+$X,\operatorname{adj}X$ で $\det X=1-d^2$ である．従って
+\[
+ \tr(P^2)=d^2\tr(B^2)+4c_1c_2(1-d^2)-2s_1s_2\tr(X^tX).
+\]
+位数 $4,5,6$ で右辺はそれぞれ，$F=\tr(X^tX)$ として
+\[
+        -2+2d^2+F,\qquad -1+\tfrac{\sqrt5}{2}F,\qquad
+        -1-d^2+\tfrac32F
+\]
+であり，$F\ge2|1-d^2|$ から下界を得る．$P=DB$ でも同じである．
+
+$C$ の点を囲むと仮定し，$PT$ が符号を除き $C^{-1}$ となるように
+弧の反対側で二つの道をとる．直交すれば $\tr(PT)=\tr P$ である．
+ところが $-Q(-,C^2-)$ の正定値性と整数性から
+\[
+   2k\le 2k Q(v,(PT)^2v)
+       =\tr((PT)^2)-\tr(P^2)+(\tr(PT)-\tr P)^2\le2
+\]
+となる．等式は $T$ を代入して得る．$B$ の点についても同様である．
+
+よって最初に選べるのは $D$ だけである．補題~\ref{lem:turn} の
+$x$ は $L$ であるから，$L\ge3$ とすると同補題の I によって
+$B,C$ のいずれかで直交する．ここで残り二点への道の同時共役は
+$\sigma$ に沿う Dehn ツイストで，変えた後も一点を囲む単純な弧を使える．
+実際，通常の小周回系 $\tau,\alpha,\beta,\gamma$ の中で，
+$\tau$ と対象の小周回を結ぶ二本の道を基点で滑らかにつなぎ，
+その細い近傍の境界をとればよい．これで矛盾する．
+\end{proof}
+
+\subsection{二次外積と Lagrange 平面での計算}
+以下 $\lambda_2(P)=(\tr(P)^2-\tr(P^2))/2$ を二次外積でのトレースとする．
 補題~\ref{lem:trace-major} と同じ記号で
 \begin{equation}\label{eq:wedge-major}
-           |\lambda_2(P)|\le2+X^4+X^3
+      |\lambda_2(P)|\le 2+2\cosh(u+w)+2\cosh(u-w)\le2+X^4+X^3
 \end{equation}
-である．実際，$u+w\le2\ell,\ u-w\le3\ell/2$ なので
-$2+2\cosh(u+w)+2\cosh(u-w)$ を評価すればよい．
+である．実際 $u+w\le2\ell,\ u-w\le3\ell/2$ を使えばよい．
 
-\begin{lemma}\label{lem:five-reduction}
-$A=D$ は $D^2=I$ の対合で，$B$ の特性多項式は $X^4+1$ である．
-また最初の接触は位数二の点に対応する．
-\end{lemma}
-\begin{proof}
-補題~\ref{lem:spectral} を使う．二乗が $-I$ の $A$ は，
-$r_A$ が偶数なので符号を選ぶと正定値な $J$ である．
-$B$ は符号を除いて固定平面をもちその直交補で四分の一回転をするか，
-原始八乗根を固有値にもち $-Q(-,B^2-)$ が正定値になるかである．
-後者では $r_B\equiv0\bmod4$ である．
-$C$ は符号を選べば特性多項式が第五円分多項式であり，
-$r_C\equiv0,1\bmod5$ である．いずれでも $-Q(-,C^2-)$ は二次形式として
-正定値である．実際，$\zeta=\exp(2\pi i/5)$ とすれば
-$(3,0),(2,1)$ での固有値は $(\zeta,\zeta^2)$ または
-$(\zeta^3,\zeta^4)$ で，二乗した固有値の虚部の符号は順に正，負となる．
-
-\proofstep{二を法とする符号}
-$A=J$ で $B$ が原始八乗根をもつことはない．
-二を法とした交叉形式の Arf 不変量一の二次形式六個の置換の符号をとる．
-シンプレクティックな二平面の直和で考えると，一方で奇，他方で偶である．
-平面上の二次形式 $xy+ux+vy$ のうち奇なのは $u=v=1$ の一つである．
-従って二平面の交換は互換三つ，各平面の基底二元の交換は互換一つになる．
-$T$ は非自明なトランスベクションなので後者に共役で，符号は負である．
-$J$ は正定値ユニモジュラー格子 $Q(-,J-)$ で二組の基底をそれぞれ交換する．
-実際，命題~\ref{prop:last-flat} と同じ体積比較で長さ一のベクトルと
-その $J$ による像をとって直交分解し，残る階数二でも同じ議論を使う．
-法二での符号は従って正である．原始八乗根の場合の $B$ も同命題の
-巡回基底で二平面の交換と一方の基底の交換の積なので符号は正である．
-$C$ の符号も正であり，積の関係に反する．
-
-\proofstep{固定平面の除外}
-$B$ に固定平面があり $A^2=I$ なら，
-\eqref{eq:split-block} の $b=0$ で $\tr((BA)^2)=0$ となる．
-法 $k$ でこれが $\tr(C^2)=-1$ に等しいことに反する．
-従って $A=J$ とする．位数二の点は直交性に反し，位数五の点での
-接触なら $|\tr(JB)|=|\tr C|=1$ となる．これは
-補題~\ref{lem:order-three} の四分の一回転の場合の下界二と両立しない．
-位数四での接触なら $Bv=v$ で，$P=TB$ として
-$|\tr(JP^2)|=2kQ(v,Jv)\ge490$ である．ところが
-\eqref{eq:cone-contact} と二次行列の恒等式より双曲平面で対応する
-トレースの絶対値は
-\[
-         |\sqrt2-L|\cdot(1+\sqrt5)/2<7.96 .
-\]
-$7.96^3-2\cdot7.96<490$ で，補題~\ref{lem:trace-major} に反する．
-
-\proofstep{二つの二乗の符号}
-残る $D^2=I$ と原始八乗根の場合を考える．
-$B$ は命題~\ref{prop:last-flat} の巡回基底で書く．
-任意の $P$ について
-\[
- 2kQ(v,(PT)^2v)=\tr((PT)^2)-\tr(P^2)
-                              +(\tr(PT)-\tr P)^2 .
-\]
-位数五の点での接触なら，$P=BD$ として $PT$ は符号を除き $C^{-1}$，
-$\tr(PT)=\tr P$ であるようにとれる．左辺は正であるのに右辺は
-$-1-\tr(P^2)<0$ となる．実際，$\tr((BD)^2)$ は同命題の平方和である．
-位数四の点なら $P=CD$ として $PT$ は符号を除き $B^{-1}$，
-$\tr P=\tr(PT)=0$ となる．$C$ の実二つの回転平面に分けると，
-$D$ の対角ブロックは互いに逆符号のスカラーであるが，二つの回転の
-トレースが異なるので両方とも零である．非対角ブロックは
-$X,X^{-1}$，$\det X=1$ となる．二つの回転 $C_1,C_2$ の角の正弦は，
-二乗での定符号性と余弦が逆符号であることから，互いに逆符号である．
-従って正規化したシンプレクティック基底で
-\[
-           \tr(P^2)=2\tr(C_1 X C_2 X^{-1})
-                 =-1+\tfrac{\sqrt5}{2}\tr(X^tX)>0 .
-\]
-再び右辺が負となり矛盾する．
-\end{proof}
-
-\subsection{短い閉路と二本の消滅ベクトル}
 \begin{proposition}\label{prop:five}
-端が一つで内部の位数が $(2,4,5)$ の球面は存在しない．
+補題~\ref{lem:two-rotations} の場合は起こらない．
 \end{proposition}
 \begin{proof}
-$S=DT,\ P=BD,\ PT=BS$ として，$BS$ は $C^{-1}$ と符号を除いて
-共役とする．$z=\tr(BS)=\pm1$，$\lambda_2(BS)=1$ である．
-$B$ の巡回基底で $Q=B^2$，Euclid 内積は $-Q(-,B^2-)$ となる．
+$\alpha$ を最初の接触に対応する半回転とし，$\sigma=\alpha\tau$ とする．
+他の二点への道を順にとり，$S=DT,\ P=BD$ として，
+$PT=BS$ は $C^{-1}$ と符号を除き等しいとする．
 \[
- w=Dv,\quad U=|v|^2+|w|^2,\qquad
- M=\begin{pmatrix}p&q\\r&s\end{pmatrix}
-  =\begin{pmatrix}Q(v,Bv)&Q(v,Bw)\\Q(w,Bv)&Q(w,Bw)\end{pmatrix}.
+ \begin{gathered}
+ f=\tr B,\quad g=\lambda_2(B),\quad z=\tr(BS),\quad j=\lambda_2(C),\\
+ w=Dv,\qquad
+ M=\begin{pmatrix}p&q\\r&s\end{pmatrix}=
+ \begin{pmatrix}Q(v,Bv)&Q(v,Bw)\\Q(w,Bv)&Q(w,Bw)\end{pmatrix},
+ \qquad n=q+r .
+ \end{gathered}
 \]
-$Q(v,w)=0$ である．$n=q+r$ とおく．
+ここでは $n$ は行列の成分の和を表す．
+位数 $4,5,6$ で $(f,g)$ は順に $(0,0),(-1,1),(0,1)$ であり，
+$|z|\le1,\ j\in\{0,1\}$ である．
 
-\proofstep{三つの短い閉路}
-$\sigma=\alpha\tau$ として
-$|\tr\sigma|=L$，$|\tr\beta|=\sqrt2$，
-$|\tr(\beta\sigma)|=(1+\sqrt5)/2$ である．二次行列の恒等式から
+\proofstep{二つの短い閉路．}
+$|\tr\sigma|=L<3$，$|\tr\beta|,|\tr(\beta\sigma)|\le\sqrt3$ なので
+$\beta\sigma^{-1},\beta\sigma^2$ の絶対トレースは $4\sqrt3<7$ 未満である．
+$D$ が自己共役であることから $Q(v,w)=0$ であり，
+$S^2=I+k(vQ(v,-)+wQ(w,-))$ である．
 \[
-   |\tr(\beta\sigma^{-1})|<10.6,\quad
-   |\tr(\beta\sigma^2)|<12,\quad
-   |\tr(\beta^2\sigma)|<9 .
+        U=\sum_{u=v,w} Q(u,(fB-B^2)u)
 \]
-四次元では
+とおく．和は重複を含め二項とする．このとき
 \begin{equation}\label{eq:short-five}
- \begin{split}
-  \tr(BS^{-1})&=z-kn,\qquad \tr(B^2 S)=-k\langle v,w\rangle,\\
-  \lambda_2(BS^{-1})&=1+kU,\qquad
-  \lambda_2(BS^2)=kU+k^2\det M .
- \end{split}
+ \tr(BS^{-1})=z-kn,\qquad
+ \lambda_2(BS^{-1})=j+kU,\qquad
+ \lambda_2(BS^2)=g+kU+k^2\det M .
 \end{equation}
-最後の式は $S^2=I+k(vQ(v,-)+wQ(w,-))$ から従う．
-三番目を確認する．$D$ の二つの固有平面で
-$H=BD+DB$ の二つの対角ブロックのトレースはともに $\tr P$ である．
-実際，$\tr B=0$ であり，対角ブロックは $B$ のそれぞれの
-対角ブロックの二倍と負二倍である．従って
+初めと最後は $BS^{-1}=P(I-kwQ(w,-))$ と $S^2$ の式を直接用いればよい．
+真ん中を確認する．$H'=BD+DB$ は $D$ の二つの固有平面でブロック対角で，
+各ブロックのトレースは $\tr P\pm f$ である．
+実際，$B$ の二つの対角ブロックを二倍，負二倍したものである．
+各ブロックに Cayley--Hamilton を使うと
 \[
- Q(v,H^2v)=(\tr P)n,\qquad
- Q(v,P^2v)+Q(w,P^2w)=(\tr P)n+U .
+ \begin{split}
+ Q(v,(H')^2v)&=(\tr P)n+f(p+s),\\
+ Q(v,P^2v)+Q(w,P^2w)&=(\tr P)n+U .
+ \end{split}
 \]
-ここで $BS^{-1}=P(I-kwQ(w,-))$ である．階数一の変化について
+一式目は $v$ を $(v\pm w)/2$ に分け，二式目は $(H')^2$ を展開して得る．
+階数一の変化について
 \[
- \lambda_2(P(I+t xQ(x,-)))=
-        \lambda_2(P)+t\big(\tr P\cdot Q(x,Px)-Q(x,P^2x)\big)
+ \lambda_2(P(I+t uQ(u,-)))=
+        \lambda_2(P)+t\big((\tr P)Q(u,Pu)-Q(u,P^2u)\big)
 \]
 を $PT$ と $BS^{-1}$ に適用して引けばよい．
 
-補題~\ref{lem:trace-major} の整数の評価から
-\[
-                   |n|\le4,\qquad |\langle v,w\rangle|\le2 .
-\]
-\eqref{eq:wedge-major} により二つの二次外積のトレースの絶対値はともに
-$2+12^4+12^3$ 以下である．その二倍に一を加えても $k^2$ より小さいので，
-\eqref{eq:short-five} から $\det M=0$ である．
-
-\proofstep{同一直線の場合}
-$D$ の符号を選んで $w=v$ とする．$|v|^2\le2$ で，
-$\tr P=z-kp$ と \eqref{eq:short-five} より
-\[
-              \tr(P^2)=-1-2kzp+k^2p^2-2k|v|^2 .
-\]
-実際，$PT,PT^{-1}$ の二乗のトレースの平均は $\tr(P^2)+k^2p^2$ である．
-左辺は非負だから $p\ne0$．従って巡回基底の順を動かし
-$v=e_1\pm e_2$，$p=\pm1$ とできる．
-すると右辺は法四で二である．一方，
-命題~\ref{prop:last-flat} の $D$ の座標 $a,b,c,d,e$ で
-$Dv=v$ と書くと $d=0$，$a-c$ は偶数である．
-$\tr P$ は偶数なので $b$ も偶数であり，
-$\tr(P^2)=(a-c)^2+(b+d)^2$ が四で割れることに反する．
-
-\proofstep{二本が独立の場合}
-$v,w$ は Lagrange 平面を張る．$\det M=0$ なので，この平面に
-長さ一の $\xi$ をとって $B\xi$ もこの平面に入るようにできる．
-$Q(\xi,B\xi)=0$ と $B^3=-B^{-1}$ より $\xi,B\xi$ は直交する．
-よって $\xi,B\xi,B^2\xi,B^3\xi$ は正規直交基底で，
-$B,Q$ の行列は同じである．この基底で
-\[
- v=(x,y,0,0)^t,\quad w=(x',y',0,0)^t,\quad
- D=\begin{pmatrix}d&E\\0&d^t\end{pmatrix},\quad
- d=\begin{pmatrix}a&b\\c&-a\end{pmatrix},\quad
- E=\begin{pmatrix}0&l\\-l&0\end{pmatrix}
-\]
-と書く．これは $D$ の自己共役性と $Dv=w,\ Dw=v$ による．
-$\Delta=xy'-x'y=r-q\ne0$ とおくと
-\[
- b\Delta=x^2-x'^2,\qquad c\Delta=y'^2-y^2,\qquad
- a\Delta=x'y'-xy,\qquad
- n=-cx^2-by^2 .
-\]
-$\tr(BS)=z$ から $l=b+c-kn_0-z$，$n_0=x y'=-q$ である．
-$\lambda_2(BS)=1$ に代入すると
-\begin{equation}\label{eq:small-integer}
-        2\big(1+b^2+c^2-z(b+c)\big)=-k\big(U+(b+c)n\big).
+$7^3-14+1<2k$，$2(2+7^4+7^3)+1<k^2$ だから
+補題~\ref{lem:trace-major}，\eqref{eq:wedge-major} と
+\eqref{eq:short-five} から
+\begin{equation}\label{eq:two-small}
+                           |n|\le1,\qquad \det M=0
 \end{equation}
-実際，左の括弧に $k(a^2(x^2+y^2)+a(b-c)xy)$ を足したものが
-$1-\lambda_2(BS)$ となり，$a^2+bc=1$ を使えばよい．
+を得る．$w=\pm v$ なら $|n|=2|p|$ で，$p=0$ は
+補題~\ref{lem:no-orthogonal} に反する．
 
-左辺は正で，$|b|+|c|\le U/|\Delta|$ だから $|n|>|\Delta|$ である．
-よって整数 $q,r$ は同符号で零でなく，
-$1\le|\Delta|\le|n|-2\le2$．
-$|v|^2|w|^2=\Delta^2+\langle v,w\rangle^2\le8$ なので $U\le9$．
-$\Delta(b-c)=|v|^2-|w|^2$ と $\Delta^2 bc=\Delta^2-(a\Delta)^2$ は整数であり，
-$(b+c)\Delta$ も整数である．実際，その二乗は整数で，
-$\xi$ を有理ベクトルの定数倍にとれるから，$x^2,x'^2,y^2,y'^2$ は有理数である．
-従って \eqref{eq:small-integer} に $\Delta^2$ を掛けると正の整数が
-$k$ の倍数となるが，
+\proofstep{二本が独立の場合．}
+$v,w$ は Lagrange 平面を張る．$\det M=0$ よりこの平面に $\xi\ne0$
+をとって $B\xi$ もこの平面に入るようにできる．
+$B$ に実固有値はなく，$-Q(\xi,B^2\xi)=1$ としてよい．
+$Q(\xi,B\xi)=0$ と $B$ の特性多項式から
 \[
-        2\big(\Delta^2+U^2+|\Delta|U\big)\le206<245
+                \xi,\quad B\xi,\quad B^2\xi,\quad B^3\xi-fB^2\xi
 \]
-がその上界である．これで最後の矛盾を得る．
+の順に基底をとると，交叉形式の右上ブロックは $-I$，左下は $I$，
+対角ブロックは零である．実際，$Q(\xi,B^3\xi)=-f$ である．
+この実基底で
+\[
+  B=\begin{pmatrix}
+     0&0&0&-1\\ 1&0&0&f\\ 0&1&f&-g\\ 0&0&1&0
+    \end{pmatrix},\qquad
+  D=\begin{pmatrix}d&E\\0&d^t\end{pmatrix},\quad
+  d=\begin{pmatrix}a&b\\c&-a\end{pmatrix},\quad
+  E=\begin{pmatrix}0&l\\-l&0\end{pmatrix}.
+\]
+$D$ の形は自己共役性と $Dv=w,\ Dw=v$ による．
+$v,w$ の最初の二成分を $(x,y),(x',y')$ と書くと
+\[
+ \begin{gathered}
+ U=x^2+y^2+x'^2+y'^2,\quad q=-xy',\quad r=-x'y,\quad
+ \Delta=xy'-x'y=r-q\ne0,\\
+ b\Delta=x^2-x'^2,\qquad c\Delta=y'^2-y^2,\qquad n=-cx^2-by^2 .
+ \end{gathered}
+\]
+ゆえに $\Delta$ は非零整数で，\eqref{eq:two-small} より
+$|(b+c)n|\le (|b|+|c|)|n|\le U|n|/|\Delta|\le U$ である．
+ところが $z=\tr(BDT)=fa+(1-g)b+c-l+kq$ から $l$ を消去すると
+\begin{equation}\label{eq:small-integer}
+   2\big(g+j+b^2+c^2-gbc-fa(b-c)-z(b+c)\big)=-k\big(U+(b+c)n\big).
+\end{equation}
+実際，$\lambda_2(BDT)$ を展開し，$a^2+bc=1$ を使うと
+$fa(b-c)-b^2-c^2+gbc+z(b+c)-g-k(U+(b+c)n)/2$ となる．
+
+右辺は非正である．左辺の括弧を $t=b+c,\ e=b-c$ で書く．
+$g=0$ なら $f=0$ で，括弧は $j+(t^2+e^2)/2-zt$ となる．
+$j\ge z^2$ なので，非正になり得るのは $b=c=0$ のときに限り，
+このときは右辺が負になる．$g=1$ なら括弧は
+\[
+     1+j-z^2+(t-2z)^2/4+3e^2/4-fae>0
+\]
+である．実際，$a^2=1+(e^2-t^2)/4\le1+e^2/4$ で，
+$(1+3e^2/4)^2>e^2(1+e^2/4)$ を使えばよい．
+いずれも矛盾する．
 \end{proof}
