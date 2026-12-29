@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-29 / v0.87　日本語研究草稿・研究ノート・計算
+2026-12-29 / v0.88　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -117,7 +117,9 @@ $M_2=\#_2(S^3\times S^3)$ 上の標準束自明な ∂∂̄ 構造を双正則�
 
 ## 共通の既約族に関する成果
 
-**五型を固定した位相で結ぶ**　[独立稿の定理 1.3](papers/curve-exchange.tex) で、各 $N\ge103$ に対する五型の一般の方程式の共通族を構成した。$N\ge142$ では $N-142$ 個の次数を三以上、重複度四以下で任意に指定できる。各指定ごとに、五型で共通にこの次数の曲線を低次数の配置に加える。[四角形の鎖と標識の比較](papers/sections/exchange-square.tex) は、各型の標識付き方程式空間の少なくとも一つの成分に適用する。全成分の一致は未解決。
+**五型を固定した位相で結ぶ**　[独立稿の定理 1.3・1.4](papers/curve-exchange.tex) で、各 $N\ge103$ に対する五型の一般の方程式の共通族を構成した。$N\ge142$ では、各型で基本の $142-h_D$ 本に加える $N-142$ 個の次数を正整数、重複度四以下で独立に指定できる。[四角形の鎖](papers/sections/exchange-square.tex) に[一辺ずつ加える交換と単純分岐](papers/sections/exchange-paths.tex)を用い、全指定を一つの族に入れる。高次数では各指定で標識付き方程式空間の少なくとも一成分を得る。全成分の一致は未解決。
+
+**二次・四次型での範囲**　$(2,4)$ では合計 $N-89$ 本で直線を 1–1280 本、二次曲線を 0–92288 本、三以上の各次数を 0–4 本とした全指定を扱う。直線と二次曲線だけを使う場合、$103\le N\le93657$ で条件を満たすすべての配置を特殊な滑らかな入力上でも扱える。曲線は互いに交わらず、法束は $\mathcal O(-1)^{\oplus2}$ とする。
 
 **直線と二次曲線の全配置**　[独立稿の定理 1.1・系 1.2](papers/curve-exchange.tex) は、各 $103\le N\le577$ で射影空間内の Calabi–Yau 完全交叉三次元多様体の全五型を一つの既約解析族に入れる。$N=103$ では $(5),(2,4),(3,3),(2,2,3),(2,2,2,2)$ から順に 2, 14, 30, 30, 38 本の直線を収縮する。各型の方程式空間のある Zariski 開稠密集合の全点と、条件を満たす全配置を扱う。底は滑らかな $N-1$ 次元で各点で半普遍。滑らかな入力の比較では全ての滑らかなファイバーが $M_N$ で $\partial\bar\partial$ 補題と三次の偏極を保つ。正則部分の単連結性と配置条件を満たす正規 canonical な特異入力まで含めると、滑らかな部分の $E_1$ 退化と真の閉実解析部分集合の外での $\partial\bar\partial$ 補題が結論となる。
 
@@ -179,6 +181,7 @@ python3 scripts/ci_lines.py
 python3 scripts/common_ci.py
 python3 scripts/curve_exchange.py
 python3 scripts/square_walks.py
+python3 scripts/path_exchange.py
 python3 scripts/small_resolutions.py
 python3 scripts/cubic_types.py
 OPENBLAS_NUM_THREADS=1 python3 scripts/moduli.py
@@ -244,6 +247,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [quintics.py](scripts/quintics.py) | 分解束の全候補と交点形式の判別式、平面を含む三型の節点数・Hodge 数を命題 5.12–5.13 の表と照合し、十八型で N=103 となることを確認 |
 | [curve_exchange.py](scripts/curve_exchange.py) | [曲線の交換](papers/curve-exchange.tex) の命題 4.1 の二枝と和の一次変形の行列を有理数上で検算し、直線の全交点数、余分な寄与、安定写像の固定点和、二次曲線の分岐の微分と全 $103\le N\le577$ の本数を確認。標準ライブラリのみ。一般性、周期の評価、マッチングの存在は原稿の証明による |
 | [square_walks.py](scripts/square_walks.py) | [命題 9.3](papers/sections/exchange-square.tex) の四つの係数例。各辺での第一射影の単射性、法微分の逆、四方向の階数、一周の行列と全ての長さへの帰納に使う16不等式を各例で検算。SymPy が必要 |
+| [path_exchange.py](scripts/path_exchange.py) | [§12–14](papers/sections/exchange-paths.tex) の係数の微分、二つの二重分岐、本文の表の全32項、長さ80までの三点条件11880件、長さ3–5での部分集合4096個の移動。SymPy が必要 |
 | [period_cones.py](scripts/period_cones.py) | 別稿 §5。一般の五次の直線・二次曲線の最高 Chern 数と鏡五次の周期展開を別々に有理数で計算し、湯川結合の次数二までと逆変換を比較。Python 3.8 以上の標準ライブラリのみ |
 | [mirror.py](scripts/mirror.py) | 命題 5.15 の指数行列式と座標境界、法 7 で二直線の非交差性・五次式の消滅・制限のヤコビ行列式。標数零への移行はエタール性による |
 | [ci_lines.py](scripts/ci_lines.py) | 系 5.25–命題 5.28 の数値。Python 3.8 以上の標準ライブラリだけで Hilbert 級数・Grassmann 多様体とブローアップした旗多様体の積分を直接展開し、閉公式・本数・範囲を照合。局所長や一般性の証明は主稿による |
