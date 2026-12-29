@@ -1,15 +1,16 @@
-"""Checks for sections 18--20 and Theorem 1.5 of curve-exchange.tex.
+"""Checks for sections 18--21 and Theorems 1.5--1.6 of curve-exchange.tex.
 
 Compute the edge transports, the lap traces, and examples with just one
 short kernel.  Count with the two sets of torus weights already used for
 the quintic.  The proof of the all-length statement is in the paper.
 """
 import re
+from math import gcd
 from pathlib import Path
 
 import sympy as sp
 
-from quintic_exchange import low_counts
+from quintic_exchange import low_counts, test_equivalence, transfer
 
 U = sp.Symbol("u")
 I = sp.eye(2)
@@ -67,7 +68,10 @@ def check_fold(ds, maps, frames, j, bound=128):
         state = ts[i]*state
         kernel.append(frames[i+1]*state)
     v[j] = state
-    if len(ds) == 2:
+    if len(ds) == 3 and j == 3:
+        for i in (0, 1):
+            assert sp.Matrix.hstack(*kernel[i:i+3]).rank() == 3
+    elif len(ds) == 2:
         assert all(sp.Matrix.hstack(x, y).rank() == 2
                    for x, y in zip(kernel, kernel[1:]))
     else:
@@ -81,6 +85,50 @@ def check_fold(ds, maps, frames, j, bound=128):
             if cur[0]*end[1]-cur[1]*end[0] == 0:
                 zeros.append((i, length))
     assert zeros == [(0, j)], (ds, j, zeros)
+
+
+def check_cubics():
+    # A concrete set of four frames in the quintic case.
+    diag = sp.diag(2, sp.Rational(1, 2))
+    frames = [sp.Matrix([[x, 1], [x*y-(-1)**i, y]])
+              for i, (x, y) in enumerate([(3, 4), (1, 5), (7, 9), (3, 5)])]
+    frames.append(frames[0]*diag)
+    ts = []
+    for i in range(4):
+        t = frames[i+1]*frames[i].inv()
+        assert t.det() == -1 and t[1, 0] != 0
+        e = -1/t[1, 0]
+        assert t == transfer(t[0, 0]*e, -t[1, 1]*e, e)
+        ts.append(t)
+    state = sp.Matrix([0, 1])
+    for t in ts[:3]:
+        state = t*state
+        assert state[1] != 0
+    assert state[0] == 0
+    for i in range(4):
+        state = sp.Matrix([0, 1])
+        for j in range(1, 129):
+            state = ts[(i+j-1) % 4]*state
+            assert (state[0] == 0) == ((i, j) == (0, 3))
+    # Each (2,4) edge has independently chosen reciprocal eigenvalues.
+    maps = [sp.diag(j, sp.Rational(1, j)) for j in range(2, 6)]
+    check_fold((2, 4), maps, [I]*4, 3)
+    for i in range(4):
+        for j in range(4):
+            assert not test_equivalence([(i, 3), (j, 8)])
+    # Move the cubic to the initial three edges, retain it, subtract it.
+    tests = 0
+    for d in range(4, 257):
+        if gcd(3, d) != 1:
+            continue
+        for i in range(4):
+            length, start = d, i
+            while length > 3:
+                assert (start+3) % 4 != start
+                start, length = (start+3) % 4, length-3
+            assert length in (1, 2)
+            tests += 1
+    print("folds (5),(2,4), and cubic reductions checked:", tests)
 
 
 def check_counts():
@@ -101,6 +149,7 @@ def check_counts():
 
 if __name__ == "__main__":
     check_counts()
+    check_cubics()
     for ds, maps, frames in models():
         lap = sp.prod(reversed(maps))
         assert sp.simplify(lap.det()) == 1
@@ -110,6 +159,6 @@ if __name__ == "__main__":
             assert trace == U**4+4*U**2+2
         if len(ds) == 4:
             assert trace == U**2+2
-        for j in (1, 2):
+        for j in (1, 2, 3):
             check_fold(ds, maps, frames, j)
-        print(ds, "trace", trace, "both kernels checked through 128 edges")
+        print(ds, "trace", trace, "three kernels checked through 128 edges")
