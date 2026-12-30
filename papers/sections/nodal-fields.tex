@@ -113,7 +113,10 @@ $\mathcal F^j=\Omega^j_{\mathcal X/B}$ とし，次の有限長加群をとる�
 \]
 ここでは直像の $i$ での茎をとっている．$P_i$ は前の証明の
 $R^3\pi_*\mathcal F^1$ の捩れの長さと一致することを以下で確かめる．
-$D_i$ を相対微分からの写像 $E_i\to W_i'$ の像の長さとする．
+相対微分からの写像 $T_i:E_i\to W_i'$ の像の長さを $D_i$，
+余接完全列の連結写像 $\kappa_i:U_i\to E_i$ の像の長さを $c_i$ とする．
+$E_i$ の長さ $n$ の巡回因子の個数を $a_{i,n}$ と書き，
+有限長加群の最小生成元数を $\mu$ とする．
 
 \begin{theorem}\label{thm:torsion-fields}
 横断的な各端で有限長加群の列
@@ -125,7 +128,14 @@ $D_i$ を相対微分からの写像 $E_i\to W_i'$ の像の長さとする．
 \[
                  P_i=\ell_i+L_i-D_i .
 \]
-$U_i=0$ の端ではさらに
+さらに全ての端で
+\[
+ h^1(Z_i,\mathcal O_{Z_i})\le D_i+c_i,\qquad
+ a_{i,n}+a_{i,n+1}\le
+       \mu(\operatorname{im}T_i)+\mu(\operatorname{im}\kappa_i).
+\]
+特に $D_i=0$ のとき，$E_i$ のどの二因子の長さも二以上離れる．
+$U_i=0$ の端では
 \[
               h^0(Z_i,T_{Z_i})\le h^1(Z_i,\mathcal O_{Z_i})\le D_i.
 \]
@@ -137,7 +147,7 @@ $L,P,M,D'$ を順に $L_i,P_i,M_i,D_i$ の総和として
                M=2L-D',\qquad D'\le L,\qquad
                P-\ell=M-L=L-D'\ge0
 \end{equation}
-が成り立つ．
+が成り立つ．従って $\sum_i h^1(Z_i,\mathcal O_{Z_i})\le 2L$ である．
 \end{theorem}
 
 \begin{proof}
@@ -188,7 +198,24 @@ $H^1(Z,\mathbb C)=H^2(Z,\mathbb C)=0$ である
 従って直極限では左項が消える．他の $[t^n]$ の項も包含なので，
 直極限から \eqref{eq:torsion-fields} を得る．
 
-\proofstep{直和因子への制限．}
+\proofstep{同じ長さと隣り合う長さ．}
+別稿 \texttt{commutator-ranks.tex} 定理5.1を $q=2$ として用いる．
+$R^1\pi_*\mathcal F^1$ と $R^2\pi_*\mathcal O$ は一般ファイバーでの消滅により
+全体が捩れであるから，同稿の $I$ は $\operatorname{im}\kappa_i$，
+$K$ は $\ker T_i$ である．また $H^1(\mathcal O_Z)=E_i[t]$ より
+$\mu(E_i)=h^1(\mathcal O_Z)$ である．これで二つの評価が出る．
+$U_i$ は定理~\ref{thm:nodal-one-form} の証明の一つの中心での議論により
+高々一元生成なので，$\mu(\operatorname{im}\kappa_i)\le1$ である．
+この方法で長さを検出するのは，$x\in E_i[t^n]$ に対応する
+$u\in H^1(\mathcal O_{Z_n})$ に対する公式
+\[
+       \kappa_{i,n}(d_{\mathrm{rel}}u)=n t^{n-1}x
+              \quad\text{in } E_i/t^n E_i\subset H^2(\mathcal O_{Z_n})
+\]
+である．$\kappa_{i,n}$ は厚化上の余接完全列の連結写像で，
+$u$ の持ち上げの \v{C}ech 境界に現れる $t^n$ を絶対微分することで得られる．
+
+\proofstep{一形式のない端での直接の証明．}
 $U_i=0$ とし，$K=\ker(E_i\to W_i')$ とおく．
 このとき余接完全列から
 \[

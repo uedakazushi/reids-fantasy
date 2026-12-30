@@ -1,0 +1,458 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\Delta}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\T}{\mathcal T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\F}{\mathcal F}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\len}{length}
+\newcommand{\grj}{Q}
+\title{交換子による階数の最小化と\\コホモロジーの跳びの長さ}
+\author{}
+\date{2026年12月30日\quad v1.37\quad 研究草稿}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+行列 $T$ を固定して $I+[S,T]$ の階数を最小にする．複素数体上での答えは，
+一つの固有値に属する長さ $n,n+1$ の Jordan ブロックの合計数の最大値である．
+二つの線形写像を絡める長方形行列を単位行列の代わりに用い，
+任意の体上で同じ問題を解く．さらに補正項を階数一以下の行列の和に分け，
+各列を消す冪の上限を指定したときの必要十分条件を与える．
+応用として，円板上の固有平坦族で構造層の高次直像がもつ捩れを，
+相対微分と余接完全列から制限する．
+\end{abstract}
+
+\section{固定した行列と最小階数}
+
+$k$ は体，$U,V$ は有限次元 $k$ ベクトル空間とする．
+自己準同型 $T_U,T_V$ と $B:U\to V$ が $T_VB=BT_U$ を満たすとする．
+次のアフィン空間を調べる．
+\[
+              R=B+ST_U-T_VS,\qquad S\in\Hom_k(U,V).
+\]
+$U=V,\ T_U=T_V=T,\ B=I$ のときは $I+[S,T]$ である．
+
+まず代数閉包上で，各固有値 $\lambda$ の一般固有空間をとり，
+そこで $t=T-\lambda I$ と書く．$M=U_\lambda,V_\lambda$ について
+\[
+ \grj_n(M)=\frac{M[t^n]}{M[t^{n-1}]+tM[t^{n+1}]}\quad(n\ge1)
+\]
+とする．$M[t^j]$ は $t^j$ の核である．この商は長さがちょうど $n$ の
+ブロックを一つずつ数える．$B$ が誘導する写像を用いて
+\[
+     b_{\lambda,n}=\rk\big(n\,\grj_n(B):
+                  \grj_n(U_\lambda)\to \grj_n(V_\lambda)\big)
+\]
+とおく．標数が $n$ を割るときは零である．
+
+\begin{theorem}\label{thm:rank}
+$k$ 上で
+\[
+          \min_S\rk R=\max_\lambda\max_{n\ge1}
+                            (b_{\lambda,n}+b_{\lambda,n+1}).
+\]
+ここで $\lambda$ は固有値を，$n$ は正整数を動く．空の場合の最大値は零とする．
+また，$\im R$ を含む最小の $T_V$ 不変部分空間の次元は
+$\sum_{\lambda,n} b_{\lambda,n}$ 以上であり，階数の最小値とこの下界は
+同時に達成できる．
+\end{theorem}
+
+特に $T$ は任意の複素正方行列として，$I+[S,T]$ に対する冒頭の公式を得る．
+同じ固有値に対し，長さが等しい場合と一だけ違う場合の両方を数える．
+例えば一つの固有値で長さが $1,2,2,4,6$ なら最小階数は三であり，
+長さ $2,4,6$ だけなら一である．
+
+\proofstep{Calogero--Moser 空間との関係．}
+Wilson \cite[8頁の注意，補題6.9，命題6.11]{cr-wilson} は
+$[S,T]+I=vw$ で $v$ が一列のとき，同じ固有値でどの二ブロックの長さも
+二以上離れるという条件を与え，さらに各ブロック内の位置を指定して
+商空間のセルを調べた．$v$ の列数を $r$ とする行列方程式は
+\cite[\S1]{cr-vector} のモーメント写像に現れる（符号は $w$ に吸収できる）．
+定理~\ref{thm:rank} は一方の行列を先に指定したときの最小の $r$ を与える．
+以下ではさらに，各列の張る巡回加群の長さを指定した範囲で選ぶ．
+各列が生成する不変部分空間を扱い，商空間のセル分解は用いない．
+
+\section{列を固定した方程式}
+
+この節から第\ref{sec:color}節までは $t=T_U,T_V$ ともに冪零とする．
+体の代数閉性は要らない．$b_n=\rk(n\,\grj_n(B))$ とおく．
+次の同一視を使う．
+\begin{equation}\label{eq:socle}
+    \grj_n(M)\ \xrightarrow{\ \sim\ }\
+       \im\big(M[t^n]\xrightarrow{t^{n-1}}M/t^nM\big).
+\end{equation}
+一つのブロックで見ると，長さが $n$ の場合だけ最終ベクトルが残る．
+
+\begin{theorem}\label{thm:fixed}
+$y_1,\ldots,y_r\in V$ とし，$I=\sum k[t]y_j$ とおく．
+次の三条件は同値である．
+\begin{enumerate}
+\item $S$ と $z_j\in U^*$ を選び $B+St-tS=\sum_j y_j z_j$ とできる．
+\item 全ての $n\ge1$ で $n t^{n-1}B(U[t^n])\subset I+t^nV$ である．
+\item $V\to V/I$ を $\pi$ として，全ての $n\ge1$ で
+$n\,\grj_n(\pi B)=0$ である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) から (2) は
+\[
+       \sum_{j=0}^{n-1}t^jR t^{n-1-j}
+                  =n t^{n-1}B+St^n-t^nS
+\]
+を $U[t^n]$ に適用すればよい．(2) と (3) の同値性は
+\eqref{eq:socle} である．
+
+(3) から (1) を示す．$\Hom_k(U,V)$ と $\Hom_k(V,U)$ を
+トレースで対にする．$St-tS$ と $\sum y_j z_j$ の全てに直交する写像
+$H:V\to U$ は，$t$ と可換で $Hy_j=0$ を満たすものに限る．
+従って $H$ は $V/I$ を経由する．$t$ と可換な任意の $F:U\to U$ について
+\[
+                \tr F=\sum_{n\ge1}n\,\tr\grj_n(F).
+\]
+実際，各 Jordan ブロックから同じブロックへの成分は多項式倍で，
+その定数項が一つの対角項として $\grj_n(F)$ に現れる．
+(3) から $\tr HB=0$ を得る．対の非退化性により (1) が従う．
+\end{proof}
+
+\begin{corollary}\label{cor:both}
+$K\subset U$ を $t$ 不変部分空間とする．定理~\ref{thm:fixed} (2) で
+$U[t^n]$ を $K[t^n]$ とした条件は，
+$R(K)\subset\sum k y_j$ となる $S$ が存在することと同値である．
+さらに $K$ が行 $w_1,\ldots,w_s$ の全ての $t$ の冪による右移動
+$w_j t^a$ $(a\ge0)$ の共通核なら，この条件は
+\[
+                 B+St-tS=\sum y_j z_j+\sum v_j w_j
+\]
+とできることにも同値である．ここで $z_j,v_j$ は未知の行と列である．
+\end{corollary}
+\begin{proof}
+最初の同値は $K$ 上の解 $S$ を線形に延長すればよい．
+後半では右辺の第二項への直交条件 $w_jH=0$ を加えると，
+$t$ と可換な $H$ について $\im H\subset K$ となる．
+$HB$ のトレースは $K$ 上で計算できるので同じ証明が通る．
+逆向きは $K$ への制限による．
+\end{proof}
+
+\begin{lemma}\label{lem:bound}
+$C\subset V$ を $a$ 元で生成される $k[t]$ 部分加群とする．
+$\pi_C:V\to V/C$ により失われる階数を
+\[
+         l_n=b_n-\rk\big(n\,\grj_n(\pi_C B)\big)
+\]
+とすれば
+\[
+                 \sum_n l_n\le\dim C,\qquad l_n+l_{n+1}\le a .
+\]
+\end{lemma}
+\begin{proof}
+ブロック分解を固定する．$n\,\grj_n(B)$ の像のうち商で消える部分の基底を
+\eqref{eq:socle} で表すと，$C$ の $l_n$ 個の元で代表できる．
+これらは長さ $n$ のブロックへの射影が独立な最終ベクトルで，
+他の全ての成分は $t^n$ の倍数である．長さの小さい方から射影すれば，
+全ての $n$ を合わせても独立である．これが第一式である．
+
+長さ $n,n+1$ のブロックの和だけに射影すると，対応する
+$l_n+l_{n+1}$ 個の元は独立で，全て $t$ で消える．
+$C$ の射影像は高々 $a$ 元で生成され，その $t$ 倍の核の次元も
+高々 $a$ なので，第二式を得る．
+\end{proof}
+
+\section{各列の長さの上限}\label{sec:color}
+
+$b_n$ 個の文字 $n$ からなる多重集合を作り，総数を $b=\sum b_n$ とする．
+同じ組の二文字は必ず二以上離れるように組に分ける．
+$a$ 組に収まる部分多重集合の最大の大きさを $G_a$ とする．
+$G_0=0$ とし，$a$ が十分大きければ $G_a=b$ である．
+
+\begin{theorem}\label{thm:cap}
+$d_1\ge\cdots\ge d_r\ge0$ は整数とする．次は同値である．
+\begin{enumerate}
+\item $B+St-tS=\sum_{j=1}^r y_j z_j$ で $t^{d_j}y_j=0$ とできる．
+\item 全ての文字を $r$ 組に分け，第 $j$ 組の大きさを $d_j$ 以下にできる．
+\item $0\le a\le r$ に対して
+\begin{equation}\label{eq:tails}
+                       b-G_a\le \sum_{j>a} d_j .
+\end{equation}
+\end{enumerate}
+このとき $\dim\sum k[t]y_j=b$ とできる．
+\end{theorem}
+
+\begin{proof}
+\proofstep{(1) から (3)．}
+$C=\sum_{j\le a} k[t]y_j$ とする．補題~\ref{lem:bound} の $l_n$ 個ずつの
+文字は $a$ 組に収まる．実際，$n$ の小さい順に直前の文字を使わなかった
+組に配ればよい．従って $\sum l_n\le G_a$ である．
+$V/C$ に移ると，定理~\ref{thm:fixed} により
+残る列で全ての $n\,\grj_n(\pi_C B)$ の像を消せる．再び補題~\ref{lem:bound} により
+その列の生成する部分加群の次元は $b-\sum l_n$ 以上である．これで (3) を得る．
+
+\proofstep{(3) から (2)．}
+まず大きさを制限せず，小さい文字から順に，使用可能な最も若い番号の組に入れる．
+文字 $n$ までに最初の $a$ 組に入った総数を $g_n(a)$ とおけば
+\[
+    g_{-1}(a)=g_0(a)=0,\qquad
+    g_n(a)=\min\{g_{n-1}(a)+b_n,\ g_{n-2}(a)+a\}.
+\]
+これは $a$ 組に入る文字数の上界でもある．実際，最後の一種類を除くか，
+最後の二種類を除いて帰納法を使えばよい．従ってこの配分は
+全ての $a$ で同時に $G_a$ を実現する．(3) の $a=r$ より $r$ 組で足りる．
+組の大きさは降順である．そうでなければ二組の交換である $G_a$ を上回る．
+
+大きさを一つずつ移せることに注意する．二組の文字を頂点とし，
+差が一以下なら辺を引くと，連結成分は一本の道（孤立点を含む）である．
+同じ文字の対があれば二頂点だけの成分になり，残りは連続した相異なる文字である．
+従って大きさの差が二以上なら，大きい組の文字が一つ多い成分で
+二組を入れ替え，差を二減らせる．
+
+(3) の $a=0$ より $\sum d_j\ge b$ である．$b>0$ とし，
+$\sum\min(d_j,h)\ge b$ となる最小の整数 $h$ をとる．
+$\min(d_j,h-1)$ から始め，$d_j\ge h$ の組のうち若い番号から
+必要個数だけ一を加えて総和 $b$ の降順列 $c$ を作る．
+このとき $\sum_{j\le a}c_j\le G_a$ である．もし初めて破れるのが $a$ なら
+$c_a>G_a-G_{a-1}$ である．差分 $G_j-G_{j-1}$ は降順であるから，
+その後も $c_j\ge h-1$ の間は超過が続く．残った末尾では $c_j=d_j$ なので，
+\eqref{eq:tails} に反する．
+
+よって上の配分の降順列から，二組間で一つずつ移して $c$ にできる．
+具体的に，現在の降順列を $f$ とし，全ての部分和で $c$ 以上とする．
+最初に $f_i>c_i$ となる位置と，その後初めて $f_j<c_j$ となる位置をとる．
+$f_i\ge f_j+2$ なので，前段の操作で一つ移せる．
+部分和の条件は保たれ，並べ直しても失われない．二乗和が真に減るので有限回で終わる．
+$b=0$ の場合は空の組でよい．
+
+\proofstep{(2) から (1)．}
+各長さ $n$ のブロックの生成元を取り替え，$n\,\grj_n(B)$ の像が
+最初の $b_n$ 個で張られるようにする．各文字とその一つの生成元を対応させる．
+一組の文字を $m_0<\cdots<m_{s-1}$，対応する生成元を $e_0,\ldots,e_{s-1}$
+とする．この組の列を
+\[
+                      y=\sum_{j=0}^{s-1}t^{m_j-1-j} e_j
+\]
+とおく．指数は非負で，$y$ の生成する巡回加群の長さは $s$ である．
+さらに $t^j y$ は $t^{m_j}V$ を法として $t^{m_j-1} e_j$ に等しい．
+実際，前の成分は消え，後の成分は隣接する文字の差が二以上なので消える．
+定理~\ref{thm:fixed} が (1) を与える．各列に使ったブロックが互いに異なるので
+生成される加群の次元の和は $b$ である．
+\end{proof}
+
+\begin{corollary}\label{cor:uniform}
+冪零の場合，$d\ge1$ として
+\[
+   \min_{S:\ t^dR=0}\rk R
+          =\max\left\{\max_{n\ge1}(b_n+b_{n+1}),\
+                   \left\lceil b/d\right\rceil\right\}.
+\]
+\end{corollary}
+\begin{proof}
+$\im R$ の基底を列にとれば定理~\ref{thm:cap} の等しい上限の場合になる．
+右辺を $r$ とする．直前の文字を使わなかった組に順に配れば $r$ 組で足りる．
+二組の大きさの差が全て一以下になるまで証明中の交換を行えば，
+最大の組の大きさは $\lceil b/r\rceil\le d$ となる．$r=0$ は自明である．
+\end{proof}
+
+\begin{corollary}\label{cor:types}
+冪零の場合に $\im R$ で生成される $k[t]$ 加群の次元が最小値 $b$ のとき，
+そのブロック長として可能な降順の分割は，ちょうど
+\[
+             \sum_{j\le a}d_j\le G_a\qquad(a\ge0)
+\]
+を満たす $b$ の分割である．各分割について，階数がその部品数に等しい
+解をとれる．
+\end{corollary}
+\begin{proof}
+実際に現れる加群を $I$ とする．定理~\ref{thm:fixed} により，
+$I$ の巡回因子の生成元を固定列としても解がある．
+従って定理~\ref{thm:cap} より必要性を得る．
+逆に分割の総和が $b$ なので，同定理の構成では全ての上限が等号となる．
+列が生成する加群はこれらの長さの直和であり，$\im R$ の生成する加群も
+次元の下界からこの全体である．従って階数は最小生成元数に等しい．
+\end{proof}
+
+\proofstep{例．}
+文字が $1,1,2,3,4,5$ なら $G_1=3,\ G_2=5,\ G_3=6$ である．
+個別の上限 $(4,1,1)$ は総和と組数の条件を満たすが $a=1$ で
+\eqref{eq:tails} を満たさない．$(3,2,1)$ なら $(1,3,5),(2,4),(1)$ とできる．
+
+\section{体と固有値}
+
+\begin{proof}[定理~\ref{thm:rank} の証明]
+代数閉包に移し，同じ固有値に対する成分に制限すると，
+$R$ のその成分も第2節の形である．系~\ref{cor:uniform} で十分大きい $d$ をとれば
+階数の下界を得る．また $\im R$ の生成する不変部分空間は各一般固有空間への
+射影の直和になる．第\ref{sec:color}節の下界を足せば次元の下界を得る．
+
+まず全ての固有値が $k$ に属すれば，第\ref{sec:color}節で選んだ列を
+固有値ごとに用い，短い列の組には零列を補い，同じ番号の列を足す．
+生成する $k[T_V]$ 部分加群は，中国剰余定理で各成分の直和である．
+これらの列を用いて全体の方程式が解ける．実際，
+定理~\ref{thm:fixed} のトレースによる証明で $HT_V=T_UH$ となる $H$
+だけを調べればよく，そのような $H$ は一般固有空間の分解を保つ．
+
+一般の場合，$k[x]$ 加群として $U,V$ をモニック既約多項式 $f$ の
+冪による巡回加群に分解する．$f$ が非分離なら，
+代数閉包上では全ての対応するブロックの長さが標数で割り切れる．
+実際，$f$ の相異なる根の重複度が全て標数の正冪である．
+従ってこの成分には列を用意しなくてよい．
+
+$f$ が分離的なら，$t$ を $f(T)$ に替えた $\grj_n$ は
+$k[x]/(f)$ 上のベクトル空間になる．代数閉包で根 $\lambda$ の成分をとると，
+$f(T)$ は $T-\lambda I$ の単元倍なので，この商と誘導写像は第1節のものを与える．
+特に $b_{\lambda,n}$ は $f$ の根の間で共通である．
+$k[x]/(f)$ 上で基底を選び直し，これを長さ $n$ の巡回因子の生成元の変更に
+持ち上げる．これは行列式が $f$ を法として単元なので可能である．
+第\ref{sec:color}節末尾の構成を $t=f(T_V)$ として行う．
+各根の成分で必要な最終ベクトルに非零定数が掛かるほかは同じ計算となり，
+定理~\ref{thm:fixed} の条件を満たす．
+
+異なる既約多項式について同じ番号の列を足せば，これで $k$ 上の列が得られる．
+代数閉包上で方程式が解けることは以上で示した．列を固定した後の
+$S$ と行についての方程式は $k$ 上の連立一次方程式なので，$k$ 上で解ける．
+生成される不変部分空間の次元も体の拡大で変わらない．
+\end{proof}
+
+特に標数 $p>0$ では，$[T,S]=I$ が解ける必要十分条件は
+代数閉包上で全ての Jordan ブロックの長さが $p$ の倍数であることである．
+単独の長さ $p$ の場合は $k[t]/(t^p)$ 上で掛算と微分の交換関係からも分かる．
+
+\section{構造層の高次直像への応用}
+
+$\pi:X\to\Delta$ を複素円板への固有平坦な正則写像とし，
+座標を $t$，$\F^1=\Omega^1_{X/\Delta}$ とする．
+\[
+       0\longrightarrow\OO_X\xrightarrow{dt}\Omega^1_X
+                          \longrightarrow\F^1\longrightarrow0
+\]
+が完全で，$\F^1$ が底上平坦とする．$X_n$ を $t^n=0$ の厚化とし，
+高次直像は全て原点の茎でとる．$A=\C\{t\}$，$q\ge1$ とし，
+\[
+ H=R^q\pi_*\OO_X,\qquad E=H_{\mathrm{tor}},\qquad
+ P=R^{q-1}\pi_*\F^1,\qquad
+ \kappa:P\to H
+\]
+と書く．$\kappa$ は余接完全列の連結写像である．
+$H\to E$ の $A$ 線形な引込みを一つ選び，$\kappa$ の像の射影を
+$I\subset E$ とする．さらに
+\[
+       K=\ker\big(E\xrightarrow{d_{\mathrm{rel}}}R^q\pi_*\F^1\big)
+\]
+とおく．有限長加群 $M$ の最小生成元数を $\mu(M)=\dim_\C M/tM$ と書く．
+
+\begin{theorem}\label{thm:jump}
+$E$ の長さ $n$ の巡回因子の個数を $a_n$，
+$\grj_n(K)\to\grj_n(E)$ の階数を $b_n$ とする．このとき
+\[
+ \begin{split}
+           \mu(E)&\le \len(E/K)+\len I,\\
+    a_n+a_{n+1}&\le \mu(E/K)+\mu(I),\\
+    b_n+b_{n+1}&\le\mu(I),\qquad
+          \sum_n(a_n-b_n)\le\len(E/K).
+ \end{split}
+\]
+さらに，$I$ の巡回因子の長さを降順に $d_1,\ldots,d_r$ とすると
+$b_n$ に対して定理~\ref{thm:cap} の \eqref{eq:tails} が成り立つ．
+\end{theorem}
+
+\begin{proof}
+\proofstep{厚化上の微分．}
+$u\in H^{q-1}(X_n,\OO_{X_n})$ とし，
+$t^n$ 倍の列での境界を $x\in H[t^n]$ とする．
+相対微分を施してから厚化上の余接完全列の連結写像をとると，
+$H/t^nH\subset H^q(X_n,\OO_{X_n})$ の中で
+\begin{equation}\label{eq:thick}
+              \kappa_n(d_{\mathrm{rel}}u)=n t^{n-1}x\bmod t^n H .
+\end{equation}
+実際，Stein 被覆の細分で $u$ を表すコサイクルを $X$ 上に持ち上げて
+$c$ とし，$\delta c=t^n e$ とする．$dc$ を絶対微分とすると
+$\delta dc=n t^{n-1} e\,dt+t^n de$ である．
+$dt$ 倍は厚化上も単射なので，これが主張を与える．
+
+任意の $x\in K[t^n]$ に対し，このような $u$ がとれる．
+$d_{\mathrm{rel}}u$ は，$\F^1$ の $t^n$ 倍の列での境界が零であるため，
+$P/t^n P$ から来る．従って \eqref{eq:thick} の右辺は
+$\kappa$ の像から来る．選んだ引込みを適用して
+\[
+                n t^{n-1}K[t^n]\subset I+t^nE
+\]
+となる．
+
+\proofstep{長さと生成元数．}
+$K\hookrightarrow E$ に定理~\ref{thm:fixed} を適用し，
+$I$ の各巡回因子の生成元を列にとる．これで定理~\ref{thm:cap} が使える．
+特に $\sum b_n\le \len I$，$b_n+b_{n+1}\le\mu(I)$ となる．
+また $E$ 上の $B=1$ に系~\ref{cor:both} を適用し，
+$(E/K)^*$ の最小生成系を行に選べば，
+$I$ の生成元数と $\mu(E/K)$ の和で階数が抑えられる．
+ここでは双対を複素ベクトル空間の双対とし，$t$ は転置で作用させる．
+定理~\ref{thm:rank} から第二式が出る．
+
+最後に $T:E\to E/K$ を商写像とする．
+$E[t^n]/E[t^{n-1}]$ は長さ $n$ のブロックの生成元の成分により
+$\grj_n(E)$ に全射し，$K[t^n]$ の像の次元は $b_n$ である．従って
+\[
+ \dim T(E[t^n])-\dim T(E[t^{n-1}])
+ =\dim E[t^n]/(E[t^{n-1}]+K[t^n])\ge a_n-b_n .
+\]
+足し合わせて最後の不等式を得る．$\sum a_n=\mu(E)$ より第一式も従う．
+\end{proof}
+
+例えば $d_{\mathrm{rel}}$ が $E$ 上零で $P$ が巡回加群なら，
+$E$ の各長さの重複度は一以下で，異なる長さは二以上離れる．
+$P=0$ なら $\mu(E)\le\len(E/K)$ である．
+一般に \eqref{eq:thick} は各厚化を使うので，原点でのファイバーへの
+制限で同じ次元を与える異なる長さを区別する．
+ここでの行列に対する十分性は，その行列をもつ複素空間の族の存在を意味しない．
+
+\section*{有限計算}
+
+付属の \texttt{commutator\_ranks.py} は次の照合を行う．
+\begin{itemize}
+\item 文字 $1,\ldots,6$ の重複度をそれぞれ零から二まで，
+六組の上限をそれぞれ零から四まで動かす．上限を降順とした
+$3^6\binom{10}{6}=153\,090$ 通りで，配分を全列挙した結果と
+\eqref{eq:tails} の判定が一致する．
+\item 二元体上で $\dim U,\dim V$ がそれぞれ一から三までの場合，
+相似型は各側で $2+6+14$ 通りである．全 $484$ 対について
+$T_VB=BT_U$ を満たす $B$ 全 $3\,440$ 個を調べる．
+$(B,R)$ 全 $112\,232$ 組の階数と，$R,T_VR,T_V^2R$ を並べた
+行列の階数を求める．定理~\ref{thm:rank} の右辺は
+既約多項式ごとに \eqref{eq:socle} で計算し，最小値と同時達成を照合した．
+\item 二元体では長さ二の項が消えるので，三元体で長さ一と二のブロックを
+一つずつもつ $t$ も調べる．$t$ と可換な $B$ は $243$ 個，列をとる
+部分空間は $28$ 個である．全 $6\,804$ 通りについて，$St-tS$ の異なる
+$81$ 個の値を用いた可解性と定理~\ref{thm:fixed} が一致する．
+\end{itemize}
+有限計算は上記の範囲に限られ，幾何の定理の検証には使っていない．
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
