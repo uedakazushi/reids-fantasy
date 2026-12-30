@@ -1,6 +1,6 @@
 # 研究ノート　Reid の構想と三つの検証問題
 
-2026-12-30 / v1.35　[研究方針](PLAN.md)・[主稿](../papers/reids-fantasy.tex)・[文献](../papers/references.bib)
+2026-12-30 / v1.36　[研究方針](PLAN.md)・[主稿](../papers/reids-fantasy.tex)・[文献](../papers/references.bib)
 
 **並行課題 5**　$M_2$ の節点境界の小解消、幅 245 の族、Torelli モノドロミーと降下線の補題は[専用の方針・ノート](tasks/conifold.md)に収める。ここでは A・B の共通資料、C の直接判定と $M_1$ を平滑化として得る場合の障害を扱う。
 
@@ -418,6 +418,8 @@ $$
 **孤立完全交叉の範囲。** [独立稿](../papers/isolated-boundaries.tex) の補題 2.1–2.2 と定理 1.1 は、標準束自明で第三 Betti 数四の平滑化なら中心の canonical 性を仮定せずに導く。二つの二次式の射影接錐が退化すれば、摂動で一つの節点をもつ曲面にできる。局所平滑化の三次は九次元以上、リンクの三次が四次元なので交叉形式の階数は六以上となる。標準性を得てから外部の二次元を使い、余次元二を全て排除する。
 
 **周期の符号。** 同稿 §§3–4。$A_2,A_3,D_4$ の重み付き拡大で節点が現れると、グラフに沿う周期は首の周期より低い位数をもつ。両者の微分の比の極が Hodge 計量の符号と両立しない。拡大で得る滑らかな楕円曲線では、標準一形式の周期類の Hermite 形式の符号が三次の偏極の有無を決める。例えば $A_2$ の線形項だけが先に残る場合の位数四は非偏極に限る。これは大域的実現を与えない。[検算](../scripts/isolated_boundaries.py) の符号は二つの持ち上げで円の向きをそろえた場合である。
+
+**曲線で生成される二次ホモロジー。** [独立稿](../papers/curve-generated-threefolds.tex) 定理 1.1・系 1.2。全ての正則二形式が完全になる。代数的簡約の底が曲面なら、底の二形式と共役が Leray の第二微分の像に入るので楕円曲線のモノドロミーが自明になり、場の流れは楕円曲線の作用になる。底が曲線なら、一般ファイバーの極小化上の場に零点がないので、極小化から元の三次元多様体への有理型写像に不定点がない。これで鉛筆の基点曲線を排除できる。不変曲線で底の点の引戻しが消えることを確認してから、[第二 Betti 数零の分類の定理 9.24](https://github.com/uedakazushi/s3xs3/blob/b8b560764bd33db1f99077bb548b3598a584c152/papers/classification.tex) の周期の議論を用いる。正則基底変換の入力は[代数次元の特殊化の定理 8.7](https://github.com/uedakazushi/algebraic-specialization/blob/485a41eb83b1df1487d7a609e9c541e1804ee926/papers/algebraic-specialization.tex)。主小平曲面の一次類は [Cattaneo §2](https://arxiv.org/abs/2304.09429v4) と照合。外部査読・形式検証・新規性の確定は未了。
 
 [課題 5 の研究ノート](tasks/conifold.md#研究ノート)を参照。[動く曲面の制約](../papers/sections/nodal-surfaces.tex) では、底を被覆した後の一本の曲線の延長と、元の全空間での多価な軌跡の滑らかさを区別する。後者は写像の異なる二枚が交わると失われうる。幅245で次数一を除外するには格子だけでなく、Schoen の五次上の二次曲面とそれを含む超平面を使う。$M_1$ は小解消側、次項の平滑化では一般ファイバー側にある。現行の判定は [主稿 §8](../papers/sections/primitive-boundary.tex) にある。[定理 8.38–系 8.40](../papers/sections/nodal-chern.tex) はコンパクトな底での節点数、第二 Chern 類の局所平方長、正則一形式の検査を与える。[定理 8.41–8.45](../papers/sections/period-extensions.tex) では周期像の正規化を共通の底とし、全ての端で幅を読み取り、同じ芽を含む別の族を制約する。一般の開曲線の道で消滅方向を比較する部分は、少なくとも一つのコンパクトな節点族の存在を仮定する。[定理 8.47・系 8.48](../papers/sections/nodal-fields.tex) は、全中心が横断的なら、正則一形式がある端の数とベクトル場の延長の厚さで構造層の跳びの長さを抑える。証明の要点は、相対微分による厚化の直極限と、絶対微分による直和因子の排除である。九端の候補で必要な代数次元零の小解消は $b_2=r-1$ であり、一節点で原始という条件はまだない。$M_1$ の分類をそのまま使うことはできない。節点と一般の特殊化の仮定は[代数次元の特殊化の論文](https://github.com/uedakazushi/algebraic-specialization/blob/main/papers/algebraic-specialization.tex)で、正規モデルの一意性に使う系 10.7 と正の代数次元での分類は [s3xs3 の分類論文](https://github.com/uedakazushi/s3xs3/blob/main/papers/classification.tex)で確認する。
 

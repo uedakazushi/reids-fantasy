@@ -307,11 +307,19 @@ def check_transport(indices, a, b, n):
     s_min, k_min = 273314568461871, 12456201250162351
     assert s_min-1 < 2 + q60/factor <= s_min
     assert k_min-1 < ((3*q60+332)/31 - 245)/8 <= k_min
-    length_min, field_min = 4152067083387459, 24354721
+    length_min, field_min = 4152067083387459, 259504192711717
     assert 251 + 248*(length_min-1) < q60 <= 251 + 248*length_min
-    assert 7*(field_min-1)*(field_min+1) == 4152067044914880
-    assert 7*(field_min-1)*(field_min+1) < length_min <= 7*field_min*(field_min+2)
-    assert 7*3 < 25 <= 7*2*4
+    assert 16*(field_min-1) < length_min == 16*field_min-13
+    assert 16 < 25 <= 16*2
+    # Independent check: list the eight pairs of lengths up to permutation.
+    from itertools import combinations_with_replacement
+    pairs = [(p, r) for p in range(3) for r in range(p+1)]
+    options = [c for c in combinations_with_replacement(pairs, 8)
+               if sum(p+r for p, r in c) >= 25]
+    assert min(sum(p > 0 for p, r in c) for c in options) == 7
+    assert min(sum(r > 0 for p, r in c) for c in options) == 5
+    assert min(sum(r == 2 for p, r in c) for c in options) == 1
+    print('Nine ends at thickness 2: length profiles up to permutation', len(options))
     print('Nine ends after C_60: length, field thickness >=', length_min, field_min)
     print('C_60: s if widths <=245, max other width if s=9:', s_min, k_min)
     print('Local c2 square:', q, 'range /245:', (min(norms), max(norms)))
