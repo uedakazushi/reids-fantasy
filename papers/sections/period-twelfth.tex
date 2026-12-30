@@ -1,0 +1,271 @@
+% !TeX root = ../period-covers.tex
+\section{位数十二の二平面と両端の計量}\label{sec:twelfth}
+
+\begin{theorem}\label{thm:two-large}
+定理~\ref{thm:degree} の仮定の下で，通常の周期曲線の正規化が
+二つ以上の端をもてば
+\[
+             \delta\ge\frac{22}{15},\qquad 22h\le15H .
+\]
+$\delta=22/15$ ならば正規化は二端の球面で，内部には
+位数三と五の回転が一つずつある．
+\end{theorem}
+
+定理~\ref{thm:only-twelve} により，残るのは $\delta=17/12$ で
+回転の位数が $(2,12)$ の場合である．実際，$17/12<\delta<3/2$ では
+二つの回転の位数の逆数和が $7/12$ 未満であり，取り得る最大値は
+$1/3+1/5$ である．以下では $(2,12)$ と仮定する．
+位数十二の点で $r_y\ge3$ なので $R\ge1/4$ となり，
+補題~\ref{lem:slopes} により第二の端は $\eta_{y_1}<1$ を満たす．
+第\ref{sec:more-cusps}節の $T,C,c,t$ と \eqref{eq:bounds-two} を使う．
+
+\subsection{二平面上の符号}
+
+位数十二の点での代表を $B$，$\tr B=1$ とする．
+補題~\ref{lem:cone-table} の $\Phi_4,\Phi_6$ は差が一次式 $X$ で，
+$\Z[X]$ 上で単位イデアルを生成する．従って格子は二つの
+ユニモジュラーな平面 $V_4,V_6$ に直交分解する．
+ベクトル $y$ を $y_4+y_6$ に分けて
+\[
+              m(y)=Q(y_4,By_4),\qquad n(y)=-Q(y_6,By_6)
+\]
+とおく．これらはそれぞれの平面で正定値である．実際，
+$(3,0),(2,1)$ の固有値は $r_y\equiv3,5\pmod{12}$ に応じて
+$(-i,\exp(-\pi i/3))$ か $(\exp(\pi i/3),i)$ である．
+従って
+\begin{equation}\label{eq:twelfth-planes}
+ \begin{split}
+ Q(y,By)&=m(y)-n(y),\qquad Q(y,B^2y)=-n(y),\\
+ B+B^{-1}&=\Pi_6,\qquad Q(y,(B-B^2)y)=m(y)
+ \end{split}
+\end{equation}
+となる．ここで $\Pi_6$ は $V_6$ への直交射影である．特に
+非零ベクトルで初めの二つの交点数が同時に消えることはない．
+
+位数二の点での作用を $A$ とし，補題~\ref{lem:cone-table} に従って
+$J$ と $D$ に分ける．双曲平面での位数十二のトレースを
+\[
+                 b=2\cos(\pi/12)=\sqrt{2+\sqrt3}<1.932
+\]
+とする．最初の接触での $L\le8.5$，$\alpha$，$x=L-\tr\alpha$
+はこれまでと同じである．
+
+\begin{lemma}\label{lem:twelfth-ends}
+$A=D$ であり，$c\ne-2$ である．さらに単純な小周回系で
+第二の端の周回をとると必ず $Q(v,Cv)\ne0$ である．
+\end{lemma}
+\begin{proof}
+$A=J$ なら，最初の接触は $B$ か $C$ から来る．
+$B$ なら $Q(v,Bv)=0$ なので \eqref{eq:twelfth-planes} より
+$b L>11.61$，従って $4.07<x<6.58$ である．
+\eqref{eq:chosen-turn} で $J$ を指定すれば
+\[
+          L_\beta\le (x+b)(4+x^2)/(x^2-4)<11.61
+\]
+となって矛盾する．$C$ なら $x\ge3.25$ のとき同様に
+$L_\beta\le(x^2+2b)/(x-2)<11.61$ となる．
+両上界はそれぞれの区間で凸であり，後者では $x\le6.5$ を使った．
+$x<3.25$ なら $2L<11.61$ である．$P=TC$ として
+$|\tr(JP^2)|\le U(bx)<235$ となるが，ここで $U(X)=X^3-2X$ である．
+一方，補題~\ref{lem:no-J-two} の最後の計算で
+$c=-2$ なら $\tr(JP^2)\ge490$，それ以外なら
+$\tr(JP^2)=c\tr(JP)+(2-c)(k+t)Q(v,Jv)$ で $|\tr(JP)|=1$
+なので矛盾する．
+
+以下 $A=D$ とする．$c=-2$ なら \eqref{eq:DC} より
+$2\tr(B^2)+8\equiv(\tr B)^2\bmod k$ となるが，両辺は二と一である．
+また $\tr((BD)^2)\ge-3$ である．実際，
+補題~\ref{lem:no-orthogonal} の二平面の計算で
+余弦は $0,1/2$，正弦は $1,-\sqrt3/2$ である．
+$D$ の対角ブロックを $dI,-dI$，右上を $X$ として
+\[
+      \tr((BD)^2)=-3d^2+\sqrt3\tr(X^tX)
+                         \ge-3d^2+2\sqrt3\,|1-d^2|\ge-3
+\]
+を得る．ここでは各平面で回転を標準形にした．
+従って $Q(v,Cv)=0$ なら，補題~\ref{lem:DC} の証明と同様，
+$-3\le\tr((TC)^2)=c^2-2k(2-c)tQ(u,v)^2$ から $v=\pm u$ となる．
+\eqref{eq:large-nilpotent} の左辺は $-3$，右辺の最後の項の前までは
+$2c+(c^2-2c)/(2-c)^2$ なので，整数 $Q(Du,C Du)$ は零である．
+$Du=\pm u$ となり $B$ に実固有値が生じて矛盾する．
+\end{proof}
+
+\subsection{最初の半回転からの距離}
+
+\begin{lemma}\label{lem:twelfth-first}
+最初の接触は $D$ で，$x=L<6.2$ である．$x\ge3.5$ なら
+$B$ の周回を $Q(v,Bv)=0$ となるように選べる．
+\end{lemma}
+\begin{proof}
+最初が $B$ または $D$ である．\eqref{eq:chosen-turn} で
+第二の端を $\beta$ に指定し，$2\cosh l=x$，$|w|\le l$ とする．
+どちらの場合も前補題により
+\[
+       11.61<L_\beta=\frac{2x(x+b)}{x^2-4}(1+\cosh w) .
+\]
+従って $\cosh w>11.61(x^2-4)/(2x(x+b))-1$ であり，
+この下界は $x$ について増加する．他方の引数を $l-|w|$ にできることに
+注意すれば，次の表を得る．各行で $x$ の左端と $b<1.932$ から
+第二列を，右端から第三列を得て，最後に指数の比をとった．
+\[
+\begin{array}{c|ccc}
+   x&\exp|w|\text{ の下界}&\exp l\text{ の上界}
+                  &\cosh(l-|w|)\text{ の上界}\\ \hline
+ {[4.07,5]}&3.70&4.8&1.04\\
+ {[5,6.58]}&4.8&6.58&1.2\\
+ {[6.2,8.5]}&5.75&8.5&1.08
+\end{array}
+\]
+最初が $B$ なら $4.07<x<6.58$ なので，最初の二行から順に
+\[
+          L_\gamma=\frac{(x+b)(4+2x\cosh(l-|w|))}{x^2-4}<x+b=L
+\]
+となる．最初が $D$ で $x\ge6.2$ なら最後の行から
+\[
+          L_\gamma=\frac{x(xb+4+2(x+b)\cosh(l-|w|))}{x^2-4}<x=L
+\]
+となる．いずれも最小性に反する．残った範囲で $x\ge3.5$ なら
+\eqref{eq:turn} の上界は $(3.5/1.5)(2+\sqrt{6.2+2})<11.61$
+以下となる．$C$ の側では直交できないので，$B$ で直交する．
+\end{proof}
+
+\subsection{交点数の二次行列}
+
+小周回系を組み替え，$BDTC$ を符号を除いて単位行列とする．
+$T,D,B,C$ から始めるとき，初めの二つを $TDT^{-1},T$，
+後の二つを $BCB^{-1},B$ とし，巡回させればよい．従って
+補題~\ref{lem:twelfth-first} で選んだ $B$ を保てる．
+改めて $S=DT,\ w=Dv,\ z=\tr(BS),\ j=\lambda_2(C)$ とし，
+\[
+  M=\begin{pmatrix}p&q\\r&s\end{pmatrix}
+   =\begin{pmatrix}Q(v,Bv)&Q(v,Bw)\\Q(w,Bv)&Q(w,Bw)\end{pmatrix},
+ \qquad U'=m(v)+m(w)
+\]
+とおく．$|z|=2+c,\ j=2+2c$ である．ここで
+\begin{equation}\label{eq:twelfth-qr}
+                       q\ne0,\qquad r\ne0 .
+\end{equation}
+実際，$Sv=w,\ Sw=v$ なので $q,r$ はそれぞれ $Q(v,Cv),Q(w,Cw)$ に
+符号を除き等しい．後者には $C$ を $S$ で共役してその前に動かし
+$D,T$ を $T,T^{-1}DT$ に替えて補題~\ref{lem:twelfth-ends} を使う．
+
+$X=bx+2,\ Y=2x+b$，$E_2(Z)=2+Z^4+Z^3$ と書く．
+\eqref{eq:short-five} は $f=\tr B=1$，$g=\lambda_2(B)=2$ でも成立し，
+\eqref{eq:twelfth-planes} によって和は上の $U'$ である．
+従って \eqref{eq:bounds-two} から
+\begin{equation}\label{eq:twelfth-short}
+\begin{gathered}
+ |z-k(q+r)|\le U(X),\qquad |1+k(p+s)|\le U(Y),\\
+ |j+kU'|\le E_2(X),\qquad |2+kU'+k^2\det M|\le E_2(Y).
+\end{gathered}
+\end{equation}
+第二の評価は $\tr(BS^2)$ による．
+
+\proofstep{$3.5\le x<6.2$ のとき．}
+$p=0$ に選ぶ．$E_2(X)+E_2(Y)+6<2k^2$ より
+$|\det M|\le1$ であり，\eqref{eq:twelfth-qr} から $qr=\pm1$ となる．
+$U'\ge0,\ E_2(Y)<k^2-2-37k$ なので $qr=1$，$U'>37$ である．
+ところが $q=r=\pm1$ より
+$Q(v,(B+B^{-1})w)=0$ であり，$Q(v,w)=0$ と合わせて
+二つの平面でそれぞれ直交する．$m(v)=n(v)=m>0$ とすれば
+$w_4=a v_4,\ w_6=a' v_6$ で，
+\[
+      q=m(a-a'),\qquad s=m(a^2-a'^2)=q(a+a'),\qquad
+      m(w)=m a^2=\frac{(ms+1)^2}{4m}.
+\]
+$m(w)$ は整数だから $m=1$ である．また $U(Y)+1<12k$ から
+$|s|\le11$ なので $U'\le1+6^2$ となり矛盾する．
+
+\proofstep{$x<3.5$ で $v,w$ が独立のとき．}
+この範囲では $U(X)+3<3k$，$E_2(X)+E_2(Y)+6<k^2$ なので
+\begin{equation}\label{eq:twelfth-small}
+                         |q+r|\le2,\qquad \det M=0 .
+\end{equation}
+そこで \eqref{eq:compression-two} の計算が使える．
+実際，$v,w$ は Lagrange 平面を張り，$\xi,B\xi$ がこの平面に入る
+$\xi\ne0$ がある．$Q(\xi,B\xi)=0$ なので
+\eqref{eq:twelfth-planes} から $-Q(\xi,B^2\xi)=1$ に規格化できる．
+従って \eqref{eq:compression-two} に $f=1,\ g=2$ を代入する．
+$\Delta=r-q\ne0$ であり，\eqref{eq:twelfth-qr} と
+\eqref{eq:twelfth-small} から $|q+r|<|\Delta|$ である．
+実際，同符号なら $q=r=\pm1$ となる．
+よって $U'\ge2|\Delta|$ と $|b_1+c_1|\le U'/|\Delta|$ から
+\eqref{eq:compression-two} の最終式の右辺は $-2k$ 以下である．
+一方，$e=b_1-c_1,\ h'=b_1+c_1$ とおくと，左辺は
+\[
+       2(2+j+e^2-a_1 e-zh')
+          \ \ge\ 2(2+e^2-(1+|e|/2)|e|-3(2+|e|))\ \ge\ -24 .
+\]
+ここで $4a_1^2=4+e^2-(h')^2$ を使った．従って矛盾する．
+
+\subsection{第二の端の周回の冪}
+
+最後に $x<3.5$ で $w=\pm v$ とする．$D$ の符号を選び $w=v$ としてよい．
+\eqref{eq:twelfth-small} と \eqref{eq:twelfth-qr} から
+\[
+       p=q=r=s=\pm1,\qquad m=m(v),\quad n=n(v)=m-p
+\]
+となる．$D$ の $V_4,V_6$ での対角ブロックを $dI,-dI$ とすれば，
+$\tr(BD)=-d$ なので $d=kp-z$ である．$|d|>1$ と $Dv=v$ により
+$m,n$ はともに正である．$U'=2m$ で
+$j+2km\le E_2(X)<30k$ だから $m\le14$ を得る．
+
+有理基底 $v_4,Bv_4,v_6,Bv_6$ を使う．この順で
+\[
+ \begin{split}
+ B&=\operatorname{diag}\left(
+       \begin{pmatrix}0&-1\\1&0\end{pmatrix},
+       \begin{pmatrix}0&-1\\1&1\end{pmatrix}\right),\qquad
+ Q=\operatorname{diag}(mQ_0,-nQ_0),\qquad
+ Q_0=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\\
+ D&=\begin{pmatrix}dI&Z\\ (1-d^2)Z^{-1}&-dI\end{pmatrix},
+ \qquad
+ Z=\begin{pmatrix}1-d&(1-d)/2+a\\0&-(1+d)n/m\end{pmatrix}.
+ \end{split}
+\]
+実際，$Dv=v$ で $Z$ の第一列が決まり，自己共役性と $D^2=I$ から
+$\det Z=-(1-d^2)n/m$ となる．
+$v=(1,0,1,0)^t$，$T=I+kvv^tQ$ を代入し
+$\tr((BDT)^2)=c^2$ を展開すると
+\begin{equation}\label{eq:twelfth-square}
+ (2ma)^2=2mn(c^2+4d^2-z^2-2km)-3m^2(d-1)^2-4n^2(d+1)^2 .
+\end{equation}
+右辺が整数なので，非負の平方だけを残す．
+$1\le m\le14,\ p=\pm1,\ n=m-p>0,\ 1\le|z|\le3$ に対し
+$d=kp-z,\ c=|z|-2$ で調べると，残るのは $m=2,\ pz<0,\ a=0$ の六つである．
+
+ここまで使わなかった第二の端での消滅ベクトルの評価を用いる．
+$C=\operatorname{sgn}(z)(BDT)^{-1}$ とし，補平面での位数を $N$ とする．
+$C^N=I+NtN_u$ より
+\[
+                    t n(u)=-\frac1N\tr\big(B^2(C^N-I)\big) .
+\]
+上の行列でこの数をとると次の通りである．
+\[
+ \begin{array}{c|rrrrrr}
+ z&-3&-2&-1&1&2&3\\\hline
+ N&6&4&3&3&4&6\\
+ t n(u)&60023&29766&19681&58063/3&29276&59043
+ \end{array}
+\]
+平方の検査と表の行列演算は \texttt{scripts/period\_twelfth.py}
+でも再現できる．
+
+一方，今度は第二の端の正の周回を単位平行移動にとる．
+$CB$ に対応する双曲平面での絶対トレースは $x$ である．
+実際，$CB$ の周回は $DT$ の周回の逆である．従って
+この座標での $\beta^2$ の左下成分の絶対値は
+$b(x+b)<10.5$ である．$\eta=\eta_{y_1}$ とおけば
+補題~\ref{lem:second-end} より $1/6\le\eta<1$ である．
+この端での消滅率は $2\pi\eta$，係数は $t$ なので，
+\cite[定理1.3，式(5.1)]{pc-cusp} を二つのホロ円板の接点で使うと
+\[
+       t n(u)=t|Q(u,B^2u)|\le \eta W(10.5/\eta)
+                 <0.19\,(10.5)^3/\eta^2<8000 .
+\]
+実際，$s'=4\pi\eta/10.5<1.2$ で
+$\cosh s'-1<0.57(s')^2$ と
+$\sinh s'-s'\ge(s')^3/6$，
+$s'\sinh s'+2-2\cosh s'\ge(s')^4/12$ を使う．
+これは表の全ての値に反する．以上で $(2,12)$ を除外したので，
+\eqref{eq:rh} と合わせて定理~\ref{thm:two-large} を得た．\qed
