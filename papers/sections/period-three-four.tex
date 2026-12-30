@@ -1,0 +1,268 @@
+% !TeX root = ../period-covers.tex
+\section{二端と位数三，四の回転}\label{sec:three-four}
+
+\begin{proposition}\label{prop:four-plane}
+定理~\ref{thm:two-cusps} で $\delta=17/12$，回転の位数が $(3,4)$
+ならば，位数四の回転の整シンプレクティック代表の特性多項式は
+$\Phi_8$ である．
+\end{proposition}
+
+\subsection{固定部分への整射影}
+
+階数四のユニモジュラーな交代格子上の有限位数のシンプレクティック変換 $F$
+が平面を固定し，その直交補上のトレースが $f=-1,0,1$ であるとする．
+固定平面への直交射影を $\Pi_F$，$\pi_F=I-\Pi_F$ と書く．
+このとき両射影は整である．実際，直交補の格子を $W$ とし，
+その交代形式の基本因子を $d$ とする．$W$ が原始部分格子なので，
+全格子の射影は双対格子 $W^\vee=\frac1d W$ の全体である．
+$(I-F)W^\vee\subset W$ だから $d^2$ が $2-f$ を割り，$d=1$ となる．
+
+\begin{lemma}\label{lem:two-projections}
+同じ条件を満たすもう一つの変換 $G$ について同様に $g$ を定める．
+$Fv=v$，$v$ は原始整ベクトル，$P=F+K N_v$ とし，
+\[
+ r=\pi_Gv,\quad m=Q(v,Gv)\ne0,\quad X=Q(r,Fr),\qquad
+ s=\tfrac12\tr(\Pi_F\pi_G)
+\]
+とおく．このとき $X,s$ は整数で
+\begin{align}
+  \det(I-GP)&=(2-f)(2-g)s^2-K\big((2-f)m+(2-g)X\big),
+                                      \label{eq:two-projections}\\
+  \tr(GP^2)&= f\tr(GP)-\tr G+(2-f)\big(2-(2-g)s+Km\big) .
+                                      \label{eq:two-projections-square}
+\end{align}
+\end{lemma}
+\begin{proof}
+$s$ は $\Pi_F$ を $\pi_G$ の像に制限した二平面間の写像の
+シンプレクティック基底における行列式である．実際，逆向きの射影は
+交代形式に関する随伴，すなわち二次行列の余因子行列である．
+従って $s$ は整数で，また $\tr(G\Pi_F)=2-(2-g)s$ となる．
+$P^2=fP-I+(2-f)(\Pi_F+K N_v)$ から第二式を得る．
+
+第一式のため $y=Gr$ とし，$U=(r\ y)$ と書く．
+$Q(r,y)=m$ なので
+\[
+ (G^{-1}-I)Q^{-1}=\frac1m U
+   \begin{pmatrix}1&1-g\\-1&1\end{pmatrix}U^t .
+\]
+$Q$ はここでは形式の行列も表す．固定平面の基底を $v,w$，$Q(v,w)=1$
+とし，直交補のシンプレクティック基底を続ける．このとき
+\[
+          r=sv+r',\qquad y=*v+mw+y',\qquad r',y'\in\operatorname{im}\pi_F .
+\]
+$(G^{-1}-P)Q^{-1}$ は上の階数二の行列に，右下ブロック
+$D=(I-F|_{\operatorname{im}\pi_F})\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)^{-1}$
+と $-Kvv^t$ を加えたものになる．行列式の定数項は
+$(sm)^2(2-g)\det D/m^2$ である．第一行と第一列を除いた小行列式は，
+$w$ の対角成分 $m$ で消去すると
+\[
+       m\det\left(D+\frac{2-g}{m}r'r'^t\right)
+                     =m(2-f)+(2-g)Q(r',Fr')
+\]
+となる．これが $-K$ の係数である．
+\end{proof}
+
+\subsection{最初の接触の選択}
+
+位数三，四の正の小周回の代表を順に $A,B$ とし，$A^3=I$ とする．
+命題~\ref{prop:four-plane} に反して $B$ が平面を固定する符号を
+とれると仮定する．補題~\ref{lem:cone-table} で位数四の点での
+$r_y$ は一以上なので，補題~\ref{lem:slopes} から
+$2(1+\eta_{y_1})<17/4-1/4=4$ となる．従って
+補題~\ref{lem:second-end} の $C,c,t$ が使える．
+
+$Q(-,B-)$ の二次形式は半正定値である．$A$ が固定平面をもつ場合も
+同様で，$\Phi_3^2$ の場合には $Q(-,A-)$ は負定値である．
+実際，補題~\ref{lem:spectral} の $(3,0),(2,1)$ 上の固有値は，
+固定平面がある場合，$\zeta=\exp(2\pi i/n)$ として
+$(1,\zeta)$ か $(\zeta^{-1},1)$，最後の場合は $(\zeta,\zeta^{-1})$
+である．$iQ$ の符号と固有値の虚部から従う．
+
+第\ref{sec:more-cusps}節と同じく，\eqref{eq:bounds-two} と
+$L\le6\delta=8.5$ を使う．最初の接触の小周回を $\alpha$ とし，
+$\sigma=\tau\alpha$，$x=L-\tr\alpha>2$ とおく．
+次の二つの制限を得る．
+\begin{equation}\label{eq:four-plane-turn}
+ \begin{array}{c|c}
+   \alpha\text{ の作用}&x\text{ の上界}\\\hline
+   A\text{ または }B &x<4\\
+   C &x<3.55
+ \end{array}
+\end{equation}
+実際，これに反するとき，\eqref{eq:turn} の上界は順に
+\[
+ \frac{x+1.415}{x-2}(2+\sqrt{x+1}),\qquad
+ \frac{x+2}{x-2}(1.415+\sqrt{x-0.55})
+\]
+以下である．平方根 $\sqrt u$ をそれぞれ $1+u/4$，
+$0.9+u/3.6$ で抑えると，$[4,7.5]$，$[3.55,6.5]$ の両端で
+$11.61$ 未満の凸な上界となる．従って二つの小周回で
+$Q(v,M_\mu v)=0$ となる．その一つは回転なので $v$ を固定し，
+積の関係から他の全てでも直交する．両回転が $v$ を固定するので
+補題~\ref{lem:three} の不変周期の議論に反する．
+
+以下，$\sigma$ の作用を $P$，残る二点の一方 $\beta$ の作用を $G$
+とする．残る二点の順は選べる．$\tr\beta=b$，もう一つの小周回の
+トレースを $d$ とすると，$GP$ は符号を除き最後の小周回の逆元に共役で，
+\[
+  |\tr(\beta\sigma^2)|=dx+b,\qquad |\tr(\beta\sigma^{-1})|=bx+d .
+\]
+$P=F+KN_v$，$Fv=v$ で $F$ が補題~\ref{lem:two-projections} の条件を
+満たすとき，任意の $G$ について
+\begin{equation}\label{eq:three-four-traces}
+ (2-f)KQ(v,Gv)=\tr\big(G(P^2-(1+f)P+(1+f)I-P^{-1})\big)
+\end{equation}
+となる．これは $(F-I)(F^2-fF+I)=0$ による．
+
+\subsection{最初の接触が第二の端のとき}
+
+$P=TC$ とする．$G=A$ にとる．$Q(v,Av)=0$ なら $Av=v$ であり，
+$Q(v,Cv)=0$ から $B$ でも直交し，矛盾する．
+$L_{\alpha^2}=2(x+2)<11.61$ なので \eqref{eq:second-end} より
+$Q(u,v)=0$ である．\eqref{eq:bounds-two} より
+\[
+        |\tr(AP^2)|<207,\qquad |\tr(AP^{-1})|<113
+\]
+である．実際，$b=1,\ d=\sqrt2$ である．
+$c=-2$ なら $P^2=I+2tN_u+k(N_v+N_{Cv})$ なので，
+半定符号性から $|\tr(AP^2)-\tr A|\ge245$ となり矛盾する．
+$c\ne-2$ なら $Q(v,Cv)=0$ から $v=\pm u$ であり，
+$P=C_0+KN_v,\ K=k+t>245$ となる．\eqref{eq:three-four-traces} で
+$|\tr(AP)|=2$ に注意すると，$(2-c)K|Q(v,Av)|<328$ だから，
+$c=1$，$|Q(v,Av)|=1$ である．
+
+$A$ が固定平面をもたなければ $A+A^{-1}=-I$ であり，
+$\tr(A\Pi_{C_0})=-1$ となる．従って
+$\tr(AP^2)=\tr(AP)-K$ となり矛盾する．
+よって $A$ は平面を固定し，$Q(v,Av)=1$ である．
+ここでは $C_0$ も整である．実際，$E=C^2-C+I=\Pi_{C_0}+tN_v$
+とおけば $tN_v=E^2-E$ となる．
+$AP$ は $B^{-1}$ か $-B^{-1}$ に共役であり，
+$Q(v,APv)=1$ から後者である．従って
+\[
+  \det(I-AP)=8,\qquad \operatorname{rank}(I+AP)=2 .
+\]
+特に $K$ を変数とした $\det(I+AP)=\det(I-AP)+4\tr(AP)$ の
+微分はここで零である．\eqref{eq:two-projections} に
+$f=1,\ g=-1,\ m=1$ を代入すると
+\[
+                 8=3s^2-K(1+3X),\qquad 0=4-(1+3X) .
+\]
+よって $3s^2=4K+8$ から $|s|\ge19$ となる．このとき
+\eqref{eq:two-projections-square} より
+\[
+                     \tr(AP^2)=K-3s-1=\tfrac34s^2-3s-3>207
+\]
+となり，この場合を除く．
+
+\subsection{最初の接触が回転のとき}
+
+最初の作用を $F$，もう一つの回転を $G$ とする．$Fv=v$ なので
+$F$ は平面を固定し，$P=F+kN_v$ である．また $Q(v,Gv)\ne0$ である．
+$F=A$ なら $f=-1$ で，\eqref{eq:three-four-traces} の右辺の絶対値は
+$U(8+\sqrt2)+U(4\sqrt2+2)<1470$ で抑えられる．ここで
+$U(X)=X^3-2X$ とした．$F=B$ なら $f=0$ で，上界は
+$U(9)+U(6)+3+2<980$ である．よってどちらでも
+\[
+                          |Q(v,Gv)|=1 .
+\]
+
+\proofstep{両方に固定平面がある場合．}
+$m=1$ であり，$GP$ は符号を除き $C^{-1}$ に共役である．従って
+\eqref{eq:two-projections} から
+\[
+  D=\det(I-GP)=6s^2-245\big((2-f)+(2-g)X\big)\in\{0,4,8,12\} .
+\]
+七を法として $4,8$ が，五を法として $12$ が不可能である．
+$D=0$ のときは $2-g$ を法として $245(2-f)\equiv0$ となるが，
+$\{2-f,2-g\}=\{2,3\}$ なのでこれも不可能である．
+
+\proofstep{$G=A$ が固定平面をもたない場合．}
+$F=B$，$Q(v,Av)=-1$ である．$z=\tr(AP)$ とすると
+\[
+               -3\le z\le3,\qquad D=\det(I-AP)=\max(0,-4z) .
+\]
+実際，$AP$ が $C^{-1}$ に共役なら $D=0$，$-C^{-1}$ に共役なら
+$D=4(2+c)$ である．ここで整格子の直交分解を二通り使う．
+$B$ の固定平面には $v,w$ を $w=-\Pi_B Av$ でとる．
+$W=\operatorname{im}\pi_B$ ではシンプレクティック基底で $B$ を
+$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ にできる．
+実際，正定値整二次形式 $Q(-,B-)$ は行列式一なので長さ一の格子点をもつ
+（半径 $\sqrt2$ の開円板の面積は四より大きい）．その点と $B$ による像をとる．
+
+$p=Av+w=(e,h)^t\in W$ とおく．$A$ については $v,-Av$ が
+不変な平面のシンプレクティック基底であり，その直交補は
+$y\mapsto y-Q(p,y)v$ によって $W$ と同一視される．この直交補での
+$A$ の行列を $H$ とすると
+\[
+ H=\begin{pmatrix}a&b'\\ d'&-1-a\end{pmatrix},\quad
+ b'>0,\quad d'<0,\quad b'd'=-1-a-a^2 .
+\]
+次の三つの整数を用いる．
+\[
+ S=b'-d',\qquad n=e^2+h^2,\qquad
+ \ell=-Q(p,Hp)=-d'e^2+(2a+1)eh+b'h^2 .
+\]
+このとき
+\begin{equation}\label{eq:four-lattice}
+        z=S+n-1-k,\qquad D=2\ell-3(S+n)+6+k(2-S) .
+\end{equation}
+実際，$P=\operatorname{diag}\left(
+\left(\begin{smallmatrix}1&k\\0&1\end{smallmatrix}\right),J\right)$
+と書いた基底で
+\[
+   A=V\operatorname{diag}\left(
+        \begin{pmatrix}0&1\\-1&-1\end{pmatrix},H\right)V^{-1},
+ \qquad V=\begin{pmatrix}
+      1&0&p^tJ\\ 0&1&0\\ 0&-p&I_2
+          \end{pmatrix}
+\]
+を代入して展開すればよい．
+
+$(-d'-b')^2+(2a+1)^2=S^2-3$ なので
+\[
+      Z=n^2(S^2-3)-(2\ell-Sn)^2
+       =\big((2a+1)(e^2-h^2)+2(d'+b')eh\big)^2 .
+\]
+この平方条件を満たす候補は $(z,S)=(0,2),(1,2),(2,2),(3,2)$
+だけである．再現のため，\eqref{eq:four-lattice} から得る
+$7\cdot245$ 組の全検査を記す．\texttt{isqrt} は平方根の整数部分を表す．
+\begin{verbatim}
+for z in range(-3, 4):
+    for S in range(2, 247+z):
+        n = 246+z-S
+        L = 245*(S+1)+3*z-3+max(0, -4*z)
+        Z = n*n*(S*S-3)-(L-S*n)**2
+        if Z >= 0 and isqrt(Z)**2 == Z:
+            print(z, S)
+\end{verbatim}
+ここで $L=2\ell$ である．$S=2$ では $b'=1,d'=-1$ かつ
+$2a+1=\pm1$ であり，$2\ell=3n$ から $e=\pm h$ を得る．
+しかし $244\le n\le247$ に平方の二倍はない．
+以上で命題~\ref{prop:four-plane} を証明した．\qed
+
+\subsection{位数四の点の高さ}
+
+\begin{corollary}\label{cor:four-height}
+命題~\ref{prop:four-plane} の状況で，位数四の点を囲む任意の正の
+小周回 $\mu$ は $L_\mu>10.5$ を満たす．特に最初の接触は
+位数三の点か第二の端から来る．
+\end{corollary}
+\begin{proof}
+$L_\mu\le10.5$ なら \eqref{eq:bounds-two} から $Q(v,Bv)=0$ である．
+$\mu$ の固定点の高さは $y=\sin(\pi/4)/L_\mu$ である．
+その点の Hodge 分解に関する $v$ の $(3,0),(2,1)$ 成分の
+ノルムの平方を順に $p,q$ とする．$\Phi_8$ の場合の固有値は
+共通の符号を除き $\exp(-3\pi i/4),\exp(-\pi i/4)$ であるから
+\[
+          |Q(v,Bv)|=\sqrt2\,|p-q|,\qquad -Q(v,B^2v)=2(p+q) .
+\]
+従って $4p$ は正整数である．一方，補題~\ref{lem:second-charge} の証明で
+ノルムの和をとる前の成分ごとの評価
+\cite[定理1.3，式(4.3)直後の $b_0^2$ の式]{pc-cusp} を使うと
+\begin{equation}\label{eq:height-30}
+           p\le\frac{2\pi}{245(\sinh(4\pi y)-4\pi y)} .
+\end{equation}
+$4\pi y>0.845$ なので，分母に三次と五次の項だけを残しても
+$4p<1$ となる．これは矛盾である．
+\end{proof}

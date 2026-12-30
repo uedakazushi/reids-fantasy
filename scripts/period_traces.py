@@ -1,4 +1,4 @@
-"""Symbolic checks of trace identities for period-covers.tex §§3, 6.
+"""Symbolic checks of trace identities for period-covers.tex §§3, 6–7.
 
 Requires SymPy. All identities are polynomial over Q. Geometric
 hypotheses such as definiteness and the order of a loop are used in
@@ -242,6 +242,91 @@ def chosen_turn():
     print("Chosen turn and trace thresholds verified over Q.")
 
 
+def two_projections():
+    """Expand det(G^{-1}-P) in the two symplectic frames of section 7."""
+    from sympy import cancel
+    f, g, s, m, a, b, h, K = symbols('f g s m a b h K', nonzero=True)
+    J = Matrix([[0, 1], [-1, 0]])
+    Q = diag(J, J)
+    F = diag(eye(2), Matrix([[0, -1], [1, f]]))
+    v = eye(4)[:, 0]
+    r = Matrix([s, 0, a, 0])
+    y = Matrix([h, m, b, m*(1-s)/a])
+    U = r.row_join(y)
+    assert cancel((r.T*Q*y)[0]-m) == 0
+    G = eye(4) + U*Matrix([[-1, 1], [g-1, -1]])*U.T*Q/m
+    assert all(cancel(t) == 0 for t in G.T*Q*G-Q)
+    P = F + K*v*v.T*Q
+    X = (r.T*Q*F*r)[0]
+    det = (2-f)*(2-g)*s**2 - K*((2-f)*m+(2-g)*X)
+    diff = (eye(4)-G*P).det(method='berkowitz')-det
+    assert cancel(diff) == 0
+    assert cancel(trace(G*P**2)-f*trace(G*P)+trace(G)
+                  -(2-f)*(2-(2-g)*s+K*m)) == 0
+    print("Two symplectic projections: pencil determinant and square trace.")
+
+
+def three_four():
+    from math import isqrt
+    from fractions import Fraction as R
+    from sympy import rem
+    a, b, d, e, h, k = symbols('a b d e h k')
+    J = Matrix([[0, -1], [1, 0]])
+    p = Matrix([e, h])
+    H = Matrix([[a, b], [d, -1-a]])
+    V = eye(4)
+    V[2:, 1] = -p
+    V[0, 2:] = p.T*J
+    Q = diag(-J, -J)
+    zero(V.T*Q*V-Q)
+    A = V*diag(Matrix([[0, 1], [-1, -1]]), H)*V.inv()
+    P = diag(Matrix([[1, k], [0, 1]]), J)
+    S, n, ell = b-d, e**2+h**2, (p.T*J*H*p)[0]
+    D = 2*ell-3*(S+n)+6+k*(2-S)
+    zero(trace(A*P)-(S+n-1-k))
+    zero(rem((eye(4)-A*P).det(method='berkowitz')-D, H.det()-1, a))
+    Z = n**2*(S*S-3)-(2*ell-S*n)**2
+    root = (2*a+1)*(e**2-h**2)+2*(d+b)*e*h
+    zero(rem(Z-root**2, H.det()-1, a))
+
+    bound = R('11.61')
+    upper = R('1.415')
+    assert upper**2 > 2
+    assert -2+upper+(upper-1)**2/R('5.55') < R('-.55')
+    assert -2+2*upper+1/R(6) < 1
+    for x in [R(4), R('7.5')]:
+        assert (x+upper)/(x-2)*(3+(x+1)/4) < bound
+    for x in [R('3.55'), R('6.5')]:
+        tangent = R('.9')+(x-R('.55'))/R('3.6')
+        assert (x+2)/(x-2)*(upper+tangent) < bound
+
+    def tr(x):
+        return x**3-2*x
+
+    assert tr(upper*R('3.55')+1) < 207
+    assert tr(R('3.55')+upper) < 113
+    assert tr(8+upper)+tr(4*upper+2) < 1470
+    assert tr(9)+tr(6)+5 < 980
+    t = R('.845')
+    assert 2*R('.707')**2 < 1
+    assert t < 4*R('3.14')*R('.707')/R('10.5')
+    assert 8*R(22, 7) < 245*(t**3/6+t**5/120)
+    found = []
+    count = 0
+    for z in range(-3, 4):
+        for s in range(2, 247+z):
+            count += 1
+            n = 246+z-s
+            twice = 245*(s+1)+3*z-3+max(0, -4*z)
+            disc = n*n*(s*s-3)-(twice-s*n)**2
+            if disc >= 0 and isqrt(disc)**2 == disc:
+                found.append((z, s, n))
+    assert count == 1715 and found == [(z, 2, 244+z) for z in range(4)]
+    assert all(2*11**2 < n < 2*12**2 for _, _, n in found)
+    print("Orders 3 and 4, fixed plane: lattice identity, bounds and",
+          count, "pairs; four squares, no double square.")
+
+
 if __name__ == '__main__':
     fricke()
     split()
@@ -251,3 +336,5 @@ if __name__ == '__main__':
     compression()
     second_cusp()
     chosen_turn()
+    two_projections()
+    three_four()
