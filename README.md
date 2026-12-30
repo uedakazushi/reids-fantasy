@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.32　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.33　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [相対周期と留数](papers/period-residues.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [平滑化に沿う因子と加群](papers/smoothing-divisors.tex) · [非可換クレパント解消](papers/crepant-algebras.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [相対周期と留数](papers/period-residues.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [平滑化に沿う因子と加群](papers/smoothing-divisors.tex) · [非可換クレパント解消](papers/crepant-algebras.tex) · [局所因子類の周期](papers/divisor-periods.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -16,6 +16,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 | Rødland の対の整数係数の Chow モチーフを比較する | [旗対応と Tate 成分の消去](papers/pfaffian-motives.tex)・[Pieri 則と旗の検算](scripts/pfaffian_motives.py) |
 | 埋込み次元六の三次元単純 Gorenstein 特異点を分類する | [分類表と正規形](papers/simple-pfaffians.tex)・[54 個の行列](scripts/simple_pfaffians.py) |
 | 余次元三の孤立特異点を局所の交叉形式から制限する | [Pfaffian の独立稿](papers/pfaffian-boundaries.tex)・[三次元での応用](papers/sections/rigid.tex) |
+| 各厚化への延長を周期で調べる | [局所因子類の周期イデアル](papers/divisor-periods.tex)・[重複度と接触次数の検算](scripts/divisor_periods.py) |
 | 行列式から三次サイクルを求め、解消を変形する条件を調べる | [平滑化と非可換クレパント解消](papers/crepant-algebras.tex) |
 | 局所 Weil 因子類の延長と有限被覆による平滑化の障害を調べる | [因子と加群の延長](papers/smoothing-divisors.tex)・[主稿定理 7.1](papers/sections/rigid.tex) |
 | 孤立有理 Gorenstein 特異点の平滑化成分とリンク周期を求める | [平滑化成分の独立稿](papers/smoothing-components.tex)・[大域での下限](papers/sections/rigid.tex) |
@@ -110,6 +111,12 @@ $$\dim S=b^{2,1}+\frac{b_3(F)-b_2(F)+b_2(L)}2.$$
 [独立稿「三次元特異点の平滑化と非可換クレパント解消」](papers/crepant-algebras.tex) 定理 1.1–1.3。孤立正規 Gorenstein 特異点の非可換クレパント解消は、平滑化の全空間上の有限代数として底に関して平坦には延びない。固定した弧のある有限次で障害が生じる。Artin 底では代数の持上げと安定表現による解消の持上げが対応する。交換子で割った加群が直和因子への射影で生成されるなら、各行列式で持上げを判定できる。
 
 とくに階数一反射的加群の直和による非可換クレパント解消があれば、どの平滑化でも $b_2(F)<b_2(L)$ であり、局所三次の交叉形式に非零の根基がある。非零サイクルの存在と特定の体積形式の周期が非零になることは区別する。[主稿定理 7.1](papers/sections/rigid.tex) は、$b_3(X_t)=2$ の場合の孤立点自身か近くの特異点に、この形の解消をもたない点があることを示す。
+
+## 局所因子類と周期イデアル
+
+[独立稿「局所因子類の延長を定める周期イデアル」](papers/divisor-periods.tex) 定理 1.1–1.3、系 3.2。局所因子類の双対三次サイクルに対して、全ての相対三形式の周期でイデアルを作る。Artin 底でのその消滅は穿孔部の直線束の延長と同値で、各弧で延びる次数も決まる。特定の生成元の周期だけでは足りない。定理 4.2 により、同じ平滑化成分内で近くのファイバーに現れる全特異点の局所三次は、元の Milnor ファイバーの三次に整数係数で原始的に入る。
+
+トーリック平滑化成分の高さを $p_i$、サイクルの整数係数を $a_i$ とすると、イデアルは $\sum_i a_i p_i^j$ で生成される。定理 5.1・5.3 で、零でない重みの絶対値が全て等しいことが被約性の必要十分条件となる。極小の和零ブロック $C$ への分割に対応する成分の一般点の重複度は $\prod_C ( \# C-1)!$。独立な因子類の延長次数に、全ての高さの差の消滅次数から上界を与えた。
 
 ## 平面曲線の平滑化と完全微分
 
@@ -456,6 +463,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [complete_exchange.py](scripts/complete_exchange.py) | [五型の同時モノドロミー](papers/sections/exchange-three.tex)。表の全型の本数、三型の移動行列、一周のトレース、[三次の移動](papers/sections/exchange-cubic.tex)を含む分岐で長さ 128 までの核を検算する。 |
 | [contracting_chains.py](scripts/contracting_chains.py) | [鎖の収縮](papers/contracting-chains.tex) の20座標で方程式と貼り合わせ・四小行列式、5添字で値1から3の全59,049表中358表の実現、87,380通りの重複度で式 (6.1) |
 | [sliding_lines.py](scripts/sliding_lines.py) | [直線の移動](papers/sliding-lines.tex)。五型の辺の行列、一周の跡の留数、三組各128周の分岐係数、次数1024までの四本組の下界、三点の条件、二本と三本の延べ9,000通りの始点指定、次数5から106まで各四本での互除法 |
+| [divisor_periods.py](scripts/divisor_periods.py) | [周期イデアルの稿](papers/divisor-periods.tex) §5。六つの Hilbert 級数と長さ、埋込み成分、二例 270 個の小行列式、32 次までの差分を検算。SymPy が必要 |
 | [divisor_defects.py](scripts/divisor_defects.py) | [因子と加群の稿](papers/smoothing-divisors.tex) 命題 7.1。次数六の錐の 561 組と 129 個の整数で、二つの欠損の和を曲面上の単項式と Riemann–Roch で照合 |
 | [cubic_frobenius.py](scripts/cubic_frobenius.py) | [正標数の稿](papers/positive-characteristic.tex) 定理 8.1。32 元体の三次曲線束、特異値を与える行列式と因数次数、節点の座標と接線の絶対トレースを検算 |
 | [point_monodromy.py](scripts/point_monodromy.py) | [指定点の稿](papers/point-monodromy.tex) 補題 5.1。一点の吹き上げの漸化式で次数 45 まで三つの重複度の値と偶奇を検算 |

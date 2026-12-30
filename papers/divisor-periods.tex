@@ -1,0 +1,693 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\Delta}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\T}{\mathcal T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\KS}{\mathrm{KS}}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\coker}{Coker}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\PD}{PD}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Reg}{Reg}
+\newcommand{\M}{\mathcal M}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\codim}{codim}
+\title{局所因子類の延長を定める周期イデアル\\
+\large 三次元特異点の無限小変形と特異ファイバー}
+\author{}
+\date{2026年12月30日\quad v1.33\quad 研究草稿}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+三次元の孤立正規 Cohen--Macaulay 特異点で，固定した局所因子類が
+穿孔部の直線束として延びる変形の条件を，リンク上の周期の
+イデアルで与える．任意の Artin 局所環でこの判定が成り立つ．
+Gorenstein の場合には，一つの相対体積形式の全ての関数倍に対して
+同じ三次サイクルを積分する．各厚化での持上げの可否，接空間および
+非可換クレパント解消の持上げとの関係を求める．
+有理 Gorenstein の場合，近くの特異ファイバーでも周期イデアルの
+零点を整数係数の三次ホモロジーで判定する．また一つの平滑化成分で
+点を動かすとき，局所三次のホモロジーの直和が元の Milnor ファイバーに
+原始的に入ることを使い，周期の消える部分の次元を評価する．
+トーリック平滑化では重み付き冪和が周期イデアルを生成し，
+その被約性と成分ごとの重複度を決定できる．
+\end{abstract}
+
+\section{延長を検出する周期}
+
+$(X,o)$ は原点外で滑らかな三次元の正規 Cohen--Macaulay 複素解析芽，
+$U=X\setminus\{o\}$，$L$ はその向き付けたリンクとする．
+$\Cl(X)$ は解析的局所類群である．$D\in\Cl(X)$ とし，
+$\LL=\OO_X(D)|_U$，
+\[
+                       \gamma_D=\PD_L(c_1(\LL))\in H_3(L;\Z)
+\]
+とおく．$f:\cX\to (B,0)$ は $X$ の平坦な変形であり，
+底の滑らかさも被約性も仮定しない．
+相対双対化層の切断 $\eta$ の原点での芽に対して
+\[
+         P_D(\eta)=\int_{\gamma_D}\eta\in\OO_{B,0},\qquad
+         \cI_D=\big(P_D(\eta):\eta\in\omega_{\cX/B,o}\big)
+\]
+を考える．積分はリンクの襟で行う．相対正則 de Rham 複体は
+この襟で底の構造層の逆像を解消するから，周期は底の正則関数の芽となる
+\cite[命題2.2の証明]{lv-sc}．詳細は第\ref{sec:pair}節で説明する．
+$X$ が Gorenstein なら生成元 $\Omega$ を選び，
+$\eta=g\Omega$ として $g$ を全ての正則関数の芽にわたって動かす．
+
+\begin{theorem}\label{thm:artin}
+$A$ を剰余体 $\C$ の Artin 局所 $\C$ 代数，$s:\OO_{B,0}\to A$ を
+局所準同型とする．誘導された変形 $X_A$ の穿孔部 $U_A$ へ
+$\LL$ が直線束として延びるための必要十分条件は
+\begin{equation}\label{eq:artin}
+                             s(\cI_D)=0
+\end{equation}
+である．存在すれば延長は同型を除き一意である．
+この条件は解析的穿孔近傍で考えても
+$\Spec\OO_{X_A,o}$ から閉点を除いて考えても同じである．
+\end{theorem}
+
+従って $\cI_D$ はこの延長問題を表す閉部分空間のイデアルである．
+ここで表現するとは，指定された変形の底を任意の Artin 局所環で
+試験したとき，延長の存在がその閉部分空間を通ることに等しいという意味である．
+平坦な因子そのものや，階数一の加群の原点を含む平坦な延長を
+要求しているわけではない．
+
+\begin{corollary}\label{cor:orders}
+弧 $b:(\D,0)\to(B,0)$ に対して
+\[
+                m_D(b)=\min_\eta\ord_t b^*P_D(\eta)
+\]
+とする．全て零なら右辺は無限大とする．
+$t^n=0$ の厚化上で $\LL$ が穿孔部に延びる条件は $n\le m_D(b)$ である．
+$b$ が平滑化弧ならば
+\[
+ \begin{aligned}
+ m_D(b)=\infty
+ &\quad\Longleftrightarrow\quad
+ (\gamma_D \text{ の }H_3(F;\Z)\text{ での像})=0\\
+ &\quad\Longleftrightarrow\quad
+ D\text{ が弧上の全空間の局所類群から来る} .
+ \end{aligned}
+\]
+ここで $F$ は境界を $L$ と同一視した Milnor ファイバーである．
+\end{corollary}
+
+局所 Picard 群は指数完全列によってリンクの二次コホモロジーと
+比較できる \cite[(33.2)，第34項]{sd-kl}．
+平滑化の全空間から来る部分の整数係数の判定は
+\cite[定理1.1]{ca-sd} による．
+一方 Wuebben \cite[補題3.4]{tv-W3} は次数五の del Pezzo 錐で
+判別超平面に対応するリンク周期を使い，生成元の変更も扱った．
+一般の孤立有理 Gorenstein 特異点では \cite[定理1.2]{lv-sc} が
+一つの生成元の周期の微分と平滑化成分の極限接空間を比較する．
+本稿では直線束の延長に必要な周期の\emph{全体}を考える．
+一つの関数の零点を調べる問題との違いは
+第\ref{sec:tangent}節の加群構造にも現れる．
+
+\begin{theorem}\label{thm:near}
+$X$ は有理 Gorenstein とし，$X_s$ は Milnor 球内の十分近いファイバー，
+$U_s$ はその正則部分とする．このとき次の三条件は同値である．
+\begin{enumerate}
+ \item $s$ は $\cI_D$ の零点である．
+ \item $\gamma_D$ の $H_3(X_s;\Z)$ での像は零である．
+ \item $U_s$ 上に正則直線束があり，外側のリンクで第一 Chern 類が
+       $c_1(\LL)$ となる．
+\end{enumerate}
+ここでは $X_s$ が特異でもよい．
+\end{theorem}
+
+この定理の第三条件は各ファイバーについての条件である．
+第\ref{sec:adj}節では一つの成分内で平滑化を続けたときに，
+第二条件を満たす類がどれだけ増えるかを調べる．
+
+\section{穿孔近傍の双対性}\label{sec:pair}
+
+小さい Stein 代表を用い，必要に応じて縮める．
+$X$ の十分小さい穿孔近傍に対し，積と積分の合成
+\begin{equation}\label{eq:laurent}
+ H^2(U,\OO_U)\times H^0(U,\Omega_U^3)
+ \longrightarrow H^2(U,\Omega_U^3)
+ \longrightarrow H^5(U;\C)\xrightarrow{\ \int_L\ }\C
+\end{equation}
+を考える．中央の矢は正則 de Rham 複体の最高次項の包含による．
+
+\begin{lemma}\label{lem:laurent}
+\eqref{eq:laurent} は第一変数で非退化である．さらに $R=\OO_{X,o}$，
+$U^{\mathrm{alg}}=\Spec R\setminus\{o\}$ とすれば，比較写像
+\[
+    H^2(U^{\mathrm{alg}},\OO)\longrightarrow
+                \varinjlim_{U} H^2(U,\OO)
+\]
+は単射である．右辺は穿孔近傍についての帰納極限である．
+\end{lemma}
+\begin{proof}
+\proofstep{有限射影．}
+局所パラメータ $z_1,z_2,z_3$ をとり，$X$ を三次元多重円板 $T$ に
+有限射影 $p$ する．$p^{-1}(0)=\{o\}$ とし，以下 $U=p^{-1}(T^*)$，
+$T^*=T\setminus\{0\}$ とする．Cohen--Macaulay 性から
+$p_*\OO_X$ は自由であり，基底 $e_1,\ldots,e_d$ を選ぶ．
+$T^*$ 上でトレース積は
+\begin{equation}\label{eq:finite-dual}
+       p_*\Omega_U^3\simeq
+          \mathcal{H}\!om_{\OO_{T^*}}(p_*\OO_U,\Omega_{T^*}^3)
+\end{equation}
+を与える．実際，不分岐部分では各シートの和を使う．分岐因子の
+一般点上の各局所因子では座標をとり直せば
+$z_1=x_1^e,z_2=x_2,z_3=x_3$ と書ける．
+$1,x_1,\ldots,x_1^{e-1}$ とこれらに $dx_1\,dx_2\,dx_3$ を掛けた基底との
+トレース行列は反対角に一が並ぶ行列である．微分形式の積は外積を表す．
+両辺とも局所自由だから余次元二以上を越えて同型となる．
+従って $e_j$ に双対な三形式 $\eta_j$ をとれる．
+
+\proofstep{三重交叉での計算．}
+$T^*$ を $z_i\ne0$ の三つの開集合で覆い，逆像の Stein 被覆を使う．
+一次のコホモロジーは消え，二次の類は三重交叉の切断
+$\sum_j e_j h_j(z)$ で表される．各 $h_j$ の Laurent 展開で
+\[
+                  z_1^{-\nu_1}z_2^{-\nu_2}z_3^{-\nu_3},
+                  \qquad \nu_i\ge1
+\]
+の係数が全て零のとき，かつそのときに限り，類は零である．
+実際，ある指数が非負の部分は，非負となる最初の添字で三つに分けると
+それぞれ二重交叉で正則になる．この分割はコンパクト集合上での
+正規収束を保つ．代数側でも $R$ を
+$\C\{z_1,z_2,z_3\}$ 上の同じ基底で展開すると，分母は座標の冪なので，
+三つ全てが負の有限個の係数で類を表せる．これで単射性を得る．
+
+三形式 $p^*(z_1^{\nu_1-1}z_2^{\nu_2-1}z_3^{\nu_3-1})\eta_j$
+との積を積分すると，対応する係数に $\pm(2\pi i)^3$ を掛けたものとなる．
+実際，リンクの代わりに小さい閉多重円板の境界の逆像を用いてよい．
+各面が横断的で角の実三次元トーラスが分岐を避けるように半径を選べる．
+後者は，判別式の級数でただ一つの単項式が優越するように
+半径を一つの小さい数の異なる正の冪とし，その後少し動かせばよい．
+逆像の境界は原点を囲み，小リンクとの差は殻の境界である．
+このサイクルを \v{C}ech 鎖で書くと，三つの実五次元の面，
+その二重交叉，最後に三重交叉のトーラスの逆像を境界の符号で並べたものとなる．
+各面は対応する $z_i\ne0$ に入る．よって \v{C}ech 次数二の三形式の
+評価には最後の項だけが寄与し，\eqref{eq:finite-dual} により
+一つのトーラス上での Laurent 係数の積分になる．
+\end{proof}
+
+\subsection{相対三形式と積の比較}
+
+平坦な変形では相対双対化層 $\omega_{\cX/B}$ は底上平坦で，
+底変換と可換であり，滑らかな部分では相対三形式の層である．
+この場合には局所的に次のように見られる．相対次元 $N$ の多重円板に埋め込み，
+中心の構造層の長さ $N-3$ の有限自由分解を持ち上げる．
+各段で核は底上平坦なので，生成系を持ち上げればよい．
+相対最高次形式を係数として双対にすると，中心では
+Cohen--Macaulay 性から最後以外で完全である．
+従って平坦性の局所判定を左から各余核に順に適用すると，
+相対的にも最後以外で完全であり，最後の余核が所要の層となる．
+滑らかな部分での同一視は Koszul 分解で分かる．
+この層の中心における深さは三だから，Artin 底では原点外の
+相対三形式が原点を越えて延び，底を小拡大で割ったときの
+相対三形式は全て持ち上がる．切断はいずれも芽で考えている．
+
+襟上では底が非被約でも写像は局所積である．相対正則 de Rham 複体
+$\Omega^\bullet_{\cX/B}$ は底の構造層の逆像を解消する．
+これは局所積上でファイバー変数について原始関数をとればよい．
+小さい底上で襟の台を微分可能に自明化し，良い被覆でこの解消を使えば，
+係数を底の構造層にとったリンクのコホモロジーを得る．
+従って周期は正則で底変換と可換である．
+特に Artin 底では台が $U$ のままなので，次の等式は層の複体の積から従う．
+$\alpha\in H^2(L;\Z)$ とし，
+$\alpha_{\OO}$ を $H^2(U_A,\OO_{U_A})$ での像とすると
+\begin{equation}\label{eq:pair}
+        \int_{\PD_L(\alpha)}\eta
+       =\int_L \alpha\smile[\eta]
+       =\int_L [\alpha_{\OO}\,\eta] .
+\end{equation}
+最後の括弧は \eqref{eq:laurent} と同じ相対最高次項からの写像を表す．
+実際，三形式との外積は正次数の正則微分形式を殺すので，
+複体を第零項に射影してから三形式を掛ける写像を通る．
+
+\section{各厚化での判定と接空間}\label{sec:tangent}
+
+\begin{proof}[定理~\ref{thm:artin} の証明]
+$A$ 上でも \eqref{eq:laurent} の第一変数の元は，
+全ての相対三形式との積分から決まる．実際，小拡大 $A\to A'$ の核を $I$ とし，
+$A'$ では結論が分かっているとする．
+$H^1(U_{A'},\OO)=0$ は中心での消滅から帰納的に従う．よって
+\[
+    0\longrightarrow I\otimes_\C H^2(U,\OO_U)
+       \longrightarrow H^2(U_A,\OO_{U_A})
+       \longrightarrow H^2(U_{A'},\OO_{U_{A'}})
+\]
+は完全である．全ての相対三形式との積分が零なら，
+三形式の持上げにより $A'$ へ制限した類は零である．
+左端から来る類との積分には三形式の中心での値だけが効くから，
+補題~\ref{lem:laurent} によりその類も零である．
+ここで $B$ から引き戻した三形式は $A$ 上の相対三形式を $A$ 加群として
+生成する．相対双対化層が底変換と可換で，$A$ に係数をとる
+収束冪級数は有限個の通常の収束冪級数の $A$ 係数線形結合だからである．
+
+従って \eqref{eq:pair} より \eqref{eq:artin} は
+$c_1(\LL)$ の $H^2(U_A,\OO)$ での像が零であることと同値である．
+冪零元を含む指数完全列により，これはこの第一 Chern 類をもつ
+直線束の存在条件である．$H^1(U_A,\OO)=0$ から一意性が従い，
+中心でも同じ単射性から制限は $\LL$ となる．
+
+\proofstep{局所環での判定．}
+特殊ファイバーの直線束は $D$ の反射的加群を制限したものである．
+小拡大ごとに $1+I\OO\simeq I\otimes_\C\OO_U$ を使うと，代数側と
+解析側で持上げの障害はそれぞれの二次コホモロジーに入り，
+比較写像で対応する．実際，穿孔スペクトルの基本開集合上での遷移関数を
+解析的穿孔部で読んでも，持ち上げた遷移関数の三重交叉での積は同じである．
+一次の消滅で前段までの持上げは同型を除き一意であり，
+補題~\ref{lem:laurent} の単射性から障害の消滅は同値となる．
+\end{proof}
+
+\begin{proof}[系~\ref{cor:orders} の証明]
+厚化については定理~\ref{thm:artin} を用いる．
+平滑化の全空間について，局所類群から来る条件と $\gamma_D$ の像の
+消滅とは \cite[定理1.1]{ca-sd} で同値である．そのとき穿孔部で
+直線束として延びるので $m_D=\infty$ である．
+
+逆に $m_D=\infty$ とする．有限個の相対双対化層の局所生成切断を選び，
+十分小さい代表で全てを定義しておく．それらの任意の多項式倍の周期は
+同じ小円板で定義され，関数芽として零だからその円板で零である．
+固定した滑らかなファイバーの内部は Stein であり，正則 de Rham 定理により
+三次コホモロジーの任意の類を正則三形式で表せる．
+その三形式は，先の切断を制限したものの正則関数係数の和である．
+実際，層としての全射に Cartan の定理 B を使えばよい．
+係数は周囲の開球に正則に延び，多項式でコンパクト開位相に関し
+近似できる．従って境界の少し内側に入れた $\gamma_D$ 上で
+全ての三次コホモロジー類の積分が零である．
+$H_3(F;\Z)$ は自由だから，整数係数でもこのサイクルは零となる．
+\end{proof}
+
+\subsection{生成元の変更と一次変形}
+
+今は $X$ を Gorenstein とし，半普遍底 $B$ を用いる．
+$T^1=T_0B$ は $R$ 加群である．$P_D(g\Omega)$ の微分を $dP_g$ と書き，
+$g|_X=a\in R$ とする．ここで $D$ を固定した．
+\begin{proposition}\label{prop:tangent}
+全ての $v\in T^1$ で $dP_g(v)=dP_1(av)$ であり，
+\begin{equation}\label{eq:tangent}
+       T_0 V(\cI_D)=\{v\in T^1:R v\subset\ker dP_1\}.
+\end{equation}
+従って右辺は $\ker dP_1$ に含まれる最大の $R$ 部分加群であり，
+$T^1$ の複素双対でその消滅空間は巡回加群 $R\, dP_1$ である．
+\end{proposition}
+\begin{proof}
+$U$ 上で一次変形の座標変換を $1+\epsilon\theta_{ij}$ と書く．
+$\LL$ の遷移関数を $h_{ij}$ として，それらを同じ式で局所的に
+持ち上げると，三重交叉での障害は向きの符号をそろえて
+$\theta_{ij}(h_{jk})/h_{jk}$ である．これは $v$ の制限と
+$d\log h$ の縮約積なので $v$ に関して $R$ 線形である．
+また遷移関数の対数をとると，この障害が定数 $2\pi i$ と規約による
+符号を除いて \eqref{eq:pair} の $\alpha_{\OO}$ の一次の項である．
+より正確には対数を選んだ二重交叉上で，その余境界は
+$2\pi i$ 倍の第一 Chern 類の整数代表と障害の $\epsilon$ 倍の和になる．
+これを \eqref{eq:pair} に代入すると $a$ を三形式側に掛けても
+$v$ 側に掛けても等しい．この等式とイデアルの定義より従う．
+\end{proof}
+
+\begin{corollary}\label{cor:nccr}
+$o$ は特異とする．$A_0=\End_R(\bigoplus_i M_i)$ を非可換クレパント解消とし，
+$A_0/[A_0,A_0]$ が直和因子への射影で $R$ 加群として生成されるとする．
+$D_i=[\det M_i]$ とおく．このとき
+\[
+                       \sum_i \cI_{D_i}
+\]
+は，Artin 底に対し $A_0$ の底上平坦な有限代数への持上げが
+存在する条件を表す．安定表現から得るクレパント解消の持上げにも
+同じイデアルを使える．特に，平滑化弧で初めてこれらの持上げが
+存在しなくなる $t^n=0$ の指数は
+\[
+                           n=1+\min_i m_{D_i}(b)
+\]
+である．
+\end{corollary}
+\begin{proof}
+定理~\ref{thm:artin} の局所環での判定と
+\cite[定理1.1--1.3]{dp-ca} による．
+\end{proof}
+
+\section{近くの特異ファイバー}\label{sec:adj}
+
+\begin{lemma}\label{lem:handles}
+Milnor 球内の十分近いファイバー $X_s$ の特異点は孤立している．
+$X_s$ は実三次元以下の有限 CW 複体のホモトピー型をもつ．
+特に $H_3(X_s;\Z)$ は自由である．
+\end{lemma}
+\begin{proof}
+相対特異集合は球面と交わらず固有で，Stein ファイバーをもつので有限である．
+次元の主張には Stein 空間の Morse 理論を使えるが，孤立点の場合を
+直接述べておく．特異点全体のイデアルを生成する多項式 $g_j$ をとり，
+それらと全ての座標倍 $x_i g_j$ の絶対値の二乗の和を $\varphi$ とする．
+特異点の外ではこれらの関数で局所埋込みが得られ，
+$\varphi$ は強多重劣調和である．各特異点の十分小さい穿孔近傍では
+$\varphi$ の制限に臨界点はない．あれば実解析的曲線選択により
+特異点へ近づく臨界点の弧があり，その上で $\varphi$ が一定となって
+矛盾する．従って十分小さい下位集合は互いに素な可縮な錐の和である．
+
+外側では球の半径の二乗と定数の差に替える．実際，特異点をすべて
+含む内球でこの差が負となり外周で正となるようにし，小さい正定数倍の
+$\varphi$ との正則化した最大値をとればよい．この二つが明らかに
+異なる領域では通常の最大値に一致させられる．
+中間を Morse 摂動すると正則部分の臨界点の指数は三以下なので，
+最初の可縮集合に指数三以下のハンドルを付ければよい．
+滑らかな場合は初めから半径の二乗を摂動する．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:near} の証明]
+小さい代表でファイバーは有理 Gorenstein である．
+Gorenstein 性，正規性と有理性の開性については
+\cite[定理6.1の証明冒頭]{lv-sc} を参照されたい．
+球の内部を用い，外側のリンクは襟で少し内側に置く．
+$X_s$ から各特異点の小開球を除き，外側も襟で切ったコンパクトな
+多様体を $Y$，内側のリンクの和を $L'$ とする．
+
+\proofstep{周期から三次サイクルへ．}
+$s$ を $\cI_D$ の零点とする．周期のうち相対生成元の全ての多項式倍から
+来るものは，一つの固定した小さい底で定義できる．それらはその底の
+$V(\cI_D)$ の各既約成分で原点の近傍で零なので，恒等定理により
+その成分全体で零である．ここでは有限個の生成元で定めた解析的集合の
+代表をとり，原点を通る各成分が既約となるまで先に縮めておく．
+従って，この無限個の周期のために代表を際限なく縮める必要はない．
+
+任意の $\beta\in H^3(X_s;\C)$ の正則部分への制限は，
+$X_s$ 全体の正則 K\"ahler 三形式の制限で表せる．実際，定数層から
+K\"ahler 微分の複体への射で
+\[
+         H^3(X_s;\C)\longrightarrow
+             \HH^3(X_s,\Omega^\bullet_{X_s})
+\]
+をとれば，右辺は Stein 性と各項の連接性から大域切断の複体で計算される．
+正則部分ではこの射は正則 de Rham 比較である．
+特異点での正則 Poincar\'e の補題は用いていない．
+三形式を正則部分で体積形式で割ると，正規性で $X_s$ 全体の正則関数となる．
+系~\ref{cor:orders} と同じ多項式近似を使えば $\beta$ の $\gamma_D$ での
+値は零である．補題~\ref{lem:handles} により整数係数でも像は零となる．
+
+\proofstep{整数類と直線束．}
+対の完全列で
+\[
+ H^2(Y;\Z)\longrightarrow H^2(L;\Z)\longrightarrow
+ H^3(Y,L;\Z)\simeq H_3(Y,L';\Z)\simeq H_3(X_s;\Z)
+\]
+となる．最後は各内側境界に錐を付けることによる．
+第二の矢は向きの符号を除き，双対サイクルを $X_s$ に送る写像である．
+従って第二条件は $H^2(U_s;\Z)$ への持上げと同値である．
+さらに指数完全列でこの持上げは全て直線束で表せる．実際，
+$H^2(U_s,\OO)$ は Stein 性により各特異点を台とする第三局所コホモロジーの
+直和であり，その各成分で整数類の像は零である．
+これは各点で有理性により局所類群がリンクの整数二次と同型だからである
+\cite[補題2.1]{ca-sd}．
+
+\proofstep{周期の消滅．}
+$\gamma_D$ の像が $H_3(X_s;\Z)$ で零なら，$H_3(Y;\Z)$ では
+$H_3(L';\Z)$ から来る．各内側リンクの三次サイクルは
+局所直線束の第一 Chern 類の双対であるから，\eqref{eq:pair} と
+指数完全列で全ての正則三形式の周期が消える．この議論は
+$\cI_D$ の有限個の生成元を定義する切断に使える．
+\end{proof}
+
+\subsection{同じ平滑化成分内での特殊化}
+
+$S$ を一つの平滑化成分とし，$s\in S$ の局所枝を選ぶ．
+$F$ をその一般ファイバーとし，$X_s$ の特異点の小球に入る
+Milnor ファイバーを $F_1,\ldots,F_a$ とする．
+$H_3(F;\Q)$ の交叉形式の根基を $R_F$，その次元を $k$，形式の階数を
+$2q$ とし，$F_i$ にも同じ記号に添字を付けて用いる．
+\begin{theorem}\label{thm:primitive}
+$\bigoplus_i H_3(F_i;\Z)\to H_3(F;\Z)$ は原始的な単射である．
+とくに
+\[
+       \sum_i q_i\le q,\qquad
+       \sum_i(k_i+q_i)\le k+q .
+\]
+$X$ が有理 Gorenstein で，$c_s$ を $s$ で定理~\ref{thm:near} の
+第二条件を満たす類の $\Cl(X)$ 内での余階数とすると，
+\begin{equation}\label{eq:codim}
+ c_s=k-\dim\Big(R_F\cap\bigoplus_i R_{F_i}\Big),\qquad
+ k-\sum_i k_i\ \le c_s\ \le k-\sum_i k_i+q-\sum_i q_i .
+\end{equation}
+従って $q=0$ ならば $c_s=k-\sum_i k_i$ である．
+\end{theorem}
+\begin{proof}
+外側は境界を含めて位相的に自明で，各 $F_i$ を一点ずつに潰すと
+$X_s$ のホモトピー型を得る．従って
+\[
+ H_4(X_s;\Z)\longrightarrow\bigoplus_i H_3(F_i;\Z)
+       \longrightarrow H_3(F;\Z)\longrightarrow H_3(X_s;\Z)
+\]
+が完全である．補題~\ref{lem:handles} より左端は零で右端は自由である．
+交叉形式を引き戻すと各小球での直和となるから，非退化部分の階数も
+極大等方部分空間の次元も元を超えない．これで二つの不等式を得る．
+
+$X$ が有理 Gorenstein ならば，$L$ から $F$ に送った因子類の双対の像は
+有理係数で $R_F$ である \cite[定理1.1]{ca-sd}．
+$X_s$ への写像は上の列の合成となり，
+$R_F\cap\bigoplus_i H_3(F_i;\Q)=R_F\cap\bigoplus_i R_{F_i}$ である．
+従って定理~\ref{thm:near} が等式と下界を与える．
+上界は $\bigoplus_i R_{F_i}$ の $H_3(F;\Q)/R_F$ での像が，
+各小球からの非退化部分の直交補に入る等方部分空間だから従う．
+\end{proof}
+
+例えば $b_3(F)=0$ の平滑化が存在するなら，同じ平滑化成分から
+誘導される近くの全ての $F_i$ でも $b_3(F_i)=0$ である．
+この原始性には周期の微分の階数の仮定も，余次元一の点を選ぶことも
+必要ない．
+
+\section{トーリック平滑化と重み付き冪和}\label{sec:toric}
+
+各辺が原始的な格子多角形の錐が与える孤立 Gorenstein
+トーリック三次元特異点をとる．原始線分または単位三角形の
+$r$ 個の加数への Minkowski 分解による平滑化成分上で考える．
+Altmann の高さを $p_1,\ldots,p_r$ とし，共通の平行移動を除く．
+ここでの底は，この成分の被約構造である．
+\cite[定理1.1，補題2.2--2.3]{lv-tv} より
+\[
+ H_3(F;\Z)=\ker\left(\Z^r\xrightarrow{\sum}\Z\right),\qquad
+ \int_{e_i-e_j}\Omega=(2\pi i)^2(p_i-p_j)
+\]
+と書ける．$\Omega$ は高さ変数 $z$ とトーラスの文字 $x,y$ を用いた
+$dz\wedge d\log x\wedge d\log y$ である．
+$D$ に対して $\gamma_D$ の $F$ での像を $a=(a_i)$ と書く．
+全ての整数ベクトル $a$ で和が零のものが実現する．
+実際，$H_2(F;\Z)$ は自由で交叉形式が零なので
+$H_3(L;\Z)\to H_3(F;\Z)$ は全射であり，
+局所類群は $H^2(L;\Z)$ である．
+
+$a_i=0$ の添字は自由な変数のまま除いてよい．
+残る添字の個数を $d$ とし，それらを $1,\ldots,d$ と並べ直す．
+$d=0$ なら周期イデアルは零なので，以下 $d\ge2$ とする．
+変数の平行移動は例えば $p_d=0$ で固定する．
+
+\begin{theorem}\label{thm:power}
+この底上で次が成り立つ．
+\begin{enumerate}
+ \item 周期イデアルと台はそれぞれ
+ \begin{equation}\label{eq:power}
+ \cI_D=(m_1,\ldots,m_{d-1}),\qquad m_j=\sum_{i=1}^d a_i p_i^j ,
+ \end{equation}
+ \[
+     \bigcup_{\pi}\{p_i=p_j\text{（}i,j\text{ は }\pi\text{ の同じブロックに属する）}\}
+ \]
+ である．$\pi$ は各ブロックの重みの和が零となる分割を動く．
+ \item 既約成分は，各ブロックが和零の真の非空部分集合を含まない
+       分割に対応する．その一般点における横断的な長さは
+ \begin{equation}\label{eq:length}
+                         \prod_{C\in\pi}(|C|-1)!
+ \end{equation}
+       であり，各成分の一般点で完全交叉である．
+ \item $\cI_D$ が根基イデアルである必要十分条件は，
+       零でない $|a_i|$ が全て等しいことである．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\proofstep{全ての正則関数倍．}
+$p_i$ が相異なるとき，$e_i-e_j$ の代表は $p_j$ から $p_i$ へ
+二つの偏角のトーラスを運んで両端で閉じたものである．
+$G\Omega$ の積分では，$G$ のトーラス平均 $g(z,p)$ だけが残る．
+これは $z,p$ に関して正則である．実際，単項式埋込みでの収束級数で
+トーラスの文字の指数が零の項だけを残すと，$z-p_i$ の非負冪と
+底の関数で書ける \cite[補題2.3の証明]{lv-tv}．
+ここで平均には単元の仮定は不要である．
+$\partial_z H=g$ とすれば，周期は
+\[
+                        (2\pi i)^2\sum_{i=1}^d a_i H(p_i,p)
+\]
+となる．この等式は被約な底で正則に延びる．
+$H$ をモニック多項式 $Q(Z)=\prod_i(Z-p_i)$ で Weierstrass 除算すると，
+右辺は $m_1,\ldots,m_{d-1}$ で生成されるイデアルに入る．
+逆に $G=jz^{j-1}$ を使えば各 $m_j$ が得られる．
+
+\proofstep{台と重複度．}
+分子を $N(Z)$ として
+\begin{equation}\label{eq:rational}
+               \sum_i\frac{a_i}{Z-p_i}=\frac{N(Z)}{Q(Z)}
+                    =\sum_{j\ge1}m_j Z^{-1-j}
+\end{equation}
+と書く．$N$ の係数と \eqref{eq:power} の生成元は単三角変換で移り合う．
+閉点では各極で留数が零であることが消滅条件である．従って台と，
+これ以上細分できない分割による既約成分の記述を得る．
+
+そのような分割の一般点では，異なるブロックに対応する
+$Q_C(Z)=\prod_{i\in C}(Z-p_i)$ は互いに素である．
+局所環上でも終結式は単元だから，$N$ の全係数の消滅は
+各ブロックに対する分子 $N_C$ の全係数の消滅と同値である．
+実際，$Q_C$ を法として他の分母の積を逆にし，
+$\deg N_C<\deg Q_C$ を使えばよい．これは任意の剰余環で成り立つ．
+各ブロックで共通平行移動を除いた $|C|-1$ 変数に関し，
+次数 $1,\ldots,|C|-1$ の等式の共通零点は原点だけである．
+従って正則列で，次数付き Hilbert 級数から長さは $(|C|-1)!$ である．
+変数はブロックごとに独立なので積の式となる．
+
+\proofstep{被約性．}
+根基イデアルならば，\eqref{eq:length} より極小の和零ブロックは
+全て二元である．実際，和零の集合を一つとれば，その補集合も和零で，
+細分を繰り返して極小分割を完成できる．
+従って台の上では，各絶対値 $\lambda$ について
+$\sum_{|a_i|=\lambda} a_i p_i=0$ が成り立つ．二種類以上の絶対値があれば，
+これらは独立な一次方程式であるが，\eqref{eq:power} の一次部分は
+一次元である．これは被約性に反する．
+
+逆に絶対値が共通ならば，正負の添字はそれぞれ $d/2$ 個である．
+Newton の恒等式で，イデアルは正の側と負の側の基本対称式の差
+$d/2$ 個で生成される．台は正負を一対一に対応させた対角部分空間の
+和で，余次元 $d/2$ である．従って完全交叉で，埋込み素因子はない．
+\eqref{eq:length} により一般点で被約なので全体で被約である．
+\end{proof}
+
+\begin{corollary}\label{cor:sharp}
+高さの相異なる平滑化弧で
+\[
+ m_D=\min_{1\le j<d}\ord_t m_j
+        \ \le\ \min_{1\le i\le d}\sum_{\substack{1\le k\le d\\k\ne i}}
+                    \ord_t(p_i-p_k).
+\]
+全ての $d\ge2$ で等号を実現できる．
+\end{corollary}
+\begin{proof}
+\eqref{eq:rational} の $N(p_i)=a_i\prod_{k\ne i}(p_i-p_k)$ は
+周期イデアルに属する．等号には，互いに平行でない $d$ 本の原始線分の
+Minkowski 和をとる．各辺は原始的である．
+\[
+              p_i=(i-1)t^e,\qquad
+              a_i=(-1)^{i-1}\binom{d-1}{i-1},\qquad e\ge1
+\]
+とすれば，有限差分の公式で $j<d-1$ の冪和は零，
+$m_{d-1}$ は $t^{e(d-1)}$ の非零定数倍である．
+\end{proof}
+
+$d=3$ であれば，例えば $(p_1,p_2,p_3)=(t,0,-t)$，
+$a=(1,-2,1)$ で $\Omega$ の周期は恒等的に零だが，
+$z\Omega$ の周期は二次から始まる．従って $\LL$ は $t^2=0$ まで延び，
+$t^3=0$ では延びない．この例は，一つのサイクル上の一つの周期の
+消滅と，そのサイクル自身の消滅とを区別する．
+また $a=(1,-1,2,-2)$ なら既約成分は一つで，一般点での長さは一だが，
+原点では被約でない．実際，$(p_1,p_2,p_3,p_4)=(x,y,z,0)$ とすれば
+イデアルは $(x-y+2z,z(2x+z),z^3)$ であり，冪零根基は
+$z,z^2$ の張る長さ二の加群である．従って一般点の長さだけで
+被約性は決まらない．
+
+\subsection{独立な類に対する同時評価}
+
+今度は全ての $r$ 個の加数を用い，$p_i(t)$ が相異なる平滑化弧を固定する．
+$n_{ij}=\ord_t(p_i-p_j)$ とおき，
+\[
+ b_j=\min_{|I|=j+1}\ \sum_{\{u,v\}\subset I} n_{uv}\quad(0\le j<r),
+ \qquad \lambda_j=b_j-b_{j-1}\quad(1\le j<r)
+\]
+と定める．和は二元部分集合を一度ずつ走る．
+
+\begin{theorem}\label{thm:smith}
+$\lambda_1\le\cdots\le\lambda_{r-1}$ である．
+$\gamma_{D_i}$ の $H_3(F;\Q)$ での像が独立な $s$ 個の因子類を選び，
+延長の次数を $m_{D_1}\le\cdots\le m_{D_s}$ と並べると
+\[
+      m_{D_i}\le\lambda_{r-1-s+i},\qquad
+      \sum_{i=1}^s m_{D_i}\le b_{r-1}-b_{r-1-s}.
+\]
+特に全基底に対する次数の和は全ての対の接触次数の和以下である．
+全ての $n_{ij}$ が等しい弧では，それぞれの不等式で
+同時に等号を達成する例がある．
+\end{theorem}
+\begin{proof}
+$\C\{t\}$ 上で行が $j=0,\ldots,r-1$，列が $i=1,\ldots,r$ の
+Vandermonde 行列 $(p_i^j)$ を考える．固定した $j+1$ 列の小行列式は
+その列の高さに関する交代多項式だから，差の積で割り切れる．
+上から $j+1$ 行をとれば差の積そのものである．
+従って Smith 標準形の指数は $0,\lambda_1,\ldots,\lambda_{r-1}$ である．
+先頭行の核への制限で最初の単元因子を除くことができる．
+
+$n\ge1$ とする．核の中で，残る行による像が全て $t^n$ で割り切れる
+ベクトルをとり，$t=0$ に制限したときの空間の次元は
+$\#\{j:\lambda_j\ge n\}$ である．定数ベクトル $a$ で $m_D\ge n$ の
+ものもここに入るから，一つ目の評価が従う．和をとって二つ目を得る．
+
+$p_i=(i-1)t^e$ とすれば $\lambda_j=je$ である．
+最初の $j+1$ 列上に系~\ref{cor:sharp} の $j$ 次の差分係数を置き，
+残りを零にすると，延長の次数は $je$ になる．
+$j=1,\ldots,r-1$ に対するこれらの列は，最後の非零成分が単元なので
+整数基底をなす．後ろから $s$ 本選べばよい．
+\end{proof}
+
+一般には，底の関数を係数とする列操作と一つの固定された因子類の
+選択とは異なる．例えば $(p_1,p_2,p_3)=(0,t^2,t)$ なら
+$(\lambda_1,\lambda_2)=(1,3)$ であるが，和零の非零定数ベクトルでは
+$m_1=a_2 t^2+a_3 t$ なので延長の次数は高々二である．
+
+補助計算 \texttt{scripts/divisor\_periods.py} は六つの極小和零集合について
+先頭単項式から長さと Hilbert 級数を検算し，上の埋込み成分を確認する．
+また最後の三点の例と
+$(0,t^2,t^2+t^3,t,t+t^2)$ の例で全ての小行列式を調べ，
+それぞれ $(1,3)$ と $(1,3,4,7)$ を得る．
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
