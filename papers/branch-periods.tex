@@ -1,0 +1,825 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs}
+\usepackage[unicode,pdfusetitle,colorlinks=true,
+  linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\proofstep}[1]{%
+  \par\addvspace{0.5\baselineskip}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\Om}{\Omega}
+\newcommand{\D}{\Delta}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\T}{\mathcal T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\KS}{\mathrm{KS}}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\coker}{Coker}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\PD}{PD}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Reg}{Reg}
+\newcommand{\M}{\mathcal M}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\codim}{codim}
+\newcommand{\one}{\mathbf1}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\len}{\ell}
+\newcommand{\B}{\mathcal B}
+
+\title{三次元 \texorpdfstring{$cA$}{cA} 型特異点の因子類と平面曲線の分解\\
+\large 延長条件の非被約構造}
+\author{}
+\date{2026年12月30日\quad v1.34\quad 研究草稿}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+$xy=f(z,w)$ の穿孔部の直線束を，平坦な変形に沿って延長する．
+各因子類は平面曲線 $f=0$ の枝に整数の重みを付ける．
+複数の因子類を同時に指定すると，延長可能な変形の被約な底は，
+重みの一致する枝を一つにまとめて分解を保つ滑らかな部分空間である．
+これに対し，Artin 環上での延長条件は，重み付き冪和の極によって決まる．
+接空間の差を部分正規化の加群で表し，冪零イデアルの台を
+重みの最小アフィン従属集合に対応する交点の軌跡として求める．
+一次の冪零部分を族全体で記述し，各成分の一般点では，
+交点の軌跡に沿って階数一の二乗零の方向がつくことを示す．
+一方，四本の枝ですでに冪零指数は任意に大きくなり得る．
+\end{abstract}
+
+\section{因子類を指定した変形}
+
+複素解析的に考える．$P=\C\{z,w\}$ とし，
+$f=f_1\cdots f_r\in P$ は原点に特異点をもつ被約な平面曲線の方程式，
+$f_i$ はその相異なる既約因子とする．
+一般の射影 $w$ を選び，単元を除いて $f_i$ を $z$ のモニックな
+Weierstrass 多項式とする．$n=\deg_z f$ とする．
+三次元の孤立超曲面特異点
+\[
+ X=\{xy=f(z,w)\},\qquad D_i=\{x=f_i=0\}\subset X
+\]
+について，$D_i$ は $\Cl(X)$ を生成し，関係は $\sum_i D_i=0$ から生じる．
+実際，完備局所環上の主張は Iyama--Wemyss
+\cite[補題5.18，定理5.19]{bp-iw} であり，
+イデアル $(x,f_i)$ は本稿では $\OO_X(-D_i)$ を表す．
+解析的に既約な枝は完備化しても既約である．例えば非単元への形式分解が
+あれば，Artin 近似 \cite[定理1.2]{ca-rond} で定数項を保つ収束分解が得られる．
+反射的加群の双対は完備化と可換で，完備化して自由なら元から自由なので，
+解析的局所類群からの写像は単射である．上の生成元が全て収束するのでよい．
+
+$T=P/(f,f_z,f_w)$，$\tau=\dim_\C T$ とおく．$T$ の基底を
+$z$ の次数が $n$ 未満の多項式 $h_\alpha$ で代表し，
+\begin{equation}\label{eq:versal}
+ S=(\C^\tau,0),\qquad F_s=f+\sum_\alpha s_\alpha h_\alpha,\qquad
+ X_s=\{xy=F_s(z,w)\}
+\end{equation}
+とする．平面曲線の変形にも $X$ の変形にも半普遍である
+\cite[系1.23]{rf-GreuelICIS}．
+$a^1,\ldots,a^d\in\Z^r$ を指定し，$D(a)=\sum a_iD_i$ と書く．
+$S$ の原点を通る任意の Artin 局所 $\C$ 代数上の変形で，
+対応する全ての直線束 $\OO_X(D(a^\ell))$ が穿孔部で延びる条件を考える．
+この条件を表す閉部分空間を $Y$，そのイデアルを $\cI$ と書く．
+\cite[定理1.1]{bp-dp} によれば，$\cI$ はこれらの因子類に対応する
+リンクの三次サイクルに沿う相対三形式の周期で生成される．
+
+各枝に付く列 $(a_i^1,\ldots,a_i^d)$ が等しいものを同じ組に入れる．
+この分割を $\pi$，組の数を $k$，組ごとの積を $g_1,\ldots,g_k$ とする．
+以下，同じ記号で各 $a^\ell$ を $\Z^k$ の元とみなし，
+\[
+ b_i=(a_i^1,\ldots,a_i^d),\quad
+ E=\langle\one,a^1,\ldots,a^d\rangle_\C\subset\C^k,\qquad
+ \delta_\pi=\sum_{i<j} \dim_\C P/(g_i,g_j)
+\]
+とおく．$b_i$ は相異なる．$E$ は $b_i$ たちへのアフィン関数の制限である．
+各組の指示関数を全て重みに使ったときの閉部分空間とイデアルを
+$Z,\cJ$ とする．$Z\subset Y$ である．
+
+\begin{theorem}\label{thm:main}
+$Z$ は Artin 局所環上で $F$ が $g_i$ を持ち上げるモニックな因子の
+積に分解する条件を表し，各因子は一意である．
+$Z$ は滑らかで，$S$ での余次元は $\delta_\pi$，$Y_{\mathrm{red}}=Z$ である．
+\[
+ R=P/(f)\subset B=\bigoplus_{i=1}^k P/(g_i),\qquad
+ ER=\sum_{a\in E}aR\subset B
+\]
+とおくと，
+\begin{equation}\label{eq:excess}
+ \dim_\C T_0Y=\tau-\delta_\pi+\dim_\C(B/ER).
+\end{equation}
+従って $Y$ が被約であるための必要十分条件は
+$b_i$ がアフィン独立なことである．特に一つの因子類では，
+異なる重みが二種類以下のときに限り被約となる．
+\end{theorem}
+
+$Z$ 上の分解を $F_s=\prod_iG_i(s,z,w)$ と書く．
+$C\subset\{1,\ldots,k\}$ は $(b_i)_{i\in C}$ がアフィン従属で
+どの真部分集合もアフィン独立となるとき，\emph{回路} と呼ぶ．
+$|C|\ge3$ である．
+\begin{theorem}\label{thm:support}
+冪零イデアル $\cN=\cJ/\cI$ の台の既約成分は，回路 $C$ ごとに一つ，
+\[
+ Z_C=\{s\in Z:\text{ ある一点 }p\text{ で }G_i(s,p)=0\ (i\in C)\}
+\]
+である．$Z_C$ は $Z$ 内で余次元 $|C|-2$ であり，
+交点 $p$ を記録した空間は滑らかで $Z_C$ の正規化を与える．
+$Z_C$ の一般点の近傍で，解析的局所環の層として
+\[
+                 \OO_Y\simeq\OO_Z\oplus\OO_{Z_C},
+                 \qquad 0\oplus\OO_{Z_C}=\cN,\qquad \cN^2=0
+\]
+となる．積には $\OO_Z$ から $\OO_{Z_C}$ への制限を用いる．
+\end{theorem}
+
+定理~\ref{thm:conormal} は $\cN/\cN^2$ を族全体で記述する．
+定理~\ref{thm:thick} は，全体が一回路をなし，各枝が滑らかで
+接線が二種類以上あるとき，$Y$ の局所環を決定する．
+アフィン従属関係の係数の絶対値が全て等しい場合に，
+同じ符号の枝の交点数が高次の冪零構造を支配する．
+一般の回路に対しては命題~\ref{prop:lower} で冪零指数の下界を与える．
+
+例えば三つの組に相異なる一変数の重みを付けたとき，
+$B/ER\simeq P/(g_1,g_2,g_3)$ である．実際 $E$ を消す一次形式は
+定数倍を除き唯一で，係数が全て非零である．
+従って三曲線が同一点で交わることが接空間の差に現れ，
+その差は三つの曲線の共通部分の長さを測っている．
+最後の節で三本の直線の場合の方程式を直接計算する．
+
+Iyama--Wemyss \cite[定理1.12]{bp-iw} は，完備局所環上の
+基本的な modifying generator を枝の部分集合の旗で分類した．
+旗に対応する因子類は組の指示関数を定数とともに張る．
+第\ref{sec:flag}節では，こうした加群の自己準同型環を底上平坦に
+持ち上げる条件も $Z$ であることを示す．この応用では極大性を要しない．
+一方，任意の重みを指定したとき，分解を課すだけでは失われる
+無限小方向が定理~\ref{thm:support} の対象である．
+
+\section{重み付き冪和の極}
+
+$w$ の小円 $|w|=\epsilon$ の近くでは，$s$ を小さく取れば
+$F_s$ の $z$ に関する $n$ 個の根 $\rho_\nu(w,s)$ は単純である．
+この環帯上での根の解析接続は，$s=0$ での枝の区別を保つ．
+第 $i$ 組に属する根に $a_\nu'=a_i$ を付け，
+\[
+             M_j(a)=\sum_{\nu=1}^n a_\nu'\rho_\nu(w,s)^j
+             \qquad(a\in E,\ j\ge0)
+\]
+とおく．これは環帯上で一価の正則関数である．
+$\operatorname{pp}$ は $w$ の Laurent 展開の負冪部分を表す．
+
+\begin{proposition}\label{prop:moment}
+$\cI$ は $\operatorname{pp}M_j(a)$ の全係数
+$(a\in E,\ 1\le j<n)$ で生成される．
+$j$ を全ての非負整数にわたっても同じである．
+\end{proposition}
+
+\begin{proof}
+$M_0$ は定数で，$M_{j+n}$ は $F_s$ の係数を使って
+$M_j,\ldots,M_{j+n-1}$ で表せる．以下，無限個の係数の生成する
+イデアルを比較する際には，任意の Artin 局所環で同時消滅を比較する．
+これで十分なのは，どちらの商でも極大イデアルの全ての冪の共通部分が
+零だからである．特に，上記の漸化式で $j\ge n$ の条件を加えてよい．
+
+一つの枝 $f_i=0$ の正規化円板 $\Sigma_i$ を $|w|\le\epsilon$ の上に取る．
+$D_i$ の基本サイクルをリンクに制限したものは
+$\gamma_i=\PD_L c_1(\OO_X(D_i)|_L)$ を表す．
+具体的には $x=0$ 上で $\Sigma_i\times\{|y|\le c\}$ の境界を用いる．
+正規化は一般点で一対一で，この積の境界は原点を避ける．
+この記述は，小球での因子の基本類をリンクに境界写像で送る際に，
+正規化上で原点の近傍をこの積に取り替えたものである．
+特に正規化写像の臨界点で余分な重複度はつかない．
+
+$s$ を動かし，$\Sigma_i$ の外周を $|w|=\epsilon$ 上の対応する根の
+ループに動かす．$w$ を保ち，外周近くだけ $z$ を滑らかに補間した
+実二鎖を $\Sigma_i(s)$ とする．次の二つの鎖を積の境界の向きで貼る．
+\begin{align*}
+ & (z,w)\in\partial\Sigma_i(s),\qquad |y|\le c,\qquad x=0,\\
+ & (z,w)\in\Sigma_i(s),\qquad |y|=c,\qquad x=F_s(z,w)/y .
+\end{align*}
+$c$ を固定し $\epsilon$ と $s$ を十分に小さくすれば，
+これらの鎖は小球内の，原点から離れた滑らかな部分にとどまる．
+従ってリンクから運んだサイクルの像を与える．
+
+相対双対化層の生成元を $y\ne0$ 上で
+$\Omega=(dy/y)\wedge dz\wedge dw$ とする．最初の鎖は滑らかな
+複素曲面上にあるので，三形式の寄与は零である．
+二番目では $y$ の積分の後，Stokes の公式で
+$z^{j-1}w^l\,dz\wedge dw=d(z^jw^l\,dw/j)$ を用いる．
+枝について線形に足し合わせると，向きによる共通の符号の下で
+\begin{equation}\label{eq:moment}
+ \int_{\gamma_{D(a)}} z^{j-1}w^l\Omega
+         = \pm\frac{(2\pi\sqrt{-1})^2}{j}
+           [w^{-l-1}]M_j(a)\qquad (j\ge1,\ l\ge0).
+\end{equation}
+定数重みの冪和には極がない．これで主張の係数は全て $\cI$ に入る．
+
+逆に任意の正則関数倍を取る．$x,y$ についての展開係数を
+$c_{ab}(z,w,s)$ と書けば，$y$ の積分では
+$\sum_{a\ge0} c_{aa}(z,w,s)F_s^a$ だけが残る．
+これは小さな多重円板で収束する．その $z$ に関する原始関数を
+$F_s$ で Weierstrass 除法し，剰余を $\sum_{j<n}u_j(w,s)z^j$ とする．
+Stokes の公式の後に現れるのは
+$\sum_{j<n}u_j M_j(a)\,dw$ の円周積分である．
+Artin 環上で指定の負冪部分が全て消えればこの積分も消える．
+関数の収束域に合わせて環帯を縮めても，原点での係数の芽は変わらない．
+\end{proof}
+
+\begin{lemma}\label{lem:uniform}
+$S$ の代表を小さく取れば，命題~\ref{prop:moment} の全係数は
+その近傍の各点でも同じ有限個の係数が生成するイデアルに入る．
+$\cJ$ についても同様である．
+\end{lemma}
+\begin{proof}
+環帯を固定すると全係数に共通の定義域がある．原点で有限個の生成元を
+選び，それらによる商の連接層を取る．原点でその茎の素イデアルによる
+有限フィルトレーションを取り，近傍を縮めて連接層の
+フィルトレーションに延ばす．各商は原点を通る既約被約な解析集合の
+構造層とできる．従ってこの近傍上の切断で原点での芽が零なら，
+各商での一致の定理を順に適用して全体で零である．
+各係数の像にこれを用いる．
+\end{proof}
+
+\begin{proposition}\label{prop:factor}
+$Z$ は定理~\ref{thm:main} の分解条件を表し，$Z_{\mathrm{red}}=Y_{\mathrm{red}}$ である．
+\end{proposition}
+\begin{proof}
+Artin 局所環 $A$ への引戻しを下付き $A$ で表す．
+$A\{w\}[1/w]$ では $F_A$ に $g_i$ を持ち上げるモニックな分解が
+一意にある．実際，剰余体上で $w$ を反転すると異なる $g_i$ は
+互いに素になり，冪零イデアルに関する因子の持上げが使える．
+その係数は環帯で第 $i$ 組の根の基本対称式となる．
+各組の冪和の負冪部分が消えることと，これらの因子の全係数が
+$A\{w\}$ に入ることは Newton の公式で同値である．
+これで分解と一意性が従う．
+
+次に近傍の複素点 $s\in Y$ を取る．補題~\ref{lem:uniform} により，
+$a\in E$ について $M_j(a)$ は円板全体で正則になる．
+判別式の零点を除いた円板で根を解析接続する．
+$j=0,\ldots,n-1$ の冪和から各根に付く重みは Vandermonde 行列で
+一意に復元されるから，一周してもその根に付く重みは変わらない．
+従って各組が保たれる．各組の基本対称式は有界であるから，
+判別式の零点を越えて正則に延びる．これで $s\in Z$ となる．
+\end{proof}
+
+\section{導手と接空間}
+
+$H=\C\{w\}$ とおく．$R,B$ は $H$ 上階数 $n$ の自由加群で
+$R[1/w]=B[1/w]$ である．導手を
+\[
+  J=\{u\in R:uB\subset R\}
+   = (f/g_1,\ldots,f/g_k)\subset R
+\]
+と書く．実際，$i$ 番目の成分だけに台をもつ $R$ の元は
+全ての $g_j$ $(j\ne i)$ の倍数である．また
+\begin{equation}\label{eq:delta}
+ \dim_\C(B/R)=\delta_\pi,\qquad (f_z,f_w)R\subset J .
+\end{equation}
+最初の等式は二因子 $g,h$ を分ける際の余核 $P/(g,h)$ と
+局所交点数の加法性による．二番目は積の微分である．
+
+\begin{lemma}\label{lem:trace}
+$K_E=\{h\in R: a h\in R\ (a\in E)\}$ とおく．このとき
+\[
+  T_0Y=K_E/(f_z,f_w)R,\quad T_0Z=J/(f_z,f_w)R,\quad
+  \dim_\C K_E/J=\dim_\C B/ER,\quad \dim_\C R/J=\delta_\pi .
+\]
+\end{lemma}
+\begin{proof}
+$R[1/w]$ 上で
+\[
+ \lambda(q)=[z^{n-1}](q\bmod f)
+        =\operatorname{Tr}_{R[1/w]/H[1/w]}(q/f_z)
+\]
+とする．等式は単純根における補間公式である．
+$\lambda(uv)$ は $R$ 上の $H$ 値完全対である．実際，
+$1,z,\ldots,z^{n-1}$ の基底で反対角上が $1$，その手前が $0$ である．
+$F=f+t h$ の方向に根を微分すると
+\[
+      dM_j(a)(h)=-j\lambda(az^{j-1}h)\qquad(1\le j\le n).
+\]
+命題~\ref{prop:moment} と完全性により，極が消える条件は $ah\in R$ である．
+指示関数を全て使えば $K_{\C^k}=J$ となる．
+\eqref{eq:delta} から $h$ の $T$ での類だけが問題になる．
+
+$[w^{-1}]\lambda(uv)$ を用いると $R$ の直交補は $R$ 自身である．
+実際，$R$ の元の $w^m$ 倍 $(m\ge0)$ も全て試すことで
+$\lambda(uR)\subset H$ を得る．同様に $B$ の直交補は
+$uB\subset R$ を満たす元，すなわち $J$ である．従って $B/J$ 上に
+非退化な対が誘導され，$R/J$ は自分自身の直交補，
+$K_E/J$ は $ER/J$ の直交補となる．これと \eqref{eq:delta} で結論を得る．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:main} の証明]
+補題~\ref{lem:trace} で \eqref{eq:excess} が出た．
+$Z$ の滑らかさを示す．
+$\sum_i(f/g_i)h_i$ の形の元で $J/(f_z,f_w)R$ の基底を選び，
+各基底ベクトルに対して一つの変数を導入する．
+$g_i$ に対応する $h_i$ の一次結合を加え，それらの積を変形する．
+平面曲線としての半普遍性から，この変形は $S$ への写像で誘導され，
+その微分は選んだ基底を列とする．曲線の同型は底上の座標変換と
+方程式の単元倍で実現できる．実際，標識を保つ同型で $z,w$ の像を
+持ち上げると，中心で $f\in(z,w)^2$ のため線形部は可逆である．
+中心での座標変換は恒等に選べる．この変換の後に各因子に
+Weierstrass 準備定理を適用すれば，所要の分解が得られる．
+
+従って $Z$ は接空間の次元に等しい次元の滑らかな部分空間を含み，
+それ自身滑らかである．命題~\ref{prop:factor} より $Y_{\mathrm{red}}=Z$ である．
+$E=\C^k$ なら $\cI=\cJ$ であり，そうでないときは各組で定数項を取ると
+$B/ER$ から $\C^k/E$ に全射するため，接空間が真に大きい．
+\end{proof}
+
+\section{交点の軌跡}
+
+$Z$ 上で各組の基本対称式は負冪部分が消える．Cauchy 積分で
+円板に延ばすと $s$ に関しても正則であり，$G_i$ が得られる．
+次の式は \eqref{eq:excess} の族での形である．
+$P_Z=\OO_{Z,0}\{z,w\}$，
+$R_Z=P_Z/(F)$，$B_Z=\bigoplus_i P_Z/(G_i)$ とする．
+
+\begin{theorem}\label{thm:conormal}
+$\OO_{Z,0}$ 加群として
+\begin{equation}\label{eq:conormal}
+       \cJ/\cJ^2\simeq B_Z/R_Z,\qquad
+       \cN/\cN^2\simeq B_Z/E R_Z .
+\end{equation}
+特に，組全体が一つの回路 $C$ をなす場合，
+$\cN/\cN^2\simeq P_Z/(G_i:i\in C)$ である．
+\end{theorem}
+\begin{proof}
+$B_Z/R_Z$ は中心上で有限長なので $Z$ 上有限であり，
+中心のファイバーは $B/R$ である．
+$u\in B_Z$ に対して，$Z$ に沿う $S$ の余接ベクトル
+\[
+    h\longmapsto
+      \frac{1}{2\pi\sqrt{-1}}\int_{|w|=\epsilon}
+                       \lambda_s(uh)\,dw
+\]
+を対応させる．ここで $h$ は $S$ の接ベクトルに対応する $F$ の微分，
+$\lambda_s$ は $F_s$ を使った補題~\ref{lem:trace} の写像である．
+環帯上では因子が互いに素なので $u$ と $h$ を掛けられる．
+代表に合わせて環帯を縮めても得られる芽は同じである．
+$u\in R_Z$ なら積分は零である．
+$u=a z^{j-1}w^l$ $(a\in\C^k)$ のときは
+$[w^{-l-1}]M_j(a)$ の微分の $-1/j$ 倍であるから，
+この余接ベクトルは余法束 $\cJ/\cJ^2$ に入る．
+こうした単項式は中心で $B/R$ を張るので，
+中山の補題で $B_Z/R_Z$ を生成する．
+従って写像の像は余法束に入り，命題~\ref{prop:moment} により全射である．
+この余法束は階数 $\delta_\pi$ の自由加群で，始域は同数の元で
+生成されるから同型である．
+
+$a\in E$ に限ると，同じ単項式の像は
+$(\cI+\cJ^2)/\cJ^2$ を生成する．またこれらの単項式は
+$ER_Z/R_Z$ を生成する．後者は $P_Z$ 有限加群で $Z$ 上も有限，
+中心のファイバーは有限長であるから，$E$ の元に掛ける関数を
+そのファイバー上で多項式に取れ，中山の補題を適用できる．
+商を取って二つ目の式を得る．回路の場合は $E$ を消す一次形式で
+$P_Z^k$ を $P_Z$ に送ると，係数が全て非零であることから最後の式が出る．
+\end{proof}
+
+
+$s\in Z$ を固定する．$p$ を平面曲線 $F_s=0$ の特異点とし，
+$P_p$ を平面の $p$ での局所環，$I_p=\{i:G_i(s,p)=0\}$ とおく．
+\[
+ R_p=P_p/(F_s),\qquad B_p=\bigoplus_{i\in I_p}P_p/(G_i(s,-)),
+       \qquad E_p=E|_{I_p}.
+\]
+
+\begin{corollary}\label{lem:local}
+十分近い $s\in Z$ について
+\begin{equation}\label{eq:local}
+         \dim_\C T_sY-\dim_\C T_s Z
+             =\sum_p\dim_\C B_p/E_pR_p .
+\end{equation}
+\end{corollary}
+\begin{proof}
+左辺は $Z$ が滑らかなので $\cN/\cN^2$ の $s$ でのファイバー次元である．
+\eqref{eq:conormal} 右辺は有限射による順像であり，そのファイバーは
+各点での余核の直和である．一組だけの点では余核は零である．
+\end{proof}
+
+$\cN_s=0$ ならもちろん両接空間は等しい．逆に接空間が一致すれば
+$Y$ はその点で滑らかである．従って \eqref{eq:local} と定数項の議論により
+$\cN$ の台は定理~\ref{thm:support} の $Z_C$ の合併である．
+
+\begin{proposition}\label{prop:incidence}
+$A_0\subset\{1,\ldots,k\}$，$m=|A_0|\ge2$ とする．
+\[
+ W_{A_0}=\{(s,p):s\in Z,\ G_i(s,p)=0\ (i\in A_0)\}
+\]
+は原点で滑らかで，次元は $\dim Z+2-m$，
+$Z$ への射影は有限である．$m\ge3$ のとき像への射影は双有理である．
+一般の像の点では指定の組が一点で滑らかな相異なる接線をもって交わり，
+他の特異点は二組の横断的な交点だけである．
+\end{proposition}
+\begin{proof}
+$g_i+tq_i$ の積を任意の $q_i\in P$ について半普遍変形に移す．
+定理~\ref{thm:main} の証明と同様，誘導写像は $Z$ を通り，
+各因子は同一の座標変換と個々の単元倍で $G_i$ の引戻しになる．
+従ってその方向での $G_i$ の微分は，共通のベクトル場 $\xi$ により
+$q_i+\xi(g_i)\bmod g_i$ と書ける．交点の変数を $-\xi(0)$ だけ動かすと，
+方程式の微分は任意の $(q_i(0))_{i\in A_0}$ をとる．
+これで滑らかさと次元が出る．任意の二組の中心での交点が孤立しているので
+射影は有限である．
+
+一般の交わり方は，指定の各 $g_i$ に一次の同次式を，他の $g_j$ に
+定数と一次式を加えて確かめられる．原点で指定の曲線は滑らかで
+接線は一般，それ以外の曲線は原点を通らないようにできる．
+原点外では，各曲線の方程式の値は独立に動くので，
+任意の部分集合について交点を記録した全空間は期待次元で滑らかである．
+パラメータへの射影の正則値を同時に取れば，原点外の各曲線は滑らか，
+二曲線の交わりは横断的，三曲線の交点は空となる．
+これは任意に小さい摂動で実現でき，半普遍変形に移しても保存される．
+以上の条件は $W_{A_0}$ の一般点で成り立つ．実際，
+各交点と特異点の空間は底に有限であり，指定した横断交点の近傍では
+その二組の交点は一意なので，余分な交点や非横断性の条件の閉包は
+上で作った点を含まない．$m\ge3$ で指定の交点が一意となれば，
+そのうち二組の交点を解いて逆写像を得る．
+\end{proof}
+
+回路は互いに他を含まない．命題~\ref{prop:incidence} の一般点の記述から
+異なる回路の像は互いに他に含まれない．これで定理~\ref{thm:support} の
+台と正規化に関する部分が従う．
+
+\section{局所分解と一般点での厚み}\label{sec:scheme}
+
+\begin{proposition}\label{prop:product}
+系~\ref{lem:local} の状況で，$p$ ごとに $F_s=0$ の曲線芽の
+半普遍変形の底 $S_p$ を取り，各枝にそれを含む組の重みを付ける．
+これらに対する延長条件と分解条件を $Y_p,Z_p$ とすると，
+ある $e\ge0$ について，解析芽の三つ組の同型
+\[
+ (S,Y,Z)_s \ \simeq\ (\C^e,0)\times\prod_p (S_p,Y_p,Z_p)_0
+\]
+が存在する．
+\end{proposition}
+\begin{proof}
+$s$ を基点とした各特異点の変形について，半普遍性により
+$(S,s)\to\prod_p(S_p,0)$ を取る．相対特異部分空間
+$(F,F_z,F_w)=0$ は，近傍を縮めれば $S$ 上有限であり，その構造層の
+順像を $h_\alpha$ が原点で生成するので，近傍でも生成する．
+従って上の写像の微分は全射である．条件が引戻しとなることを示す．
+
+$s$ での任意の Artin 試験を取る．$F_s$ の判別式の零点を除くと，
+$G_i(s,-)$ への分解は，試験環上でも局所的に一意に持ち上がる．
+従って重み付き冪和は円板から有限個の点を除いた上で定まり，
+除いた各点でも有理型である．実際，持上げの各段階では
+中心の因子間の終結式を分母に使えばよい．
+補題~\ref{lem:uniform} により，$Y$ の条件はこれらの冪和が正則なことである．
+
+同一の $w$ にある曲線上の異なる点に対応して，局所的に互いに素な
+モニック因子に分けられる．一つの因子に対応する直和成分への射影子は
+試験環上で $w$ に正則な係数の $z$ の多項式で表せる．
+これを各 $z^j$ に掛けて重み付き和を取れば，選んだ点の近くの根だけを
+数えた冪和が得られる．従って全ての和の正則性と各点ごとの正則性は同値である．
+一組だけならこれは自動的に成り立つ．
+命題~\ref{prop:moment} の証明は局所的に有限な任意の射影で通用し，
+底の半普遍性も要しない．従って局所条件はまさに各 $Y_p$ の引戻しである．
+ここで曲線の座標変換と単元倍は，$xy=F$ の同型に延び，
+指定した因子類を保つので，射影の選択に依存しない．
+指示関数について同じ議論をすれば $Z$ の場合も従う．
+\end{proof}
+
+\begin{theorem}\label{thm:thick}
+$m=k$ 個の組全体が一つの回路 $C$ をなし，各 $g_i=0$ が滑らかで，
+少なくとも二本の接線が相異なるとする．
+$\sum c_i=\sum c_i b_i=0$ なる非零の実数列 $c$ を取る．
+これは定数倍を除き一意で，どの成分も非零である．
+\begin{enumerate}
+\item $|c_i|$ が全て等しくない場合，$\cN^2=0$ であり，
+$\cN\simeq\OO_{Z_C}$ である．
+\item $|c_i|$ が全て等しい場合，$c_i=\pm1$ と規格化し，
+\[
+ d=\min_{i\ne l,\ c_i=c_l} I_0(g_i,g_l)
+\]
+とおく．ここで $I_0$ は局所交点数である．このとき
+$\cN^{d+1}=0$，$\cN^d\ne0$ である．さらに $Z$ の局所座標の一部を
+$x_{\alpha h}$ $(1\le\alpha\le m-2,\ 0\le h<d)$ と取ると，
+\begin{equation}\label{eq:normal}
+ \OO_{Y,0}\simeq
+ \OO_{Z,0}[e]\big/
+  \big(e^{d+1},\ e^{h+1}x_{\alpha h}\ (1\le\alpha\le m-2,\ 0\le h<d)\big).
+\end{equation}
+$\cN^j/\cN^{j+1}$ は $1\le j\le d$ に対し，
+全ての枝が同一点で交わり，同符号の枝同士のそこでの交点数が
+全て $j$ 以上になる滑らかな軌跡 $Z_j$ の構造層である．
+$Z_j$ は $h<j$ の $x_{\alpha h}$ を零とおいて得られる．
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$g_i=z-r_i(w)$ とする．$E=c^\perp$ である．$S$ 上で外周の根を
+$\rho_i$ とし，標準の双線形形式で直交分解する．
+\begin{equation}\label{eq:decomp}
+ \rho_i=B_0+c_i W+v_i,\qquad
+       v\perp\one,\quad v\perp c .
+\end{equation}
+以下，正則とは $w$ の負冪部分が零という意味である．
+$Y$ 上の等式は任意の Artin 商で示せばよい．正則な部分は環帯での
+Cauchy 積分によって底にも正則に依存する．
+
+\proofstep{冪和の条件}
+一次の条件は $B_0,v_i$ が正則なことである．
+二次では $c_i W^2+2v_iW$ の負冪部分が $i$ によらないことになる．
+実際，二乗から $B_0$ を含む項と $v_i^2$ を除き，負冪の係数ベクトルが
+$c$ の倍数となる条件を $c_i$ で割ればよい．これに $c_i$ を掛けて和を
+取ると $W^2$ は正則である．$\sum v_i=0$ から各 $v_iW$ も正則である．
+三次では $c^3=(c_i^3)_i$ が $c$ の倍数でないときに限って
+$W^3$ の正則性を課す．これで高次も尽きる．実際，
+$v_i$ を含む項には $v_iW$ と $W^2$ を使え，純粋な奇数冪については
+$W^3$ が正則か，対応する $c$ の奇数冪を $E$ が消すかである．
+この議論は，逆に与えた $\rho_i$ から変形を作るのにも使える．
+$\one\in E$ なので，上の条件があれば
+$\prod_i(z-\rho_i)$ は正則な係数をもつ．
+
+\proofstep{単純零点}
+中心である $v_i$ の微分が非零なら，その零点を $\beta$ として
+$W$ の負冪部分は $\varepsilon/(w-\beta)$ である．
+これは $(w-\beta)W$ が正則なことから従う．
+$W^2$ が正則なので $\varepsilon^2=0$ である．
+$W$ の正則性は $Z$ の条件だから $\cN=(\varepsilon)$ となる．
+また，少なくとも二本の接線が異なるので交点はその二本から解け，
+$W_C\to Z_C$ は同型である．定理~\ref{thm:conormal} で
+$\cN\simeq\OO_{Z_C}$ となる．符号が二値ならこの場合 $d=1$ である．
+このときも $Z_1=Z_C$ は余次元 $m-2$ で滑らかであり，その局所方程式を
+$x_{\alpha 0}$ とし，$Z$ の座標を $Y$ に持ち上げて \eqref{eq:normal} を得る．
+
+そこで全ての $v_i$ の中心での微分が零とする．
+$W$ は中心で単純零点をもつ．$W^2$ の臨界点を解き，
+その臨界値を $e$ として単元の平方根を取ると，底に依存する局所座標
+$t$ で $W^2=t^2+e$，中心で $W=t$ とできる．
+$e$ は $Z$ で零だから冪零である．環帯上では
+\[
+ W=t+\frac{e}{2t}-\frac{e^2}{8t^3}+\cdots
+\]
+となり，$W$ が正則になる条件から $\cN=(e)$ を得る．
+$W^3$ の $t^{-1}$ の係数は $3e^2/8$ なので，
+$|c_i|$ が一定でない場合は再び $\cN^2=0$ である．
+負冪部分の消滅はこのような座標変換で保たれる．実際，各 Artin 商では
+中心での座標変換に冪零な変位を加えるだけであり，正則な級数環と
+その局所化の間の包含が保たれる．
+
+\proofstep{符号が二値の場合}
+$c_i=\pm1$ とする．各符号の個数は同じである．$v_i$ は符号ごとの平均
+からの偏差であるから，各符号から一つずつ除いた $m-2$ 個の
+$v_\alpha$ を使えばよい．ここでは $d\ge2$ であり，中心でこれらの
+$t$ に関する位数の最小値は $d$ である．
+
+$a=e/4$，$s'=(t+W)/2$，$s''=-a/s'$ とすると
+$t=s'+s''$，$W=s'-s''$ である．モニック多項式
+\[
+ H_h(t,a)=\frac{(s')^{h+1}-(s'')^{h+1}}{s'-s''},
+ \qquad H_0=1,\quad H_1=t,\quad H_{h+2}=tH_{h+1}+aH_h
+\]
+を使って $v_\alpha=\sum_{h\ge0}V_{\alpha h}H_h(t,a)$ と一意に書く．
+$a$ が冪零で，$H_h(t,0)=t^h$ なので冪零次数ごとに解ける．
+この展開も逆変換も収束級数を保つ．実際，$a^l$ の項は次数を
+$2l$ 下げ，係数は $h$ について多項式増大で，$l$ は有界である．
+ここで
+\[
+ W H_h=\big((s')^{h+1}+(s'')^{h+1}\big)-2(-a)^{h+1}(s')^{-h-1}.
+\]
+括弧内は正則で，$(s')^{-h-1}$ は $t^{-h-1}$ を先頭とし，
+残りはさらに負の冪だけである．従って $v_\alpha W$ の正則性は
+\begin{equation}\label{eq:cheb}
+                  e^{h+1}V_{\alpha h}=0\qquad(h\ge0)
+\end{equation}
+と同値である．ある $V_{\alpha d}$ が単元なので $e^{d+1}=0$ である．
+
+\proofstep{座標の独立性}
+$Z$ 上では $t=W$ であり，$V_{\alpha h}$ の制限を $x_{\alpha h}$ とする．
+$t=0$ は二つの平均が一致する点である．従って $h<j$ の
+$x_{\alpha h}$ を零とおくと，この点で同符号内の枝が $j$ 次未満まで
+一致する．これは $Z_j$ の条件である．
+
+$h<d$ の全ての $x_{\alpha h}$ の微分が独立であることを示す．
+中心で各根に $t$ の $d$ 次未満の多項式を加える一次変形を考える．
+符号ごとの和を零として各偏差に対応する $m-2$ 個を自由に選ぶ．
+$W$ は変わらないので，この変形が $Z_d$ の条件を保つのは
+全ての多項式が零のときに限る．この判定は，半普遍変形に移すときの
+座標変換でも変わらない．実際，Artin 環上でも，異符号の二本は横断的で
+共通点の切断は一意に決まる．そこを全ての枝が通り，各同符号の二本の
+一方の方程式が他方の上で切断のイデアルの $d$ 乗に入る条件は内在的である．
+逆にその条件があれば平均の一致点も同じ切断で，各偏差は $t^d$ の倍数である．
+従ってこの $(m-2)d$ 次元の一次変形の空間から $x_{\alpha h}$ の微分値への
+写像は単射である．これで座標に取れることが分かる．
+
+\proofstep{各次数での下界}
+\eqref{eq:cheb} より $\cN^j/\cN^{j+1}$ は $\OO_{Z_j}$ の巡回商である．
+台が $Z_j$ 全体であることを確かめる．$Z_j$ の任意の近い点で，
+指定の共通交点の芽を取り，その点の根を \eqref{eq:decomp} により
+分解する．二つの平均の差の半分は局所座標になるから，これを $t$ とする．
+$v_i=\sum_{h\ge j}v_{ih}t^h$ と書く．
+$A=\C[\epsilon]/(\epsilon^{j+1})$ 上で $B_0$ は保ち，
+\[
+        W=\sqrt{t^2+\epsilon},\qquad
+        v_i^{\mathrm{new}}=\sum_{h\ge j}v_{ih}H_h(t,\epsilon/4)
+\]
+と置き換える．平方根は環帯で $t$ から持ち上げる．
+\eqref{eq:cheb} の計算から $v_i^{\mathrm{new}}W$ は正則で，
+全ての指定された冪和が正則になる．従って積を取って得られる
+平面曲線の変形は，局所の $Y_p$ を通る．
+その $\cN_p$ の像は $(\epsilon)$ である．実際，各根の正則性は
+任意の商で $\epsilon=0$ と同値である．ここで $\cN_p$ はこの局所問題の
+冪零イデアルを表す．命題~\ref{prop:product} により，他の点を固定して
+元の $Y$ でもこの試験ができる．従って $\cN^j/\cN^{j+1}$ はこの点で非零で，
+$Z_j$ は滑らかだから商は $\OO_{Z_j}$ 自身である．
+
+最後に $Z$ の座標のうち $x_{\alpha h}$ は $V_{\alpha h}$ で，
+残りは任意に $Y$ に持ち上げる．\eqref{eq:cheb} から
+\eqref{eq:normal} の右辺から左辺への準同型ができる．
+有限な $e$ 進フィルトレーションの全ての次数商で同型となるので，
+この準同型も同型である．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:support} の証明の完結]
+命題~\ref{prop:incidence} の一般点で命題~\ref{prop:product} を用いる．
+二組の横断交点では $Y_p=Z_p$ であり，
+指定した交点には定理~\ref{thm:thick} が適用できる．
+接線は全て相異なるため，符号が二値の場合にも $d=1$ である．
+最後に，滑らかな $Z$ の局所座標を $Y$ に持ち上げれば
+$\OO_Y\to\OO_Z$ は局所的に分裂する．
+\end{proof}
+
+\begin{remark}
+$(b_1,b_2,b_3,b_4)=((1,0),(-1,0),(0,1),(0,-1))$ は
+$c=(1,1,-1,-1)$ をもつ回路である．
+$w\pm w^d,-w\pm w^d$ $(d\ge2)$ を四つの根とすると
+$\dim_\C T_0Y-\dim_\C T_0 Z=1$ のまま，$\cN^d\ne0$ である．
+$b_4$ を $(0,-2)$ に替えると回路は保たれるが $\cN^2=0$ となる．
+従って，アフィン従属な部分集合の情報だけでは厚みは復元できない．
+第\ref{sec:example}節のスクリプトでこの二つの回路と，
+$0\le h\le32$ について $\sqrt{t^2+4a}\,H_h(t,a)$ の展開で
+負冪が初めて現れる次数が $a^{h+1}$ であることを二項展開で検算した．
+\end{remark}
+
+\begin{proposition}\label{prop:lower}
+滑らかさや接線を仮定しない．任意の回路 $C$ に対して
+$D=\dim_\C P/(g_i:i\in C)$ とおくと $\cN^D\ne0$ である．
+\end{proposition}
+\begin{proof}
+$m=|C|$ とする．$I=(g_i:i\in C)$ の $D$ 点への分離を説明する．
+$P^m\to I$ の核は階数 $m-1$ の自由加群である．実際，
+$z$ で割った後も核は $\C\{w\}^m$ に入り，自由なので，
+その基底を持ち上げればよい．核の行列 $\Phi$ の符号付き最大小行列式は
+$(g_i)_{i\in C}$ の共通単元倍である．商体上で比例し，高さ一の全ての
+素点で $I$ が単位イデアルなので比例係数が単元となるからである．
+
+$\Phi$ に一般の小さい定数行列を加え，最大小行列式で $g_i$ を変形する．
+共通の単元倍は元に戻しておく．この退化軌跡は底に有限平坦で長さ $D$ である．
+実際，中心で共通零点は孤立するので有限であり，底上でも
+行列の列は最大小行列式の関係を与える．中心の関係は全てこれらから
+来るから，変形したイデアルを底の原点でテンソルしても周囲の環への写像は
+単射である．従って商の底の剰余体に対する第一 Tor が消え，平坦となる．
+行列の階数が $m-2$ の層は余次元二で滑らかで，それより小さい層の
+余次元は六以上である．定数行列を自由に動かせるので，パラメータへの
+射影の正則値を取ると一般には $D$ 個の相異なる被約点となる．
+さらに生成元に単位行列に近い一般の可逆行列を作用させれば，
+各点で指定の全ての枝が滑らかで接線は相異なる．これは各点で
+生成元の微分が余接空間を張るからである．他の組は定数を加えて
+これらの点を避ける．
+
+この積の変形を半普遍変形に移すと，$Z$ 上で原点に任意に近く，
+指定の回路の横断的な交点が $D$ 個ある．
+命題~\ref{prop:product} と定理~\ref{thm:thick} により，
+各点で一つずつの二乗零の方向の積が零でない．例えば各局所の
+$\OO_Z$ の座標を固定して双対数環へ写し，それらのテンソル積を取ればよい．
+従って $\cN^D$ は原点の芽としても非零である．
+\end{proof}
+
+
+\section{枝の旗と自己準同型環}\label{sec:flag}
+
+組に順序を付け，$R_X=\OO_{X,0}$，
+\[
+ L_0=R_X,\qquad L_j=(x,g_1\cdots g_j)\quad(1\le j<k),
+ \qquad \Lambda=\End_{R_X}\Big(\bigoplus_{j=0}^{k-1}L_j\Big)
+\]
+とする．完備化すれば \cite[定理1.12]{bp-iw} の旗に付随する代数である．
+剰余体 $\C$ の Artin 局所環 $A$ からの試験に対し，
+$R_{X,A}$ は \eqref{eq:versal} の引戻しの局所環とする．
+
+\begin{theorem}\label{thm:flag}
+$\Lambda$ が $A$ 上平坦な有限 $R_{X,A}$ 代数に持ち上がる必要十分条件は
+試験が $Z$ を通ることである．持上げは特殊ファイバーの同一視を保つ
+同型を除き一意である．これは組の順序によらない．
+\end{theorem}
+\begin{proof}
+穿孔部への制限を下付き $U$ で表す．$\Hom(L_i,L_j)$ は極大
+Cohen--Macaulay である．実際，$i<j$ なら穿孔部でこれは
+$(x,g_{i+1}\cdots g_j)_U$，逆順ならその補集合の積に対応する
+直線束と同型である．任意の部分積 $g$ に対して $(x,g)$ は
+商が二次元超曲面環なので深さ三である．準同型加群は反射的なので，
+穿孔部での同型は原点を越える．
+
+代数が持ち上がれば直和の射影を直交冪等元系として持ち上げる．
+$0$ 番目から $j$ 番目への成分は $A$ 平坦な $L_j$ の持上げである．
+穿孔部ではファイバー上で自由な階数一の加群が底上平坦に延びたものなので，
+直線束となる．これらの重みは隣同士の差と定数から各組の指示関数を
+与えるから，試験は $Z$ を通る．
+
+逆に $Z$ 上なら，穿孔部で全ての $(L_j)_U$ を直線束に延ばせる．
+その直和の自己準同型環の大域切断を取る．各成分の特殊ファイバー
+$\Hom(L_i,L_j)_U$ は一次コホモロジーが深さ三により零なので，
+切断を取る操作は各小拡大で全射を保つ．核は小拡大の核と
+$\Hom(L_i,L_j)$ の $\C$ 上のテンソル積である．従って帰納的に
+有限性，特殊ファイバーとの同一視，および小拡大の平坦性判定から
+$A$ 平坦性が従う．積も切断の合成から得られる．
+
+任意の代数の持上げは，穿孔部では $0$ 番目からの成分の直和に
+左から作用して，その自己準同型環と同型になる．実際，この写像は
+特殊ファイバーで同型であり両辺が平坦である．直線束の持上げは
+\cite[定理1.1]{bp-dp} により一意で，特殊ファイバーでの標識の差は
+単元を持ち上げて調整できる．代数自体も深さ三の加群の逐次拡大なので
+穿孔部の切断から復元できる．これで一意性も従う．
+\end{proof}
+
+特に $k\ge2$ なら平滑化弧に沿ってこの代数はある有限次で延びなくなる．
+実際，$Z$ 上の二組の因子には中心の正の交点数により近くにも交点があり，
+その点で $xy=F_s$ は特異である．
+非可換クレパント解消についての一般の障害 \cite[定理1.1--1.3]{dp-ca}
+との違いは，ここでは旗ごとにその閉部分空間が定まり，
+極大でない旗でも適用できる点にある．
+
+\section{三重交点での方程式}\label{sec:example}
+
+$f=z^3-zw^2$ とする．次は半普遍変形である．
+\[
+ F=(z-u)\big((z+u/2)^2-w^2\big)+P_1z+q w+Q .
+\]
+実際，パラメータ微分は中心で $w^2,z,w,1$ を与える．
+$Z$ は $P_1=q=Q=0$ であり，三重交点は $u=0$ である．
+中心の根 $-w,0,w$ にそれぞれ $a,0,c$ を付ける．
+$a c(a-c)\ne0$ とする．$M_j$ はこの重みでの冪和である．
+$[w^{-1}]M_1=((a-c)P_1-(a+c)q)/2$ により
+$P_1=(a+c)U,\ q=(a-c)U$ とおく．次の二つの係数は
+\[
+ \begin{aligned}
+ [w^{-2}]M_1&=\tfrac14\{-2Q(a+c)+uU(a^2-10ac+c^2)\},\\
+ [w^{-1}]M_2&=-\tfrac12(a-c)\{-2Q+uU(a+c)\}
+ \end{aligned}
+\]
+であり，これらは $Q=uU=0$ を与える．この商で
+$[w^{-3}]M_1=-3(a-c)acU^2/2$ となる．
+いずれも $z=w\,\zeta$ として $\zeta=\pm1$ から $1/w$ の冪で根を
+逐次解けば得られる．$u,U,Q$ の重みは $1,2,3$ なので，
+$Q=uU=U^2=0$ の下で残る高次の係数は $u$ だけの式となる．
+$U=Q=0$ は $Z$ 上にあるから全て消える．従って
+\[
+                     \OO_{Y,0}=\C\{u,U\}/(uU,U^2).
+\]
+$u$ 軸の原点に長さ一の埋込み成分がある．
+補助計算 \texttt{scripts/branch\_periods.py} は
+この計算を記号係数で検算する．
+
+\begin{remark}
+中心が $m$ 本の直線 $z=i w$ $(0\le i<m)$ の和であるとする．
+重みも $i$ とすれば，$ER$ の次数 $j$ での像は
+$i$ の $j+1$ 次以下の多項式を各点で評価した空間である．
+従って接空間の差は
+$\sum_{j\ge0}\max(0,m-j-2)=\binom{m-1}{2}$ となる．
+一方，重みとして $i,i^2,\ldots,i^{m-2}$ を同時に取ると
+$m$ 本全体が回路となり，接空間の差は一である．
+同スクリプトで $3\le m\le12$ について評価行列の階数を検算した．
+\end{remark}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
