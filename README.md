@@ -1,6 +1,6 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.37　日本語研究草稿・研究ノート・計算
+2026-12-30 / v1.38　日本語研究草稿・研究ノート・計算
 
 [研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [交換子の最小階数](papers/commutator-ranks.tex) · [不変曲線と正則ベクトル場](papers/curve-generated-threefolds.tex) · [相対周期と留数](papers/period-residues.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [平滑化に沿う因子と加群](papers/smoothing-divisors.tex) · [非可換クレパント解消](papers/crepant-algebras.tex) · [枝の分解と延長条件](papers/branch-periods.tex) · [局所因子類の周期](papers/divisor-periods.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
@@ -216,6 +216,7 @@ $A_5$ では位数五の元一つで判定できる。空間が空でなけれ�
 
 - [命題 8.49–系 8.54](papers/sections/nodal-surfaces.tex)　有理曲線が全空間に描く滑らかな曲面の自己交叉と各端の曲線類を比較した。指定した $w=52$ の端を含む九端の球面上では、有限被覆を許しても全ファイバー上で節点を避ける $(-1,-1)$ 曲線を運べない。各端が横断的またはその引戻しなら、このように運ぶには特異値が少なくとも12個必要。$C_{60}$ を運ぶ場合は被覆次数と Hodge 直線束の次数の積が少なくとも $257\,428\,121\,824\,697\,045$ となる。開いた道に沿う移送の可否は別問題。
 - [定理 8.55–8.60](papers/sections/nodal-ramification.tex)　端の分岐を制限せず、節点数と第二 Chern 数の等式、全中心での $e=1$ と正則一形式の消滅の同値を得た。平滑化の位数から一を引き、さらに余接完全列の連結写像の消滅次数を引いた差の総和を $\epsilon$ とする。$\epsilon=0$ なら第二 Chern 類の不等式と曲線移送の制約が残る。指定した端の101本の例外曲線を互いに離したまま、節点を避け法束も保って運ぶには、球面の有限被覆を許しても元の球面の特異値が28個以上、$\epsilon=0$ なら398個以上必要。
+- [定理 8.61–系 8.65](papers/sections/nodal-lengths.tex)　中心で独立な二場が延びる厚さを、二場が共に延びる限界と一場が延びる限界に分けた。構造層の第二高次直像を相対微分が消す端で場が二次元なら、二つの厚さの差は 3 以上。一形式は前者より少なくとも 2 長く延びる。全端でこの微分が零なら、九端の厚さの下界は $w=52$ で 5、$C_{60}$ のフロップ後で 519,008,385,423,434 となる。一般の端でこの追加仮定が従うかは未解決。
 
 ## M₂ のモジュライと連結性
 
@@ -402,6 +403,7 @@ python3 scripts/periods.py
 python3 -B scripts/period_germs.py
 python3 scripts/elliptic.py
 python3 -B scripts/commutator_ranks.py
+python3 -B scripts/nodal_lengths.py
 python3 scripts/quotient_nodes.py
 python3 scripts/mapping_tori.py
 python3 -B scripts/transvection_roots.py
@@ -477,6 +479,7 @@ OMP_NUM_THREADS=7 build/intervals < build/inverses.txt
 | [complete_exchange.py](scripts/complete_exchange.py) | [五型の同時モノドロミー](papers/sections/exchange-three.tex)。表の全型の本数、三型の移動行列、一周のトレース、[三次の移動](papers/sections/exchange-cubic.tex)を含む分岐で長さ 128 までの核を検算する。 |
 | [contracting_chains.py](scripts/contracting_chains.py) | [鎖の収縮](papers/contracting-chains.tex) の20座標で方程式と貼り合わせ・四小行列式、5添字で値1から3の全59,049表中358表の実現、87,380通りの重複度で式 (6.1) |
 | [sliding_lines.py](scripts/sliding_lines.py) | [直線の移動](papers/sliding-lines.tex)。五型の辺の行列、一周の跡の留数、三組各128周の分岐係数、次数1024までの四本組の下界、三点の条件、二本と三本の延べ9,000通りの始点指定、次数5から106まで各四本での互除法 |
+| [nodal_lengths.py](scripts/nodal_lengths.py) | [主稿 §8.18](papers/sections/nodal-lengths.tex)。厚化上の二つの写像の合成の位数を 684,414 通り、構造層の因子が一つか二つの表を 40,826 通り検算。Smith 標準形の小行列式と各厚化の次元の両方を使用。 |
 | [commutator_ranks.py](scripts/commutator_ranks.py) | [交換子の稿](papers/commutator-ranks.tex) 定理 1.1・2.1・3.1。列の長さの 153,090 条件、二元体で両側が三次元以下の全相似型と 3,440 個の絡作用素、三元体の隣接する二ブロックで列の部分空間を指定した 6,804 条件を全数検査。標準ライブラリを使用。 |
 | [branch_periods.py](scripts/branch_periods.py) | [枝と因子類の稿](papers/branch-periods.tex) §§5・7・9。三重交点の局所環、3–12 本の直線の評価行列、二つの四点配置、0–32 次の多項式と 94 個の商環の次元を検算。SymPy が必要。 |
 | [divisor_periods.py](scripts/divisor_periods.py) | [周期イデアルの稿](papers/divisor-periods.tex) §5。六つの Hilbert 級数と長さ、埋込み成分、二例 270 個の小行列式、32 次までの差分を検算。SymPy が必要 |

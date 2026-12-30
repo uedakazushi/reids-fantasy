@@ -1,6 +1,6 @@
 # 課題 5　コニフォールド転移と Torelli モノドロミー
 
-2026-12-30 / v1.37　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
+2026-12-30 / v1.38　[研究全体の方針](../PLAN.md)・[作業指示](../../AGENTS.md)・[主稿](../../papers/reids-fantasy.tex)・[共通ノート](../NOTES.md)・[文献](../../papers/references.bib)
 
 ## 研究方針
 
@@ -84,6 +84,7 @@
 | 球面上での通常・精密周期の比較とフロップの選択数 | [papers/sections/polygon-sphere.tex](../../papers/sections/polygon-sphere.tex)・[scripts/rational_polygons.py](../../scripts/rational_polygons.py) の `check_sphere` |
 | 消滅率を使う平行移動、幅とカスプの面積 | [papers/cusp-comparison.tex](../../papers/cusp-comparison.tex)・[scripts/cusp_comparison.py](../../scripts/cusp_comparison.py) |
 | 有理曲線族を運んだ曲面・有限被覆・短い格子ベクトル | [papers/sections/nodal-surfaces.tex](../../papers/sections/nodal-surfaces.tex)・[scripts/elliptic.py](../../scripts/elliptic.py) の `check_surface` |
+| 二つの場の厚さと直像の長さ | [papers/sections/nodal-lengths.tex](../../papers/sections/nodal-lengths.tex)・[scripts/nodal_lengths.py](../../scripts/nodal_lengths.py) |
 | 場の持ち上げ・節点での一次部・厚さ | [papers/sections/nodal-fields.tex](../../papers/sections/nodal-fields.tex)・[scripts/elliptic.py](../../scripts/elliptic.py) |
 | 商節点の個数・球面商の不変量 | [papers/quotient-nodes.tex](../../papers/quotient-nodes.tex)・[scripts/quotient_nodes.py](../../scripts/quotient_nodes.py) |
 | 写像トーラスの分類・局所平方長と体積形式 | [papers/mapping-tori.tex](../../papers/mapping-tori.tex)・[scripts/mapping_tori.py](../../scripts/mapping_tori.py) |
@@ -141,6 +142,7 @@ $2\xi=3q_D-31R+45$、$\nu=3-2R\bmod48$。全空間の体積形式を外法線で
 - **厚化上の完全列。** [定理 8.47](../../papers/sections/nodal-fields.tex) で、厚化上の相対 de Rham 複体の第二微分から式 (8.18) を得る。$U_i=0$ の端では、$E_i\to W_i'$ の核の上で絶対微分から Leibniz 則を満たす写像が得られ、核は $E_i$ の非零の直和因子を含めない。ここから $h^0(T_{Z_i})\le h^1(\mathcal O_{Z_i})\le D_i$。全端での和について $P\ge\ell,\ D'\le L$。最大の厚さ $\nu$ は実際に場を $t^\nu=0$ 上に相対的に持ち上げ、厚さ一への制限が非零となる最大値である。厚さ一の異なる場の個数とは区別する。
 - **長さの個数。** [交換子の独立稿](../../papers/commutator-ranks.tex) 定理 5.1 を $q=2$ に適用する。$T_i:E_i\to W_i'$ は相対微分、$\kappa_i:U_i\to E_i$ は余接完全列の連結写像で、像の長さを順に $D_i,c_i$ とする。各端で $h^1(\mathcal O_{Z_i})\le D_i+c_i$。$E_i$ の長さ $n,n+1$ の因子の個数の和は二つの像の最小生成元数の和以下。$D_i=0$ のとき $\kappa_i$ の像は高々一元生成なので、同じ長さと隣り合う長さの共存は不可能になる。分岐した場合もこの検査は同じ。
 - **曲線の生成と場。** [独立稿の系 1.2](../../papers/curve-generated-threefolds.tex) を小解消に適用する。場があれば代数次元零で、場の次元は高々二である。$V_i$ の二つの巡回因子の長さを零を補って $p_i\ge p'_i$ とする。$p'_i>0$ ならこの厚さまで延びる二つの場を相対体積形式に入れる。一般点で独立なので、非零の一形式が同じ厚さまで延びる。従って $p'_i\le L_i\le p_i$。
+- **非可換な場と厚化。** [定理 8.61–系 8.65](../../papers/sections/nodal-lengths.tex)。$h^1(\mathcal O_{Z_i})\le D_i+\min(c_i,p_i-L_i,2)$ で、$D_i$ を超える端では一形式の外微分に対応する場が最長の厚さまで延びる。$T_i$ の像を消す $t$ の最小冪指数を $d_T$ とすれば $c_i\le\max(1,d_T,L_i-p'_i)$。$D_i=0$ の端で場が二次元なら $p_i\ge L_i+1,\ L_i\ge p'_i+2$。[計算](../../scripts/nodal_lengths.py)は $L_i$ と最長の構造層の因子の長さが 24 以下の 40,826 通りを比較し、Lie 微分の検査まで通るものが 16,944 通り。$D_i$ が全て零なら九端には $w=52$ で厚さ 5、$C_{60}$ で厚さ 519008385423434 以上が必要。$D_i>0$ の端には一般の評価を使う。
 - **九端の次の検査。** $w=52$ では $25\le\ell\le16\nu$ なので $\nu\ge2$。等号 $\nu=2$ なら七端以上に場があり、五端以上で二次元、少なくとも一端で独立な二場と一形式が厚さ二まで延びる。$C_{60}$ では $\ell\ge4152067083387459,\ \nu\ge259504192711717$。後者が等号なら残り八端の全てで独立な二つの場が厚さ $\nu-13$ まで延びる。非零の場が延びる中心と正則一形式のある中心が同一とは限らない。命題 8.46 では、$d\alpha=\iota_V\Omega$ とすると、場が二次元なら $\alpha$ は例外曲線上で余接ベクトルとして零で、両 ruling 上の $V$ の一次部は冪零となる。さらに $\alpha$ 自身が厚さ二まで延びるなら $\operatorname{Pf}(d\alpha(0))/w(0)$ が全節点で一定。非零なら例外曲線外での零点の指数の総和は $-2$ である。零の場合の曲線に沿う一次の退化と $\mathcal L_V\xi$ の関係が残る。
 - **曲線を運ぶ条件。** [主稿 §8.16](../../papers/sections/nodal-surfaces.tex) で、全空間が滑らかなら解析的二次サイクルの四次類は交叉形式の正定値部分に入る。一般ファイバーが有理曲線の合併である滑らかな曲面 $S$ について $\|2[S]-c_2\|^2=c_2^2+8(ea-\beta-k)$。$e$ は Stein 分解の有限次数、$\beta$ は全分岐量、$k$ は相対極小化の回数。$e$ の有界な範囲で類は有限個。像が特異な場合の補正は未処理。
 - **節点を避けて全域で法束を保つ場合。** 各端が横断的またはその引戻しなら、任意の次数 $e$ の有限被覆で曲線を運ぶには重み付き局所平方長の総和が $ea$ 以下でなければならない。指定した $w=52$ の端で既約曲線の平方長は少なくとも2。等号でも第二 Chern 類との交点数が52なので $a\ge3$ となる。球面なら $s\ge12$。特に九端は他の端の分岐条件を仮定せずにこの移送を排除する。`check_surface` で次数零の最小値 $686/245$、次数一の二超平面、$C_n$ の四次式を検算。曲面の特異化も許す別の検査では、多角形稿の系 8.5 により、四本の符号付き差が整係数の解析的サイクルに延びる周回数は、九端の球面族を替えても高々一つ。

@@ -1,0 +1,334 @@
+% !TeX root = ../reids-fantasy.tex
+\subsection{二つの場の延長と構造層の巡回因子}\label{subsec:nodal-lengths}
+
+円板上の一つの端で，定理~\ref{thm:torsion-fields} の完全列を
+各厚化で調べる．分岐は任意とし，定理~\ref{thm:ramification} の局所計算を使う．
+添字 $i$ を省略し，この小節では
+\[
+  0\longrightarrow U\longrightarrow V\xrightarrow{\tau}
+                 E\xrightarrow{T}W',\qquad
+  \kappa:U\longrightarrow E
+\]
+と書く．$T$ は相対微分，$\kappa$ は余接完全列の連結写像である．
+$U,V,E$ の長さを $L,P,\ell$，$T,\kappa$ の像の長さを $D,c$ とする．
+$\operatorname{im}T$ を消す $t$ の最小の非負の冪指数を $d_T$ とする．
+$T=0$ なら $d_T=0$ である．
+$A=\mathbb C\{t\}$，$A_j=A/(t^j)$ と書き，系~\ref{cor:field-order} により
+\[
+         U\simeq A_L,\qquad V\simeq A_p\oplus A_q,\qquad
+                          p\ge L\ge q\ge0
+\]
+とする．$q$ は中心で独立な二つの正則ベクトル場がともに延びる最大の厚さで，
+二つの場がなければ零である．この小節の $q$ は局所平方長とは別の記号である．
+
+\begin{theorem}\label{thm:field-lengths}
+各端で次の不等式が成り立つ．
+\[
+ \begin{split}
+    h^1(\mathcal O_Z)&\le D+\min\{c,p-L,2\},\\
+                    c&\le\max\{1,d_T,L-q\}.
+ \end{split}
+\]
+$h^1(\mathcal O_Z)>D$ ならば，非零の正則一形式 $\alpha$ があり，
+$d\alpha$ に対応する場は最大の厚さ $p>L$ まで延びる．
+定理~\ref{thm:ramification} のコンパクトな底では，添字を戻して
+\[
+     \sum_i h^1(\mathcal O_{Z_i})+\epsilon/2
+              \le \sum_i p_i\le s_V\nu .
+\]
+\end{theorem}
+
+\subsubsection*{二つの微分の比較}
+
+$K=\ker T=\tau(V)$ とする．定理~\ref{thm:torsion-fields} の証明の
+厚化上の完全列で，$H^1(\mathcal O_{Z_n})=E[t^n]$ から相対微分をとる．
+$K[t^n]$ での値は $U/t^nU$ に入るので，写像を
+\[
+                        f_n:K[t^n]\longrightarrow U/t^nU
+\]
+と書く．すると
+\begin{equation}\label{eq:field-blocks}
+     0\longrightarrow U[t^n]\longrightarrow V[t^n]
+              \xrightarrow{\tau}K[t^n]\xrightarrow{f_n}U/t^nU
+\end{equation}
+は完全である．最後の全射性は主張しない．定理~\ref{thm:torsion-fields} の
+厚化上の連結写像の式と，$t$ 倍および制限による自然性から
+\begin{equation}\label{eq:field-compatibility}
+ \begin{aligned}
+       \kappa f_n(x)&= n t^{n-1}x\bmod t^n E,\\
+           f_{n+1}(x)&=t f_n(x),&
+           f_n(t y)&=f_{n+1}(y)\bmod t^n U
+ \end{aligned}
+\end{equation}
+となる．ここで $x\in K[t^n]$，$y\in K[t^{n+1}]$ とする．
+第一式の左辺には $\kappa$ を $t^n$ を法として使っている．
+
+\begin{proof}[定理~\ref{thm:field-lengths} の第一の不等式とその帰結の証明]
+$E$ の長さ $n$ の巡回因子の個数を $a_n$ とする．
+$K[t^n]$ を $E[t^n]/(E[t^{n-1}]+tE[t^{n+1}])$ に写した像の次元を
+$b_n$ とする．別稿 \texttt{commutator-ranks.tex} 定理5.1から
+\[
+  \sum_n(a_n-b_n)\le D,\qquad \sum_n b_n\le c,\qquad b_n+b_{n+1}\le1
+\]
+である．また $\sum b_n$ は $K$ の最小生成元数以下で，従って二以下である．
+実際，各写像は $K[t^n]/(K[t^{n-1}]+tK[t^{n+1}])$ を経由する．
+
+$b_n=1$ の長さについて，$x_n\in K[t^n]$ を像の生成元の持ち上げとする．
+\eqref{eq:field-compatibility} の第一式が非零なので $L>0$ である．
+$U$ の生成元を $u$ とする．$x_n$ に単元を掛け
+\[
+                   f_n(x_n)=t^{k_n}u,\qquad 0\le k_n<\min(n,L)
+\]
+とできる．同時にこれらの $x_n$ を $E$ の長さ $n$ の直和因子の
+生成元として使える．実際，元の同じ長さの因子での基底を合わせた後，
+一つの生成元を $x_n$ に置き換える操作を各 $n$ について同時に行う．
+長い因子への成分は $t$ の倍数であり，$t$ を法とすると対角ブロックが可逆な
+三角行列になる．
+
+$z=\kappa(u)$ と書く．$b_n=b_m=1,\ n<m$ なら
+\[
+                           0<k_m-k_n<m-n .
+\]
+実際，$t^{k_n}z$ の $x_n$ 成分は $nt^{n-1}$，
+$t^{k_m}z$ の同成分は零なので $k_m>k_n$ である．
+また $t^{k_n}z$ の $x_m$ 成分は $t^n$ で割れ，
+$t^{k_m}z$ の同成分は $mt^{m-1}$ なので後半も従う．
+
+一方，\eqref{eq:field-compatibility} より
+$f_j(x_n)$ は $j\ge n$ では $t^{j-n+k_n}u$ である．
+初めて零になるのは $j=L+n-k_n$ である．
+従って \eqref{eq:field-blocks} で $x_n$ を $V[t^j]$ に持ち上げると，
+その元 $v$ は $t^{j-1}$ で消えない．
+$t^{j-1}v$ は $\tau$ で零となり，$U[t]$ の非零元である．
+このことは，一形式 $\alpha$ の外微分に対応する場が，厚さ
+$j>L$ まで延びることを意味する．$q\le L$ だからこの場は
+長い方の因子の最終ベクトルに比例し，厚さ $p$ まで延びる．
+正整数 $n-k_n$ は相異なり $p-L$ 以下である．これで
+$\sum b_n\le p-L$ となり，$\sum a_n=h^1(\mathcal O_Z)$ から所要の評価を得る．
+全端で足し合わせると，\eqref{eq:ram-torsion} の
+$\sum_i(D_i+\epsilon_i/2)\le\sum_i L_i$ により底全体の不等式も従う．
+\end{proof}
+
+\begin{lemma}\label{lem:field-annihilation}
+$U\ne0$ とし，生成元 $u$ と $z=\kappa(u)$ を上のようにとる．
+$1\le n\le L-\max(1,d_T)$ なら
+\[
+                 t^{L-n}z\in K[t^n],\qquad f_n(t^{L-n}z)=0.
+\]
+\end{lemma}
+\begin{proof}
+$E$ を巡回因子に分け，その一つの長さを $h$，生成元を $e$ とする．
+$z$ のこの因子への成分を $a e$ とし，$a\in A$ をとる．
+$t^Lz=0$ なので $t^L a$ は $t^h$ の倍数である．
+$d=d_T$ と書けば $t^dE\subset K$ である．
+$L-n\ge d$ なので $t^{L-n}a e\in K[t^n]$ であり，
+$h\le d$ の因子は寄与しない．
+
+$h>d$ とし，$m=h-d$，$f_m(t^d e)=b u\bmod t^m U$ とおく．
+\eqref{eq:field-compatibility} の第一式をこの因子に射影すると
+\[
+                   ab\equiv m t^{h-1}\pmod {t^m}.
+\]
+従って $ab$ は $t^{h-\max(1,d)}$ で割れる．
+同式の自然性から
+\[
+               f_n(t^{L-n}a e)=t^{L-h}ab\,u\bmod t^nU .
+\]
+実際，$n\ge m$ のときは $t^d e$ に対して厚さを増やし
+$t^{L-n-d}a$ を掛ける．$n<m$ のときは制限で $t^{m-n}t^d e$ に移し，
+$t^{L-h}a\in A$ を掛ける．どちらの場合も得られた係数は
+$t^{L-\max(1,d)}$ で割れる．各因子で足して主張を得る．
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:field-lengths} の第二の不等式の証明]
+$c\le L$ なので $q>0$，$L>\max(1,d_T)$ としてよい．
+\[
+                   n=\min(q,L-\max(1,d_T))
+\]
+とおく．$U$ の生成元に対応する厚さ $L$ の一形式を厚さ $n$ に制限し，
+$\alpha_n$ と書く．このとき
+\[
+   \kappa_n(\alpha_n)=-t^{L-n}z\quad\text{in }H^1(\mathcal O_{Z_n})=E[t^n]
+\]
+である．ここで $\kappa_n$ は厚化上の余接完全列の連結写像であり，
+境界を二回とる順序の交換で負号が生じる．実際，$\alpha_n$ の局所絶対一形式への
+持ち上げ $\widehat A$ について $\delta\widehat A=t^n B+g\,dt$ とすれば，
+$B$ の相対像は $t^{L-n}u$ を表す．$\delta g/t^n$ と
+$\delta B$ の $dt$ 係数は互いに逆符号なので表示の式を得る．
+補題~\ref{lem:field-annihilation} より右辺は相対微分で零となる．
+
+中心で $d\alpha_1=\iota_X\Omega$ とし，独立な場 $Y$ を
+$\iota_Y d\alpha_1=\alpha_1$ と規格化する（命題~\ref{prop:field-rulings} の証明）．
+$n\le q$ により $Y$ を厚さ $n$ の相対ベクトル場 $Y_n$ に持ち上げられる．
+$\iota_{Y_n}d_{\mathrm{rel}}\alpha_n$ は $\alpha_n$ の単元倍である．
+実際，$H^0(\mathcal F^1|_{Z_n})$ は $\alpha_n$ が生成する自由 $A_n$ 加群で，
+中心での係数は一である．
+
+ここで $n<L$ が効く．$\alpha_n$ は厚さ $n+1$ に延びるので
+\begin{equation}\label{eq:field-contraction}
+ \kappa_n(\iota_{Y_n}d_{\mathrm{rel}}\alpha_n)
+                 =\iota_{Y_n}d_{\mathrm{rel}}\kappa_n(\alpha_n)
+\end{equation}
+が成り立つ．実際，厚さ $n+1$ の延長を小さい開集合上で絶対一形式 $A_i$ に
+持ち上げ，$A_j-A_i=g_{ij}\,dt+t^{n+1}B_{ij}$ と書く．
+これを絶対微分して厚さ $n$ で $Y_n$ により縮約すると
+\[
+                  \iota_{Y_n}(dA_j-dA_i)=Y_n(g_{ij})\,dt
+\]
+となる．これが両辺を表すコサイクルの一致である．
+$Y_n$ の厚さ $n+1$ への延長は不要である．
+
+\eqref{eq:field-contraction} の右辺は零なので，左辺から
+$t^{L-n}z=0$ となる．従って $c\le L-n=\max(1,d_T,L-q)$ である．
+\end{proof}
+
+\begin{proposition}\label{prop:field-extra}
+中心の場に対応する二形式が正則一形式の外微分でないとする．
+その場が厚さ $a$ まで延びれば，$E$ は長さ $a+1$ 以上の因子をもつ．
+
+さらに場が二次元で，そのような場を全て動かして最大の厚さを $a$ とする．
+\[
+    m=\begin{cases}
+       \min(a,L)&(a\ne L),\\
+       L-1&(a=L)
+    \end{cases}
+\]
+とおく．$c>L-m$ なら $E$ には $A_{a+1}\oplus A_c$ が部分加群として入る．
+このとき $K$ が巡回的なら $D\ge c+1$ である．
+特に $h^1(\mathcal O_Z)=1$ なら $c\le L-m\le\max(1,L-q)$ であり，
+$a>L$ なら $\kappa=0$ である．
+\end{proposition}
+
+\begin{proof}
+延長を $v\in V[t^a]$ とし，$x=\tau(v)$ とおく．
+$t^{a-1}x$ は厚さ一の \eqref{eq:field-blocks} から非零である．
+$f_a(x)=0$ より \eqref{eq:field-compatibility} で
+\[
+                          0\ne t^{a-1}x\in t^aE .
+\]
+従って $t^a w=t^{a-1}x$ と書け，$Aw\simeq A_{a+1}$ である．
+
+二次元の場合に $c>L-m$ と仮定すれば $m\ge1$ である．
+$Y_m$ を $v$ の厚さ $m$ への制限とし，中心で前の証明のように規格化する．
+式 \eqref{eq:field-contraction} は $n=m$ で成り立つ．
+$m<L$ なら前と同じである．$m=L$ なら $a>L$ なので，
+今度は $Y_m$ が厚さ $m+1$ に延びる．
+実際，$A_j-A_i=g_{ij}\,dt+t^mB_{ij}$ として同じ計算をすると，
+微分後に $-m t^{m-1}B_{ij}(Y_m)\,dt$ が加わる．
+$B_{ij}(Y_1)$ は中心で境界である．これは関数 $\alpha_m(Y_m)$ が
+底の関数なので厚さ $m+1$ に延び，その局所持ち上げを $A_i(Y_{m+1})$ に
+選んだとき，差を $t^m$ で割って中心に制限したものが
+$B_{ij}(Y_1)$ だからである．これで追加項が消える．
+
+$H^1(\mathcal O_{Z_m})$ 上の $Y_m$ の作用は
+$\iota_{Y_m}d_{\mathrm{rel}}$ である．従って \eqref{eq:field-contraction} と
+$\iota_{Y_m}d_{\mathrm{rel}}\alpha_m$ が $\alpha_m$ の単元倍であることから，
+この作用は $t^{L-m}Az$ 上で可逆である．他方，$t^{a-1}x\in E[t^m]$
+は $\tau(V[t^m])$ に属するから作用で消える．
+$Az$ の $t$ 倍の核は $t^{L-m}Az$ に含まれるので，$Az$ と $Aw$ の
+$t$ 倍の核は独立である．よって二つの巡回部分加群の和は直和になる．
+
+$K$ が巡回的ならその $t$ 倍の核は $t^{a-1}x$ で張られるから
+$K\cap Az=0$ である．$D=\dim_{\mathbb C}(E/K)$ より $D\ge c$ である．
+等号なら $E=K\oplus Az$ であるが，$K$ の長さを $j$ とし，
+その生成元に \eqref{eq:field-compatibility} の第一式を適用して
+$K$ に射影すると，左辺が零，右辺が非零となる．
+最後に $h^1(\mathcal O_Z)=1$ なら $E$ は巡回的で先の直和は入らない．
+$a\ge q$ を使えば残りの主張を得る．
+\end{proof}
+
+\subsubsection*{相対微分が構造層の第二高次直像を消す場合}
+
+\begin{theorem}\label{thm:field-split}
+$T=0$ とする．$E=0$ なら $V=U$ である．
+$E\ne0$ なら $L>0$，$p>L$ であり，次の表のいずれかになる．
+$k=c-1$ とおく．
+\[
+\begin{array}{c|cc|l}
+       E & p & q &\text{条件}\\ \hline
+       A_h & h+L-k & k & 0\le k<h,\quad L\ge 2k+1\\
+       A_g\oplus A_h & h+L-k & g+k
+          & 1\le g,\quad 1\le k<h-g,\quad L\ge g+2k+1
+\end{array}
+\]
+さらに $u$ を $U$ の生成元とすれば
+\[
+                f_L(\kappa(u))=\ell\,t^{L-1}u .
+\]
+特に場が二次元なら $L\ge q+2$，$p\ge q+3$ である．
+表は必要条件であり，各行の実現は主張しない．
+\end{theorem}
+
+\begin{proof}
+$K=E$ であり，$E=0$ なら \eqref{eq:torsion-fields} から従う．
+以下 $E\ne0$ とする．定理~\ref{thm:field-lengths} より $L>0$，$p>L$ である．
+$E$ は $V$ の商なので二元以下で生成される．
+各長さの重複度は一以下で，$b_j=a_j$ である．
+上の証明の生成元 $x_j$ と整数 $k_j$ を使う．
+$z=\kappa(u)$ の長さ $j$ の成分は
+\[
+          (j t^{j-1-k_j}+t^{j-k_j}a)x_j,\qquad a\in A
+\]
+である．従って $c=1+\max_j k_j$ で，最大は最長の因子 $A_h$ でとる．
+補題~\ref{lem:field-annihilation} の計算を $d=0,\ n=L$ として使うと，
+この成分の $f_L$ による像は $j t^{L-1}u$ である．これで和の公式も従う．
+
+一般の $n$ で $E[t^n]$ の生成元 $t^{(j-n)_+}x_j$ に対して
+\[
+        f_n(t^{(j-n)_+}x_j)=t^{k_j+(n-j)_+}u\bmod t^n U,\qquad
+        s_+=\max(s,0)
+\]
+である．\eqref{eq:field-blocks} の各項の次元を計算して
+\begin{equation}\label{eq:field-dimensions}
+  \dim_{\mathbb C} V[t^n]
+      =\sum_j\min(n,j)+
+                \min\big\{n,L,\min_j(k_j+(n-j)_+)\big\}
+\end{equation}
+を得る．和と最小値は実際に現れる長さについてとる．
+
+一因子なら，右辺は $n\le h$ と $n>h$ に分けると
+$\min(n,k)+\min(n,h+L-k)$ となる．
+二因子なら $n=1$ で左辺は二以下なので $k_g=0$ である．
+従って $0<k=k_h<h-g$ となる．右辺の最後の最小値は
+$n\le g$ で零，$g\le n\le g+k$ で $n-g$，
+$g+k\le n\le h$ で $k$，$n\ge h$ で $\min(L,k+n-h)$ となる．
+右辺全体は $\min(n,g+k)+\min(n,h+L-k)$ に等しい．
+これらの次元の差分で $p,q$ が決まる．
+
+$k=0$ なら一因子の場合で $L\ge1$ である．
+$k>0$ なら $c=k+1>1$ なので，定理~\ref{thm:field-lengths} より
+$L\ge q+k+1$ となる．これで表の最後の列と二次元の場合の主張を得る．
+\end{proof}
+
+\proofstep{関係行列による検算．}
+表の $V$ は生成元 $u,v_j$ と関係式
+\[
+                   t^L u=0,\qquad t^j v_j=t^{k_j}u
+\]
+でも得られる．実際，$x_j$ の任意の持ち上げ $v_j$ は
+$t^jv_j\in U$ を満たす．その $U$ での $t$ 進位数が $\min(j,L)$ 以上なら，
+$U$ の元だけ持ち上げを変えて $t^jv_j=0$ とでき，$f_j(x_j)\ne0$ に反する．
+位数を $a<\min(j,L)$ とすれば，持ち上げの選び方によらず $v_j$ は
+$t^{j+L-a}$ で初めて消える．$f_{j+s}(x_j)$ が零になる最小の $s$ は
+$L-k_j$ なので $a=k_j$ である．各 $v_j$ に単元を掛け直せば
+上の表示を得る．$U$ で割った後の生成元が直和分解を与えるので他に関係はない．
+\path{scripts/nodal_lengths.py} で $h,L\le24$ の範囲で
+関係行列の小行列式と \eqref{eq:field-dimensions} からの計算を比較した．
+
+\begin{corollary}\label{cor:field-sphere}
+定理~\ref{thm:ramification} の設定で全ての端で $T_i=0$ とする．
+このとき $s_V=m$ であり，
+\[
+                     \ell\le s_V(\nu-1)-m_2 .
+\]
+系~\ref{cor:field-order} の九端の球面では，$w=52$ の選択なら
+$\nu\ge5$，第一の端で $C_{60}$ を一本フロップした場合なら
+$\nu\ge519\,008\,385\,423\,434$ が必要となる．
+\end{corollary}
+\begin{proof}
+場のある端には必ず一形式がある．一つの端で場が一次元なら
+$\ell_i=p_i-L_i\le p_i-1$，二次元なら
+$\ell_i=p_i+p'_i-L_i\le p_i-2$ である．
+場がなければ $\ell_i=0$ なので，足し合わせればよい．
+九端の評価には $s_V\le8$ と系~\ref{cor:field-order} の $\ell$ の下界を使う．
+\end{proof}
