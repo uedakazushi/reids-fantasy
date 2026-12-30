@@ -1,9 +1,19 @@
 """Exact local checks for branch-periods.tex. Python 3.9+, SymPy."""
 
 from itertools import combinations
-from math import comb
+from math import comb, prod
 
-from sympy import Matrix, Poly, Rational, binomial, expand, factor, symbols
+from sympy import (
+    QQ,
+    Matrix,
+    Poly,
+    Rational,
+    binomial,
+    expand,
+    factor,
+    groebner,
+    symbols,
+)
 
 
 def ordinary_triple():
@@ -92,7 +102,61 @@ def contact_test():
     print("contact: first pole of W H_h for h = 0..32 and two four-point circuits")
 
 
+def coefficient_count(d, n, j):
+    # q = t^j + c_1 t^(j-1) + ... + c_j.
+    if j == 0:
+        return 1
+    c = symbols(f"c1:{j + 1}")
+    # Divisibility q | t^d by long division.
+    h = [1]
+    for k in range(1, d + 1):
+        h.append(-expand(sum(c[i - 1] * h[k - i] for i in range(1, min(k, j) + 1))))
+    relations = h[d - j + 1 :]
+    traces = [j]
+    for k in range(1, n + j):
+        traces.append(
+            -expand(
+                sum(c[i - 1] * traces[k - i] for i in range(1, min(k - 1, j) + 1))
+                + (k * c[k - 1] if k <= j else 0)
+            )
+        )
+    rel = relations + traces[n:]
+    g = groebner(rel, *c, domain=QQ, order="grevlex")
+    assert g.is_zero_dimensional
+    leads = [p.LM(order=g.order).exponents for p in g.polys]
+    stack = [(0,) * j]
+    seen = set(stack)
+    while stack:
+        m = stack.pop()
+        for i in range(j):
+            v = m[:i] + (m[i] + 1,) + m[i + 1 :]
+            if v not in seen and all(any(a < b for a, b in zip(v, e)) for e in leads):
+                seen.add(v)
+                stack.append(v)
+    return len(seen)
+
+
+def weyl_test():
+    x = symbols("x")
+    counted = 0
+    for d in range(1, 9):
+        for n in range(1, d + 1):
+            expected = Poly(
+                prod(sum(x**j for j in range(1 + (d + i) // n)) for i in range(n)), x
+            )
+            for j in range(1, d // 2 + 1):
+                assert coefficient_count(d, n, j) == expected.nth(j), (d, n, j)
+                counted += 1
+    assert counted == 94
+    print(
+        "fiber dimensions:",
+        counted,
+        "polynomial quotients by division and Newton traces",
+    )
+
+
 if __name__ == "__main__":
     ordinary_triple()
     tangent_test()
     contact_test()
+    weyl_test()
