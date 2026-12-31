@@ -1,8 +1,8 @@
 # Reid の既約性問題
 
-2026-12-30 / v1.41　日本語研究草稿・研究ノート・計算
+2026-12-31 / v1.42　日本語研究草稿・研究ノート・計算
 
-[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [交換子の最小階数](papers/commutator-ranks.tex) · [不変曲線と正則ベクトル場](papers/curve-generated-threefolds.tex) · [相対周期と留数](papers/period-residues.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [平滑化に沿う因子と加群](papers/smoothing-divisors.tex) · [非可換クレパント解消](papers/crepant-algebras.tex) · [枝の分解と延長条件](papers/branch-periods.tex) · [局所因子類の周期](papers/divisor-periods.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
+[研究方針](research/PLAN.md) · [研究ノート](research/NOTES.md) · [主原稿](papers/reids-fantasy.tex) · [交換子の最小階数](papers/commutator-ranks.tex) · [不変曲線と正則ベクトル場](papers/curve-generated-threefolds.tex) · [相対周期と留数](papers/period-residues.tex) · [鎖の解析的収縮](papers/contracting-chains.tex) · [Pfaffian の消滅格子](papers/pfaffian-lattices.tex) · [Pfaffian と整数係数のモチーフ](papers/pfaffian-motives.tex) · [単純 Gorenstein の分類](papers/simple-pfaffians.tex) · [余次元三の特異点](papers/pfaffian-boundaries.tex) · [カスプの Schwarz 補題](papers/cusp-comparison.tex) · [直線の移動](papers/sliding-lines.tex) · [商節点の充填](papers/quotient-nodes.tex) · [変分形式と絡み数](papers/link-variation.tex) · [平滑化成分](papers/smoothing-components.tex) · [平滑化に沿う因子と加群](papers/smoothing-divisors.tex) · [非可換クレパント解消](papers/crepant-algebras.tex) · [枝の分解と延長条件](papers/branch-periods.tex) · [局所因子類の周期](papers/divisor-periods.tex) · [ねじれ三次曲線](papers/twisted-cubics.tex) · [トーリック変分写像](papers/toric-variation.tex) · [孤立完全交叉の分類](papers/isolated-boundaries.tex) · [分岐したフロップと節点境界](papers/ramified-ends.tex) · [五次の曲線の指数下界と整曲線](papers/quintic-walks.tex) · [平面曲線の平滑化](papers/plane-smoothings.tex) · [周期曲線の被覆](papers/period-covers.tex) · [三鎖積分と稠密性](papers/abel-jacobi.tex) · [有理曲線の多角形](papers/rational-polygons.tex) · [写像トーラス](papers/mapping-tori.tex) · [曲線の交換](papers/curve-exchange.tex) · [周期錐](papers/period-cones.tex) · [Gross–Ruan の二つの変形型](papers/gross-ruan.tex) · [文献](papers/references.bib) · [作業指示](AGENTS.md)
 
 $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する。Reid の固定した N での既約性の問いと、有界族ごとに一つの既約解析族を求める構想を主稿 §1 で区別した。主稿にある証明は研究段階で、既約性一般や次の三問題すべてを解決したという主張はしない。
 
@@ -10,6 +10,7 @@ $M_N=\#_N(S^3\times S^3)$ 上の標準束が自明な複素構造を研究する
 
 | 目的 | 再開先 |
 | --- | --- |
+| 固定した微分同相型の二つの変形型を同じ平滑化成分で比較する | [独立稿 gross-ruan.tex](papers/gross-ruan.tex)（検証用草稿 v1）。定理1.1 は $M_{127}$ 上の同じ変形成分に至る二つの四十二節点層を構成する。定理1.2 は滑らかな $(2,4)$ 超曲面の微分同相型での非偏極 Kähler Calabi–Yau 変形型の上界を扱う。[検証点](research/NOTES.md#gross-ruan) |
 | 弦理論との関係と一次文献を調べる | [弦理論と Reid の構想](research/string-theory.md)・[主稿 §1.1](papers/reids-fantasy.tex) |
 | 普遍的な B 模型の周期錐を定義し、鏡での交換を判定する | [別稿](papers/period-cones.tex) の命題2.3・定理3.1・定義4.4。局所の縮約と線形な交換には証明がある。正則項までの復元には追加条件を課し、大域的な交換は未解決 |
 | Pfaffian の平滑化の整数格子と変分を求める | [局所超曲面と一本の関係](papers/pfaffian-lattices.tex)・[格子の検算](scripts/pfaffian_lattices.py) |

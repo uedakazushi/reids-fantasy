@@ -1,6 +1,6 @@
 # 研究ノート　Reid の構想と三つの検証問題
 
-2026-12-30 / v1.41　[研究方針](PLAN.md)・[主稿](../papers/reids-fantasy.tex)・[文献](../papers/references.bib)
+2026-12-31 / v1.42　[研究方針](PLAN.md)・[主稿](../papers/reids-fantasy.tex)・[文献](../papers/references.bib)
 
 **並行課題 5**　$M_2$ の節点境界の小解消、幅 245 の族、Torelli モノドロミーと降下線の補題は[専用の方針・ノート](tasks/conifold.md)に収める。ここでは A・B の共通資料、C の直接判定と $M_1$ を平滑化として得る場合の障害を扱う。
 
@@ -36,6 +36,16 @@ Miles Reid, [The moduli space of 3-folds with K=0 may nevertheless be irreducibl
 $N\ge2$ の存在範囲については [Fu–Li–Yau](https://arxiv.org/abs/0809.4748) Cor. 1.3 と [Viaclovsky](https://arxiv.org/abs/2612.35660) §1.4 を参照。後者は $N\ge103$ を Clemens–Friedman、$2\le N\le102$ を Lu–Tian に帰す。Lu–Tian の 1996 年の原著本文に基づく $N=2$ の入力データの再構成は未了。1994 年の $N=25$ の例とは区別する。$N=1$ の古典的 Calabi–Eckmann 構造は $\mathbb P^1\times\mathbb P^1$ に全射するため有効因子をもち、上記の Picard 群消滅と両立しない。$N\ge2$ に対しては [Honda–Viaclovsky](https://arxiv.org/abs/2403.05035) Thm. 1.1 が曲面への全射を排除する。
 
 ## 3　A の検証と拡張
+
+<a id="gross-ruan"></a>
+
+### Gross–Ruan の二つの変形型と共通の平滑化成分
+
+[独立稿](../papers/gross-ruan.tex) v1 に証明を収録した。変形型は標識・偏極を忘れた Kähler の範囲で数える。主稿の部分小解消の比較を用いる定理1.1と、全ての成分からスクロールを復元する定理1.2は互いに独立に検証できる。
+
+- **境界の検証点（§§2–6）**　仲介束 $V=\mathcal O(-1)\oplus\mathcal O^3$ と各束 $R$ 上の四本の双線形方程式の二射影を使う。各射影の四十節点、二つの例外集合の非交差、二切断の法微分、二切断を固定した垂直直線の通常分岐を別々に点検する。二つの八十二節点の芽の間を結ぶのは、$V$ 側で四十本を選んだ入射多様体の既約性である。小解消の曲線の方向の重複度は $(40,2)$ と $(40,1,1)$。余次元40の境界を境界因子と呼ばない。三節点の $M_{88}$ では偶数値をとる小解消の判別式の組で境界を区別できるが、同じ内部成分への合流は未証明。
+- **上界の検証点（§§7–8）**　Wilson の有界性だけから個数は出ない。一般の複素構造での非可動因子の数値制約、原始等方類の鉛筆、反不変対合の固定集合の Euler 数、特殊ファイバー上の二次・三次関係の消滅を順に確認する。Gross の特異な中心の局所変形の枝数とは区別する。Thomas と Mboya–Szendrői は二つの既知の族の比較に用いた。固定した微分同相型からの上界と共通境界の先取性は未確定。
+- **再現**　ルートで `latexmk papers/gross-ruan.tex`。主稿は `latexmk papers/reids-fantasy.tex`。独立稿は本文中の計算だけを用いる。外部査読・形式検証は未実施。
 
 ### 直線配置から全次数を同時に得る条件
 
